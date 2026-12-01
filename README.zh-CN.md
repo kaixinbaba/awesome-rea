@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-253 个项目与资源 · 6 个分类
+265 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -79,6 +79,12 @@
 - [Brida](<https://github.com/federicodotta/Brida>) — Burp Suite 扩展，在 Burp 与 Frida 之间架桥，让分析人员在查看应用与后端流量时可调用应用自身方法。
 - [dnlib](<https://github.com/0xd4d/dnlib>) — 用 C# 编写的 .NET 程序集/模块读写库，包含方法体支持，并发布在 NuGet 上。
 - [JD-GUI](<https://github.com/java-decompiler/jd-gui>) — 独立图形工具，用于显示从 class 文件重建的 Java 源码，并提供树形导航与搜索。
+- [go-mitmproxy](<https://github.com/lqqyt2423/go-mitmproxy>) — mitmproxy 的 Go 重实现：带 Web 界面、Map Remote/Local 规则与 Go 插件的显式 HTTP/HTTPS 代理，用于查看和修改流量。
+- [JS Deobfuscator](<https://github.com/kuizuo/js-deobfuscator>) — 基于 Babel AST 的 JavaScript 反混淆工具，可解码字符串数组、还原平坦化控制流并清理代码，提供命令行、TypeScript API 与在线演示。
+- [Dobby](<https://github.com/jmpews/Dobby>) — 轻量、模块化的函数 Hook 库，支持 Windows、macOS、iOS、Android 与 Linux，覆盖 x86、x86-64、ARM 和 ARM64。
+- [Binlex](<https://github.com/c3rb3ru5d3d53c/binlex>) — Rust 框架，从 PE、ELF 与 Mach-O 二进制中提取指令、基本块和函数，输出可检索的 JSON 特征，用于相似度分析与威胁狩猎。
+- [Compiler Explorer](<https://github.com/compiler-explorer/compiler-explorer>) — 可自建的交互式网站，把多种编译器生成的汇编与源码并排显示；便于了解代码编译后的样子。
+- [Mono.Cecil](<https://github.com/jbevain/cecil>) — 通过对象模型检查、修改和生成 .NET 程序集及其 IL 的 C# 库，无需借助 Reflection 加载。
 
 ### 游戏与游戏引擎
 
@@ -238,6 +244,12 @@
 - [Snap64Recomp](<https://github.com/JackandBeans/Snap64Recomp>) — 《Pokémon Snap》（N64 美版）的非官方原生移植，用 N64: Recompiled 静态重编译、RT64 绘制；不附带游戏。
 - [DQ8Recomp](<https://github.com/Sinan-Karakaya/DQ8-Recompiled>) — 用 PS2Recomp 静态重编译《Dragon Quest VIII》（PS2）的实验性非官方原生移植；不附带游戏或 BIOS。
 - [Midtown Madness 3 PC Native](<https://github.com/lakshya16157/midtown-madness-3-PC-Native>) — 经静态重编译的《Midtown Madness 3》（Xbox，2003）非官方 Windows/Linux 原生移植，带 Direct3D 11 与 Vulkan；不附带游戏。
+- [split2-recomp](<https://github.com/phobos665/split2-recomp>) — 《TimeSplitters 2》（Xbox）的非官方 Windows、macOS 与 Linux 原生移植，经静态重编译，用自备的 PAL 或美版拷贝构建；不附带游戏。
+- [wc2-re](<https://github.com/neuromancer/wc2-re>) — 《Wing Commander II》Kilrathi Saga 版可执行文件的逐字节一致源码重建，附原生 SDL2 移植；使用自备游戏数据，不附带游戏。
+- [source-recomp](<https://github.com/kanapitsas/source-recomp>) — 《Portal 2》《Half-Life 2》《Portal》的非官方 Apple 芯片 Mac 与 iPhone 原生移植，由自备的 Linux 版静态重编译；不含游戏文件。
+- [DefJamFFNY-recomp](<https://github.com/vyanhursky/DefJamFFNY-recomp>) — 《Def Jam: Fight for NY》（Xbox）的非官方 Windows、macOS 与 Linux 原生移植，经静态重编译，用自备美版拷贝构建；不含游戏文件。
+- [fci-recomp](<https://github.com/VinceIP/fci-recomp>) — 《Far Cry Instincts》及《Evolution》（Xbox）的非官方 Windows 原生移植，经静态重编译，含战役、地图编辑器与联机；不含游戏文件。
+- [Rogue Galaxy Recompiled](<https://github.com/victor-takai/rogue-galaxy-recomp>) — 《Rogue Galaxy》（PS2 美版）的非官方 Windows 与 Linux 原生移植，基于 PS2Recomp、用自备光盘镜像构建；早期预发布，不附带游戏。
 
 ### 桌面与效率应用
 

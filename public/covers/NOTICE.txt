@@ -891,3 +891,58 @@ generated · model=cursor-generate-image · no usable project image
 
 dnlib
 generated · model=cursor-generate-image · no usable project image
+
+go-mitmproxy
+https://github.com/lqqyt2423/go-mitmproxy/blob/c58f1cc93aeace3752f5aab0c4f05c42addba156/README.md
+https://raw.githubusercontent.com/lqqyt2423/go-mitmproxy/c58f1cc93aeace3752f5aab0c4f05c42addba156/assets/web-3.png
+Upstream web interface screenshot assets/web-3.png (web-1/web-2 show third-party session tokens, so not used). Do not generate.
+
+js-deobfuscator
+https://github.com/kuizuo/js-deobfuscator/blob/09554cddfec48737d747f9758ae93317cb5f12b9/README.md
+https://img.kuizuo.me/js-deobfuscator.png
+Upstream README header image (playground screenshot: obfuscated input and restored output). Do not generate.
+
+split2-recomp
+https://github.com/phobos665/split2-recomp/blob/7a3345f3f038bf17ff268a35ed0f77148d49b891/README.md
+https://github.com/user-attachments/assets/139ac55d-e26a-476b-83ad-5704bdab6acc
+Upstream README screenshot of the port's title menu (GitHub user-attachments asset). Do not generate.
+
+wc2-re
+https://github.com/neuromancer/wc2-re/blob/a8c9297f8c39b02e43eb95d16de0102692561613/README.md
+https://raw.githubusercontent.com/neuromancer/wc2-re/a8c9297f8c39b02e43eb95d16de0102692561613/screenshots/enhanced-cockpit-flight.png
+Upstream port screenshot screenshots/enhanced-cockpit-flight.png (the 320x200 captures are below the 400px minimum). Do not generate.
+
+source-recomp
+https://github.com/kanapitsas/source-recomp/blob/da561d8e85e4608b02a23982482a89af2061551f/README.md
+https://raw.githubusercontent.com/kanapitsas/source-recomp/da561d8e85e4608b02a23982482a89af2061551f/docs/images/iphone-ingame.jpg
+Upstream screenshot docs/images/iphone-ingame.jpg (Portal 2 in game on iPhone with touch controls). Do not generate.
+
+defjam-ffny-recomp
+https://github.com/vyanhursky/DefJamFFNY-recomp/blob/a7ef897bfc991f72f2821adbfd8eaf8a599166f2/README.md
+https://raw.githubusercontent.com/vyanhursky/DefJamFFNY-recomp/a7ef897bfc991f72f2821adbfd8eaf8a599166f2/docs/media/readme-compare-fight.jpg
+Upstream README comparison screenshot docs/media/readme-compare-fight.jpg (original 4:3 vs recompiled 16:9). Do not generate.
+
+rogue-galaxy-recompiled
+https://github.com/victor-takai/rogue-galaxy-recomp/blob/e6a9c6597b768656d4e6963be064a1de75f01c70/README.md
+https://raw.githubusercontent.com/victor-takai/rogue-galaxy-recomp/e6a9c6597b768656d4e6963be064a1de75f01c70/docs/images/battle.jpg
+Upstream port screenshot docs/images/battle.jpg (a battle in Salgin). Do not generate.
+
+compiler-explorer
+https://github.com/compiler-explorer/compiler-explorer/blob/203e30c4a7253942e94c9cc32ac93aad6fb65370/README.md
+https://raw.githubusercontent.com/compiler-explorer/compiler-explorer/203e30c4a7253942e94c9cc32ac93aad6fb65370/docs/images/brief_overview.png
+Upstream annotated UI screenshot docs/images/brief_overview.png (top 54px header with sponsor banners cropped) from docs/WhatIsCompilerExplorer.md, which the README links as its overview (the README itself only shows a logo). Do not generate.
+
+GPT project-fitting covers (2026-12-01)
+Original art matched to each project's subject via Codex Images. No trademarks/logos/watermarks/real characters. Model: gpt-image-2. Generated only where no usable upstream README/project screenshot existed.
+
+fci-recomp
+generated · model=gpt-image-2 · no usable project image (README has no screenshots; launcher art in repo is box-style game art, not used)
+
+dobby
+generated · model=gpt-image-2 · no usable project image (README has only badges; no logo or UI images in repo)
+
+binlex
+generated · model=gpt-image-2 · no usable project image (README has only badges and a small SVG logo)
+
+mono-cecil
+generated · model=gpt-image-2 · no usable project image (README is text only; no logo or UI images in repo)

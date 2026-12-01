@@ -2278,5 +2278,109 @@
     "source": "https://raw.githubusercontent.com/java-decompiler/jd-gui/b3c1ced04e571fc316648d114ff0c8121e051d8f/src/website/img/jd-gui.png",
     "readme": "https://github.com/java-decompiler/jd-gui/blob/b3c1ced04e571fc316648d114ff0c8121e051d8f/README.md",
     "checked": "2026-11-20"
+  },
+  "go-mitmproxy": {
+    "src": "/covers/go-mitmproxy-08324fed87e7.webp",
+    "width": 960,
+    "height": 600,
+    "source": "https://raw.githubusercontent.com/lqqyt2423/go-mitmproxy/c58f1cc93aeace3752f5aab0c4f05c42addba156/assets/web-3.png",
+    "readme": "https://github.com/lqqyt2423/go-mitmproxy/blob/c58f1cc93aeace3752f5aab0c4f05c42addba156/README.md",
+    "checked": "2026-12-01"
+  },
+  "js-deobfuscator": {
+    "src": "/covers/js-deobfuscator-197dfc8716c0.webp",
+    "width": 907,
+    "height": 720,
+    "source": "https://img.kuizuo.me/js-deobfuscator.png",
+    "readme": "https://github.com/kuizuo/js-deobfuscator/blob/09554cddfec48737d747f9758ae93317cb5f12b9/README.md",
+    "checked": "2026-12-01"
+  },
+  "split2-recomp": {
+    "src": "/covers/split2-recomp-1ee30d645e3e.webp",
+    "width": 960,
+    "height": 564,
+    "source": "https://github.com/user-attachments/assets/139ac55d-e26a-476b-83ad-5704bdab6acc",
+    "readme": "https://github.com/phobos665/split2-recomp/blob/7a3345f3f038bf17ff268a35ed0f77148d49b891/README.md",
+    "checked": "2026-12-01"
+  },
+  "wc2-re": {
+    "src": "/covers/wc2-re-6470e3e256bc.webp",
+    "width": 960,
+    "height": 666,
+    "source": "https://raw.githubusercontent.com/neuromancer/wc2-re/a8c9297f8c39b02e43eb95d16de0102692561613/screenshots/enhanced-cockpit-flight.png",
+    "readme": "https://github.com/neuromancer/wc2-re/blob/a8c9297f8c39b02e43eb95d16de0102692561613/README.md",
+    "checked": "2026-12-01"
+  },
+  "source-recomp": {
+    "src": "/covers/source-recomp-a4b5c0151c3b.webp",
+    "width": 960,
+    "height": 443,
+    "source": "https://raw.githubusercontent.com/kanapitsas/source-recomp/da561d8e85e4608b02a23982482a89af2061551f/docs/images/iphone-ingame.jpg",
+    "readme": "https://github.com/kanapitsas/source-recomp/blob/da561d8e85e4608b02a23982482a89af2061551f/README.md",
+    "checked": "2026-12-01"
+  },
+  "defjam-ffny-recomp": {
+    "src": "/covers/defjam-ffny-recomp-883ea68d2e2d.webp",
+    "width": 960,
+    "height": 290,
+    "source": "https://raw.githubusercontent.com/vyanhursky/DefJamFFNY-recomp/a7ef897bfc991f72f2821adbfd8eaf8a599166f2/docs/media/readme-compare-fight.jpg",
+    "readme": "https://github.com/vyanhursky/DefJamFFNY-recomp/blob/a7ef897bfc991f72f2821adbfd8eaf8a599166f2/README.md",
+    "checked": "2026-12-01"
+  },
+  "rogue-galaxy-recompiled": {
+    "src": "/covers/rogue-galaxy-recompiled-6e45e31e182b.webp",
+    "width": 960,
+    "height": 540,
+    "source": "https://raw.githubusercontent.com/victor-takai/rogue-galaxy-recomp/e6a9c6597b768656d4e6963be064a1de75f01c70/docs/images/battle.jpg",
+    "readme": "https://github.com/victor-takai/rogue-galaxy-recomp/blob/e6a9c6597b768656d4e6963be064a1de75f01c70/README.md",
+    "checked": "2026-12-01"
+  },
+  "compiler-explorer": {
+    "src": "/covers/compiler-explorer-1c42a2b2e40c.webp",
+    "width": 960,
+    "height": 290,
+    "source": "https://raw.githubusercontent.com/compiler-explorer/compiler-explorer/203e30c4a7253942e94c9cc32ac93aad6fb65370/docs/images/brief_overview.png",
+    "readme": "https://github.com/compiler-explorer/compiler-explorer/blob/203e30c4a7253942e94c9cc32ac93aad6fb65370/README.md",
+    "checked": "2026-12-01"
+  },
+  "fci-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/fci-recomp-af49b398a15d.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Low-fidelity mid-2000s original Xbox era first-person shooter screenshot style, soft 480p console capture look, low polygon counts, muddy textures and mild aliasing. First-person view holding a generic unbranded rifle while moving through a dense tropical island jungle toward a weathered wooden outpost and a turquoise lagoon, palm trees, rocky cliffs, hazy sunlight. Original generic scene, not resembling any real game character or map. Deliberately NOT photoreal, NOT modern CGI. No readable text, no publisher or game logos, no HUD numbers, no watermarks, no letter tiles.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-01T06:51:57.597Z",
+    "checked": "2026-12-01"
+  },
+  "dobby": {
+    "sourceType": "generated",
+    "src": "/covers/dobby-27f6796f9964.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Clean modern technical illustration for a low-level function hooking library. A dark charcoal background with a stylised view of machine code: several columns of abstract assembly instruction blocks for x86-64 and ARM64 drawn as rounded rectangles, where one function's first instructions are highlighted and a glowing teal arrow detours from them into a separate hook block and then returns to the original code (a trampoline). Small device silhouettes along the bottom edge hint at desktop, phone and server platforms. Flat vector style, teal, amber and soft white accents, crisp lines, subtle grid. No readable words, no letters, no logos, no brand marks, no watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-01T06:51:57.597Z",
+    "checked": "2026-12-01"
+  },
+  "binlex": {
+    "sourceType": "generated",
+    "src": "/covers/binlex-2140146798be.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Clean modern technical illustration for a binary similarity and trait-extraction framework. On a deep navy background, a long strip of hexadecimal-style byte cells flows from the left into a central lens, which splits it into stacked bands of instruction blocks, basic blocks and function graphs on the right; some byte cells are dimmed as wildcards, and a double-helix ribbon made of tiny squares runs through the composition to suggest genetic traits. Small cluster diagrams of similar samples connected by thin lines in the corner. Flat vector style with cyan, magenta and pale-yellow accents, crisp lines. No readable words, no letters, no logos, no brand marks, no watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-01T06:51:57.597Z",
+    "checked": "2026-12-01"
+  },
+  "mono-cecil": {
+    "sourceType": "generated",
+    "src": "/covers/mono-cecil-7c84be5d3adf.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Clean modern technical illustration for a .NET assembly inspection and rewriting library. On a dark slate background, an exploded view of a stacked assembly file: layers labelled only by abstract shapes for metadata tables, type definitions and method bodies float apart; one method body opens into a vertical list of intermediate-language instruction blocks, and a small precise tool cursor inserts a new highlighted instruction block into the list while a few blocks are being rearranged. Thin connector lines link types to their members as a tree. Flat vector style, violet, teal and warm white accents, crisp lines, subtle grid. No readable words, no letters, no logos, no brand marks, no watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-01T07:06:43.177Z",
+    "checked": "2026-12-01"
   }
 }

@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-253 projects & resources · 6 categories
+265 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -79,6 +79,12 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Brida](<https://github.com/federicodotta/Brida>) — Burp Suite extension that bridges Burp and Frida so an analyst can call an app's own methods while inspecting traffic to its back-end.
 - [dnlib](<https://github.com/0xd4d/dnlib>) — C# library for reading and writing .NET assemblies and modules, including method bodies, published on NuGet.
 - [JD-GUI](<https://github.com/java-decompiler/jd-gui>) — Standalone graphical utility that displays Java source reconstructed from class files, with tree navigation and search.
+- [go-mitmproxy](<https://github.com/lqqyt2423/go-mitmproxy>) — Go reimplementation of mitmproxy: an explicit HTTP/HTTPS proxy with a web UI, Map Remote/Local rules and Go plugins for inspecting and modifying traffic.
+- [JS Deobfuscator](<https://github.com/kuizuo/js-deobfuscator>) — Babel AST-based JavaScript deobfuscator that decodes string arrays, unflattens control flow and cleans up code, via CLI, TypeScript API or web playground.
+- [Dobby](<https://github.com/jmpews/Dobby>) — Lightweight, modular function-hooking library for Windows, macOS, iOS, Android and Linux on x86, x86-64, ARM and ARM64.
+- [Binlex](<https://github.com/c3rb3ru5d3d53c/binlex>) — Rust framework that extracts instructions, blocks and functions from PE, ELF and Mach-O binaries as searchable JSON traits for similarity and hunting.
+- [Compiler Explorer](<https://github.com/compiler-explorer/compiler-explorer>) — Interactive website, also self-hostable, that shows the assembly many compilers produce next to your source; handy for learning how code looks once compiled.
+- [Mono.Cecil](<https://github.com/jbevain/cecil>) — C# library for inspecting, modifying and generating .NET assemblies and their IL through an object model, without loading them via Reflection.
 
 ### Games & game engines
 
@@ -238,6 +244,12 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Snap64Recomp](<https://github.com/JackandBeans/Snap64Recomp>) — Unofficial native port of the US Nintendo 64 release of Pokémon Snap, statically recompiled with N64: Recompiled and drawn with RT64; does not include the game.
 - [DQ8Recomp](<https://github.com/Sinan-Karakaya/DQ8-Recompiled>) — Experimental unofficial native port of Dragon Quest VIII (PS2) by statically recompiling MIPS code with PS2Recomp; does not include the game or a BIOS.
 - [Midtown Madness 3 PC Native](<https://github.com/lakshya16157/midtown-madness-3-PC-Native>) — Unofficial native Windows and Linux port of Midtown Madness 3 (Xbox, 2003) by static recompilation, with Direct3D 11 and Vulkan; does not include the game.
+- [split2-recomp](<https://github.com/phobos665/split2-recomp>) — Unofficial native Windows, macOS and Linux port of TimeSplitters 2 (Xbox) by static recompilation from your own PAL or USA copy; game not included.
+- [wc2-re](<https://github.com/neuromancer/wc2-re>) — Byte-identical source reconstruction of Wing Commander II's Kilrathi Saga executable, plus a native SDL2 port that runs with your own game data (not included).
+- [source-recomp](<https://github.com/kanapitsas/source-recomp>) — Unofficial native Apple silicon Mac and iPhone ports of Portal 2, Half-Life 2 and Portal, statically recompiled from your own Linux copies; no game files.
+- [DefJamFFNY-recomp](<https://github.com/vyanhursky/DefJamFFNY-recomp>) — Unofficial native Windows, macOS and Linux port of Def Jam: Fight for NY (Xbox) by static recompilation; builds from your own USA copy, no game files included.
+- [fci-recomp](<https://github.com/VinceIP/fci-recomp>) — Unofficial native Windows port of Far Cry Instincts and Evolution (Xbox) by static recompilation, with campaigns, map editors and multiplayer; no game files.
+- [Rogue Galaxy Recompiled](<https://github.com/victor-takai/rogue-galaxy-recomp>) — Unofficial native Windows and Linux port of Rogue Galaxy (PS2, USA) built on PS2Recomp from your own disc image; early pre-release, does not include the game.
 
 ### Desktop & productivity apps
 

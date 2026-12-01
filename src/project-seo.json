@@ -768,5 +768,89 @@
       "title": "JD-GUI: Standalone Java Decompiler GUI",
       "subtitle": "Browse source reconstructed from class files"
     }
+  },
+  "go-mitmproxy": {
+    "en": {
+      "title": "go-mitmproxy: mitmproxy Reimplemented in Go",
+      "description": "go-mitmproxy is an MIT-licensed Go take on mitmproxy: an explicit HTTP/HTTPS proxy with a web UI, Map Remote/Local and plugins for traffic analysis.",
+      "subtitle": "Inspect and modify HTTP/HTTPS traffic with a web UI and Go plugins"
+    }
+  },
+  "js-deobfuscator": {
+    "en": {
+      "title": "JS Deobfuscator: Babel AST JavaScript Deobfuscation",
+      "description": "JS Deobfuscator is an MIT-licensed Babel AST tool that decodes string arrays, unflattens control flow and cleans obfuscated JavaScript via CLI or web.",
+      "subtitle": "Decode string arrays and restore readable JavaScript"
+    }
+  },
+  "split2-recomp": {
+    "en": {
+      "title": "split2-recomp: TimeSplitters 2 Native PC Port",
+      "description": "split2-recomp statically recompiles TimeSplitters 2 (Xbox) into a native Windows, macOS and Linux port with 60 fps and widescreen; bring your own copy.",
+      "subtitle": "Xbox static recompilation for Windows, macOS, Linux and Steam Deck"
+    }
+  },
+  "wc2-re": {
+    "en": {
+      "title": "wc2-re: Wing Commander II Source Reconstruction",
+      "description": "wc2-re rebuilds a byte-identical Wing Commander II executable from reconstructed C/C++ source and adds a native SDL2 port; bring your own game data.",
+      "subtitle": "Byte-identical WC2.EXE rebuild and native SDL2 port"
+    }
+  },
+  "source-recomp": {
+    "en": {
+      "title": "source-recomp: Portal 2 & Half-Life 2 on Mac and iPhone",
+      "description": "source-recomp statically recompiles Portal 2, Half-Life 2 and Portal from Linux x86 to native Apple silicon Mac and iPhone apps; bring your own games.",
+      "subtitle": "Linux x86 to ARM64 static recompilation, no emulator or Rosetta"
+    }
+  },
+  "defjam-ffny-recomp": {
+    "en": {
+      "title": "DefJamFFNY-recomp: Def Jam Fight for NY PC Port",
+      "description": "DefJamFFNY-recomp statically recompiles Def Jam: Fight for NY (Xbox) into native Windows, macOS and Linux builds with widescreen; bring your own copy.",
+      "subtitle": "Xbox static recompilation with the xboxrecomp toolchain"
+    }
+  },
+  "fci-recomp": {
+    "en": {
+      "title": "fci-recomp: Far Cry Instincts Native Windows Port",
+      "description": "fci-recomp statically recompiles Far Cry Instincts and Evolution (Xbox) into a native Windows port with campaigns and multiplayer; bring your own disc.",
+      "subtitle": "Xbox static recompilation with kernel, Direct3D and audio reimplementation"
+    }
+  },
+  "rogue-galaxy-recompiled": {
+    "en": {
+      "title": "Rogue Galaxy Recompiled: PS2 Native PC Port",
+      "description": "Rogue Galaxy Recompiled statically recompiles the USA PS2 release on PS2Recomp into a native Windows and Linux port with 60 fps; bring your own disc.",
+      "subtitle": "PS2 static recompilation on PS2Recomp, early pre-release"
+    }
+  },
+  "dobby": {
+    "en": {
+      "title": "Dobby: Multi-Platform Function Hook Framework",
+      "description": "Dobby is an Apache-2.0 lightweight function-hooking framework for Windows, macOS, iOS, Android and Linux, covering x86, x86-64, ARM and ARM64 code.",
+      "subtitle": "Lightweight hooking for x86, x86-64, ARM and ARM64"
+    }
+  },
+  "binlex": {
+    "en": {
+      "title": "Binlex: Binary Genetic Trait Lexer for RE",
+      "description": "Binlex is an MIT Rust framework that turns PE, ELF and Mach-O code into searchable JSON traits with MinHash and TLSH for similarity and hunting.",
+      "subtitle": "Extract instruction, block and function traits from binaries"
+    }
+  },
+  "compiler-explorer": {
+    "en": {
+      "title": "Compiler Explorer: See Compiler Assembly Output",
+      "description": "Compiler Explorer, the BSD-licensed code behind godbolt.org, shows assembly from many compilers next to your source; useful for learning compiled code.",
+      "subtitle": "Compare source with compiler-generated assembly online or self-hosted"
+    }
+  },
+  "mono-cecil": {
+    "en": {
+      "title": "Mono.Cecil: Inspect and Modify .NET Assemblies",
+      "description": "Mono.Cecil is an MIT C# library to inspect, modify and generate .NET assemblies and IL through an object model, without loading them via Reflection.",
+      "subtitle": "Read and rewrite .NET metadata and IL without Reflection"
+    }
   }
 }
