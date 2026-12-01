@@ -97,6 +97,7 @@ node --input-type=module -e "import {loadProjects} from './scripts/catalog.mjs';
 - `evidence`、`secondary` 等链接只指向项目本身、发行页或文档，不指向 ROM/ISO、密钥、固件或提取工具站点。
 - `validateProjects`（`scripts/catalog.mjs`）会在中英文条目、SEO 覆盖值和专属介绍中拦截盗版、破解、注册机类措辞以及已知 ROM 站点域名。
 - 解锁付费内容或移除 DRM 的项目不收录（例如 Pinyon Shift 默认启用曾经付费的追加内容；DriveClub Recomp 的启动器提供解锁追加车辆和赛事的开关）。
+- 发行包里直接附带由游戏代码重编译或编译出来的可执行文件的项目不收录，即使仍要求用户自备拷贝提供游戏资源（例如 Skate1Recompiled 的 v0.2.0 发行包附带预编译的 skate1.exe）。只在用户本机用自备拷贝构建或生成的项目可以收录。
 - 当前名单：`opensmash-ultimate`, `kartpad`, `dusklight`, `totk-recomp`, `savage-wind-recomp`, `las-recomp`, `sm64ds-decomp`, `khdays-decomp`, `khdays-port`, `battleship`, `oracles-decomp`, `goldeneye-pc-port`, `sotn-decomp`, `sotc-decomp`, `downhill-revived`, `lain-psx-decompiled`, `zelda-wwhd-recomp`, `b2recomp`, `metroid-prime-port`, `conker-recompiled`, `mariokart64-recomp`, `nsmb`, `sly1`, `gow-psp-recomp`, `cogbox`, `redalert2-recomp`, `ff7-decomp`, `bfm-decomp`, `god-hand-decomp`, `vandal-hearts-pc-port`, `ac-decomp`, `marathon-recomp`, `af`, `rood-reverse`, `brawl`, `fable-2-recomp`, `xcx-recomp`, `xc2-recomp`, `alienrerecomp`, `srw64-recomp`, `recompia`, `fefw-recomp`, `mkw-recomp`, `gt3-revisited`, `smm2recomp`, `banjorecomp`, `dk64-recompiled`, `redriver2`, `sdlpal`, `minish-cap-3ds`, `ac6recomp`, `downpourrecomp`, `gb-recompiled`, `dino-recomp`, `goemon64recomp`, `simpsons-game-recomp`, `aegis`, `rook`。TotK Recomp 还说明了可在单机游戏中使用 Atmosphère 金手指文件。
 
 ## 浏览器检查
