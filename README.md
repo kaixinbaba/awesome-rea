@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-265 projects & resources · 6 categories
+277 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -85,6 +85,11 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Binlex](<https://github.com/c3rb3ru5d3d53c/binlex>) — Rust framework that extracts instructions, blocks and functions from PE, ELF and Mach-O binaries as searchable JSON traits for similarity and hunting.
 - [Compiler Explorer](<https://github.com/compiler-explorer/compiler-explorer>) — Interactive website, also self-hostable, that shows the assembly many compilers produce next to your source; handy for learning how code looks once compiled.
 - [Mono.Cecil](<https://github.com/jbevain/cecil>) — C# library for inspecting, modifying and generating .NET assemblies and their IL through an object model, without loading them via Reflection.
+- [AppShark](<https://github.com/bytedance/appshark>) — AppShark follows potential data flows in Android APKs with static taint rules. It requires JDK 11 and findings need manual review.
+- [Chisel](<https://github.com/meta/chisel>) — Chisel adds LLDB commands for inspecting view and view-controller hierarchies during iOS application debugging.
+- [bingrep](<https://github.com/m4b/bingrep>) — Colorized binary inspection in a Rust CLI. View ELF and Mach-O structure; PE support is debug-only and string search is ELF-only.
+- [Metasm](<https://github.com/jjyg/metasm>) — Metasm is a Ruby toolkit for inspecting executable structure and assembling or disassembling supported formats such as PE, ELF and Mach-O.
+- [PyInstaller Extractor NG](<https://github.com/pyinstxtractor/pyinstxtractor-ng>) — Inspect PyInstaller archive metadata or extract bundled files from Windows PE and Linux ELF packages. Output is not recovered Python source.
 
 ### Games & game engines
 
@@ -250,6 +255,13 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [DefJamFFNY-recomp](<https://github.com/vyanhursky/DefJamFFNY-recomp>) — Unofficial native Windows, macOS and Linux port of Def Jam: Fight for NY (Xbox) by static recompilation; builds from your own USA copy, no game files included.
 - [fci-recomp](<https://github.com/VinceIP/fci-recomp>) — Unofficial native Windows port of Far Cry Instincts and Evolution (Xbox) by static recompilation, with campaigns, map editors and multiplayer; no game files.
 - [Rogue Galaxy Recompiled](<https://github.com/victor-takai/rogue-galaxy-recomp>) — Unofficial native Windows and Linux port of Rogue Galaxy (PS2, USA) built on PS2Recomp from your own disc image; early pre-release, does not include the game.
+- [Wii Party Recomp](<https://github.com/arelkair/wiiparty-recomp>) — An alpha static recompilation of Wii Party for Windows and experimental Linux. Build locally from your own legally obtained disc.
+- [F-Zero GX Decompilation](<https://github.com/karamzov123/fzero-gx-decomp>) — A matching-source project for F-Zero GX on GameCube, not a PC port. Local builds require a legally obtained original copy.
+- [Julius](<https://github.com/bvschaik/julius>) — Julius reimplements Caesar III with widescreen and UI refinements. Requires a legally obtained copy of the original game.
+- [VCMI](<https://github.com/vcmi/vcmi>) — VCMI recreates the Heroes III engine with modding tools and a map editor. Requires original game data from your own legally obtained copy.
+- [OpenKeeper](<https://github.com/tonihele/OpenKeeper>) — A Java/jMonkeyEngine remake targeting Dungeon Keeper II 1.7. Development builds require original assets from your own legally obtained copy.
+- [Rigel Engine](<https://github.com/lethal-guitar/RigelEngine>) — A native C++ engine reimplementation with widescreen and quick saves. Requires your own legally obtained Duke Nukem II data.
+- [Freeserf](<https://github.com/freeserf/freeserf>) — An open-source Settlers 1 recreation using DOS or Amiga data from your own legally obtained copy. Original save support is best effort.
 
 ### Desktop & productivity apps
 

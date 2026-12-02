@@ -2382,5 +2382,123 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-01T07:06:43.177Z",
     "checked": "2026-12-01"
+  },
+  "bingrep": {
+    "src": "/covers/bingrep-34cc12d11d96.webp",
+    "width": 960,
+    "height": 525,
+    "source": "https://raw.githubusercontent.com/m4b/bingrep/99d10541c7d442c50f732e62c507f1d62001413e/etc/elf_table2.png",
+    "readme": "https://github.com/m4b/bingrep/blob/99d10541c7d442c50f732e62c507f1d62001413e/README.md",
+    "checked": "2026-12-02"
+  },
+  "appshark": {
+    "sourceType": "generated",
+    "src": "/covers/appshark-b3021b1fb745.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. An isometric desktop laboratory of three translucent generic mobile application blocks, with colored data-flow threads passing through an inspection gate and finding a highlighted endpoint. Blue and coral on deep navy. Clean defensive static-analysis metaphor. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "chisel": {
+    "sourceType": "generated",
+    "src": "/covers/chisel-8be2c8f1ce96.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. A stack of floating phone-sized UI wireframe panels above a small debugging console, one violet layer isolated and framed. Fine grid, cyan and yellow line-work, deep indigo. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "wiiparty-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/wiiparty-recomp-3a0d22524a4a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. An original tabletop party-game diorama, wooden blocks and abstract colorful game pieces on a simple bright geometric board, with two generic blank game controllers outside the board. Sand, mint and orange. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "fzero-gx-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/fzero-gx-decomp-5ba057c3e43b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. Original futuristic high-speed racing artwork with unbranded abstract hovercraft on a curving elevated track in an imaginary neon canyon, stepped wireframe detail behind. Copper orange and electric blue. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "metasm": {
+    "sourceType": "generated",
+    "src": "/covers/metasm-933a054efaf0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. A ruby-red translucent workbench with rows of neutral binary blocks being separated into ordered instruction plates. Fine mechanical details, deep black and red with cream highlights. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "pyinstxtractor-ng": {
+    "sourceType": "generated",
+    "src": "/covers/pyinstxtractor-ng-5a2fe5cd2df8.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. A cutaway generic software package revealing orderly removable bytecode tiles inside, magnifying lens over a pair of clean data layers, muted teal and paper tones. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "julius": {
+    "sourceType": "generated",
+    "src": "/covers/julius-26caca5078bb.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. An entirely original Roman-era terracotta city block seen at a gentle isometric angle, a small aqueduct, market stalls and cypress trees, clean shapes and warm sunlight, muted olive and clay colors. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "vcmi": {
+    "sourceType": "generated",
+    "src": "/covers/vcmi-88c5fe1d831b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. A wholly original fantasy strategy map scene: angular hilltop fort, a winding footpath and color-coded hex markers, handcrafted miniature landscape in sapphire and gold, no people or creatures. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "openkeeper": {
+    "sourceType": "generated",
+    "src": "/covers/openkeeper-62b52aacc52b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. Original underground fantasy strategy diorama, geometric stone rooms, branching corridors and small purple lamps, a top-down isometric cutaway of a miniature cavern map. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "rigelengine": {
+    "sourceType": "generated",
+    "src": "/covers/rigelengine-d825cbb18e9b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. Original pixel-inspired industrial space outpost, platform gantries and glowing pipes across a side-view cross-section, magenta and blue lighting. No figures, no weapons. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
+  },
+  "freeserf": {
+    "sourceType": "generated",
+    "src": "/covers/freeserf-50fd17b62c36.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape editorial catalog cover, center all important content within middle 70% for 16:9 crop. Original isometric pixel-inspired medieval village economy with small stone workshops, wheat plots and thin paths linking them, moss and pale amber, countryside on a spring afternoon. Concept illustration, NOT a real screenshot. No text, glyphs, brand marks, real commercial characters, game assets, IP lookalikes, watermarks, badges or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-02T03:07:58.556Z",
+    "checked": "2026-12-02"
   }
 }

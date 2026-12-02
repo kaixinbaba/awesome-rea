@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-265 个项目与资源 · 6 个分类
+277 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -85,6 +85,11 @@
 - [Binlex](<https://github.com/c3rb3ru5d3d53c/binlex>) — Rust 框架，从 PE、ELF 与 Mach-O 二进制中提取指令、基本块和函数，输出可检索的 JSON 特征，用于相似度分析与威胁狩猎。
 - [Compiler Explorer](<https://github.com/compiler-explorer/compiler-explorer>) — 可自建的交互式网站，把多种编译器生成的汇编与源码并排显示；便于了解代码编译后的样子。
 - [Mono.Cecil](<https://github.com/jbevain/cecil>) — 通过对象模型检查、修改和生成 .NET 程序集及其 IL 的 C# 库，无需借助 Reflection 加载。
+- [AppShark](<https://github.com/bytedance/appshark>) — 按静态污点规则追踪 Android APK 中可能的数据流；需使用 JDK 11，并人工核查结果。
+- [Chisel](<https://github.com/meta/chisel>) — 在 LLDB 调试会话里检查 iOS 应用的视图及视图控制器层级。
+- [bingrep](<https://github.com/m4b/bingrep>) — Rust 命令行彩色二进制检查工具，支持查看 ELF、Mach-O 等。PE 仅有调试输出，字符串搜索仅适用于 ELF。
+- [Metasm](<https://github.com/jjyg/metasm>) — 通过 Ruby 检查可执行文件结构，或对受支持的 PE、ELF、Mach-O 等格式进行汇编与反汇编。
+- [PyInstaller Extractor NG](<https://github.com/pyinstxtractor/pyinstxtractor-ng>) — 查看 Windows PE 与 Linux ELF 内的 PyInstaller 归档元数据或提取打包文件，输出不是恢复后的 Python 源码。
 
 ### 游戏与游戏引擎
 
@@ -250,6 +255,13 @@
 - [DefJamFFNY-recomp](<https://github.com/vyanhursky/DefJamFFNY-recomp>) — 《Def Jam: Fight for NY》（Xbox）的非官方 Windows、macOS 与 Linux 原生移植，经静态重编译，用自备美版拷贝构建；不含游戏文件。
 - [fci-recomp](<https://github.com/VinceIP/fci-recomp>) — 《Far Cry Instincts》及《Evolution》（Xbox）的非官方 Windows 原生移植，经静态重编译，含战役、地图编辑器与联机；不含游戏文件。
 - [Rogue Galaxy Recompiled](<https://github.com/victor-takai/rogue-galaxy-recomp>) — 《Rogue Galaxy》（PS2 美版）的非官方 Windows 与 Linux 原生移植，基于 PS2Recomp、用自备光盘镜像构建；早期预发布，不附带游戏。
+- [Wii Party Recomp](<https://github.com/arelkair/wiiparty-recomp>) — 面向 Windows 与实验性 Linux 的 Wii Party 静态重编译测试版，需自备合法获得的原版光盘在本机生成。
+- [F-Zero GX Decompilation](<https://github.com/karamzov123/fzero-gx-decomp>) — 面向 GameCube 游戏 F-Zero GX 的匹配源码项目，不是 PC 移植，需自备合法获得的原版用于本机构建。
+- [Julius](<https://github.com/bvschaik/julius>) — 重实现 Caesar III 引擎，保留原版玩法，加入宽屏与界面改进；需自备合法获得的原版游戏文件。
+- [VCMI](<https://github.com/vcmi/vcmi>) — 重实现 Heroes III 引擎，提供模组工具与地图编辑器；需自备合法获得的原版数据。
+- [OpenKeeper](<https://github.com/tonihele/OpenKeeper>) — 基于 Java 和 jMonkeyEngine，目标为 Dungeon Keeper II 1.7；开发版需自备合法获得的原版素材。
+- [Rigel Engine](<https://github.com/lethal-guitar/RigelEngine>) — 可原生运行的 C++ 引擎重实现，支持宽屏与快速存档；需自备合法获得的 Duke Nukem II 数据。
+- [Freeserf](<https://github.com/freeserf/freeserf>) — 使用自备合法获得的 DOS 或 Amiga 版数据重现第一代 The Settlers；原版存档不保证全部可用。
 
 ### 桌面与效率应用
 
