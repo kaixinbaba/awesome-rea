@@ -852,5 +852,125 @@
       "description": "Mono.Cecil is an MIT C# library to inspect, modify and generate .NET assemblies and IL through an object model, without loading them via Reflection.",
       "subtitle": "Read and rewrite .NET metadata and IL without Reflection"
     }
+  },
+  "appshark": {
+    "en": {
+      "title": "AppShark: Android APK Static Taint Analysis",
+      "description": "AppShark follows potential data flows in Android APKs with static taint rules. It requires JDK 11 and findings need manual review."
+    },
+    "zh-CN": {
+      "title": "AppShark：Android APK 静态污点分析",
+      "description": "按静态污点规则追踪 Android APK 中可能的数据流；需使用 JDK 11，并人工核查结果。"
+    }
+  },
+  "chisel": {
+    "en": {
+      "title": "Chisel: LLDB Commands for iOS UI Debugging",
+      "description": "Chisel adds LLDB commands for inspecting view and view-controller hierarchies during iOS application debugging."
+    },
+    "zh-CN": {
+      "title": "Chisel：iOS 界面调试的 LLDB 命令",
+      "description": "在 LLDB 调试会话里检查 iOS 应用的视图及视图控制器层级。"
+    }
+  },
+  "wiiparty-recomp": {
+    "en": {
+      "title": "Wii Party Recomp: Build a Native Port Locally",
+      "description": "An alpha static recompilation of Wii Party for Windows and experimental Linux. Build locally from your own legally obtained disc."
+    },
+    "zh-CN": {
+      "title": "Wii Party Recomp：在本机生成原生移植",
+      "description": "面向 Windows 与实验性 Linux 的 Wii Party 静态重编译测试版，需自备合法获得的原版光盘在本机生成。"
+    }
+  },
+  "fzero-gx-decomp": {
+    "en": {
+      "title": "F-Zero GX Decompilation: GameCube Matching Source",
+      "description": "A matching-source project for F-Zero GX on GameCube, not a PC port. Local builds require a legally obtained original copy."
+    },
+    "zh-CN": {
+      "title": "F-Zero GX 反编译：GameCube 匹配源码",
+      "description": "面向 GameCube 游戏 F-Zero GX 的匹配源码项目，不是 PC 移植，需自备合法获得的原版用于本机构建。"
+    }
+  },
+  "bingrep": {
+    "en": {
+      "title": "bingrep: Inspect ELF, Mach-O and Archive Files",
+      "description": "Colorized binary inspection in a Rust CLI. View ELF and Mach-O structure; PE support is debug-only and string search is ELF-only."
+    },
+    "zh-CN": {
+      "title": "bingrep：检查 ELF、Mach-O 与归档文件",
+      "description": "Rust 命令行彩色二进制检查工具，支持查看 ELF、Mach-O 等。PE 仅有调试输出，字符串搜索仅适用于 ELF。"
+    }
+  },
+  "metasm": {
+    "en": {
+      "title": "Metasm: Ruby Assembly and Disassembly Toolkit",
+      "description": "Metasm is a Ruby toolkit for inspecting executable structure and assembling or disassembling supported formats such as PE, ELF and Mach-O."
+    },
+    "zh-CN": {
+      "title": "Metasm：Ruby 汇编与反汇编工具集",
+      "description": "通过 Ruby 检查可执行文件结构，或对受支持的 PE、ELF、Mach-O 等格式进行汇编与反汇编。"
+    }
+  },
+  "pyinstxtractor-ng": {
+    "en": {
+      "title": "PyInstaller Extractor NG: Inspect Packaged Files",
+      "description": "Inspect PyInstaller archive metadata or extract bundled files from Windows PE and Linux ELF packages. Output is not recovered Python source."
+    },
+    "zh-CN": {
+      "title": "PyInstaller Extractor NG：检查打包文件",
+      "description": "查看 Windows PE 与 Linux ELF 内的 PyInstaller 归档元数据或提取打包文件，输出不是恢复后的 Python 源码。"
+    }
+  },
+  "julius": {
+    "en": {
+      "title": "Julius: An Open-Source Caesar III Engine",
+      "description": "Julius reimplements Caesar III with widescreen and UI refinements. Requires a legally obtained copy of the original game."
+    },
+    "zh-CN": {
+      "title": "Julius：Caesar III 开源引擎",
+      "description": "重实现 Caesar III 引擎，保留原版玩法，加入宽屏与界面改进；需自备合法获得的原版游戏文件。"
+    }
+  },
+  "vcmi": {
+    "en": {
+      "title": "VCMI: Open-Source Heroes III Engine",
+      "description": "VCMI recreates the Heroes III engine with modding tools and a map editor. Requires original game data from your own legally obtained copy."
+    },
+    "zh-CN": {
+      "title": "VCMI：Heroes III 开源引擎",
+      "description": "重实现 Heroes III 引擎，提供模组工具与地图编辑器；需自备合法获得的原版数据。"
+    }
+  },
+  "openkeeper": {
+    "en": {
+      "title": "OpenKeeper: Dungeon Keeper II Engine Remake",
+      "description": "A Java/jMonkeyEngine remake targeting Dungeon Keeper II 1.7. Development builds require original assets from your own legally obtained copy."
+    },
+    "zh-CN": {
+      "title": "OpenKeeper：Dungeon Keeper II 引擎重制",
+      "description": "基于 Java 和 jMonkeyEngine，目标为 Dungeon Keeper II 1.7；开发版需自备合法获得的原版素材。"
+    }
+  },
+  "rigelengine": {
+    "en": {
+      "title": "Rigel Engine: Native Duke Nukem II Reimplementation",
+      "description": "A native C++ engine reimplementation with widescreen and quick saves. Requires your own legally obtained Duke Nukem II data."
+    },
+    "zh-CN": {
+      "title": "Rigel Engine：Duke Nukem II 原生重实现",
+      "description": "可原生运行的 C++ 引擎重实现，支持宽屏与快速存档；需自备合法获得的 Duke Nukem II 数据。"
+    }
+  },
+  "freeserf": {
+    "en": {
+      "title": "Freeserf: An Open-Source Settlers 1 Recreation",
+      "description": "An open-source Settlers 1 recreation using DOS or Amiga data from your own legally obtained copy. Original save support is best effort."
+    },
+    "zh-CN": {
+      "title": "Freeserf：Settlers 1 的开源重现",
+      "description": "使用自备合法获得的 DOS 或 Amiga 版数据重现第一代 The Settlers；原版存档不保证全部可用。"
+    }
   }
 }

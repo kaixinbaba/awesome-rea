@@ -946,3 +946,46 @@ generated · model=gpt-image-2 · no usable project image (README has only badge
 
 mono-cecil
 generated · model=gpt-image-2 · no usable project image (README is text only; no logo or UI images in repo)
+
+bingrep
+https://github.com/m4b/bingrep/blob/99d10541c7d442c50f732e62c507f1d62001413e/README.md
+https://raw.githubusercontent.com/m4b/bingrep/99d10541c7d442c50f732e62c507f1d62001413e/etc/elf_table2.png
+Upstream README screenshot, resized and converted to WebP.
+
+The MIT License (MIT)
+
+Copyright (c) m4b 2017-2018
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2026-12-02 concept illustrations
+Generated with Codex Images (gpt-image-2); not screenshots. Per-project prompts
+are recorded in src/project-covers.json. No original game artwork is used.
+
+appshark — README image is a contact graphic, not a tool screenshot.
+chisel — no suitable screenshot in the pinned README.
+wiiparty-recomp — pinned README images are badges, not screenshots.
+fzero-gx-decomp — README points to a live progress chart, not a cover.
+metasm — pinned README is text-only.
+pyinstxtractor-ng — pinned README documents CLI output as text.
+julius — icon and platform artwork were unsuitable for reuse.
+vcmi — screenshots include game assets without established reuse rights.
+openkeeper — pinned README embeds no suitable screenshots.
+rigelengine — gameplay screenshot shows original game assets.
+freeserf — pinned README images are build badges.
