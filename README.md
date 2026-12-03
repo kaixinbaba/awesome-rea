@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-277 projects & resources · 6 categories
+289 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -90,6 +90,11 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [bingrep](<https://github.com/m4b/bingrep>) — Colorized binary inspection in a Rust CLI. View ELF and Mach-O structure; PE support is debug-only and string search is ELF-only.
 - [Metasm](<https://github.com/jjyg/metasm>) — Metasm is a Ruby toolkit for inspecting executable structure and assembling or disassembling supported formats such as PE, ELF and Mach-O.
 - [PyInstaller Extractor NG](<https://github.com/pyinstxtractor/pyinstxtractor-ng>) — Inspect PyInstaller archive metadata or extract bundled files from Windows PE and Linux ELF packages. Output is not recovered Python source.
+- [libewf](<https://github.com/libyal/libewf>) — An open-source compatibility library for accessing EWF forensic images and reading logical evidence files.
+- [Redress](<https://github.com/goretk/redress>) — A Go binary inspection tool that infers package, type and function information from metadata left in stripped executables.
+- [Nyxstone](<https://github.com/emproof-com/nyxstone>) — An LLVM-based assembly and disassembly library with a C++ core and Rust and Python bindings.
+- [dncil](<https://github.com/mandiant/dncil>) — A Python library for inspecting .NET method body headers, CIL instructions and exception handlers.
+- [ProcDump for Linux](<https://github.com/microsoft/ProcDump-Linux>) — A Linux and macOS reimagining of Sysinternals ProcDump that creates process dumps for authorized diagnostics.
 
 ### Games & game engines
 
@@ -262,6 +267,12 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [OpenKeeper](<https://github.com/tonihele/OpenKeeper>) — A Java/jMonkeyEngine remake targeting Dungeon Keeper II 1.7. Development builds require original assets from your own legally obtained copy.
 - [Rigel Engine](<https://github.com/lethal-guitar/RigelEngine>) — A native C++ engine reimplementation with widescreen and quick saves. Requires your own legally obtained Duke Nukem II data.
 - [Freeserf](<https://github.com/freeserf/freeserf>) — An open-source Settlers 1 recreation using DOS or Amiga data from your own legally obtained copy. Original save support is best effort.
+- [Exult](<https://github.com/exult/exult>) — An Ultima VII engine for modern systems. Requires data from your own legally obtained copy of The Black Gate or Serpent Isle.
+- [GemRB](<https://github.com/gemrb/gemrb>) — A portable reimplementation of the Infinity Engine with a small demo. Playing the original titles requires your own legally obtained game data.
+- [EasyRPG Player](<https://github.com/EasyRPG/Player>) — An open-source interpreter for RPG Maker 2000, 2003 and EasyRPG games that reads project data through liblcf.
+- [FreeCol](<https://github.com/FreeCol/freecol>) — A standalone open-source recreation of Colonization-style turn-based strategy, with its own licensed code and content.
+- [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — An in-progress matching decompilation of Star Ocean: Till the End of Time for PS2. Requires your own legally obtained copy.
+- [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — An in-progress matching decompilation of Phantasy Star Online Episode I & II Plus for GameCube. Requires your own legally obtained copy.
 
 ### Desktop & productivity apps
 
@@ -290,6 +301,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [OpenGHub](<https://github.com/Slyvan25/OpenGHub>) — Linux G HUB-style peripheral manager using HID++ research; device support and firmware paths need care.
 - [Webamp](<https://github.com/captbaritone/webamp>) — HTML5/JavaScript Winamp 2 reimplementation with classic skin support; MIT code.
 - [open-appleremote](<https://github.com/a-funk/open-appleremote>) — Reverse-engineered Linux support for 1st-gen Apple Siri Remote: unlocks BlueZ hidraw, decodes touch/buttons/gestures in pure-stdlib Python.
+- [cantools](<https://github.com/cantools/cantools>) — A Python CAN format toolkit for parsing message databases, decoding known signals and plotting existing logs.
 
 ### REA plugins, integrations & packaging
 
