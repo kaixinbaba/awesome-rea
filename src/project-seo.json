@@ -972,5 +972,125 @@
       "title": "Freeserf：Settlers 1 的开源重现",
       "description": "使用自备合法获得的 DOS 或 Amiga 版数据重现第一代 The Settlers；原版存档不保证全部可用。"
     }
+  },
+  "exult": {
+    "en": {
+      "title": "Exult: Open-Source Ultima VII Engine",
+      "description": "An Ultima VII engine for modern systems. Requires data from your own legally obtained copy of The Black Gate or Serpent Isle."
+    },
+    "zh-CN": {
+      "title": "Exult：Ultima VII 开源引擎",
+      "description": "面向现代系统的 Ultima VII 引擎，需自备合法获得的 The Black Gate 或 Serpent Isle 数据。"
+    }
+  },
+  "gemrb": {
+    "en": {
+      "title": "GemRB: Open-Source Infinity Engine Reimplementation",
+      "description": "A portable reimplementation of the Infinity Engine with a small demo. Playing the original titles requires your own legally obtained game data."
+    },
+    "zh-CN": {
+      "title": "GemRB：Infinity Engine 开源重实现",
+      "description": "可移植的 Infinity Engine 重实现，附小型演示；玩原作时需自备合法获得的游戏数据。"
+    }
+  },
+  "easyrpg-player": {
+    "en": {
+      "title": "EasyRPG Player: RPG Maker 2000 and 2003 Interpreter",
+      "description": "An open-source interpreter for RPG Maker 2000, 2003 and EasyRPG games that reads project data through liblcf."
+    },
+    "zh-CN": {
+      "title": "EasyRPG Player：RPG Maker 2000/2003 解释器",
+      "description": "适用于 RPG Maker 2000、2003 与 EasyRPG 游戏的开源解释器，使用 liblcf 读取项目数据。"
+    }
+  },
+  "freecol": {
+    "en": {
+      "title": "FreeCol: Open-Source Colonization-Style Strategy",
+      "description": "A standalone open-source recreation of Colonization-style turn-based strategy, with its own licensed code and content."
+    },
+    "zh-CN": {
+      "title": "FreeCol：Colonization 式开源策略游戏",
+      "description": "独立运行的 Colonization 式开源回合制策略游戏，包含按各自许可证分发的代码和内容。"
+    }
+  },
+  "libewf": {
+    "en": {
+      "title": "libewf: EWF Forensic Image Format Library",
+      "description": "An open-source compatibility library for accessing EWF forensic images and reading logical evidence files."
+    },
+    "zh-CN": {
+      "title": "libewf：EWF 取证镜像格式库",
+      "description": "用于访问 EWF 取证镜像并读取逻辑证据文件的开源兼容库。"
+    }
+  },
+  "so3-decomp": {
+    "en": {
+      "title": "SO3 Decompilation: Star Ocean PS2 Matching Project",
+      "description": "An in-progress matching decompilation of Star Ocean: Till the End of Time for PS2. Requires your own legally obtained copy."
+    },
+    "zh-CN": {
+      "title": "SO3 Decompilation：星之海洋 PS2 匹配反编译",
+      "description": "仍在进行的 PS2 版 Star Ocean: Till the End of Time 匹配反编译；需自备合法获得的原版。"
+    }
+  },
+  "redress": {
+    "en": {
+      "title": "Redress: Inspect Stripped Go Binary Metadata",
+      "description": "A Go binary inspection tool that infers package, type and function information from metadata left in stripped executables."
+    },
+    "zh-CN": {
+      "title": "Redress：检查去符号的 Go 二进制元数据",
+      "description": "Go 二进制检查工具，从去除符号的程序所保留的元数据中推断包、类型与函数信息。"
+    }
+  },
+  "nyxstone": {
+    "en": {
+      "title": "Nyxstone: LLVM Assembly and Disassembly Library",
+      "description": "An LLVM-based assembly and disassembly library with a C++ core and Rust and Python bindings."
+    },
+    "zh-CN": {
+      "title": "Nyxstone：LLVM 汇编与反汇编库",
+      "description": "基于 LLVM 的汇编与反汇编库，核心为 C++，提供 Rust 和 Python 绑定。"
+    }
+  },
+  "dncil": {
+    "en": {
+      "title": "dncil: Python Library for .NET CIL Disassembly",
+      "description": "A Python library for inspecting .NET method body headers, CIL instructions and exception handlers."
+    },
+    "zh-CN": {
+      "title": "dncil：.NET CIL 反汇编 Python 库",
+      "description": "用于检查 .NET 方法体头部、CIL 指令和异常处理程序的 Python 库。"
+    }
+  },
+  "pso-decomp": {
+    "en": {
+      "title": "pso-decomp: Phantasy Star Online GameCube Decompilation",
+      "description": "An in-progress matching decompilation of Phantasy Star Online Episode I & II Plus for GameCube. Requires your own legally obtained copy."
+    },
+    "zh-CN": {
+      "title": "pso-decomp：Phantasy Star Online GameCube 反编译",
+      "description": "仍在进行的 GameCube 版 Phantasy Star Online Episode I & II Plus 匹配反编译；需自备合法获得的原版。"
+    }
+  },
+  "procdump-linux": {
+    "en": {
+      "title": "ProcDump for Linux and macOS: Process Diagnostics",
+      "description": "A Linux and macOS reimagining of Sysinternals ProcDump that creates process dumps for authorized diagnostics."
+    },
+    "zh-CN": {
+      "title": "ProcDump for Linux 与 macOS：进程诊断",
+      "description": "Sysinternals ProcDump 的 Linux 与 macOS 重现，用于授权诊断时生成进程转储。"
+    }
+  },
+  "cantools": {
+    "en": {
+      "title": "cantools: CAN Database Parsing and Signal Decoding",
+      "description": "A Python CAN format toolkit for parsing message databases, decoding known signals and plotting existing logs."
+    },
+    "zh-CN": {
+      "title": "cantools：CAN 数据库解析与信号解码",
+      "description": "Python CAN 格式工具，可解析消息数据库、解码已知信号并绘制已有日志。"
+    }
   }
 }

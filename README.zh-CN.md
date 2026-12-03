@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-277 个项目与资源 · 6 个分类
+289 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -90,6 +90,11 @@
 - [bingrep](<https://github.com/m4b/bingrep>) — Rust 命令行彩色二进制检查工具，支持查看 ELF、Mach-O 等。PE 仅有调试输出，字符串搜索仅适用于 ELF。
 - [Metasm](<https://github.com/jjyg/metasm>) — 通过 Ruby 检查可执行文件结构，或对受支持的 PE、ELF、Mach-O 等格式进行汇编与反汇编。
 - [PyInstaller Extractor NG](<https://github.com/pyinstxtractor/pyinstxtractor-ng>) — 查看 Windows PE 与 Linux ELF 内的 PyInstaller 归档元数据或提取打包文件，输出不是恢复后的 Python 源码。
+- [libewf](<https://github.com/libyal/libewf>) — 用于访问 EWF 取证镜像并读取逻辑证据文件的开源兼容库。
+- [Redress](<https://github.com/goretk/redress>) — Go 二进制检查工具，从去除符号的程序所保留的元数据中推断包、类型与函数信息。
+- [Nyxstone](<https://github.com/emproof-com/nyxstone>) — 基于 LLVM 的汇编与反汇编库，核心为 C++，提供 Rust 和 Python 绑定。
+- [dncil](<https://github.com/mandiant/dncil>) — 用于检查 .NET 方法体头部、CIL 指令和异常处理程序的 Python 库。
+- [ProcDump for Linux](<https://github.com/microsoft/ProcDump-Linux>) — Sysinternals ProcDump 的 Linux 与 macOS 重现，用于授权诊断时生成进程转储。
 
 ### 游戏与游戏引擎
 
@@ -262,6 +267,12 @@
 - [OpenKeeper](<https://github.com/tonihele/OpenKeeper>) — 基于 Java 和 jMonkeyEngine，目标为 Dungeon Keeper II 1.7；开发版需自备合法获得的原版素材。
 - [Rigel Engine](<https://github.com/lethal-guitar/RigelEngine>) — 可原生运行的 C++ 引擎重实现，支持宽屏与快速存档；需自备合法获得的 Duke Nukem II 数据。
 - [Freeserf](<https://github.com/freeserf/freeserf>) — 使用自备合法获得的 DOS 或 Amiga 版数据重现第一代 The Settlers；原版存档不保证全部可用。
+- [Exult](<https://github.com/exult/exult>) — 面向现代系统的 Ultima VII 引擎，需自备合法获得的 The Black Gate 或 Serpent Isle 数据。
+- [GemRB](<https://github.com/gemrb/gemrb>) — 可移植的 Infinity Engine 重实现，附小型演示；玩原作时需自备合法获得的游戏数据。
+- [EasyRPG Player](<https://github.com/EasyRPG/Player>) — 适用于 RPG Maker 2000、2003 与 EasyRPG 游戏的开源解释器，使用 liblcf 读取项目数据。
+- [FreeCol](<https://github.com/FreeCol/freecol>) — 独立运行的 Colonization 式开源回合制策略游戏，包含按各自许可证分发的代码和内容。
+- [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — 仍在进行的 PS2 版 Star Ocean: Till the End of Time 匹配反编译；需自备合法获得的原版。
+- [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — 仍在进行的 GameCube 版 Phantasy Star Online Episode I & II Plus 匹配反编译；需自备合法获得的原版。
 
 ### 桌面与效率应用
 
@@ -290,6 +301,7 @@
 - [OpenGHub](<https://github.com/Slyvan25/OpenGHub>) — 基于 HID++ 研究的 Linux G HUB 式外设管理器；设备支持和固件更新路径需谨慎核对。
 - [Webamp](<https://github.com/captbaritone/webamp>) — 带经典皮肤支持的 HTML5/JavaScript Winamp 2 重实现；代码 MIT。
 - [open-appleremote](<https://github.com/a-funk/open-appleremote>) — 初代 Apple Siri Remote 的 Linux 逆向支持：解锁 BlueZ hidraw，用纯标准库 Python 解码触摸/按键/手势。
+- [cantools](<https://github.com/cantools/cantools>) — Python CAN 格式工具，可解析消息数据库、解码已知信号并绘制已有日志。
 
 ### REA 插件、集成与安装分发
 

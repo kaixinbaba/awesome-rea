@@ -2500,5 +2500,123 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-02T03:07:58.556Z",
     "checked": "2026-12-02"
+  },
+  "exult": {
+    "sourceType": "generated",
+    "src": "/covers/exult-d3dbe01fd3d3.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original isometric cutaway of a medieval village engine rendered in layered amber stone tiles on a midnight-blue drafting table, subtle exploded map layers, no people. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "gemrb": {
+    "sourceType": "generated",
+    "src": "/covers/gemrb-ebdf88af08f0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original isometric painted room split into layered scenic background planes with a lantern, stone arches and cyan glass depth markers, ochre and navy palette, no people. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "easyrpg-player": {
+    "sourceType": "generated",
+    "src": "/covers/easyrpg-player-e258774fa3ae.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original lavender-and-teal pixel-art landscape on a floating tiled diorama with a river, trees and simple house, accompanied by abstract layer sheets, no people. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "freecol": {
+    "sourceType": "generated",
+    "src": "/covers/freecol-c8bf19995b34.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original isometric turn-based strategy board of a fictional coastal map, forest and geometric sailing ships, ivory topographic tiles and navy water, no people, symbols or flags. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "libewf": {
+    "sourceType": "generated",
+    "src": "/covers/libewf-86f52904cc06.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An exploded studio diagram of a neutral storage cartridge, stacked transparent data blocks and a small magnifying lens, graphite and oxidised teal, no interface text. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "so3-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/so3-decomp-3fb263fae2fc.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original isometric abstract matching puzzle: two offset dark-indigo circuit slabs, aligned gold blocks and a precise comparison beam, nonfigurative, no consoles or game imagery. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "pso-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/pso-decomp-8fcf8cb42b67.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original isometric analytical treemap of modular cyan and slate cuboids and a transparent overlay layer, fine neon mint outlines, no console, text or game imagery. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "redress": {
+    "sourceType": "generated",
+    "src": "/covers/redress-9d12f3199e79.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An unlabelled technical still life showing an abstract executable data block cross-section, separating into a hierarchy of small orange and blue tiles with thin joining lines. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "nyxstone": {
+    "sourceType": "generated",
+    "src": "/covers/nyxstone-5cc58043d317.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. A clean isometric technical illustration of a two-way bench tool converting a neutral violet array of binary-shaped ceramic chips into orderly mint instruction blocks, no real numbers or letters. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "dncil": {
+    "sourceType": "generated",
+    "src": "/covers/dncil-6b7ed0f4da72.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog. An original exploded isometric diagram of abstract managed-code method blocks split into a header, instruction layers and sidecar metadata, pearl white, red and graphite. Tactile materials, large central focal point, natural studio lighting and clean edges, readable when reduced to a thumbnail. Entirely original illustration, not a screenshot or imitation of a real interface. No text, letters, numbers, logos, trademarks, watermarks, copyrighted game assets or recognisable characters.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:07:38.462Z",
+    "checked": "2026-12-03"
+  },
+  "procdump-linux": {
+    "src": "/covers/procdump-linux-07736690cc92.webp",
+    "width": 760,
+    "height": 450,
+    "source": "https://raw.githubusercontent.com/microsoft/ProcDump-Linux/2f83148dbc62da574a953a5eaaeb38b499847cd0/procdump.gif",
+    "readme": "https://github.com/microsoft/ProcDump-Linux/blob/2f83148dbc62da574a953a5eaaeb38b499847cd0/README.md",
+    "checked": "2026-12-03"
+  },
+  "cantools": {
+    "sourceType": "generated",
+    "src": "/covers/cantools-aa3511fa5570.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover art for an open-source software catalog, not a screenshot. An isometric desktop instrument showing three overlapping teal, orange and violet signal traces on a transparent oscilloscope plotting plane, next to an abstract component made of small slotted data tables. Deliberately generic electronic data visualization, high contrast, readable when reduced to a thumbnail. No words, numbers, letters, vehicle imagery, logos, trademarks, copyrighted assets or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-03T03:09:06.734Z",
+    "checked": "2026-12-03"
   }
 }
