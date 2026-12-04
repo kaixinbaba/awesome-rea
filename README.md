@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-289 projects & resources · 6 categories
+301 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -95,6 +95,13 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Nyxstone](<https://github.com/emproof-com/nyxstone>) — An LLVM-based assembly and disassembly library with a C++ core and Rust and Python bindings.
 - [dncil](<https://github.com/mandiant/dncil>) — A Python library for inspecting .NET method body headers, CIL instructions and exception handlers.
 - [ProcDump for Linux](<https://github.com/microsoft/ProcDump-Linux>) — A Linux and macOS reimagining of Sysinternals ProcDump that creates process dumps for authorized diagnostics.
+- [liblnk](<https://github.com/libyal/liblnk>) — liblnk reads the structures of Windows shortcut files so that other software can inspect stored link metadata without opening the shortcut target.
+- [libvmdk](<https://github.com/libyal/libvmdk>) — libvmdk gives other software read access to VMware virtual disk images, including documented flat and sparse extent formats.
+- [PyCdlib](<https://github.com/clalancette/pycdlib>) — PyCdlib is a pure-Python library for reading, modifying and creating ISO 9660 filesystem images, with support for common metadata and boot extensions.
+- [fq](<https://github.com/wader/fq>) — fq combines binary format decoders, a structural hex viewer and a jq-style expression language so you can inspect fields rather than just bytes.
+- [axmlprinter](<https://github.com/rednaga/axmlprinter>) — axmlprinter is a Java library and command-line tool for reading compiled Android XML, with format detection for classic binary AXML and App Bundle protobuf XML.
+- [Voltron](<https://github.com/snare/voltron>) — Voltron extends a compatible debugger with separate views for registers, stacks, disassembly and other session data. It complements the existing debugger rather than replacing it.
+- [XAPKDetector](<https://github.com/horsicq/XAPKDetector>) — XAPKDetector reports clues about the build tools and libraries associated with APK and DEX files. It is a detector for file inspection, not a full Android decompiler.
 
 ### Games & game engines
 
@@ -273,6 +280,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [FreeCol](<https://github.com/FreeCol/freecol>) — A standalone open-source recreation of Colonization-style turn-based strategy, with its own licensed code and content.
 - [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — An in-progress matching decompilation of Star Ocean: Till the End of Time for PS2. Requires your own legally obtained copy.
 - [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — An in-progress matching decompilation of Phantasy Star Online Episode I & II Plus for GameCube. Requires your own legally obtained copy.
+- [OpenGothic](<https://github.com/Try/OpenGothic>) — A Gothic II: Night of the Raven engine reimplementation for modern graphics APIs. Requires data from your own legally obtained copy of the game.
 
 ### Desktop & productivity apps
 
@@ -302,6 +310,10 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Webamp](<https://github.com/captbaritone/webamp>) — HTML5/JavaScript Winamp 2 reimplementation with classic skin support; MIT code.
 - [open-appleremote](<https://github.com/a-funk/open-appleremote>) — Reverse-engineered Linux support for 1st-gen Apple Siri Remote: unlocks BlueZ hidraw, decodes touch/buttons/gestures in pure-stdlib Python.
 - [cantools](<https://github.com/cantools/cantools>) — A Python CAN format toolkit for parsing message databases, decoding known signals and plotting existing logs.
+- [libopenmpt](<https://github.com/OpenMPT/openmpt>) — libopenmpt turns tracker music modules into PCM audio for playback in another program. It shares the playback engine used by OpenMPT.
+- [can-utils](<https://github.com/linux-can/can-utils>) — can-utils provides Linux userspace utilities for inspecting CAN frames, recording traffic on authorized test buses and converting logs. The repository also includes ISO-TP and J1939 tools.
+- [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer combines open hardware designs and companion software for digital signal capture. Its v6 software integrates Sigrok protocol decoders for inspecting captures.
+- [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger is a Qt application for viewing spectrum and waterfall displays and inspecting digital signals with compatible software-defined radios.
 
 ### REA plugins, integrations & packaging
 

@@ -1020,3 +1020,6 @@ SOFTWARE
 
 Generated catalog illustrations (2026-12-03; gpt-image-2, not upstream screenshots):
 exult, gemrb, easyrpg-player, freecol, libewf, so3-decomp, pso-decomp, redress, nyxstone, dncil, cantools.
+
+Generated catalog illustrations (2026-12-04; gpt-image-2, not upstream screenshots):
+opengothic, libopenmpt, liblnk, libvmdk, pycdlib, can-utils, logicanalyzer, sigdigger, fq, axmlprinter, voltron, xapkdetector.

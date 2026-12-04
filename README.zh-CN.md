@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-289 个项目与资源 · 6 个分类
+301 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -95,6 +95,13 @@
 - [Nyxstone](<https://github.com/emproof-com/nyxstone>) — 基于 LLVM 的汇编与反汇编库，核心为 C++，提供 Rust 和 Python 绑定。
 - [dncil](<https://github.com/mandiant/dncil>) — 用于检查 .NET 方法体头部、CIL 指令和异常处理程序的 Python 库。
 - [ProcDump for Linux](<https://github.com/microsoft/ProcDump-Linux>) — Sysinternals ProcDump 的 Linux 与 macOS 重现，用于授权诊断时生成进程转储。
+- [liblnk](<https://github.com/libyal/liblnk>) — liblnk 读取 Windows 快捷方式文件结构，让其他程序无需打开目标即可查看其中保存的链接元数据。
+- [libvmdk](<https://github.com/libyal/libvmdk>) — libvmdk 为其他程序提供 VMware 虚拟磁盘镜像的读取能力，覆盖文档列出的平坦和稀疏区段格式。
+- [PyCdlib](<https://github.com/clalancette/pycdlib>) — PyCdlib 是纯 Python 库，用于读取、修改和创建 ISO 9660 文件系统镜像，并支持常见的元数据和引导扩展。
+- [fq](<https://github.com/wader/fq>) — fq 结合二进制格式解码器、结构化十六进制视图和 jq 风格表达式，可按字段而不只按字节查看文件。
+- [axmlprinter](<https://github.com/rednaga/axmlprinter>) — axmlprinter 是读取 Android 编译后 XML 的 Java 库及命令行工具，可自动识别传统二进制 AXML 和 App Bundle 的 protobuf XML。
+- [Voltron](<https://github.com/snare/voltron>) — Voltron 为兼容调试器增加独立视图，可查看寄存器、栈、反汇编和其他会话数据；它增强而非替代原有调试器。
+- [XAPKDetector](<https://github.com/horsicq/XAPKDetector>) — XAPKDetector 报告 APK 和 DEX 文件中与构建工具及库有关的线索，用于文件识别，不是完整的 Android 反编译器。
 
 ### 游戏与游戏引擎
 
@@ -273,6 +280,7 @@
 - [FreeCol](<https://github.com/FreeCol/freecol>) — 独立运行的 Colonization 式开源回合制策略游戏，包含按各自许可证分发的代码和内容。
 - [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — 仍在进行的 PS2 版 Star Ocean: Till the End of Time 匹配反编译；需自备合法获得的原版。
 - [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — 仍在进行的 GameCube 版 Phantasy Star Online Episode I & II Plus 匹配反编译；需自备合法获得的原版。
+- [OpenGothic](<https://github.com/Try/OpenGothic>) — 面向现代图形 API 的 Gothic II: Night of the Raven 引擎重实现；需自备合法获得的原版游戏拷贝。
 
 ### 桌面与效率应用
 
@@ -302,6 +310,10 @@
 - [Webamp](<https://github.com/captbaritone/webamp>) — 带经典皮肤支持的 HTML5/JavaScript Winamp 2 重实现；代码 MIT。
 - [open-appleremote](<https://github.com/a-funk/open-appleremote>) — 初代 Apple Siri Remote 的 Linux 逆向支持：解锁 BlueZ hidraw，用纯标准库 Python 解码触摸/按键/手势。
 - [cantools](<https://github.com/cantools/cantools>) — Python CAN 格式工具，可解析消息数据库、解码已知信号并绘制已有日志。
+- [libopenmpt](<https://github.com/OpenMPT/openmpt>) — libopenmpt 把 Tracker 音乐模块渲染为 PCM 音频，供其他程序播放；它与 OpenMPT 共用回放引擎。
+- [can-utils](<https://github.com/linux-can/can-utils>) — can-utils 提供 Linux 用户态工具，用于查看 CAN 帧、在授权测试总线上记录流量以及转换日志；仓库也包含 ISO-TP 和 J1939 工具。
+- [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer 提供数字信号采集的开放硬件设计及配套软件；第 6 版软件集成 Sigrok 协议解码器来查看采集数据。
+- [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger 是 Qt 应用，可配合兼容的软件定义无线电设备查看频谱和瀑布图，并分析数字信号。
 
 ### REA 插件、集成与安装分发
 
