@@ -2618,5 +2618,125 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-03T03:09:06.734Z",
     "checked": "2026-12-03"
+  },
+  "opengothic": {
+    "sourceType": "generated",
+    "src": "/covers/opengothic-0038ed61a26e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A misty alpine valley with a tiny original medieval stone keep, pine ridges and layered clouds, arranged as an atmospheric environment-rendering study, in blue and moss tones. No figures, no game screenshot.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "can-utils": {
+    "sourceType": "generated",
+    "src": "/covers/can-utils-bca211cbffb3.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A bench-top diagnostic model: two generic microcontroller boards linked by a twisted-pair cable, a small terminal-like screen with anonymous rows of colored frames, quiet amber and charcoal. No vehicles or readable data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "fq": {
+    "sourceType": "generated",
+    "src": "/covers/fq-62b015258a22.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. An abstract split-pane terminal visualization: byte cells on one side and a branching structured tree on the other, dotted links align the cells to tree nodes. Deep navy and soft green, no legible commands or real data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "axmlprinter": {
+    "sourceType": "generated",
+    "src": "/covers/axmlprinter-b76c5617cb42.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A precise layered illustration where a compact slab of blue byte cells unfolds into nested document nodes and a few orange attribute chips, two representations of a structured mobile manifest. No Android marks, legible text, real data or user interface replica.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "voltron": {
+    "sourceType": "generated",
+    "src": "/covers/voltron-5d93f99ea5c6.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A dark desktop with four anonymous terminal panes: stack bars, register cells, a linear instruction column and a tidy branching trace; a calm editorial illustration of a debugger dashboard, no literal code or exploit details.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "xapkdetector": {
+    "sourceType": "generated",
+    "src": "/covers/xapkdetector-01e62f2e6d44.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A neutral inspection dashboard concept with a magnifier over a layered application package, category rows and a small tree of file types, muted violet and teal. No Android logo, no third-party artwork and no actual application names.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "pycdlib": {
+    "sourceType": "generated",
+    "src": "/covers/pycdlib-6a2e57b3d821.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. An exploded educational cutaway of a generic optical disc image as concentric blue layers with little ivory filesystem blocks and a small branching file tree above, crisp and readable at card size. No brand, labels, or third-party content.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "libopenmpt": {
+    "sourceType": "generated",
+    "src": "/covers/libopenmpt-d68d7a53474a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. Music tracker note lanes with small abstract colored cells resolving into a single clear stereo waveform, as a carefully lit editorial illustration in plum and turquoise. No score, readable commands or recognizable audio brand.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "liblnk": {
+    "sourceType": "generated",
+    "src": "/covers/liblnk-c98a2f567974.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A compact shortcut represented by three stacked translucent file panels, an abstract path branching from one to a distant folder; a close-up file format visualization in plum and ice blue. No Windows branding, readable filenames or user data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "libvmdk": {
+    "sourceType": "generated",
+    "src": "/covers/libvmdk-3a3dec83749c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. An exploded axonometric illustration of a virtual disk image with stacked sparse blocks and several colored extent links, like a laboratory model on dark teal paper. No VMware or other logos, user data, symbols or labels.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "sigdigger": {
+    "sourceType": "generated",
+    "src": "/covers/sigdigger-593a1b2be10a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. A neutral signal-analysis bench with a monochrome waveform above an abstract blue and purple waterfall chart; generic instrument screen, no real signals or logos.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
+  },
+  "logicanalyzer": {
+    "sourceType": "generated",
+    "src": "/covers/logicanalyzer-6da68b294748.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a landscape 16:9 editorial concept cover for an open-source software directory. Crisp, balanced composition with the subject centered in the safe crop area. All artwork must be original; no text, watermarks, commercial characters, brand marks or logos. An electronics bench logic analyzer with a generic small circuit board, colored probe leads and a digital timing diagram on an anonymous monitor; slate and orange, no logos or text.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-04T03:22:45.912Z",
+    "checked": "2026-12-04"
   }
 }

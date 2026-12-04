@@ -1092,5 +1092,125 @@
       "title": "cantools：CAN 数据库解析与信号解码",
       "description": "Python CAN 格式工具，可解析消息数据库、解码已知信号并绘制已有日志。"
     }
+  },
+  "opengothic": {
+    "en": {
+      "title": "OpenGothic — Gothic II Engine Reimplementation",
+      "description": "Explore OpenGothic, an MIT-licensed Gothic II engine reimplementation. See the supported platforms and why original game files are required."
+    },
+    "zh-CN": {
+      "title": "OpenGothic：Gothic II 引擎重实现",
+      "description": "了解 OpenGothic 支持的平台、模组兼容范围和原版游戏文件要求；引擎代码采用 MIT 许可。"
+    }
+  },
+  "libopenmpt": {
+    "en": {
+      "title": "libopenmpt — Tracker Music Playback Library",
+      "description": "Decode MOD, XM, S3M and IT tracker modules to PCM with libopenmpt. See its OpenMPT relationship and BSD-3-Clause license."
+    },
+    "zh-CN": {
+      "title": "libopenmpt：Tracker 音乐回放库",
+      "description": "了解 libopenmpt 如何将 MOD、XM、S3M、IT 等 Tracker 模块渲染为 PCM，以及它与 OpenMPT 的关系。"
+    }
+  },
+  "liblnk": {
+    "en": {
+      "title": "liblnk — Windows Shortcut (.lnk) Parser",
+      "description": "Inspect Windows Shell Link metadata with liblnk, an LGPL library for the .lnk format. Read about its alpha status and parsing limits."
+    },
+    "zh-CN": {
+      "title": "liblnk：Windows 快捷方式解析库",
+      "description": "liblnk 用于读取 Windows .lnk 文件元数据；了解其 Alpha 状态以及数据块和 Shell Item 的解析限制。"
+    }
+  },
+  "libvmdk": {
+    "en": {
+      "title": "libvmdk — VMware Virtual Disk Format Reader",
+      "description": "Read flat and sparse VMDK extents with libvmdk. See the supported disk structures, alpha status and image features it does not handle."
+    },
+    "zh-CN": {
+      "title": "libvmdk：VMware 虚拟磁盘读取库",
+      "description": "了解 libvmdk 支持的 VMDK 平坦和稀疏区段、差分链接及不支持的镜像特性。"
+    }
+  },
+  "pycdlib": {
+    "en": {
+      "title": "PyCdlib — Python Library for ISO 9660 Images",
+      "description": "Read, modify or build ISO 9660 filesystem images in Python. PyCdlib documents El Torito, Joliet, Rock Ridge and UDF support."
+    },
+    "zh-CN": {
+      "title": "PyCdlib：Python ISO 9660 镜像库",
+      "description": "了解如何用 PyCdlib 读取、修改和创建 ISO 9660 镜像，以及 Joliet、Rock Ridge 等扩展的支持范围。"
+    }
+  },
+  "can-utils": {
+    "en": {
+      "title": "can-utils — Linux SocketCAN and CAN Log Tools",
+      "description": "Explore can-utils for inspecting CAN frames and converting logs on Linux SocketCAN, including ISO-TP and J1939 tool coverage."
+    },
+    "zh-CN": {
+      "title": "can-utils：Linux SocketCAN 与 CAN 日志工具",
+      "description": "查看 can-utils 的 CAN 帧查看、日志转换以及 ISO-TP、J1939 工具覆盖范围。"
+    }
+  },
+  "logicanalyzer": {
+    "en": {
+      "title": "LogicAnalyzer — Open Hardware and Sigrok Decoding",
+      "description": "Explore LogicAnalyzer’s open board designs, digital capture software and Sigrok protocol decoding. See device and version limitations."
+    },
+    "zh-CN": {
+      "title": "LogicAnalyzer：开放硬件与 Sigrok 解码",
+      "description": "了解 LogicAnalyzer 的开放电路板设计、数字信号采集软件、Sigrok 解码器与硬件要求。"
+    }
+  },
+  "sigdigger": {
+    "en": {
+      "title": "SigDigger — Qt Spectrum and SDR Signal Analyzer",
+      "description": "Explore SigDigger’s spectrum and waterfall views for SoapySDR-compatible devices, including Linux packages and macOS build notes."
+    },
+    "zh-CN": {
+      "title": "SigDigger：Qt 频谱与 SDR 信号分析",
+      "description": "了解 SigDigger 的频谱、瀑布图和 SoapySDR 设备兼容范围，以及 Linux 和 macOS 构建说明。"
+    }
+  },
+  "fq": {
+    "en": {
+      "title": "fq — jq-Style Binary Inspection and Decoding",
+      "description": "Inspect structured binary data with fq’s jq-style queries, hex view and format decoders. See supported platforms and decoder limits."
+    },
+    "zh-CN": {
+      "title": "fq：用 jq 风格表达式查看二进制格式",
+      "description": "了解 fq 的结构化十六进制视图、格式解码、jq 风格表达式及解码适用范围。"
+    }
+  },
+  "axmlprinter": {
+    "en": {
+      "title": "axmlprinter — Android Binary XML and AAB Parser",
+      "description": "Read compiled Android APK manifests and AAB protobuf XML with axmlprinter. See which format supports editing and what is read-only."
+    },
+    "zh-CN": {
+      "title": "axmlprinter：Android 二进制 XML 与 AAB 解析",
+      "description": "了解 axmlprinter 如何读取 APK 的二进制 XML 和 AAB 的 protobuf XML，以及两种格式各自的读写限制。"
+    }
+  },
+  "voltron": {
+    "en": {
+      "title": "Voltron — Debugger Views for GDB and LLDB",
+      "description": "Explore Voltron’s separate register, stack and disassembly views for compatible debuggers. Read its backend and setup requirements."
+    },
+    "zh-CN": {
+      "title": "Voltron：GDB 与 LLDB 调试器面板",
+      "description": "查看 Voltron 的寄存器、栈、反汇编等独立视图，以及支持的调试器后端和安装限制。"
+    }
+  },
+  "xapkdetector": {
+    "en": {
+      "title": "XAPKDetector — Android APK and DEX Inspector",
+      "description": "Inspect APK and DEX files for build-tool and library clues with XAPKDetector. See supported platforms and limits of detection."
+    },
+    "zh-CN": {
+      "title": "XAPKDetector：Android APK 与 DEX 检查工具",
+      "description": "查看 XAPKDetector 能提供的构建工具和库线索、支持的桌面平台和识别边界。"
+    }
   }
 }
