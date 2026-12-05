@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-301 projects & resources · 6 categories
+313 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -102,6 +102,12 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [axmlprinter](<https://github.com/rednaga/axmlprinter>) — axmlprinter is a Java library and command-line tool for reading compiled Android XML, with format detection for classic binary AXML and App Bundle protobuf XML.
 - [Voltron](<https://github.com/snare/voltron>) — Voltron extends a compatible debugger with separate views for registers, stacks, disassembly and other session data. It complements the existing debugger rather than replacing it.
 - [XAPKDetector](<https://github.com/horsicq/XAPKDetector>) — XAPKDetector reports clues about the build tools and libraries associated with APK and DEX files. It is a detector for file inspection, not a full Android decompiler.
+- [DexKit](<https://github.com/LuckyPray/DexKit>) — A DEX analysis library with criteria-based searches for classes, methods and fields, including identifiers that have been obfuscated.
+- [Binder Trace](<https://github.com/foundryzero/binder-trace>) — A Python tool that parses Android Binder transactions for debugging interprocess communication on devices or emulators you are authorized to inspect.
+- [Process Dump](<https://github.com/glmcdona/Process-Dump>) — A Windows memory-forensics utility that saves module images for offline inspection by incident responders and malware analysts.
+- [Kaitai Struct Compiler](<https://github.com/kaitai-io/kaitai_struct_compiler>) — The reference compiler turns declarative Kaitai Struct format descriptions into parsers for binary files or streams in supported languages.
+- [libchdr](<https://github.com/rtissera/libchdr>) — A standalone C library for reading MAME’s CHD container. It adapts MAME’s reader code without requiring the full emulator.
+- [libesedb](<https://github.com/libyal/libesedb>) — A library for inspecting the Extensible Storage Engine database file format used by applications such as Windows Search and Windows Mail.
 
 ### Games & game engines
 
@@ -281,6 +287,10 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — An in-progress matching decompilation of Star Ocean: Till the End of Time for PS2. Requires your own legally obtained copy.
 - [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — An in-progress matching decompilation of Phantasy Star Online Episode I & II Plus for GameCube. Requires your own legally obtained copy.
 - [OpenGothic](<https://github.com/Try/OpenGothic>) — A Gothic II: Night of the Raven engine reimplementation for modern graphics APIs. Requires data from your own legally obtained copy of the game.
+- [Breath of Fire IV recomp](<https://github.com/plaught-armor/bof4-recomp>) — A native port that statically translates the US PlayStation game’s MIPS code to Odin on the user’s machine. Requires a legally obtained copy of the original game.
+- [AfroSamuraiRecomp](<https://github.com/LomoXSoft/AfroSamuraiRecomp>) — A work-in-progress Windows x64 port using ReXGlue to recompile the Xbox 360 game locally. Requires a legally obtained copy of the original game.
+- [SSX 3 Rust port](<https://github.com/andersfischernielsen/ssx3-decomp>) — A native Rust port of the US PlayStation 2 game, with a wgpu renderer and a local reference recompiler. Requires a legally obtained copy of the original game.
+- [Overbright](<https://github.com/j0braun/overbright>) — A Rust and wgpu engine reimplementation for Need for Speed: Underground 2. Requires a legally obtained copy of the original PC game for its data files.
 
 ### Desktop & productivity apps
 
@@ -301,6 +311,8 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [open-claude-ui](<https://github.com/Caho1/open-claude-ui>) — High-fidelity Claude desktop UI reconstruction in React; author documents REA-assisted analysis.
 - [ReaCut](<https://github.com/Xiangyu-CAS/rea-capcut>) — Independent Jianying/CapCut-informed video editor; author documents REA research into UI and project formats.
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Clean-room Revit-style BIM app in Rust with plans, sections, sheets, IFC and an agent-drivable command API; early development.
+- [psd-tools](<https://github.com/psd-tools/psd-tools>) — A Python package for reading and writing low-level PSD and PSB structures and exporting layer images to Pillow or NumPy.
+- [pyreadstat](<https://github.com/Roche/pyreadstat>) — Python bindings to ReadStat that bring SAS, SPSS and Stata datasets into dataframes and write a subset of those formats.
 
 ### Audio, hardware & drivers
 

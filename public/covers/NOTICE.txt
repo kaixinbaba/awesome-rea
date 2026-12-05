@@ -1023,3 +1023,6 @@ exult, gemrb, easyrpg-player, freecol, libewf, so3-decomp, pso-decomp, redress, 
 
 Generated catalog illustrations (2026-12-04; gpt-image-2, not upstream screenshots):
 opengothic, libopenmpt, liblnk, libvmdk, pycdlib, can-utils, logicanalyzer, sigdigger, fq, axmlprinter, voltron, xapkdetector.
+
+Generated catalog illustrations (2026-12-05; gpt-image-2, not upstream screenshots):
+bof4-recomp, dexkit, afrosamurairecomp, ssx3-decomp, binder-trace, process-dump, overbright, kaitai-struct-compiler, psd-tools, libchdr, pyreadstat, libesedb.

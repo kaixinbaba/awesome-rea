@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-301 个项目与资源 · 6 个分类
+313 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -102,6 +102,12 @@
 - [axmlprinter](<https://github.com/rednaga/axmlprinter>) — axmlprinter 是读取 Android 编译后 XML 的 Java 库及命令行工具，可自动识别传统二进制 AXML 和 App Bundle 的 protobuf XML。
 - [Voltron](<https://github.com/snare/voltron>) — Voltron 为兼容调试器增加独立视图，可查看寄存器、栈、反汇编和其他会话数据；它增强而非替代原有调试器。
 - [XAPKDetector](<https://github.com/horsicq/XAPKDetector>) — XAPKDetector 报告 APK 和 DEX 文件中与构建工具及库有关的线索，用于文件识别，不是完整的 Android 反编译器。
+- [DexKit](<https://github.com/LuckyPray/DexKit>) — DEX 分析库，可按条件查找类、方法和字段，包括名称已混淆的对象。
+- [Binder Trace](<https://github.com/foundryzero/binder-trace>) — 用于解析 Android Binder 事务的 Python 工具，适合在有授权的设备或模拟器中调试进程间通信。
+- [Process Dump](<https://github.com/glmcdona/Process-Dump>) — Windows 内存取证工具，将模块镜像保存下来，便于应急响应人员和恶意软件分析人员离线检查。
+- [Kaitai Struct Compiler](<https://github.com/kaitai-io/kaitai_struct_compiler>) — 官方参考编译器，可将声明式 Kaitai Struct 格式描述编译为受支持语言的二进制文件或流解析器。
+- [libchdr](<https://github.com/rtissera/libchdr>) — 用于读取 MAME CHD 容器的独立 C 库，改编自 MAME 的读取代码，无需依赖整个模拟器。
+- [libesedb](<https://github.com/libyal/libesedb>) — 用于检查 ESE 数据库文件格式的库；Windows Search、Windows Mail 等应用使用此格式。
 
 ### 游戏与游戏引擎
 
@@ -281,6 +287,10 @@
 - [SO3 Decompilation](<https://github.com/celophi/so3-decomp>) — 仍在进行的 PS2 版 Star Ocean: Till the End of Time 匹配反编译；需自备合法获得的原版。
 - [pso-decomp](<https://github.com/zeroz41/pso-decomp>) — 仍在进行的 GameCube 版 Phantasy Star Online Episode I & II Plus 匹配反编译；需自备合法获得的原版。
 - [OpenGothic](<https://github.com/Try/OpenGothic>) — 面向现代图形 API 的 Gothic II: Night of the Raven 引擎重实现；需自备合法获得的原版游戏拷贝。
+- [Breath of Fire IV recomp](<https://github.com/plaught-armor/bof4-recomp>) — 在用户本机将 PlayStation 美版游戏的 MIPS 代码静态转换为 Odin 的原生移植；需自备合法获得的原版游戏。
+- [AfroSamuraiRecomp](<https://github.com/LomoXSoft/AfroSamuraiRecomp>) — 使用 ReXGlue 在本机重编译 Xbox 360 游戏的 Windows x64 移植，尚在开发中；需自备合法获得的原版游戏。
+- [SSX 3 Rust port](<https://github.com/andersfischernielsen/ssx3-decomp>) — 美版 PlayStation 2 游戏的原生 Rust 移植，采用 wgpu 渲染器和本地参考重编译器；需自备合法获得的原版游戏。
+- [Overbright](<https://github.com/j0braun/overbright>) — 以 Rust 与 wgpu 重实现《极品飞车：地下狂飙 2》引擎；需自备合法获得的 PC 原版游戏以提供数据文件。
 
 ### 桌面与效率应用
 
@@ -301,6 +311,8 @@
 - [open-claude-ui](<https://github.com/Caho1/open-claude-ui>) — 高保真 Claude 桌面 UI 的 React 重实现；作者记录了 REA 辅助分析。
 - [ReaCut（映刻）](<https://github.com/Xiangyu-CAS/rea-capcut>) — 面向剪映／CapCut 的独立视频编辑器；作者记录了用 REA 研究界面与项目格式。
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Rust 净室实现的 Revit 式 BIM 应用，含平面、剖面、图纸、IFC 和可供智能体调用的命令接口；早期开发中。
+- [psd-tools](<https://github.com/psd-tools/psd-tools>) — 用于读写 PSD、PSB 底层文件结构的 Python 库，也能将图层图像导出到 Pillow 或 NumPy。
+- [pyreadstat](<https://github.com/Roche/pyreadstat>) — ReadStat 的 Python 封装，可将 SAS、SPSS 和 Stata 数据读取到数据框，并写出其中部分格式。
 
 ### 音频、硬件与驱动
 
