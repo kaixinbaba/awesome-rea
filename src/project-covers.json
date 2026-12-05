@@ -2738,5 +2738,125 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-04T03:22:45.912Z",
     "checked": "2026-12-04"
+  },
+  "bof4-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/bof4-recomp-c49debe8b5de.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover, not gameplay. In golden dawn, an empty warm sandstone hill town with tiny abstract roof tiles emerges from an optical glass disc on a charcoal plinth; a few simple polygon facets transition to crisp stone. Original miniature diorama, centered crop-safe, soft natural light. No people, commercial game art, brands, logos, watermark, lettering, or interface.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "dexkit": {
+    "sourceType": "generated",
+    "src": "/covers/dexkit-2deeac8554c0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover, a close-up of small indigo and jade translucent data blocks sorted by a slender optical lens on a charcoal inspection tray, with a few unlabelled matching blocks lit up; an original visual metaphor for static bytecode queries. Crisp isometric materials, crop-safe center. No lettering, logos, Android icon, code snippets, branding or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "afrosamurairecomp": {
+    "sourceType": "generated",
+    "src": "/covers/afrosamurairecomp-c5eca8be29c5.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for local source rebuilding, not gameplay: an original quiet ink-and-paper landscape with a moonlit timber bridge in a windswept rocky valley, the geometry resolving from folded paper facets, warm amber pinpoints in blue night. Centered composition. No people, weapons, commercial franchise imagery, logos, lettering, trademarks or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "ssx3-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/ssx3-decomp-e0a910846360.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover, an original snowy mountain valley as a crisp miniature relief map, curving tracks on an empty white slope under a pale violet sunrise. A few facets below the snow reveal layered blue topography; centered primary detail, no game or UI screenshot. No people, brand, text, logos, watermarks or commercial game assets.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "binder-trace": {
+    "sourceType": "generated",
+    "src": "/covers/binder-trace-83ee8fa28e6c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept illustration of messages between two processes: two cutaway glass cubes on an elegant gray workbench pass small amber cubic messages back and forth along two transparent curved rails, with one rail violet and the other golden. Keep the space above the cubes completely empty; clean isometric industrial design. Use only simple unmarked geometric solids. No robot, mascot, antenna, glyph, emblem, trademark, lettering, branding, interface or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:05:27.834Z",
+    "checked": "2026-12-05"
+  },
+  "process-dump": {
+    "sourceType": "generated",
+    "src": "/covers/process-dump-e408001c6370.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept illustration for defensive file forensics: a transparent memory cartridge suspended above stacked fragments of a geometric executable file in a small forensic inspection tray, with cobalt and amber edge light. Clean museum-grade 3D, central crop-safe composition. No text, code, real data, tools of attack, logos, branding or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "overbright": {
+    "sourceType": "generated",
+    "src": "/covers/overbright-df1cc3a87d15.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover, a completely fictional empty urban road curving beneath violet neon accents on a rainy night, elegantly rebuilt from a wireframe grid on one side into a photoreal independent city environment on the other. No cars, models, signage, brands, text, logos, watermarks or any commercial franchise art; not gameplay. Central crop safe.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "kaitai-struct-compiler": {
+    "sourceType": "generated",
+    "src": "/covers/kaitai-struct-compiler-92f58f09cb34.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover: an orderly tower of cobalt and luminous cream data strata shifts through a glass compiler prism into neatly aligned tiny block patterns, on a neutral slate studio desk. Hand-crafted technical 3D, clean central framing. No text, characters, logos, watermark, actual code or simulated software UI.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "psd-tools": {
+    "sourceType": "generated",
+    "src": "/covers/psd-tools-f89830faee39.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover: four suspended transparent image layers above a dark slate desktop, each carrying a different piece of a fully original abstract cyan, amber and magenta landscape, aligned to form a single composition from a high angled view. No text, third-party artwork, app interface, logo, watermark or branding. Crop-safe center.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "libchdr": {
+    "sourceType": "generated",
+    "src": "/covers/libchdr-bcb9a050395d.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover: an optical disc cutaway and tightly compressed graphite data blocks arranged in a compact amber and deep blue miniature exhibit, one block unfolding into concentric tracks. Original isometric 3D, centered composition, no game assets, logos, lettering or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "pyreadstat": {
+    "sourceType": "generated",
+    "src": "/covers/pyreadstat-5bf660825b20.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover: three contrasting data cartridges feed translucent tabular sheets toward an aligned tray of column blocks, soft jade and warm orange lighting on a navy studio background, an original metaphor for statistical formats to dataframes. No letters, numbers, logos, actual user data, UI screenshot or watermark. Central crop safe.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
+  },
+  "libesedb": {
+    "sourceType": "generated",
+    "src": "/covers/libesedb-a6be455e3a99.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover: a transparent archival database cabinet opened to expose rows of tidy glass record slabs with an amber light beam selecting one structured table. Refined original 3D technical editorial art in slate and cobalt, central crop safe. No text, credentials, personal data, branding, logos, watermark or software screenshot.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-05T03:04:46.818Z",
+    "checked": "2026-12-05"
   }
 }

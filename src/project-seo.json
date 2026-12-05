@@ -1212,5 +1212,125 @@
       "title": "XAPKDetector：Android APK 与 DEX 检查工具",
       "description": "查看 XAPKDetector 能提供的构建工具和库线索、支持的桌面平台和识别边界。"
     }
+  },
+  "bof4-recomp": {
+    "en": {
+      "title": "Breath of Fire IV Recomp — Native Odin Port",
+      "description": "See how this project rebuilds the US PlayStation game locally in Odin. Requires a legally obtained original copy; Linux is the tested target."
+    },
+    "zh-CN": {
+      "title": "《龙战士 IV》重编译：Odin 原生移植",
+      "description": "了解美版 PlayStation 游戏的 Odin 本地重编译方式、Linux 构建条件和未测试的平台；需自备合法获得的原版游戏。"
+    }
+  },
+  "dexkit": {
+    "en": {
+      "title": "DexKit — Android DEX Class and Method Search",
+      "description": "Find Android DEX classes, methods and fields by bytecode or metadata criteria. Review DexKit’s scope and split licensing."
+    },
+    "zh-CN": {
+      "title": "DexKit：Android DEX 类、方法和字段查询",
+      "description": "查看 DexKit 如何按字节码及元数据条件检索 DEX 类、方法和字段，以及其按目录划分的许可。"
+    }
+  },
+  "afrosamurairecomp": {
+    "en": {
+      "title": "AfroSamuraiRecomp — Local Xbox 360 Recompilation",
+      "description": "See the Windows x64 port’s local build model, supported Xbox 360 editions and requirements. Bring a legally obtained copy of the game."
+    },
+    "zh-CN": {
+      "title": "AfroSamuraiRecomp：Xbox 360 本地重编译",
+      "description": "了解 Windows x64 移植的本地构建方式、适用版本和依赖；需自备合法获得的原版游戏。"
+    }
+  },
+  "ssx3-decomp": {
+    "en": {
+      "title": "SSX 3 Rust Port — Native Desktop Reconstruction",
+      "description": "Read about the US PS2 game’s Rust port, local reference recompiler and wgpu renderer. Requires a legally obtained original copy."
+    },
+    "zh-CN": {
+      "title": "SSX 3 Rust 移植：PS2 美版桌面重实现",
+      "description": "了解美版 PS2 游戏的 Rust 移植、本地参考重编译器及 wgpu 渲染器；需自备合法获得的原版游戏。"
+    }
+  },
+  "binder-trace": {
+    "en": {
+      "title": "Binder Trace — Android Binder IPC Debugging",
+      "description": "Explore Binder Trace’s Android IPC message viewer, supported structure versions and authorized test-device requirements."
+    },
+    "zh-CN": {
+      "title": "Binder Trace：Android Binder IPC 调试工具",
+      "description": "查看 Binder 消息解析功能、默认结构支持版本，以及授权测试设备或模拟器的使用条件。"
+    }
+  },
+  "process-dump": {
+    "en": {
+      "title": "Process Dump — Windows Memory Forensics",
+      "description": "Review Process Dump’s Windows PE module collection for offline analysis, including access and sensitive-data limitations."
+    },
+    "zh-CN": {
+      "title": "Process Dump：Windows 内存取证工具",
+      "description": "了解 Windows PE 模块采集与离线检查，以及权限、重建完整性和内存数据敏感性限制。"
+    }
+  },
+  "overbright": {
+    "en": {
+      "title": "Overbright — Underground 2 Engine Reimplementation",
+      "description": "Explore this Rust and wgpu engine for Need for Speed: Underground 2. Requires a legally obtained PC copy updated to version 1.2."
+    },
+    "zh-CN": {
+      "title": "Overbright：《极品飞车：地下狂飙 2》引擎重实现",
+      "description": "查看 Rust 与 wgpu 引擎的适用版本和平台状态；需自备合法获得且更新到 1.2 的 PC 原版游戏。"
+    }
+  },
+  "kaitai-struct-compiler": {
+    "en": {
+      "title": "Kaitai Struct Compiler — Binary Parser Generator",
+      "description": "Generate parsers from .ksy descriptions of binary files and streams. See what the reference Kaitai Struct compiler does and what a schema must supply."
+    },
+    "zh-CN": {
+      "title": "Kaitai Struct Compiler：二进制解析器生成工具",
+      "description": "了解如何从 .ksy 格式描述生成文件或数据流解析器，以及编译器与运行库的许可边界。"
+    }
+  },
+  "psd-tools": {
+    "en": {
+      "title": "psd-tools — Python PSD and PSB Layer Access",
+      "description": "Read and write low-level Photoshop files and export layer images with Python. Review psd-tools’ compositing and editing limits."
+    },
+    "zh-CN": {
+      "title": "psd-tools：Python PSD 与 PSB 图层读写",
+      "description": "使用 Python 读写 PSD、PSB 底层结构或导出图层，并核对文字图层编辑和效果合成的限制。"
+    }
+  },
+  "libchdr": {
+    "en": {
+      "title": "libchdr — Standalone C Library for CHD Files",
+      "description": "Read MAME CHD versions 1–5 using a standalone C library. See libchdr’s scope, source lineage and dependency licensing."
+    },
+    "zh-CN": {
+      "title": "libchdr：独立 C 语言 CHD 文件读取库",
+      "description": "了解如何独立读取 MAME CHD 第 1–5 版容器，以及读取代码来源与第三方依赖的许可。"
+    }
+  },
+  "pyreadstat": {
+    "en": {
+      "title": "pyreadstat — SAS, SPSS and Stata Files in Python",
+      "description": "Read SAS, SPSS and Stata data into dataframes using ReadStat bindings. Review format-specific write support and validation limits."
+    },
+    "zh-CN": {
+      "title": "pyreadstat：Python 读取 SAS、SPSS 与 Stata 文件",
+      "description": "查看如何用 ReadStat 的 Python 封装将统计数据读入数据框，以及各格式的写入范围和验证限制。"
+    }
+  },
+  "libesedb": {
+    "en": {
+      "title": "libesedb — ESE Database File Reader",
+      "description": "Inspect Extensible Storage Engine database files. See libesedb’s experimental status and limits for large ESE databases."
+    },
+    "zh-CN": {
+      "title": "libesedb：ESE 数据库文件读取库",
+      "description": "了解如何检查 Extensible Storage Engine 数据库文件，以及 libesedb 的实验状态和大型数据库处理限制。"
+    }
   }
 }
