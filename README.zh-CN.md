@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-313 个项目与资源 · 6 个分类
+325 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -108,6 +108,14 @@
 - [Kaitai Struct Compiler](<https://github.com/kaitai-io/kaitai_struct_compiler>) — 官方参考编译器，可将声明式 Kaitai Struct 格式描述编译为受支持语言的二进制文件或流解析器。
 - [libchdr](<https://github.com/rtissera/libchdr>) — 用于读取 MAME CHD 容器的独立 C 库，改编自 MAME 的读取代码，无需依赖整个模拟器。
 - [libesedb](<https://github.com/libyal/libesedb>) — 用于检查 ESE 数据库文件格式的库；Windows Search、Windows Mail 等应用使用此格式。
+- [ApkToolPlus](<https://github.com/CYRUS-STUDIO/ApkToolPlus>) — 一款图形化 APK 检查工具，可查看获授权 Android 安装包的清单、签名信息、版本及多 DEX 代码。
+- [mal\_unpack](<https://github.com/hasherezade/mal_unpack>) — 基于 PE-sieve 的防御性 PE 分析工具，在样本运行时观察解包情况，并保存产物供离线检查。
+- [pymobiledevice3](<https://github.com/doronz88/pymobiledevice3>) — 以 Python 实现 iOS 设备通信，提供命令行和 API，可读取获授权设备的日志和崩溃报告等。
+- [libevtx](<https://github.com/libyal/libevtx>) — 用于读取 Windows EVTX 事件日志的格式库，不依赖原生 Windows 事件查看器。
+- [libregf](<https://github.com/libyal/libregf>) — 用于访问 Windows NT 注册表配置单元文件的格式库，不依赖运行中系统的注册表。
+- [libolecf](<https://github.com/libyal/libolecf>) — 用于访问 OLE 2 复合文件容器的库；部分 Microsoft Office 旧版文件和 thumbs.db 使用该格式。
+- [libpff](<https://github.com/libyal/libpff>) — 用于读取 Outlook 存储文件的库，可访问其中的邮件、联系人及相关信息。
+- [FontTools](<https://github.com/fonttools/fonttools>) — 检查和处理字体格式的 Python 库及工具集；其中 TTX 支持 TrueType、OpenType 数据与 XML 双向转换。
 
 ### 游戏与游戏引擎
 
@@ -291,6 +299,9 @@
 - [AfroSamuraiRecomp](<https://github.com/LomoXSoft/AfroSamuraiRecomp>) — 使用 ReXGlue 在本机重编译 Xbox 360 游戏的 Windows x64 移植，尚在开发中；需自备合法获得的原版游戏。
 - [SSX 3 Rust port](<https://github.com/andersfischernielsen/ssx3-decomp>) — 美版 PlayStation 2 游戏的原生 Rust 移植，采用 wgpu 渲染器和本地参考重编译器；需自备合法获得的原版游戏。
 - [Overbright](<https://github.com/j0braun/overbright>) — 以 Rust 与 wgpu 重实现《极品飞车：地下狂飙 2》引擎；需自备合法获得的 PC 原版游戏以提供数据文件。
+- [SMT IV Recomp](<https://github.com/Invictus-potens/smt4-recomp>) — 原生 Windows 重编译项目，将 3DS 游戏的 ARM 代码转换成 C 并在用户电脑上构建；需自备合法获得的原版游戏。
+- [Sonic Riders Recomp](<https://github.com/teclilla18/sonic-riders-recomp>) — GameCube 版的非官方静态重编译项目；桌面安装器在用户电脑上构建，需自备合法获得的原版游戏。
+- [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — 非官方 Windows 和 Linux 移植，首次运行时在本机编译游戏代码；需自备合法获得的 Xbox 原版游戏。
 
 ### 桌面与效率应用
 
@@ -326,6 +337,7 @@
 - [can-utils](<https://github.com/linux-can/can-utils>) — can-utils 提供 Linux 用户态工具，用于查看 CAN 帧、在授权测试总线上记录流量以及转换日志；仓库也包含 ISO-TP 和 J1939 工具。
 - [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer 提供数字信号采集的开放硬件设计及配套软件；第 6 版软件集成 Sigrok 协议解码器来查看采集数据。
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger 是 Qt 应用，可配合兼容的软件定义无线电设备查看频谱和瀑布图，并分析数字信号。
+- [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — 一个 Python USB 设备模拟框架，可配合 Cynthion 等兼容开发板用于经授权的硬件与兼容性测试。
 
 ### REA 插件、集成与安装分发
 

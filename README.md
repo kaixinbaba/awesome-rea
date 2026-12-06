@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-313 projects & resources · 6 categories
+325 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -108,6 +108,14 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Kaitai Struct Compiler](<https://github.com/kaitai-io/kaitai_struct_compiler>) — The reference compiler turns declarative Kaitai Struct format descriptions into parsers for binary files or streams in supported languages.
 - [libchdr](<https://github.com/rtissera/libchdr>) — A standalone C library for reading MAME’s CHD container. It adapts MAME’s reader code without requiring the full emulator.
 - [libesedb](<https://github.com/libyal/libesedb>) — A library for inspecting the Extensible Storage Engine database file format used by applications such as Windows Search and Windows Mail.
+- [ApkToolPlus](<https://github.com/CYRUS-STUDIO/ApkToolPlus>) — A graphical APK inspection application for viewing manifest data, signing information, version details and multi-DEX code in authorized Android packages.
+- [mal\_unpack](<https://github.com/hasherezade/mal_unpack>) — A defensive PE analysis utility based on PE-sieve. It observes a sample at runtime and saves unpacked material for offline examination.
+- [pymobiledevice3](<https://github.com/doronz88/pymobiledevice3>) — A Python implementation of iOS device communication, with a CLI and API for tasks such as reading logs and crash reports from authorized devices.
+- [libevtx](<https://github.com/libyal/libevtx>) — A format library for accessing Windows EVTX event-log files outside the native Windows Event Viewer.
+- [libregf](<https://github.com/libyal/libregf>) — A format library for accessing Windows NT registry hive files independently of the running system’s registry.
+- [libolecf](<https://github.com/libyal/libolecf>) — A library for accessing OLE 2 Compound File containers used by some versions of Microsoft Office documents and by thumbs.db.
+- [libpff](<https://github.com/libyal/libpff>) — A library for accessing Outlook storage files that hold mail, contacts and related information.
+- [FontTools](<https://github.com/fonttools/fonttools>) — A Python library and toolset for inspecting and manipulating font formats. Its TTX tool converts TrueType and OpenType data to and from XML.
 
 ### Games & game engines
 
@@ -291,6 +299,9 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [AfroSamuraiRecomp](<https://github.com/LomoXSoft/AfroSamuraiRecomp>) — A work-in-progress Windows x64 port using ReXGlue to recompile the Xbox 360 game locally. Requires a legally obtained copy of the original game.
 - [SSX 3 Rust port](<https://github.com/andersfischernielsen/ssx3-decomp>) — A native Rust port of the US PlayStation 2 game, with a wgpu renderer and a local reference recompiler. Requires a legally obtained copy of the original game.
 - [Overbright](<https://github.com/j0braun/overbright>) — A Rust and wgpu engine reimplementation for Need for Speed: Underground 2. Requires a legally obtained copy of the original PC game for its data files.
+- [SMT IV Recomp](<https://github.com/Invictus-potens/smt4-recomp>) — A native Windows recompilation that translates the 3DS game’s ARM code to C and builds on the user’s PC. Requires a legally obtained original copy.
+- [Sonic Riders Recomp](<https://github.com/teclilla18/sonic-riders-recomp>) — An unofficial static recompilation of the GameCube release. The desktop installer builds the game on the user’s own computer from a legally obtained original copy.
+- [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — An unofficial Windows and Linux port that builds the game code locally on first launch using a legally obtained original Xbox copy.
 
 ### Desktop & productivity apps
 
@@ -326,6 +337,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [can-utils](<https://github.com/linux-can/can-utils>) — can-utils provides Linux userspace utilities for inspecting CAN frames, recording traffic on authorized test buses and converting logs. The repository also includes ISO-TP and J1939 tools.
 - [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer combines open hardware designs and companion software for digital signal capture. Its v6 software integrates Sigrok protocol decoders for inspecting captures.
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger is a Qt application for viewing spectrum and waterfall displays and inspecting digital signals with compatible software-defined radios.
+- [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — A Python framework for emulating USB devices on supported boards, such as Cynthion, during authorized hardware and compatibility testing.
 
 ### REA plugins, integrations & packaging
 

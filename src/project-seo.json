@@ -1332,5 +1332,125 @@
       "title": "libesedb：ESE 数据库文件读取库",
       "description": "了解如何检查 Extensible Storage Engine 数据库文件，以及 libesedb 的实验状态和大型数据库处理限制。"
     }
+  },
+  "facedancer": {
+    "en": {
+      "title": "Facedancer — Python USB Device Emulation",
+      "description": "Emulate USB devices with Python in authorized tests. Compare board-specific endpoint, operating system and host-mode limits before choosing hardware."
+    },
+    "zh-CN": {
+      "title": "Facedancer：Python USB 设备模拟工具",
+      "description": "用 Python 和兼容开发板进行授权 USB 测试；选板前核对操作系统、端点和主机模式限制。"
+    }
+  },
+  "apktoolplus": {
+    "en": {
+      "title": "ApkToolPlus — Graphical Android APK Inspector",
+      "description": "Review an authorized APK’s manifest, signing and version details with a Java desktop tool. See the source build and dependency limits."
+    },
+    "zh-CN": {
+      "title": "ApkToolPlus：Android 安装包图形化检查",
+      "description": "用 Java 桌面工具查看获授权 APK 的清单、签名及版本信息，并了解源码构建和第三方组件边界。"
+    }
+  },
+  "smt4-recomp": {
+    "en": {
+      "title": "SMT IV Recomp — Shin Megami Tensei IV on Windows",
+      "description": "Learn what the launcher does and how this 3DS recompilation builds locally on Windows. A legally obtained US original is required."
+    },
+    "zh-CN": {
+      "title": "《真·女神转生 IV》重编译：Windows 原生项目",
+      "description": "了解 3DS 美版的 Windows 本地重编译、启动器与预发行状态；需自备合法获得的原版游戏。"
+    }
+  },
+  "sonic-riders-recomp": {
+    "en": {
+      "title": "Sonic Riders Recomp — GameCube to Desktop",
+      "description": "See which GameCube revision the desktop build supports and how it uses a legally obtained original copy to build the game locally."
+    },
+    "zh-CN": {
+      "title": "《Sonic Riders》GameCube 重编译：桌面构建",
+      "description": "了解桌面构建支持的美版 GameCube 修订及本地构建方式；需自备合法获得的原版游戏。"
+    }
+  },
+  "mal-unpack": {
+    "en": {
+      "title": "mal_unpack — PE Analysis in an Isolated VM",
+      "description": "A PE-sieve-based tool for authorized analysis of packed Windows samples. It executes the sample, so use only in an isolated virtual machine."
+    },
+    "zh-CN": {
+      "title": "mal_unpack：隔离虚拟机中的 PE 动态分析",
+      "description": "基于 PE-sieve 检查加壳的 Windows 样本；会实际运行样本，仅限在隔离虚拟机中作授权分析。"
+    }
+  },
+  "the-suffering-recomp": {
+    "en": {
+      "title": "The Suffering Recomp — Xbox to Windows and Linux",
+      "description": "See the launcher, local compilation model and US Xbox disc requirement. A legally obtained original copy is required."
+    },
+    "zh-CN": {
+      "title": "《The Suffering》重编译：Windows 与 Linux 移植",
+      "description": "了解初代 Xbox 美版的本地编译、启动器与发行包边界；需自备合法获得的原版游戏。"
+    }
+  },
+  "pymobiledevice3": {
+    "en": {
+      "title": "pymobiledevice3 — Python iOS Device Diagnostics",
+      "description": "Inspect logs and crash reports from authorized iPhone and iPad devices with a Python API or CLI. Some services depend on the iOS version."
+    },
+    "zh-CN": {
+      "title": "pymobiledevice3：Python iOS 设备诊断工具",
+      "description": "通过 Python API 或命令行查看获授权 iPhone、iPad 的日志与崩溃报告，功能取决于设备和系统版本。"
+    }
+  },
+  "libevtx": {
+    "en": {
+      "title": "libevtx — Windows Event Log File Reader",
+      "description": "Read Windows XML Event Log (EVTX) files with this alpha format library. See the supported scope and upstream development limits."
+    },
+    "zh-CN": {
+      "title": "libevtx：Windows EVTX 事件日志读取库",
+      "description": "了解 Windows XML 事件日志（EVTX）的读取范围、Alpha 状态与开发限制。"
+    }
+  },
+  "libregf": {
+    "en": {
+      "title": "libregf — Windows NT Registry Hive Reader",
+      "description": "Inspect REGF registry hive files offline with this alpha format library. See the scope and planned Dokan and threading features."
+    },
+    "zh-CN": {
+      "title": "libregf：Windows NT 注册表配置单元读取库",
+      "description": "用于离线读取 REGF 文件；了解 Alpha 状态、Dokan 集成和多线程的开发限制。"
+    }
+  },
+  "libolecf": {
+    "en": {
+      "title": "libolecf — OLE 2 Compound File Reader",
+      "description": "Inspect the OLE 2 containers used by some older Microsoft Office files and thumbs.db. The upstream project is alpha."
+    },
+    "zh-CN": {
+      "title": "libolecf：OLE 2 复合文件读取库",
+      "description": "读取部分旧版 Microsoft Office 文件及 thumbs.db 使用的 OLE 2 容器；访问容器不等于完整解析文档。"
+    }
+  },
+  "libpff": {
+    "en": {
+      "title": "libpff — Outlook PST and OST File Reader",
+      "description": "Access local PFF/OFF mail and contact archives, including PST and OST. See the formats documented by the alpha release."
+    },
+    "zh-CN": {
+      "title": "libpff：Outlook PST 与 OST 文件读取库",
+      "description": "读取 Outlook 本地 PFF/OFF 归档中的邮件与联系人，支持范围以 Alpha 版本文档为准。"
+    }
+  },
+  "fonttools": {
+    "en": {
+      "title": "FontTools TTX — OpenType and TrueType to XML",
+      "description": "Inspect TrueType and OpenType font tables with TTX, convert them to XML and back, and check format and dependency limits."
+    },
+    "zh-CN": {
+      "title": "FontTools TTX：OpenType 与 TrueType 的 XML 转换",
+      "description": "用 TTX 检查字体表，进行 TrueType、OpenType 与 XML 双向转换；查看格式支持与依赖限制。"
+    }
   }
 }
