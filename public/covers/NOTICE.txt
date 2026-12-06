@@ -1026,3 +1026,6 @@ opengothic, libopenmpt, liblnk, libvmdk, pycdlib, can-utils, logicanalyzer, sigd
 
 Generated catalog illustrations (2026-12-05; gpt-image-2, not upstream screenshots):
 bof4-recomp, dexkit, afrosamurairecomp, ssx3-decomp, binder-trace, process-dump, overbright, kaitai-struct-compiler, psd-tools, libchdr, pyreadstat, libesedb.
+
+Generated catalog illustrations (2026-12-06; gpt-image-2, not upstream screenshots):
+apktoolplus, facedancer, fonttools, libevtx, libolecf, libpff, libregf, mal-unpack, pymobiledevice3, smt4-recomp, sonic-riders-recomp, the-suffering-recomp.

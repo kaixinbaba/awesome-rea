@@ -2858,5 +2858,125 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-05T03:04:46.818Z",
     "checked": "2026-12-05"
+  },
+  "facedancer": {
+    "sourceType": "generated",
+    "src": "/covers/facedancer-d2bd09ea528a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. Two schematic physical USB connectors facing a compact unmarked circuit test fixture, with one luminous trace looping between the ports; industrial blue and amber. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "fonttools": {
+    "sourceType": "generated",
+    "src": "/covers/fonttools-d64430b2b478.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A close-up of curved vector outlines, off-curve control points and guide lines assembling a typographic-like abstract curved ornament that is not a letter, lilac and orange. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "libevtx": {
+    "sourceType": "generated",
+    "src": "/covers/libevtx-14fc36ad90a4.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A line of luminous paper-like event cards arranged along a timeline on a desk, with each data stream a geometric dash, sapphire and gold; no words or character glyphs. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "libolecf": {
+    "sourceType": "generated",
+    "src": "/covers/libolecf-8d955b0ce69a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. Nested transparent rectangular containers organizing separate colorful streams on a cream tabletop, with the largest layer open, emerald and peach; no office application imagery. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "libpff": {
+    "sourceType": "generated",
+    "src": "/covers/libpff-eb5de82a0e33.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A translucent horizontal archive drawer with orderly rows of abstract envelopes and empty slot markers, cool mint and warm indigo. No identifiable people, addresses or mail app logos. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "libregf": {
+    "sourceType": "generated",
+    "src": "/covers/libregf-3ed54ad811d4.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. Small square data blocks arranged in a branching tree above a matte archive box, moss green and orange; no Windows icon. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "mal-unpack": {
+    "sourceType": "generated",
+    "src": "/covers/mal-unpack-fcee32b862ea.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A compact stack of anonymous translucent executable blocks separated into layers beneath a laboratory magnifier in an isolated display chamber, deep teal and yellow; no malware warning icon. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "pymobiledevice3": {
+    "sourceType": "generated",
+    "src": "/covers/pymobiledevice3-5e04c82bf446.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. An unmarked modern rectangular handheld device on a workshop test stand, with cable and a stylized graph of logs on an adjacent generic monitor, cobalt and lavender; no logos or brand design. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "smt4-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/smt4-recomp-9da1c4b9b33f.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A fictional nocturnal city skyline with stepped rooftops and a translucent geometric translation grid flowing from the left into architectural lines, navy and mauve; no people or creatures. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "sonic-riders-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/sonic-riders-recomp-a3e071ad2e8e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A generic empty futuristic elevated raceway with sweeping curves over a low-poly sunset landscape and an abstract speed trail; turquoise and coral. No franchise motifs, characters, riders, or vehicles. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "the-suffering-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/the-suffering-recomp-ba273f11be54.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. A stylized empty industrial corridor with metal grating and one amber lamp at the far end, dissolving into a geometric wireframe at the edges. No characters or gore. Clear subject visible at card size, tactile geometric materials, clean high-contrast silhouettes, soft directional studio light, spare background. This is conceptual art, not a screenshot. No text, legible letters, numerals, watermarks, brands, logos, franchise artwork, or recognizable commercial characters. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:03:45.973Z",
+    "checked": "2026-12-06"
+  },
+  "apktoolplus": {
+    "sourceType": "generated",
+    "src": "/covers/apktoolplus-39d166636785.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create one original editorial catalog cover illustration, wide 3:2 composition. Show a cobalt translucent software shipping box unfolded into generic stacked component panels, with a simple neutral desktop inspector screen containing only abstract colored rectangles and a softly lit magnifying glass. Warm peach and indigo studio palette, clear readable silhouette, subtle geometric textures. This is conceptual art, not a screenshot. No letters, numerals, watermarks, green robot or other brand marks, logos, recognizable app screenshots, or personal data. Fill frame, no card chrome.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-06T03:12:14.497Z",
+    "checked": "2026-12-06"
   }
 }
