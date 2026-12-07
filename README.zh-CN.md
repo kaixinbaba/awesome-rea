@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-325 个项目与资源 · 6 个分类
+333 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -116,6 +116,13 @@
 - [libolecf](<https://github.com/libyal/libolecf>) — 用于访问 OLE 2 复合文件容器的库；部分 Microsoft Office 旧版文件和 thumbs.db 使用该格式。
 - [libpff](<https://github.com/libyal/libpff>) — 用于读取 Outlook 存储文件的库，可访问其中的邮件、联系人及相关信息。
 - [FontTools](<https://github.com/fonttools/fonttools>) — 检查和处理字体格式的 Python 库及工具集；其中 TTX 支持 TrueType、OpenType 数据与 XML 双向转换。
+- [libdwarf](<https://github.com/davea42/libdwarf-code>) — 可移植的 DWARF 调试信息读取库，同一源码仓还提供 dwarfdump 等工具。
+- [libvshadow](<https://github.com/libyal/libvshadow>) — 用于读取 Windows 卷影快照数据的格式库；这类快照保留存储卷在较早时间的内容视图。
+- [Unshield](<https://github.com/twogood/unshield>) — 提供库和命令行工具，列出或提取 InstallShield 安装归档内的文件。
+- [GNU libcdio](<https://github.com/libcdio/libcdio-C>) — 统一访问 CD 与光盘镜像的 C 接口，附光盘检查工具以及处理 ISO 9660 和 UDF 的库。
+- [libqcow](<https://github.com/libyal/libqcow>) — 只读访问 QEMU 写时复制磁盘镜像的库，文档列出 zlib 压缩及基底镜像支持。
+- [eCapture](<https://github.com/gojue/ecapture>) — 用于自有或获授权系统的 eBPF 诊断工具，可从应用侧观察 TLS 流量，无需部署中间代理。
+- [Dislocker](<https://github.com/Aorimn/dislocker>) — 使用有效凭据访问获授权的 BitLocker 卷，可使用 FUSE 视图或输出独立的平面文件。
 
 ### 游戏与游戏引擎
 
@@ -338,6 +345,7 @@
 - [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer 提供数字信号采集的开放硬件设计及配套软件；第 6 版软件集成 Sigrok 协议解码器来查看采集数据。
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger 是 Qt 应用，可配合兼容的软件定义无线电设备查看频谱和瀑布图，并分析数字信号。
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — 一个 Python USB 设备模拟框架，可配合 Cynthion 等兼容开发板用于经授权的硬件与兼容性测试。
+- [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — 开放无线开发平台，用于获授权的蓝牙实验室测量，提供主机软件、固件和硬件设计。
 
 ### REA 插件、集成与安装分发
 

@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-325 projects & resources · 6 categories
+333 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -116,6 +116,13 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [libolecf](<https://github.com/libyal/libolecf>) — A library for accessing OLE 2 Compound File containers used by some versions of Microsoft Office documents and by thumbs.db.
 - [libpff](<https://github.com/libyal/libpff>) — A library for accessing Outlook storage files that hold mail, contacts and related information.
 - [FontTools](<https://github.com/fonttools/fonttools>) — A Python library and toolset for inspecting and manipulating font formats. Its TTX tool converts TrueType and OpenType data to and from XML.
+- [libdwarf](<https://github.com/davea42/libdwarf-code>) — A portable library for reading DWARF debugging information from files, with tools such as dwarfdump distributed in the same source tree.
+- [libvshadow](<https://github.com/libyal/libvshadow>) — A format library for reading Windows Volume Shadow Snapshot data, used to keep earlier views of a storage volume.
+- [Unshield](<https://github.com/twogood/unshield>) — A library and command-line tool for listing and extracting files from InstallShield cabinet archives.
+- [GNU libcdio](<https://github.com/libcdio/libcdio-C>) — A common C interface for accessing CDs and CD images, with utilities for inspecting discs and libraries for ISO 9660 and UDF.
+- [libqcow](<https://github.com/libyal/libqcow>) — A read-only library for QEMU copy-on-write disk images, including documented support for zlib compression and backing files.
+- [eCapture](<https://github.com/gojue/ecapture>) — An eBPF diagnostic tool for observing application-side TLS traffic on systems you operate or are authorized to inspect, without deploying an intermediary proxy.
+- [Dislocker](<https://github.com/Aorimn/dislocker>) — An implementation for accessing authorized BitLocker volumes with valid credentials, using a FUSE-backed view or a separate flat output file.
 
 ### Games & game engines
 
@@ -338,6 +345,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [LogicAnalyzer](<https://github.com/gusmanb/logicanalyzer>) — LogicAnalyzer combines open hardware designs and companion software for digital signal capture. Its v6 software integrates Sigrok protocol decoders for inspecting captures.
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger is a Qt application for viewing spectrum and waterfall displays and inspecting digital signals with compatible software-defined radios.
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — A Python framework for emulating USB devices on supported boards, such as Cynthion, during authorized hardware and compatibility testing.
+- [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — An open wireless development platform for authorized Bluetooth lab measurement, with host software, firmware and hardware designs.
 
 ### REA plugins, integrations & packaging
 
