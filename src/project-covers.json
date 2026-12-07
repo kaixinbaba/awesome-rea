@@ -2978,5 +2978,85 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-06T03:12:14.497Z",
     "checked": "2026-12-06"
+  },
+  "libdwarf": {
+    "sourceType": "generated",
+    "src": "/covers/libdwarf-a3f71d62d3e6.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: cutaway of a grey executable container with separate layered debugging index tables and fine copper traces resolving symbolic source locations, slate blue and warm gold. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "libvshadow": {
+    "sourceType": "generated",
+    "src": "/covers/libvshadow-17aa65df51ac.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: three translucent frozen cross-sections of one storage disk, sequential archival snapshots lit in teal, different tiny block patterns preserve earlier versions. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "unshield": {
+    "sourceType": "generated",
+    "src": "/covers/unshield-8471c6851a9a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: a cabinet archive as a stacked metal cartridge opened to reveal nested rows of unbranded storage blocks, amber and steel blue. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "libcdio": {
+    "sourceType": "generated",
+    "src": "/covers/libcdio-810ef5a73101.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: an iridescent unbranded optical compact disc floating above a sectional disc reader and several annotated-looking but unlabeled track rings, blue studio palette. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "libqcow": {
+    "sourceType": "generated",
+    "src": "/covers/libqcow-08b6143323bc.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: layered virtual disk image cartridges showing allocated and unallocated blocks and one sparse backing layer, blue and lavender technical workbench. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "ecapture": {
+    "sourceType": "generated",
+    "src": "/covers/ecapture-ce567e95a904.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: a controlled laboratory observability workstation with layered abstract telemetry flowing from an owned process into a small viewer, teal traces only, no actual packets or text. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "ubertooth": {
+    "sourceType": "generated",
+    "src": "/covers/ubertooth-9abc70b868a1.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: generic lab radio receiver board, bare antenna and spectrum waves on a copper-coloured workbench, not a replica of an existing product. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
+  },
+  "dislocker": {
+    "sourceType": "generated",
+    "src": "/covers/dislocker-0bf2a082fc43.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for a software directory cover. Centered physical 3D isometric scene: a removable storage block on an offline forensic workbench with a credential token next to a transparent read-only view, restrained blue and grey. Calm precise technical craft, solid matte material, uncluttered edges, single focal object. No typography, writing, digits, screenshots, characters, game assets, company names, logos, badges, emblems, watermarks, or recognizable products. Do not imitate any commercial product or intellectual property.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-07T03:04:15.089Z",
+    "checked": "2026-12-07"
   }
 }

@@ -1452,5 +1452,85 @@
       "title": "FontTools TTX：OpenType 与 TrueType 的 XML 转换",
       "description": "用 TTX 检查字体表，进行 TrueType、OpenType 与 XML 双向转换；查看格式支持与依赖限制。"
     }
+  },
+  "libdwarf": {
+    "en": {
+      "title": "libdwarf — DWARF 2–5 Debug Information Reader",
+      "description": "Read DWARF 2–5 debug data from files with libdwarf. Check the separate licensing for the library and companion tools."
+    },
+    "zh-CN": {
+      "title": "libdwarf：DWARF 2–5 调试信息读取库",
+      "description": "从文件读取 DWARF 2–5 调试信息；核心库与 dwarfdump 等工具适用不同许可证。"
+    }
+  },
+  "libvshadow": {
+    "en": {
+      "title": "libvshadow — Windows Volume Shadow Snapshot Reader",
+      "description": "Read Windows VSS snapshots with an alpha format library. See the project’s current status and unfinished features."
+    },
+    "zh-CN": {
+      "title": "libvshadow：Windows 卷影快照读取库",
+      "description": "读取 Windows 卷影快照（VSS）；了解 Alpha 版本及 Dokan、多线程的开发状态。"
+    }
+  },
+  "unshield": {
+    "en": {
+      "title": "Unshield — InstallShield Cabinet Reader",
+      "description": "List or extract files in InstallShield cabinet archives. The tool targets InstallShield 5 and later, not general Microsoft CAB files."
+    },
+    "zh-CN": {
+      "title": "Unshield：InstallShield 安装包读取工具",
+      "description": "列出或提取 InstallShield cabinet 归档内的文件，面向 InstallShield 5 及以上，不等同于通用 CAB 工具。"
+    }
+  },
+  "libcdio": {
+    "en": {
+      "title": "GNU libcdio — CD and Disc Image Access Library",
+      "description": "Access CDs and formats such as BIN/CUE, TOC and NRG with a common C interface. Check platform and image-format limits."
+    },
+    "zh-CN": {
+      "title": "GNU libcdio：光盘与光盘镜像读取库",
+      "description": "通过统一的 C 接口访问 CD 和 BIN/CUE、TOC、NRG 镜像；镜像与设备支持以平台和上游说明为准。"
+    }
+  },
+  "libqcow": {
+    "en": {
+      "title": "libqcow — Read-only QCOW Disk Image Library",
+      "description": "Read QCOW versions 1–3, including images with backing files. The alpha library does not support LUKS or in-image snapshots."
+    },
+    "zh-CN": {
+      "title": "libqcow：QCOW 磁盘镜像只读库",
+      "description": "只读访问 QCOW 第 1–3 版及其基底镜像；Alpha 版不支持 LUKS 或镜像内快照。"
+    }
+  },
+  "ecapture": {
+    "en": {
+      "title": "eCapture — eBPF TLS Diagnostics for Authorized Hosts",
+      "description": "Inspect application-side TLS behavior on authorized systems. Check eBPF kernel, platform and privilege requirements before collecting any data."
+    },
+    "zh-CN": {
+      "title": "eCapture：授权主机的 eBPF TLS 诊断工具",
+      "description": "在自有或获授权系统检查应用侧 TLS 行为；采集前核对 eBPF 内核、平台与权限要求。"
+    }
+  },
+  "ubertooth": {
+    "en": {
+      "title": "Ubertooth — Bluetooth Lab Measurement Platform",
+      "description": "Explore authorized Bluetooth experiments with open hardware, host software and firmware. BLE and Basic Rate coverage differ."
+    },
+    "zh-CN": {
+      "title": "Ubertooth：蓝牙无线测量实验平台",
+      "description": "用开放硬件、主机软件和固件进行获授权的蓝牙实验；BLE 与经典蓝牙基本速率的覆盖范围不同。"
+    }
+  },
+  "dislocker": {
+    "en": {
+      "title": "Dislocker — Authorized BitLocker Volume Access",
+      "description": "Access authorized BitLocker volumes with valid credentials. Compare FUSE-backed and separate-file output on documented platforms."
+    },
+    "zh-CN": {
+      "title": "Dislocker：访问获授权的 BitLocker 卷",
+      "description": "使用有效凭据访问授权的 BitLocker 卷，区分可能修改底层卷的 FUSE 视图与独立输出文件。"
+    }
   }
 }
