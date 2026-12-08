@@ -1532,5 +1532,55 @@
       "title": "Dislocker：访问获授权的 BitLocker 卷",
       "description": "使用有效凭据访问授权的 BitLocker 卷，区分可能修改底层卷的 FUSE 视图与独立输出文件。"
     }
+  },
+  "libxmp": {
+    "en": {
+      "title": "libxmp — Tracker Module Playback Library",
+      "description": "Render MOD, S3M, XM and IT tracker modules to PCM with libxmp. Check replay behavior and companion-file requirements."
+    },
+    "zh-CN": {
+      "title": "libxmp：Tracker 音乐模块回放库",
+      "description": "用 libxmp 把 MOD、S3M、XM、IT 等 Tracker 模块渲染为 PCM，了解回放差异与配套文件要求。"
+    }
+  },
+  "libxls": {
+    "en": {
+      "title": "libxls — Legacy XLS Reader and CSV Converter",
+      "description": "Read binary XLS workbooks in C or export cells with xls2csv. Scope and limits for legacy spreadsheets, not XLSX."
+    },
+    "zh-CN": {
+      "title": "libxls：旧版 XLS 读取与 CSV 转换",
+      "description": "以 C 读取二进制 XLS 工作簿，或用 xls2csv 导出单元格；范围不含现代 XLSX。"
+    }
+  },
+  "asammdf": {
+    "en": {
+      "title": "asammdf — Python Reader and Editor for MDF Files",
+      "description": "Read MDF 2, 3 and 4 measurement files, filter channels and convert supported versions. Check limitations for MDF 4.20."
+    },
+    "zh-CN": {
+      "title": "asammdf：Python MDF 测量文件读写库",
+      "description": "读取 MDF 2、3、4 测量文件，可筛选通道、截取时间区间和转换版本；MDF 4.20 列式存储仍属实验特性。"
+    }
+  },
+  "libfreehand": {
+    "en": {
+      "title": "libfreehand — FreeHand Vector Document Import",
+      "description": "Parse legacy FreeHand vector documents through a librevenge drawing interface for import. This is a library, not a vector editor."
+    },
+    "zh-CN": {
+      "title": "libfreehand：FreeHand 矢量文档导入库",
+      "description": "通过 librevenge 绘图接口解析旧版 FreeHand 矢量文档，供其他软件导入，并非矢量编辑器。"
+    }
+  },
+  "libmspub": {
+    "en": {
+      "title": "libmspub — Microsoft Publisher PUB File Reader",
+      "description": "Read and convert Microsoft Publisher .pub documents with libmspub and librevenge. This library is not a Publisher editor."
+    },
+    "zh-CN": {
+      "title": "libmspub：Microsoft Publisher 文件导入库",
+      "description": "使用 libmspub 与 librevenge 读取和转换 Microsoft Publisher .pub 文档，不是 Publisher 编辑器。"
+    }
   }
 }
