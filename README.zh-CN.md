@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-333 个项目与资源 · 6 个分类
+338 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -123,6 +123,7 @@
 - [libqcow](<https://github.com/libyal/libqcow>) — 只读访问 QEMU 写时复制磁盘镜像的库，文档列出 zlib 压缩及基底镜像支持。
 - [eCapture](<https://github.com/gojue/ecapture>) — 用于自有或获授权系统的 eBPF 诊断工具，可从应用侧观察 TLS 流量，无需部署中间代理。
 - [Dislocker](<https://github.com/Aorimn/dislocker>) — 使用有效凭据访问获授权的 BitLocker 卷，可使用 FUSE 视图或输出独立的平面文件。
+- [asammdf](<https://github.com/danielhrisca/asammdf>) — 解析和编辑 ASAM MDF 测量文件的 Python 库，可筛选通道、按时间截取测量数据、在支持的 MDF 版本之间转换。
 
 ### 游戏与游戏引擎
 
@@ -331,6 +332,9 @@
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Rust 净室实现的 Revit 式 BIM 应用，含平面、剖面、图纸、IFC 和可供智能体调用的命令接口；早期开发中。
 - [psd-tools](<https://github.com/psd-tools/psd-tools>) — 用于读写 PSD、PSB 底层文件结构的 Python 库，也能将图层图像导出到 Pillow 或 NumPy。
 - [pyreadstat](<https://github.com/Roche/pyreadstat>) — ReadStat 的 Python 封装，可将 SAS、SPSS 和 Stata 数据读取到数据框，并写出其中部分格式。
+- [libxls](<https://github.com/libxls/libxls>) — 用于读取旧版二进制 Excel 工作簿的 C 库，附带 xls2csv 工具，将单元格值导出为 CSV。
+- [libfreehand](<https://github.com/LibreOffice/libfreehand>) — 通过 librevenge 绘图接口解析 FreeHand 矢量文档的库，可供其他软件导入旧版插画。
+- [libmspub](<https://github.com/LibreOffice/libmspub>) — 读取和转换 Microsoft Publisher 文件的 C++ 库及工具，解析器通过 librevenge 绘图回调输出文档内容。
 
 ### 音频、硬件与驱动
 
@@ -346,6 +350,7 @@
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger 是 Qt 应用，可配合兼容的软件定义无线电设备查看频谱和瀑布图，并分析数字信号。
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — 一个 Python USB 设备模拟框架，可配合 Cynthion 等兼容开发板用于经授权的硬件与兼容性测试。
 - [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — 开放无线开发平台，用于获授权的蓝牙实验室测量，提供主机软件、固件和硬件设计。
+- [libxmp](<https://github.com/libxmp/libxmp>) — 回放 Tracker 音乐模块并输出 PCM 的 C 库，支持 Protracker MOD、S3M、XM 和 IT 等文件。
 
 ### REA 插件、集成与安装分发
 

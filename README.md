@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-333 projects & resources · 6 categories
+338 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -123,6 +123,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [libqcow](<https://github.com/libyal/libqcow>) — A read-only library for QEMU copy-on-write disk images, including documented support for zlib compression and backing files.
 - [eCapture](<https://github.com/gojue/ecapture>) — An eBPF diagnostic tool for observing application-side TLS traffic on systems you operate or are authorized to inspect, without deploying an intermediary proxy.
 - [Dislocker](<https://github.com/Aorimn/dislocker>) — An implementation for accessing authorized BitLocker volumes with valid credentials, using a FUSE-backed view or a separate flat output file.
+- [asammdf](<https://github.com/danielhrisca/asammdf>) — A Python parser and editor for ASAM MDF measurement files. It can select channels, cut a measurement by time and convert between supported MDF versions.
 
 ### Games & game engines
 
@@ -331,6 +332,9 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Clean-room Revit-style BIM app in Rust with plans, sections, sheets, IFC and an agent-drivable command API; early development.
 - [psd-tools](<https://github.com/psd-tools/psd-tools>) — A Python package for reading and writing low-level PSD and PSB structures and exporting layer images to Pillow or NumPy.
 - [pyreadstat](<https://github.com/Roche/pyreadstat>) — Python bindings to ReadStat that bring SAS, SPSS and Stata datasets into dataframes and write a subset of those formats.
+- [libxls](<https://github.com/libxls/libxls>) — A C library for reading legacy binary Excel workbooks and a companion xls2csv utility for exporting cell values as CSV.
+- [libfreehand](<https://github.com/LibreOffice/libfreehand>) — A library for parsing FreeHand vector documents through a librevenge drawing interface, useful for importing legacy illustrations into other software.
+- [libmspub](<https://github.com/LibreOffice/libmspub>) — A C++ library and tools for reading and converting Microsoft Publisher files. Its parser exposes document content through librevenge drawing callbacks.
 
 ### Audio, hardware & drivers
 
@@ -346,6 +350,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [SigDigger](<https://github.com/BatchDrake/SigDigger>) — SigDigger is a Qt application for viewing spectrum and waterfall displays and inspecting digital signals with compatible software-defined radios.
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — A Python framework for emulating USB devices on supported boards, such as Cynthion, during authorized hardware and compatibility testing.
 - [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — An open wireless development platform for authorized Bluetooth lab measurement, with host software, firmware and hardware designs.
+- [libxmp](<https://github.com/libxmp/libxmp>) — A C library that replays tracker music modules and renders them to PCM, including Protracker MOD, S3M, XM and IT files.
 
 ### REA plugins, integrations & packaging
 

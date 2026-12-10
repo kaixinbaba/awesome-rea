@@ -4427,5 +4427,66 @@
     "limitation": "macOS 的文档方案需要 macFUSE。通过 FUSE 写入可修改底层卷；独立文件需要与卷大小相当的磁盘空间。",
     "secondaryLabel": "固定提交的平台与安装说明",
     "license": "GPL-2.0-or-later"
+  },
+  "libxmp": {
+    "sourceHash": "39634921965850fa69d46607b428f8becf3053742d6d5d7765bc0a4e2f16faaf",
+    "name": "libxmp",
+    "tag": "Tracker 模块回放",
+    "target": "Tracker 音乐模块 · MOD、S3M、XM、IT",
+    "summary": "回放 Tracker 音乐模块并输出 PCM 的 C 库，支持 Protracker MOD、S3M、XM 和 IT 等文件。",
+    "evidenceScope": "固定提交的 README 介绍模块播放与按格式区分的回放行为，并给出 MIT 授权；贡献指南说明优先采用净室逆向。",
+    "status": "上游发布 libxmp 4.7.4，提供 libxmp 和 libxmp-lite 的源码压缩包。",
+    "limitation": "不会精确复现所有 Tracker 的特殊行为。部分格式需要同目录配套文件；MO3 和 RAR 输入需要外部辅助程序。",
+    "secondaryLabel": "libxmp 4.7.4 源码发行页",
+    "license": "MIT",
+    "licenseNote": "MIT 适用于项目代码；随附第三方组件保留各自许可，见 docs/CREDITS。"
+  },
+  "libxls": {
+    "sourceHash": "3e333193c61186761f204ef297f1eaeefb07522a7ef2c56fe4ce21cfa330f01f",
+    "name": "libxls",
+    "tag": "旧版 XLS 工作簿读取",
+    "target": "旧版二进制 Excel 工作簿 · OLE .xls",
+    "summary": "用于读取旧版二进制 Excel 工作簿的 C 库，附带 xls2csv 工具，将单元格值导出为 CSV。",
+    "evidenceScope": "固定提交的 README 明确输入为二进制 OLE 工作簿，并展示文件与工作表的 C API；固定提交的 LICENSE 明确对所含 libxls 代码授予 BSD-2-Clause 许可。",
+    "status": "上游发布 v1.6.4，并提供源码压缩包。",
+    "limitation": "文档覆盖二进制 XLS，不是现代 XLSX。CSV 保存的是单元格数据，不是保留原有格式的可编辑工作簿。",
+    "secondaryLabel": "libxls v1.6.4 源码发行页",
+    "license": "BSD-2-Clause"
+  },
+  "asammdf": {
+    "sourceHash": "10a20165663f93b24f9eed68dc1454e6534fc4e625851cb59b11ac0e52234f3f",
+    "name": "asammdf",
+    "tag": "测量文件互操作",
+    "target": "ASAM 测量数据格式 · MDF 2、3、4",
+    "summary": "解析和编辑 ASAM MDF 测量文件的 Python 库，可筛选通道、按时间截取测量数据、在支持的 MDF 版本之间转换。",
+    "evidenceScope": "固定在 8.8.35 发行提交的 README 列出 MDF 2、3、4，并说明通道筛选、按时间截取和版本转换；包元数据声明 LGPL 第 3 版或更高版本。",
+    "status": "上游发布 8.8.35，该版 README 要求 Python 3.10 或更高版本。",
+    "limitation": "README 将 MDF 4.20 列式存储标为实验特性，并明确忽略采样缩减数据块。",
+    "secondaryLabel": "asammdf 8.8.35 发行页",
+    "license": "LGPL-3.0-or-later"
+  },
+  "libfreehand": {
+    "sourceHash": "e87971c0e766a8ba79d701e2953a0c2d03b9d5b6c93d09e00b1f6f726fa22733",
+    "name": "libfreehand",
+    "tag": "FreeHand 矢量文档导入",
+    "target": "Aldus、Macromedia 和 Adobe FreeHand 文档",
+    "summary": "通过 librevenge 绘图接口解析 FreeHand 矢量文档的库，可供其他软件导入旧版插画。",
+    "evidenceScope": "固定提交的公开头文件声明格式支持探测与解析接口，输出到 librevenge 绘图接口；Document Liberation Project 概览确认目标为 FreeHand 文件格式。",
+    "status": "LibreOffice 镜像中有 libfreehand-0.1.4 源码标签，以及之后的源码更新。",
+    "limitation": "这是导入库，不是原版编辑器；未验证单个文件的精确渲染效果或功能覆盖。",
+    "secondaryLabel": "Document Liberation Project 库概览",
+    "license": "MPL-2.0"
+  },
+  "libmspub": {
+    "sourceHash": "ce8cc5d848876d4f9c1b0662f1f7d7d6a910a2512c1493ff0d606e6cfa09b76e",
+    "name": "libmspub",
+    "tag": "Microsoft Publisher 文档导入",
+    "target": "Microsoft Publisher · .pub 文档",
+    "summary": "读取和转换 Microsoft Publisher 文件的 C++ 库及工具，解析器通过 librevenge 绘图回调输出文档内容。",
+    "evidenceScope": "固定提交的 README 确认可读取与转换 Publisher 文件；公开的 MSPUBDocument 头文件声明支持探测与解析至 librevenge 绘图接口。",
+    "status": "LibreOffice 镜像中有 libmspub-0.1.6 源码标签，以及之后的源码更新。",
+    "limitation": "用于读取和转换，不是 Publisher 编辑器；未验证单个文件导入时的版式还原度。",
+    "secondaryLabel": "libmspub 0.1.6 源码标签",
+    "license": "MPL-2.0"
   }
 }

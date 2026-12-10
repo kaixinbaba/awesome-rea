@@ -3058,5 +3058,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-07T03:04:15.089Z",
     "checked": "2026-12-07"
+  },
+  "libxmp": {
+    "sourceType": "generated",
+    "src": "/covers/libxmp-dae979baa200.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for an open-source software directory cover. An abstract audio lab where stepped music sequencer blocks on the left lead into a smooth waveform ribbon on the right. Indigo and warm amber, dark slate base. Isometric design, precise matte materials, a single coherent subject, generous margins, important details safe inside the centre crop. No text, digits, typography, logos, brands, watermarks, recognizable product designs, commercial assets, or real screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-08T03:04:15.320Z",
+    "checked": "2026-12-08"
+  },
+  "libxls": {
+    "sourceType": "generated",
+    "src": "/covers/libxls-cd2a1f5f4fbc.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for an open-source software directory cover. A tall translucent stack of green spreadsheet grids separating into one small tidy matrix of pale ceramic cells and rows of plain beads, on a graphite tabletop. No alphabet or office brands. Isometric design, precise matte materials, a single coherent subject, generous margins, important details safe inside the centre crop. No text, digits, typography, logos, brands, watermarks, recognizable product designs, commercial assets, or real screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-08T03:04:15.320Z",
+    "checked": "2026-12-08"
+  },
+  "asammdf": {
+    "sourceType": "generated",
+    "src": "/covers/asammdf-19baac02b90d.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for an open-source software directory cover. A physical data-analysis station with three colored sensor traces moving over plain glass plotting panels into a compact book of transparent recording layers, blue ink and copper on sandy ceramic. No instrument readouts or real trace data. Isometric design, precise matte materials, a single coherent subject, generous margins, important details safe inside the centre crop. No text, digits, typography, logos, brands, watermarks, recognizable product designs, commercial assets, or real screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-08T03:04:15.320Z",
+    "checked": "2026-12-08"
+  },
+  "libfreehand": {
+    "sourceType": "generated",
+    "src": "/covers/libfreehand-777c8ea1c6c7.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration of legacy vector document import. Show a shallow ivory tray with curled tracing paper; above it one expressive orange Bézier curve floats in space, with round ceramic control points and slim construction lines, beside two solid pastel geometric forms. Matte isometric museum exhibit, peach and ivory with deep blue accents. Keep the central object fully visible in a 16:9 centre crop. No folders, devices, UI screens, text, letters, typographic symbols, punctuation, curly brackets, company marks, badges or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-08T03:05:04.415Z",
+    "checked": "2026-12-08"
+  },
+  "libmspub": {
+    "sourceType": "generated",
+    "src": "/covers/libmspub-67ddac1ec36a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 original editorial illustration for an open-source software directory cover. An unbranded desktop-publishing page separating into a grid of abstract print-layout rectangles and an image tile on a paper-cutting table. Deep blue, parchment, muted red. All areas of the page completely free of text or glyphs. Isometric design, precise matte materials, a single coherent subject, generous margins, important details safe inside the centre crop. No text, digits, typography, logos, brands, watermarks, recognizable product designs, commercial assets, or real screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-08T03:04:15.320Z",
+    "checked": "2026-12-08"
   }
 }
