@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-338 个项目与资源 · 6 个分类
+343 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -124,6 +124,8 @@
 - [eCapture](<https://github.com/gojue/ecapture>) — 用于自有或获授权系统的 eBPF 诊断工具，可从应用侧观察 TLS 流量，无需部署中间代理。
 - [Dislocker](<https://github.com/Aorimn/dislocker>) — 使用有效凭据访问获授权的 BitLocker 卷，可使用 FUSE 视图或输出独立的平面文件。
 - [asammdf](<https://github.com/danielhrisca/asammdf>) — 解析和编辑 ASAM MDF 测量文件的 Python 库，可筛选通道、按时间截取测量数据、在支持的 MDF 版本之间转换。
+- [Assimp](<https://github.com/assimp/assimp>) — Open Asset Import Library 将 3DS、FBX 等格式的三维模型读入统一的内存数据结构，供其他工具使用。
+- [libmsiecf](<https://github.com/libyal/libmsiecf>) — 用于查看旧版 Internet Explorer index.dat 缓存文件格式的 Alpha 版库及工具，仅用于有权读取的离线文件。
 
 ### 游戏与游戏引擎
 
@@ -335,6 +337,9 @@
 - [libxls](<https://github.com/libxls/libxls>) — 用于读取旧版二进制 Excel 工作簿的 C 库，附带 xls2csv 工具，将单元格值导出为 CSV。
 - [libfreehand](<https://github.com/LibreOffice/libfreehand>) — 通过 librevenge 绘图接口解析 FreeHand 矢量文档的库，可供其他软件导入旧版插画。
 - [libmspub](<https://github.com/LibreOffice/libmspub>) — 读取和转换 Microsoft Publisher 文件的 C++ 库及工具，解析器通过 librevenge 绘图回调输出文档内容。
+- [MDB Tools](<https://github.com/mdbtools/mdbtools>) — 一套用于查看 Microsoft Access 数据库并将表导出为 CSV 等格式的库和命令行工具，无需打开 Access。
+- [GPSBabel](<https://github.com/GPSBabel/gpsbabel>) — 在不同 GPS 数据格式间转换航点、轨迹和路线；例如，可读写 MapSource 和 BaseCamp 使用的 Garmin GDB 文件。
+- [libvisio](<https://github.com/LibreOffice/libvisio>) — 读取 Visio 绘图的库及工具，可解析并导入二进制 VSD、XML VDX 和封装的 VSDX 文件。
 
 ### 音频、硬件与驱动
 
