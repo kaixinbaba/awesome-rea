@@ -3108,5 +3108,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-08T03:04:15.320Z",
     "checked": "2026-12-08"
+  },
+  "mdbtools": {
+    "sourceType": "generated",
+    "src": "/covers/mdbtools-d572c78066c8.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 technical editorial illustration for an open-source reader of legacy desktop database tables: a single dark teal stacked database cylinder on the left, three clearly aligned abstract data rows flowing toward a simple unfolded grid sheet on the right, tiny cells with absolutely no letters or digits. Precise cut-paper and subtle 3D shadows, cream background, indigo and teal palette, strong legibility when small. Keep every meaningful object in the central 75 percent vertically for a 16:9 crop. Original conceptual art, not a screenshot, no text, logos, brand motifs, watermarks, people, or actual data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-11T03:04:36.661Z",
+    "checked": "2026-12-11"
+  },
+  "gpsbabel": {
+    "sourceType": "generated",
+    "src": "/covers/gpsbabel-79442820bf26.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 modern technical editorial illustration of file-format interoperability for GPS waypoints and tracks. Two distinct geometric paper file cards aligned horizontally, joined by a single gently winding teal route with three hollow waypoint circles, over fictional muted orange topographic contour lines. Quiet dark navy background, crisp geometry, no real map, no coordinate or identifiable geography. Keep all subjects in the central 75 percent vertically for 16:9 cropping. Original conceptual art, no screenshot, text, numerals, labels, logos or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-11T03:04:36.661Z",
+    "checked": "2026-12-11"
+  },
+  "assimp": {
+    "sourceType": "generated",
+    "src": "/covers/assimp-b019a967ce63.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial concept illustration of importing 3D model files into a common scene. Three small differently colored geometric mesh fragments from the left converge into one precise simple wireframe polyhedron with an origin plane on the right. Matte lilac and cool blue on warm off-white, clear structural lines, balanced negative space. Keep all meaningful objects in the central 75 percent vertically for a 16:9 crop. Original conceptual art, not a screenshot, no people, text, numbers, brand, watermark or commercial assets.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-11T03:04:36.661Z",
+    "checked": "2026-12-11"
+  },
+  "libmsiecf": {
+    "sourceType": "generated",
+    "src": "/covers/libmsiecf-b1ae47d8cde5.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial technical illustration for a read-only parser of a legacy browser cache index. A closed charcoal archive cylinder with tiny abstract index tabs sits beside an open fan of three transparent, entirely blank record cards, one singled out by a neat soft blue beam. Pale steel blue background, crisp isometric linework, muted amber accent. Keep objects central vertically for a 16:9 crop. Original artwork only, no text, numbers, logos, watermarks, real browser UI or personal data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-11T03:04:36.661Z",
+    "checked": "2026-12-11"
+  },
+  "libvisio": {
+    "sourceType": "generated",
+    "src": "/covers/libvisio-630ce732a56a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 clean editorial illustration of a diagram-import library: a folded blank file sheet on the left gently unfolds into a simple abstract node-and-connector drawing with orange and slate-blue boxes on the right. Delicate embossed paper, modern technical manual aesthetic, white-sand background, six nodes maximum. Objects in the central 75 percent vertically for a 16:9 crop. Original conceptual art, not a screenshot, no typography, numerals, logos, brands, watermarks or real diagrams.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-11T03:04:36.661Z",
+    "checked": "2026-12-11"
   }
 }

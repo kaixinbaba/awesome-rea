@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-338 projects & resources · 6 categories
+343 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -124,6 +124,8 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [eCapture](<https://github.com/gojue/ecapture>) — An eBPF diagnostic tool for observing application-side TLS traffic on systems you operate or are authorized to inspect, without deploying an intermediary proxy.
 - [Dislocker](<https://github.com/Aorimn/dislocker>) — An implementation for accessing authorized BitLocker volumes with valid credentials, using a FUSE-backed view or a separate flat output file.
 - [asammdf](<https://github.com/danielhrisca/asammdf>) — A Python parser and editor for ASAM MDF measurement files. It can select channels, cut a measurement by time and convert between supported MDF versions.
+- [Assimp](<https://github.com/assimp/assimp>) — The Open Asset Import Library reads 3D model formats such as 3DS and FBX into a shared, in-memory representation for other tools to use.
+- [libmsiecf](<https://github.com/libyal/libmsiecf>) — An alpha library and tools for inspecting the legacy Internet Explorer index.dat cache file format in authorized offline files.
 
 ### Games & game engines
 
@@ -335,6 +337,9 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [libxls](<https://github.com/libxls/libxls>) — A C library for reading legacy binary Excel workbooks and a companion xls2csv utility for exporting cell values as CSV.
 - [libfreehand](<https://github.com/LibreOffice/libfreehand>) — A library for parsing FreeHand vector documents through a librevenge drawing interface, useful for importing legacy illustrations into other software.
 - [libmspub](<https://github.com/LibreOffice/libmspub>) — A C++ library and tools for reading and converting Microsoft Publisher files. Its parser exposes document content through librevenge drawing callbacks.
+- [MDB Tools](<https://github.com/mdbtools/mdbtools>) — A library and command-line tools for inspecting Microsoft Access databases and exporting tables to formats such as CSV without opening Access.
+- [GPSBabel](<https://github.com/GPSBabel/gpsbabel>) — Converts waypoints, tracks and routes across GPS data formats. One compatibility example is reading and writing Garmin GDB files used by MapSource and BaseCamp.
+- [libvisio](<https://github.com/LibreOffice/libvisio>) — A library and tools for reading Visio drawings. The parser supports importing binary VSD, XML VDX and packaged VSDX into other applications.
 
 ### Audio, hardware & drivers
 

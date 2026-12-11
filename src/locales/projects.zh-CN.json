@@ -4488,5 +4488,69 @@
     "limitation": "用于读取和转换，不是 Publisher 编辑器；未验证单个文件导入时的版式还原度。",
     "secondaryLabel": "libmspub 0.1.6 源码标签",
     "license": "MPL-2.0"
+  },
+  "mdbtools": {
+    "sourceHash": "60e0909e6b63ee1a42ff5a324391b999ec29d6d9474f85338a9098be613dc376",
+    "name": "MDB Tools",
+    "tag": "Access MDB 表数据导出",
+    "target": "Microsoft Access Jet 数据库文件",
+    "summary": "一套用于查看 Microsoft Access 数据库并将表导出为 CSV 等格式的库和命令行工具，无需打开 Access。",
+    "evidenceScope": "固定提交中的 README 列出了 libmdb 读取库、Jet 3 和 4 版本检测以及表数据导出工具。",
+    "status": "v1.0.1 发行页提供源码包，默认分支还有后续改动。",
+    "limitation": "用于读取和迁移数据，不能替代 Access；上游 README 将写入支持标为实验性。",
+    "secondaryLabel": "MDB Tools v1.0.1 发行页",
+    "licenseNote": "README 区分 LGPL 库和 GPL 工具；libmdb 文件读取器与 mdb-export 的源码文件头明确了版本及更高版本授权。",
+    "license": "LGPL-2.0-or-later / GPL-2.0-or-later"
+  },
+  "gpsbabel": {
+    "sourceHash": "fb7a51ec9f722e0364ad219d3427266fa33cd6a336ad79ccaa57543dc9133c44",
+    "name": "GPSBabel",
+    "tag": "Garmin GDB 文件转换",
+    "target": "GPS 航点、轨迹和路线 · Garmin MapSource 和 BaseCamp 的 GDB 文件",
+    "summary": "在不同 GPS 数据格式间转换航点、轨迹和路线；例如，可读写 MapSource 和 BaseCamp 使用的 Garmin GDB 文件。",
+    "evidenceScope": "固定提交中的上游文档说明 GDB 格式未公开记录，并注明默认写入版本；同一提交的 gdb.cc 实现读写。",
+    "status": "上游有 1.10.0 源码标签；GitHub Continuous 构建属于预发布。",
+    "limitation": "GDB 默认写入版本为 2；不同格式间转换不保证保留所有字段。",
+    "secondaryLabel": "GPSBabel 1.10.0 源码标签",
+    "licenseNote": "仓库附 GPL 第 2 版协议；gdb.cc 的 GDB 实现明示可采用第 2 版或更高版本，各组件以其源码声明为准。",
+    "license": "GPL-2.0"
+  },
+  "assimp": {
+    "sourceHash": "26ecf8911e619d2a909991c6c194526e712c0a105e2c7896776dae54d879e095",
+    "name": "Assimp",
+    "tag": "3DS 和 FBX 导入库",
+    "target": "3DS、FBX 等三维素材文件",
+    "summary": "Open Asset Import Library 将 3DS、FBX 等格式的三维模型读入统一的内存数据结构，供其他工具使用。",
+    "evidenceScope": "固定提交中的格式文档列有 3DS 和 FBX 导入，并明确标注 FBX 导出为实验性功能；README 说明了统一数据结构。",
+    "status": "v6.0.6 发行页列出 Linux、macOS 和 Windows 软件包。",
+    "limitation": "导入与导出是不同的能力；FBX 导出仍属实验性，未验证能否保留每项特性。",
+    "secondaryLabel": "Assimp v6.0.6 发行页",
+    "licenseNote": "核心代码采用修改过的三条款 BSD 许可；部分第三方代码与测试模型适用各自的权利和声明。",
+    "license": "BSD-3-Clause-style"
+  },
+  "libmsiecf": {
+    "sourceHash": "c59eb5360d4bfdebefcae3c6eb38af244379b1febe8c4f913e08b21311cf5492",
+    "name": "libmsiecf",
+    "tag": "旧版 IE index.dat 读取库",
+    "target": "Microsoft Internet Explorer 缓存文件格式 · index.dat",
+    "summary": "用于查看旧版 Internet Explorer index.dat 缓存文件格式的 Alpha 版库及工具，仅用于有权读取的离线文件。",
+    "evidenceScope": "固定提交中的 README 标明了文件格式及 Alpha 状态；libmsiecf_file.c 的实现拒绝以写入模式打开。",
+    "status": "GitHub 的 20260525 预发布提供 Alpha 源码包和分离签名。",
+    "limitation": "仅支持只读访问旧版 MSIE Cache File 格式，不用于读取任意浏览器数据。",
+    "secondaryLabel": "libmsiecf Alpha 20260525 发行页",
+    "licenseNote": "上游 README 声明 LGPL-3.0-or-later，COPYING.LESSER 提供许可正文。",
+    "license": "LGPL-3.0-or-later"
+  },
+  "libvisio": {
+    "sourceHash": "5c8c7e2aae88dc03e340edef555505b15e780d75fc1b36a494c2c54ffcd2e3fc",
+    "name": "libvisio",
+    "tag": "Visio VSD、VDX 与 VSDX 导入",
+    "target": "Microsoft Visio 二进制、XML 和封装格式绘图",
+    "summary": "读取 Visio 绘图的库及工具，可解析并导入二进制 VSD、XML VDX 和封装的 VSDX 文件。",
+    "evidenceScope": "固定提交中的 VisioDocument.cpp 经 librevenge 绘图接口调用二进制、XML 和 OPC 格式解析器。",
+    "status": "LibreOffice 镜像提供 0.1.12 源码标签，上游另有 0.1.12 源码包。",
+    "limitation": "用于读取和转换，不是 Visio 编辑器；未验证具体文件的版式还原度和功能覆盖。",
+    "secondaryLabel": "libvisio 0.1.12 源码标签",
+    "license": "MPL-2.0"
   }
 }

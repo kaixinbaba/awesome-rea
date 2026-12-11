@@ -1582,5 +1582,55 @@
       "title": "libmspub：Microsoft Publisher 文件导入库",
       "description": "使用 libmspub 与 librevenge 读取和转换 Microsoft Publisher .pub 文档，不是 Publisher 编辑器。"
     }
+  },
+  "mdbtools": {
+    "en": {
+      "title": "MDB Tools — Microsoft Access MDB Reader",
+      "description": "Inspect Microsoft Access MDB databases and export tables to CSV with MDB Tools. A data migration aid, not a replacement for Access."
+    },
+    "zh-CN": {
+      "title": "MDB Tools：Access MDB 数据库读取与导出",
+      "description": "用 MDB Tools 查看 Microsoft Access MDB 数据库并将表导出为 CSV；适合数据迁移，不能替代 Access。"
+    }
+  },
+  "gpsbabel": {
+    "en": {
+      "title": "GPSBabel — Garmin GDB GPS File Converter",
+      "description": "Convert GPS waypoints, routes and tracks with GPSBabel. Read or write Garmin GDB files without assuming every field will survive conversion."
+    },
+    "zh-CN": {
+      "title": "GPSBabel：Garmin GDB 文件转换工具",
+      "description": "用 GPSBabel 转换 GPS 航点、路线和轨迹，读写 Garmin GDB 文件；不同格式间转换不保证保留全部字段。"
+    }
+  },
+  "assimp": {
+    "en": {
+      "title": "Assimp — 3DS and FBX Model Import Library",
+      "description": "Load 3DS and FBX models into a common in-memory format with Assimp. FBX export is experimental; do not assume lossless conversion."
+    },
+    "zh-CN": {
+      "title": "Assimp：3DS 与 FBX 三维模型导入库",
+      "description": "使用 Assimp 将 3DS 与 FBX 模型读入统一的内存数据结构；FBX 导出仍属实验性，不保证无损转换。"
+    }
+  },
+  "libmsiecf": {
+    "en": {
+      "title": "libmsiecf — Legacy IE index.dat Reader",
+      "description": "Inspect authorized offline Internet Explorer index.dat cache files with libmsiecf, an alpha, read-only library and toolset."
+    },
+    "zh-CN": {
+      "title": "libmsiecf：旧版 IE index.dat 缓存读取库",
+      "description": "使用 libmsiecf 查看有权访问的旧版 Internet Explorer index.dat 离线缓存文件；目前为只读 Alpha 版本。"
+    }
+  },
+  "libvisio": {
+    "en": {
+      "title": "libvisio — Visio VSD, VDX and VSDX Import Library",
+      "description": "Read and convert Microsoft Visio VSD, VDX and VSDX diagrams with libvisio. This import library is not a Visio editor."
+    },
+    "zh-CN": {
+      "title": "libvisio：Visio VSD、VDX 与 VSDX 导入库",
+      "description": "用 libvisio 读取和转换 Microsoft Visio 的 VSD、VDX 和 VSDX 绘图；它是导入库，不是 Visio 编辑器。"
+    }
   }
 }

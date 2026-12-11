@@ -1035,3 +1035,6 @@ libdwarf, libvshadow, unshield, libcdio, libqcow, ecapture, ubertooth, dislocker
 
 Generated catalog illustrations (2026-12-08; gpt-image-2, not upstream screenshots):
 libxmp, libxls, asammdf, libfreehand, libmspub.
+
+Generated catalog illustrations (2026-12-11; gpt-image-2, not upstream screenshots):
+mdbtools, gpsbabel, assimp, libmsiecf, libvisio.
