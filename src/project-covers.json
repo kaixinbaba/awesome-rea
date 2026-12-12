@@ -3158,5 +3158,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-11T03:04:36.661Z",
     "checked": "2026-12-11"
+  },
+  "libcdr": {
+    "sourceType": "generated",
+    "src": "/covers/libcdr-05dd0be4839e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Single-subject editorial cover in landscape, centered for crop: one flat vector drawing of an abstract flower composed of clean smooth Bezier curves, visible curve control handles, and solid moss and terracotta fills, on one translucent drawing sheet halfway out of a plain matte paper file sleeve. Calm graphite background, precise printmaking detail. The vector paths are the existing contents of the file shown as a still life, not transformed or redrawn. Absolutely no pixels, bitmap, photocopy, underlying sketch, duplicated drawings, arrows, before-and-after, editing interface, text, numbers, letters, branding or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-12T03:08:43.661Z",
+    "checked": "2026-12-12"
+  },
+  "libetonyek": {
+    "sourceType": "generated",
+    "src": "/covers/libetonyek-4225301aa078.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide landscape editorial cover with center-safe framing. A retro document archive gently opens and separates into three sculptural sheets: a slide with stylized landscape shapes, a typeset-looking page made of empty grey lines, and a grid of soft-colored spreadsheet cells with no characters. Deep raspberry, indigo shadows and warm bone paper, refined layered paper craft, controlled light. A format-import concept illustration, not a real app screenshot. No readable text, numbers, letters, logos, brands or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-12T03:03:23.178Z",
+    "checked": "2026-12-12"
+  },
+  "libdxfrw": {
+    "sourceType": "generated",
+    "src": "/covers/libdxfrw-35c55b6780d5.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide landscape with center-safe framing, professional editorial illustration of CAD file interchange. TWO flat translucent document sheets rest side by side on the same graphite drafting surface; both show exactly the same 2D fine-line machine profile graphic with a few simple construction marks. Different file carriers, same drawing. Muted teal, copper, polished paper and gentle shadows. No hardware solid, 3D shapes, drafted projections, isometric diagrams, modeling, rendering, conversion arrows, before-and-after, diagrams changing shape, app interface, text, letters, digits, logos or watermarks. A still life of drawing files, not a product screenshot.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-12T03:08:43.661Z",
+    "checked": "2026-12-12"
+  },
+  "libfsntfs": {
+    "sourceType": "generated",
+    "src": "/covers/libfsntfs-78bf5ed18a7e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide landscape editorial cover, central composition. An anonymous rectangular disk-volume block in graphite material is opened like a cross-section, revealing orderly layers, pale blue data tiles and a neat branching file tree of blank cards resting above it on a clean museum plinth. Convey read-only examination of a filesystem, not surveillance or a software screenshot. Blue-grey with subtle cyan and neutral highlights, meticulous studio lighting. No text, lettering, brand symbols, locks, technical secrets or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-12T03:03:23.178Z",
+    "checked": "2026-12-12"
+  },
+  "libgsf": {
+    "sourceType": "generated",
+    "src": "/covers/libgsf-94a8f4561025.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide landscape editorial cover with center-safe framing: an unbranded cream compound document container displayed in a refined cutaway, revealing small organized streams inside nested transparent drawers and folder layers; a second selected stream emerges as a strip of abstract geometric blocks. Precise paper-engineering and glass textures, plum and soft gold accents, calm tan background. Show structured container input/output concept, not actual software. No text, logo, letters, digits, watermark, or realistic user data.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-12T03:03:23.178Z",
+    "checked": "2026-12-12"
   }
 }

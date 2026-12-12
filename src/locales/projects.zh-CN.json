@@ -4552,5 +4552,69 @@
     "limitation": "用于读取和转换，不是 Visio 编辑器；未验证具体文件的版式还原度和功能覆盖。",
     "secondaryLabel": "libvisio 0.1.12 源码标签",
     "license": "MPL-2.0"
+  },
+  "libcdr": {
+    "sourceHash": "16d5fdc41d5bc46ea2e22529488f20bd132931025db7a648ff8b00bba893d264",
+    "name": "libcdr",
+    "tag": "CorelDRAW CDR 导入",
+    "target": "CorelDRAW 二进制图稿（CDR）",
+    "summary": "读取与转换 CorelDRAW 二进制图稿的库及工具，通过 librevenge 绘图接口输出内容。",
+    "evidenceScope": "固定提交的 README 说明该库和工具用于读取、转换 CorelDRAW 二进制文件，并将 librevenge 列为依赖。",
+    "status": "LibreOffice 镜像有 0.1.11 源码标签，上游也提供同版本源码包。",
+    "limitation": "仅为导入与转换库，不是 CorelDRAW 编辑器；未验证具体图稿的可读性或版式还原度。",
+    "secondaryLabel": "0.1.11 源码标签",
+    "license": "MPL-2.0"
+  },
+  "libetonyek": {
+    "sourceHash": "093c35c6781f9fc39faa1373464c35abcc42ec9756fdef6890b3481a206139ef",
+    "name": "libetonyek",
+    "tag": "Apple iWork 文档导入",
+    "target": "Apple Keynote、Pages 和 Numbers 文档",
+    "summary": "读取和转换 Apple iWork 文档的库及工具，对演示文稿、文字文档和电子表格分别提供导入支持。",
+    "evidenceScope": "固定提交的 README 列出 Keynote 2–6、Pages 1–4、Numbers 1–2；FEATURES.md 区分已实现和计划中的文档功能。",
+    "status": "LibreOffice 镜像有 0.1.15 源码标签，上游也提供同版本源码包。",
+    "limitation": "它是导入库而非 iWork 编辑器；转场、动画和图表仍列在功能计划中，不保证版式完全还原。",
+    "secondaryLabel": "0.1.15 源码标签",
+    "licenseNote": "解析器源码头声明 MPL 2.0，README 将项目许可写作 MPL 2.0+。",
+    "license": "MPL-2.0"
+  },
+  "libdxfrw": {
+    "sourceHash": "2be5336e7ce3675d11717d276bcabc71abe5d5afbc2d9207473f37c65805f85e",
+    "name": "libdxfrw",
+    "tag": "ASCII 与二进制 DXF 读写",
+    "target": "DXF 图纸及部分 DWG 处理路径",
+    "summary": "LibreCAD 的独立 C++ 库，可读写 ASCII 和二进制 DXF；固定提交亦说明了实验性的 DWG 处理路径。",
+    "evidenceScope": "固定 README 区分了基础 DXF 读写、实验性 DWG 和高级 DXF 数据保留，并说明了面向调用方的接口边界。",
+    "status": "固定提交与 NEWS 记载 2.0.0 系列；本条依据此源码快照，未实测二进制发行包。",
+    "limitation": "高级 DXF 数据保留和 DWG 支持仍为实验性质；它是交换格式库，不是 CAD 渲染器或几何内核。",
+    "secondaryLabel": "固定版本的 2.0.0 源码说明",
+    "licenseNote": "DXF 公共头文件和 README 明示 GPL 第 2 版或更高版本授权。",
+    "license": "GPL-2.0-or-later"
+  },
+  "libfsntfs": {
+    "sourceHash": "8f3e4cbc1e45a753aac4923233846cf6ff1355ae3817b67a7a0140758c949323",
+    "name": "libfsntfs",
+    "tag": "NTFS 3.x 只读访问",
+    "target": "经授权离线保存的 Windows NTFS 3.0 和 3.1 卷副本",
+    "summary": "只读检查 NTFS 3.0 与 3.1 卷的实验性库，支持读取部分压缩数据。",
+    "evidenceScope": "固定 README 列出只读版本范围、LZNT1 和 Windows Overlay Filter 压缩数据，并明确不支持 EFS。",
+    "status": "上游标记为实验阶段；20260827 预发行提供源码包和分离签名。",
+    "limitation": "不是修复工具或可写驱动；不支持旧 NTFS 1.x 格式或加密文件系统（EFS）。仅用于经授权的离线副本。",
+    "secondaryLabel": "20260827 实验版源码发行",
+    "licenseNote": "上游 README 和卷处理源码头明示 LGPL 第 3 版或更高版本授权。",
+    "license": "LGPL-3.0-or-later"
+  },
+  "libgsf": {
+    "sourceHash": "ebf029aa85a0832a63fc184b03bd698567753a41deb5ef065925b520cec21173",
+    "name": "libgsf",
+    "tag": "结构化文档流读写",
+    "target": "OLE2 复合文档中的容器数据流",
+    "summary": "GNOME 的结构化文件读写库，为 OLE2 复合容器中的数据流提供独立的读写接口。",
+    "evidenceScope": "所链接的 OLE2 读取实现与同一固定提交中的写入实现 gsf-outfile-msole.c 提供嵌套数据流访问。",
+    "status": "GNOME 镜像有 1.14.61 源码标签，GNOME 发布了相应源码包。",
+    "limitation": "仅处理容器结构，不解析 Word 或 Excel 文件中的应用层内容。",
+    "secondaryLabel": "GNOME 1.14.61 源码标签",
+    "licenseNote": "README 写明 LGPL 2.1，OLE2 读写实现的源码头均指定第 2.1 版。",
+    "license": "LGPL-2.1-only"
   }
 }
