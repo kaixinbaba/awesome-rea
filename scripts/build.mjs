@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { guideDate, guidePages, guideRenderer } from './guides.mjs';
 import { createHash } from 'node:crypto';
 import { loadProjects, kinds, relationships, populatedCategories, repository, issueLinks } from './catalog.mjs';
 import { locales, loadLocale, localePath } from './i18n.mjs';
@@ -61,6 +62,7 @@ for (const locale of Object.keys(locales)) {
   const methodPath = localePath(locale, 'method/');
   const detailHref = id => localePath(locale, projectPage(id));
   const categoryHref = key => localePath(locale, categoryPage(key));
+  const guides = guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
   const itemListLd = { '@type': 'ItemList', name: t('seo.catalogName'), inLanguage: lang, numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${origin}${detailHref(p.id)}` })) };
   const websiteLd = { '@type': 'WebSite', name: 'Awesome REA', alternateName: 'awesome-rea', url: `${origin}${home}`, inLanguage: lang };
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [websiteLd, itemListLd] }).replaceAll('<', '\\u003c');
@@ -104,7 +106,12 @@ for (const locale of Object.keys(locales)) {
 <section class="faq-section wrap section" id="faq"><div><p class="eyebrow">${s('faq.eyebrow')}</p><h2>${s('faq.title1')}<br>${s('faq.title2')}</h2></div><div class="faq-list">${[1, 2, 3, 4, 5, 6].map(i => `<details><summary>${s(`faq.q${i}`)}<span aria-hidden="true">+</span></summary><p>${s(`faq.a${i}`)}</p>${i === 6 ? `<p><a href="${issueLinks.suggest}">${s('footer.suggest')}</a> · <a href="${issueLinks.correction}">${s('footer.correct')}</a></p>` : ''}</details>`).join('')}</div></section><section class="contribute wrap"><div><p class="eyebrow">${s('contribute.eyebrow')}</p><h2>${s('contribute.title')}</h2><p>${s('contribute.text')}</p></div><a class="button primary" href="${issueLinks.suggest}">${s('footer.suggest')} <span aria-hidden="true">↗</span></a></section></main>` + footer('');
   const paragraphs = (...keys) => keys.map(key => `<p>${s(key)}</p>`).join('');
   const section = (title, keys, id = '', links = '') => `<section${id ? ` id="${id}"` : ''}><h2>${s(title)}</h2>${paragraphs(...keys)}${links}</section>`;
-  const method = head('method/', { title: t('seo.methodTitle'), description: t('seo.methodDescription') }) + nav('method/') + `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s('method.eyebrow')}</p><h1>${s('method.title1')}<br>${s('method.title2')}</h1><p class="method-lead">${s('method.lead')}</p>
+  const methodLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'AboutPage', url: origin + methodPath, inLanguage: lang,
+    name: t('seo.methodTitle'), description: t('seo.methodDescription'),
+  }).replaceAll('<', '\\u003c');
+  const method = head('method/', { title: t('seo.methodTitle'), description: t('seo.methodDescription'),
+    extraJsonLd: `<script type="application/ld+json">${methodLd}</script>` }) + nav('method/') + `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s('method.eyebrow')}</p><h1>${s('method.title1')}<br>${s('method.title2')}</h1><p class="method-lead">${s('method.lead')}</p>
 ${section('method.checkedTitle', ['method.checked1', 'method.checked2'])}
 <section><h2>${s('method.relationshipsTitle')}</h2><dl>${relationships.map((key, i) => `<dt>${s(`relationship.${key}`)}</dt><dd>${s(`method.relationship${i + 1}`)}</dd>`).join('')}</dl></section>
 ${section('method.taxonomyTitle', ['method.taxonomy1', 'method.taxonomy2', 'method.taxonomy3'], '', `<p>${ext(repository + '/blob/main/src/projects.json', t('method.catalogLink'))}</p>`)}
@@ -120,6 +127,14 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
   noteSitemapPage('', checked);
   noteSitemapPage('method/', checked);
 
+  for (const [key, page] of Object.entries(guidePages)) {
+    const { headData, body, lastmod } = guides.render(key);
+    const path = `dist${localePath(locale, page)}`;
+    await mkdir(path, { recursive: true });
+    await writeFile(`${path}index.html`, head(page, headData) + nav(page) + body + footer(page));
+    noteSitemapPage(page, lastmod);
+  }
+
   for (const [key] of groups) {
     const page = categoryPage(key);
     const items = projects.filter(p => p.category === key);
@@ -127,11 +142,12 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     const catDesc = t('seo.categoryDescription', { category: t(`category.${key}`) });
     const catUrl = `${origin}${categoryHref(key)}`;
     const catLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': catUrl, url: catUrl, name: catTitle, description: catDesc, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${origin}${detailHref(p.id)}` })) } }).replaceAll('<', '\\u003c');
-    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${s('category.count', { count: items.length })} · ${s('common.review')} <time datetime="${checked}">${checked}</time></p><div class="project-grid category-grid">${items.map(card).join('')}</div></main>` + footer(page);
+    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${s('category.count', { count: items.length })} · ${s('common.review')} <time datetime="${checked}">${checked}</time></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<div class="project-grid category-grid">${items.map(card).join('')}</div></main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
     const catLastmod = items.map(p => p.checked).sort().at(-1) || checked;
     noteSitemapPage(page, catLastmod);
+    if (key === 'games') noteSitemapPage(page, guideDate);
   }
 
   for (const p of projects) {
@@ -174,6 +190,7 @@ ${cover(p, { detail: true })}
 <section class="detail-body">
 <p class="detail-summary">${esc(p.summary)}</p>
 ${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}
+${guides.related(p.id)}
 <div class="detail-panel">
 <p><span class="evidence-label">${s('detail.relationship')}</span><br>${s(`relationship.${p.relationship}`)}</p>
 <p><span class="evidence-label">${s('detail.scope')}</span><br>${esc(p.evidenceScope)}</p>
@@ -189,6 +206,7 @@ ${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
     noteSitemapPage(page, p.checked);
+    if (guides.related(p.id)) noteSitemapPage(page, guideDate);
   }
 }
 
@@ -197,5 +215,5 @@ const uniquePages = [...pageLastmod.keys()];
 const sitemapItems = Object.keys(locales).flatMap(locale => uniquePages.map(page => `<url><loc>${origin}${localePath(locale, page)}</loc><lastmod>${pageLastmod.get(page)}</lastmod>${Object.entries(locales).map(([code, l]) => `<xhtml:link rel="alternate" hreflang="${l.lang}" href="${origin}${localePath(code, page)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${localePath('en', page)}"/></url>`));
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${sitemapItems.join('')}</urlset>`);
 await writeFile('dist/_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans ${hashes.map(hash => `'sha256-${hash}'`).join(' ')}; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com https://c.bing.com https://c.clarity.ms https://fazier.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n`);
-const pageCount = Object.keys(locales).length * (2 + populatedCategories(source).length + source.length);
+const pageCount = sitemapItems.length;
 console.log(`Built ${Object.keys(locales).length} locales, ${pageCount} indexable HTML routes + localized 404s, ${source.length} entries, ${Object.keys(covers).length} covers → dist/ (${origin}); sitemap urls=${sitemapItems.length}`);

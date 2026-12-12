@@ -1,3 +1,4 @@
+import { guidePages } from './guides.mjs';
 import { chromium, webkit } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
@@ -160,6 +161,14 @@ for(const locale of Object.keys(locales)) {
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const methodA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
    assert.equal(methodA11y.violations.length,0,JSON.stringify(methodA11y.violations.map(v=>v.id)));
+   for (const guide of Object.values(guidePages)) {
+    await page.goto(base + localePath(locale, guide), {waitUntil:'load'});
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('h1').count(), 1);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), guide + ' overflow');
+    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
+   }
    await page.goto(base+localePath(locale,'method/')+'?language-check=1#inclusion',{waitUntil:'networkidle'});
    await page.locator(`[data-language="${other}"]`).click();
    await page.waitForURL(base+localePath(other,'method/')+'?language-check=1#inclusion');
