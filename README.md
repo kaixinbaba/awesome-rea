@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-343 projects & resources · 6 categories
+348 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -126,6 +126,8 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [asammdf](<https://github.com/danielhrisca/asammdf>) — A Python parser and editor for ASAM MDF measurement files. It can select channels, cut a measurement by time and convert between supported MDF versions.
 - [Assimp](<https://github.com/assimp/assimp>) — The Open Asset Import Library reads 3D model formats such as 3DS and FBX into a shared, in-memory representation for other tools to use.
 - [libmsiecf](<https://github.com/libyal/libmsiecf>) — An alpha library and tools for inspecting the legacy Internet Explorer index.dat cache file format in authorized offline files.
+- [libfsntfs](<https://github.com/libyal/libfsntfs>) — An experimental library for inspecting NTFS 3.0 and 3.1 volumes with read-only access, including some compressed data.
+- [libgsf](<https://github.com/GNOME/libgsf>) — GNOME's structured-file I/O library includes separate readers and writers for streams inside OLE2 compound containers.
 
 ### Games & game engines
 
@@ -340,6 +342,9 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [MDB Tools](<https://github.com/mdbtools/mdbtools>) — A library and command-line tools for inspecting Microsoft Access databases and exporting tables to formats such as CSV without opening Access.
 - [GPSBabel](<https://github.com/GPSBabel/gpsbabel>) — Converts waypoints, tracks and routes across GPS data formats. One compatibility example is reading and writing Garmin GDB files used by MapSource and BaseCamp.
 - [libvisio](<https://github.com/LibreOffice/libvisio>) — A library and tools for reading Visio drawings. The parser supports importing binary VSD, XML VDX and packaged VSDX into other applications.
+- [libcdr](<https://github.com/LibreOffice/libcdr>) — A library and tools for reading and converting binary CorelDRAW drawings through a librevenge drawing interface.
+- [libetonyek](<https://github.com/LibreOffice/libetonyek>) — A library and tools for reading and converting Apple iWork documents, with separate coverage for presentations, text documents and spreadsheets.
+- [libdxfrw](<https://github.com/LibreCAD/libdxfrw>) — LibreCAD's standalone C++ library for reading and writing ASCII and binary DXF. Its pinned source also documents experimental DWG paths.
 
 ### Audio, hardware & drivers
 

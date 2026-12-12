@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-343 个项目与资源 · 6 个分类
+348 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -126,6 +126,8 @@
 - [asammdf](<https://github.com/danielhrisca/asammdf>) — 解析和编辑 ASAM MDF 测量文件的 Python 库，可筛选通道、按时间截取测量数据、在支持的 MDF 版本之间转换。
 - [Assimp](<https://github.com/assimp/assimp>) — Open Asset Import Library 将 3DS、FBX 等格式的三维模型读入统一的内存数据结构，供其他工具使用。
 - [libmsiecf](<https://github.com/libyal/libmsiecf>) — 用于查看旧版 Internet Explorer index.dat 缓存文件格式的 Alpha 版库及工具，仅用于有权读取的离线文件。
+- [libfsntfs](<https://github.com/libyal/libfsntfs>) — 只读检查 NTFS 3.0 与 3.1 卷的实验性库，支持读取部分压缩数据。
+- [libgsf](<https://github.com/GNOME/libgsf>) — GNOME 的结构化文件读写库，为 OLE2 复合容器中的数据流提供独立的读写接口。
 
 ### 游戏与游戏引擎
 
@@ -340,6 +342,9 @@
 - [MDB Tools](<https://github.com/mdbtools/mdbtools>) — 一套用于查看 Microsoft Access 数据库并将表导出为 CSV 等格式的库和命令行工具，无需打开 Access。
 - [GPSBabel](<https://github.com/GPSBabel/gpsbabel>) — 在不同 GPS 数据格式间转换航点、轨迹和路线；例如，可读写 MapSource 和 BaseCamp 使用的 Garmin GDB 文件。
 - [libvisio](<https://github.com/LibreOffice/libvisio>) — 读取 Visio 绘图的库及工具，可解析并导入二进制 VSD、XML VDX 和封装的 VSDX 文件。
+- [libcdr](<https://github.com/LibreOffice/libcdr>) — 读取与转换 CorelDRAW 二进制图稿的库及工具，通过 librevenge 绘图接口输出内容。
+- [libetonyek](<https://github.com/LibreOffice/libetonyek>) — 读取和转换 Apple iWork 文档的库及工具，对演示文稿、文字文档和电子表格分别提供导入支持。
+- [libdxfrw](<https://github.com/LibreCAD/libdxfrw>) — LibreCAD 的独立 C++ 库，可读写 ASCII 和二进制 DXF；固定提交亦说明了实验性的 DWG 处理路径。
 
 ### 音频、硬件与驱动
 

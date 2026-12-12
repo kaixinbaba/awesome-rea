@@ -1038,3 +1038,6 @@ libxmp, libxls, asammdf, libfreehand, libmspub.
 
 Generated catalog illustrations (2026-12-11; gpt-image-2, not upstream screenshots):
 mdbtools, gpsbabel, assimp, libmsiecf, libvisio.
+
+Generated catalog illustrations (2026-12-12; gpt-image-2, not upstream screenshots):
+libcdr, libetonyek, libdxfrw, libfsntfs, libgsf.

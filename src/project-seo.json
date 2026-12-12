@@ -1632,5 +1632,65 @@
       "title": "libvisio：Visio VSD、VDX 与 VSDX 导入库",
       "description": "用 libvisio 读取和转换 Microsoft Visio 的 VSD、VDX 和 VSDX 绘图；它是导入库，不是 Visio 编辑器。"
     }
+  },
+  "libcdr": {
+    "en": {
+      "title": "libcdr: CorelDRAW CDR Import Library",
+      "description": "Read about libcdr, an MPL-2.0 library for importing binary CorelDRAW drawings through librevenge. See the source and conversion limits.",
+      "subtitle": "Read binary CorelDRAW drawings through a drawing interface"
+    },
+    "zh-CN": {
+      "title": "libcdr：CorelDRAW CDR 图稿导入库",
+      "description": "libcdr 用 librevenge 读取和转换 CorelDRAW 二进制图稿。查看 MPL-2.0 许可、源码与导入范围。",
+      "subtitle": "通过绘图接口读取 CorelDRAW 二进制图稿"
+    }
+  },
+  "libetonyek": {
+    "en": {
+      "title": "libetonyek: Keynote, Pages and Numbers Import",
+      "description": "Check libetonyek import coverage for Keynote 2–6, Pages 1–4 and Numbers 1–2, including which iWork features are supported or planned.",
+      "subtitle": "Import iWork presentations, documents and spreadsheets"
+    },
+    "zh-CN": {
+      "title": "libetonyek：Keynote、Pages 和 Numbers 导入库",
+      "description": "查看 libetonyek 对 Keynote 2–6、Pages 1–4 和 Numbers 1–2 的导入范围，以及已支持和计划中的 iWork 功能。",
+      "subtitle": "导入 iWork 演示文稿、文字文档和电子表格"
+    }
+  },
+  "libdxfrw": {
+    "en": {
+      "title": "libdxfrw: LibreCAD DXF Read and Write Library",
+      "description": "Explore libdxfrw for ASCII and binary DXF interchange. See LibreCAD's pinned source, GPL license and experimental DWG support boundary.",
+      "subtitle": "Exchange ASCII and binary DXF without a CAD renderer"
+    },
+    "zh-CN": {
+      "title": "libdxfrw：LibreCAD 的 DXF 读写库",
+      "description": "libdxfrw 支持 ASCII 和二进制 DXF 读写。查看 LibreCAD 的固定源码、GPL 许可与实验性 DWG 支持范围。",
+      "subtitle": "独立读写 ASCII 和二进制 DXF"
+    }
+  },
+  "libfsntfs": {
+    "en": {
+      "title": "libfsntfs: Read-Only NTFS 3.x Library",
+      "description": "Check libfsntfs support for authorized offline NTFS 3.0 and 3.1 volumes, its experimental source release and its read-only limits.",
+      "subtitle": "Inspect authorized offline NTFS volumes without writing to them"
+    },
+    "zh-CN": {
+      "title": "libfsntfs：NTFS 3.x 只读解析库",
+      "description": "libfsntfs 可只读检查经授权的离线 NTFS 3.0 和 3.1 卷副本。查看实验版源码、压缩支持与限制。",
+      "subtitle": "在不写入的前提下检查经授权的离线 NTFS 卷"
+    }
+  },
+  "libgsf": {
+    "en": {
+      "title": "libgsf: GNOME OLE2 Structured File I/O Library",
+      "description": "See how GNOME libgsf reads and writes nested OLE2 streams, how the LGPL 2.1 grant is documented and where container support stops.",
+      "subtitle": "Read and write streams inside OLE2 compound containers"
+    },
+    "zh-CN": {
+      "title": "libgsf：GNOME 的 OLE2 结构化文件读写库",
+      "description": "libgsf 可读写 OLE2 复合容器中的嵌套流。查看 GNOME 源码、LGPL 2.1 许可和容器支持边界。",
+      "subtitle": "读写 OLE2 复合容器内的嵌套数据流"
+    }
   }
 }
