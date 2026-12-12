@@ -1765,14 +1765,14 @@
     "secondaryLabel": "发行页"
   },
   "b2recomp": {
-    "sourceHash": "ee18fff77c09712e1b0aaa5d4e37c218c40d8ac038b106e5318cfef8360f56c9",
+    "sourceHash": "f6eea70ba2010c3a70df33746927d31dc50f502fd6e2c4d02a749e77e822bea5",
     "name": "B2recomp",
     "tag": "静态重编译",
-    "target": "《猎天使魔女 2》（Switch，2014）· 静态重编译 · Windows（Linux 测试中）",
+    "target": "《猎天使魔女 2》（Switch，2018）· 静态重编译 · Windows（Linux 测试中）",
     "summary": "《猎天使魔女 2》（Nintendo Switch）的非官方 Windows 静态重编译：构建工具在玩家自己的电脑上，把其自行解出的 1.2 版游戏中的 AArch64 代码翻译为 C，并借助重新实现的系统层和基于 Vulkan 的 NVN 图形原生运行。",
     "listSummary": "《猎天使魔女 2》（Switch）Windows 静态重编译；游戏在你的电脑上由你自己的拷贝构建。序章可通关，后续章节测试中。",
     "evidenceScope": "上游 README 写明在本机把 Switch 版的 AArch64 代码翻译为 C，说明不含任何游戏代码、素材、SDK 代码、固件或密钥，也不分发预构建的游戏，并称已在开发者电脑上通关序章。本站不声称 REA 参与。",
-    "status": "活跃（v0.3 系列）；序章和前几章可玩",
+    "status": "活跃（v0.3 系列）· 作者报告序章和第一章部分流程可玩",
     "limitation": "需自备合法获得、已更新到 1.2 版的拷贝；其他版本会被拒绝。后续章节仍在测试，可能有错误。需要 Windows 10/11 x64 和支持 Vulkan 1.3 的显卡；Linux 版仍在测试。我们未独立测试。",
     "license": "GPL-3.0",
     "licenseNote": "GPL-3.0 覆盖 B2recomp 自有代码，不覆盖《猎天使魔女 2》或其他权利人的资产。与任天堂无关联。",

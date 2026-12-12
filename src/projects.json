@@ -3037,7 +3037,7 @@
     "tag": "Static recompilation",
     "tone": "lavender",
     "initial": "B2",
-    "target": "Bayonetta 2 (Switch, 2014) · static recomp · Windows (Linux in testing)",
+    "target": "Bayonetta 2 (Switch, 2018) · static recomp · Windows (Linux in testing)",
     "relationship": "Independent reimplementation",
     "listSummary": "Static recompilation of Bayonetta 2 (Switch) for Windows; the game is built on your PC from your own copy. Prologue played through, later chapters in testing.",
     "summary": "Unofficial static recompilation of Bayonetta 2 (Nintendo Switch) for Windows: a builder translates the game’s AArch64 code to C on the owner’s PC from their own extracted copy (version 1.2) and runs it natively with a reimplemented system layer and NVN graphics on Vulkan.",
@@ -3048,9 +3048,9 @@
     "license": "GPL-3.0",
     "licenseUrl": "https://github.com/K0NL/B2recomp/blob/bec514e9fd8e45f3f1d813dc0b24fc8c2542ebec/LICENSE",
     "licenseNote": "GPL-3.0 covers B2recomp’s own code, not Bayonetta 2 or other rights holders’ property. Not affiliated with Nintendo.",
-    "status": "Active (v0.3 releases); prologue and early chapters playable",
+    "status": "Active (v0.3 releases) · prologue and part of Chapter 1 reported playable",
     "limitation": "Requires your own legally obtained copy with update 1.2; other versions are refused. Later chapters are still being tested and bugs are expected. Needs Windows 10/11 x64 and a Vulkan 1.3 GPU; the Linux build is in testing. We have not independently tested it.",
-    "checked": "2026-11-02"
+    "checked": "2026-12-12"
   },
   {
     "id": "speedbreaker",
