@@ -43,6 +43,7 @@ for (const [name, mutate] of [
   ['overlong list description', p => p[0].listSummary = 'x'.repeat(161)],
   ['missing limitation', p => p[0].limitation = ''],
   ['missing software license', p => p[0].licenseUrl = null],
+  ['invalid game review flag', p => p[0].reviewFirst = 'false'],
   ['impossible failed review date', p => p[0].sourceUnavailableOn = '2026-02-31'],
   ['failed review before the last successful check', p => p[0].sourceUnavailableOn = '2000-01-01'],
   ['future failed review', p => p[0].sourceUnavailableOn = '2999-01-01'],

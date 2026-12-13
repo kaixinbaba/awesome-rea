@@ -35,13 +35,13 @@
   "guide.dated": "查证于",
   "guide.evidence": "当时的来源",
   "guide.limits": "项目与限制",
-  "guide.note.xc2-recomp": "作者记录了从开场战斗到 Goldmouth 的流程，并提到贴图闪烁和超宽屏界面位置问题。",
+  "guide.note.xc2-recomp": "作者报告《异度神剑 2》可打完开场战斗并进入 Goldmouth，能否通关仍未确认。远处云海纹理可能闪烁。",
   "guide.note.xcx-recomp": "作者在 Windows 上记录了新建游戏、过场动画和进入实机场景的表现，尚不能据此推断全程可通关。",
   "guide.note.totk-recomp": "项目说明记录了 Windows 和 Linux 的游戏运行情况，也提示画面问题与崩溃风险。",
   "guide.note.las-recomp": "这份测试版说明列出了 Windows、苹果芯片 Mac 和 Linux。请另行核对你使用的游戏版本与已知问题。",
-  "guide.note.savage-wind-recomp": "这份早期记录覆盖了初始区域和第一只神兽。后续区域需要单独核实。",
+  "guide.note.savage-wind-recomp": "作者报告 Beta 1 已能到达结局，仍可能崩溃，部分机制在超过 30 帧时可能失效。需自备合法取得的 Switch 版游戏并更新至 1.9.0。",
   "guide.note.zelda-wwhd-recomp": "项目记录了完整通关的案例。当时可以通过插帧提高帧率，原生 60 帧模式仍属实验功能。",
-  "guide.note.forza-horizon1-reimagined": "作者为 2012 年的 Xbox 360 原版提供了 Windows 和 Linux 启动器说明。联机情况需另查最新服务说明。",
+  "guide.note.forza-horizon1-reimagined": "Windows 和 Linux 启动器需要玩家自备 2012 年合法原版。作者将 macOS 列为实验性源码构建平台，联机依靠社区服务 Forza Live。",
   "guide.note.mkw-recomp": "作者记录了 Windows 和 Linux 上的菜单与比赛画面。作者用 Radeon 660M 在 720p 分辨率下实测比赛约 30 帧每秒，当时的目标是 60 帧每秒。",
   "guide.note.b2recomp": "作者记录了通关序章和游玩第一章部分流程的情况，后续章节当时仍在测试。",
   "seo.homeTitle": "Awesome REA — 开源逆向工程与替代项目",
@@ -270,5 +270,6 @@
   "history.record": "查看历史记录",
   "history.correct": "提供更正线索",
   "history.limits": "本页为旧链接保留，已撤下原仓库和发行页入口。本站未实测软件，涉及游戏数据时需自备合法获得的原版拷贝。",
-  "method.history": "当原始证据无法访问时，我们会停止推荐该项目。历史页会分别标明上次成功核对和复查时无法访问的日期。"
+  "method.history": "当原始证据无法访问时，我们会停止推荐该项目。历史页会分别标明上次成功核对和复查时无法访问的日期。",
+  "detail.authorReport": "进度来自项目作者，本站未实测游戏。"
 }

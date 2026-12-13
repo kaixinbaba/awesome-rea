@@ -55,10 +55,18 @@ body.analytics-open{padding-bottom:160px}.analytics-consent{position:fixed;z-ind
 .project-card h3>a:hover{text-decoration:underline;text-underline-offset:3px}
 #source-history{margin-top:48px;border-top:1px solid var(--line);padding-top:24px}
 #source-history h2{margin:0 0 18px;font:700 26px/1.25 var(--display)}
-.history-panel{margin-top:24px;padding:20px;background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+.history-panel{margin-block:24px;padding:20px;background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
 .history-panel p{margin:0 0 10px}
 .history-notice{font-weight:600;line-height:1.55}
 .history-date{font:12px/1.5 var(--mono);color:var(--muted)}
+.review-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px;margin-bottom:26px}
+.review-intro .detail-cover{margin:0;width:100%}
+.review-intro .detail-summary{margin:20px 0 12px;color:var(--ink)}
+.review-reference{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font:12px/1.6 var(--mono);color:var(--muted)}
+.review-reference a{font:600 14px/1.6 var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.review-note{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.review-intro+.detail-body{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.review-intro{grid-template-columns:minmax(0,1fr);gap:22px}}
 .project-card[data-historical] .text-link{margin-top:auto}
 @media(max-width:620px){.detail-header h1{font-size:36px}.detail-panel{padding:18px}.detail-summary{font-size:15px}}
 

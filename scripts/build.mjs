@@ -175,6 +175,49 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     if (key === 'games') noteSitemapPage(page, guideDate);
   }
 
+  function projectDetail(p, subtitle) {
+    const archived = !isListed(p);
+    const image = cover(p, { detail: true });
+    const heading = `<p class="eyebrow">${archived ? s('history.label') : esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>`;
+    if (archived) {
+      return `<header class="detail-header">${heading}
+<div class="history-panel">${historyMessage(p)}
+<p>${s('history.limits')}</p>
+<div class="detail-actions"><a class="text-link" href="${methodPath}#corrections">${s('history.correct')} →</a></div></div></header>
+${image}`;
+    }
+
+    const classification = `<p class="entry-kind">${s('detail.category')}: ${s(`category.${p.category}`)} · ${s('detail.kind')}: ${s(`kind.${p.kind}`)}</p>
+<p class="target"><strong>${s('detail.target')}:</strong> ${esc(p.target)}</p>`;
+    const summary = `<p class="detail-summary">${esc(p.summary)}</p>`;
+    const evidence = ext(p.evidence, t('detail.evidence'));
+    const date = `<time datetime="${p.checked}">${p.checked}</time>`;
+    const review = `<div class="review-lead">${summary}
+      <div class="review-reference"><span>${s('detail.checked')} ${date}</span>${evidence}</div>
+      <p class="review-note">${s('detail.authorReport')}</p></div>`;
+    const header = `<header class="detail-header">${heading}
+${p.reviewFirst ? review : classification}
+<div class="detail-actions">${ext(p.url, t('detail.visit'), 'button primary')}<a class="text-link" href="${categoryHref(p.category)}">${s(`category.${p.category}`)} →</a></div>
+
+</header>`;
+    const intro = p.reviewFirst ? `<div class="review-intro">${header}${image}</div>` : image + header;
+    return `${intro}
+<section class="detail-body">
+${p.reviewFirst ? classification : summary}
+${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}
+${guides.related(p.id)}
+<div class="detail-panel">
+<p><span class="evidence-label">${s('detail.relationship')}</span><br>${s(`relationship.${p.relationship}`)}</p>
+<p><span class="evidence-label">${s('detail.scope')}</span><br>${esc(p.evidenceScope)}</p>
+<p><span class="evidence-label">${s('detail.limits')}</span><br>${esc(p.limitation)}</p>
+<p><span class="evidence-label">${s('detail.status')}</span><br>${esc(p.status)}</p>
+<p><span class="evidence-label">${s('detail.license')}</span><br>${p.licenseUrl ? ext(p.licenseUrl, p.license) : esc(p.license)}${p.licenseNote ? `<br>${esc(p.licenseNote)}` : ''}</p>
+${p.reviewFirst ? '' : `<p><span class="evidence-label">${s('detail.checked')}</span><br>${date}</p>`}
+<div class="source-links">${p.reviewFirst ? '' : evidence}${p.secondary ? ext(p.secondary, p.secondaryLabel || t('detail.secondary')) : ''}</div>
+</div>
+</section>`;
+  }
+
   for (const p of projects) {
     const page = projectPage(p.id);
     const override = seo[p.id]?.[locale] || {};
@@ -198,7 +241,7 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
           { '@type': 'ListItem', position: 3, name: p.name, item: url },
         ] },
         { '@type': 'WebPage', '@id': url, url, name: title, inLanguage: lang, dateModified: modifiedOn(p),
-          description: archived ? t('history.notice', { date: p.sourceUnavailableOn }) : description,
+          description: archived ? t('history.notice', { date: p.sourceUnavailableOn }) : (p.reviewFirst ? p.summary : description),
           about: archived ? undefined : about },
       ],
     }).replaceAll('<', '\\u003c');
@@ -209,29 +252,7 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
       extraJsonLd: `<script type="application/ld+json">${projectLd}</script>`,
     }) + nav(page) + `<main id="main" class="project-detail wrap">
 <nav class="detail-nav" aria-label="breadcrumb"><a class="text-link" href="${home}#directory">← ${s('detail.backHome')}</a><a class="text-link" href="${categoryHref(p.category)}">${s('detail.backCategory', { category: t(`category.${p.category}`) })}</a></nav>
-${cover(p, { detail: true })}
-<header class="detail-header"><p class="eyebrow">${archived ? s('history.label') : esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>
-${archived ? `<div class="history-panel">${historyMessage(p)}
-<p>${s('history.limits')}</p>
-<div class="detail-actions"><a class="text-link" href="${methodPath}#corrections">${s('history.correct')} →</a></div></div></header>` : `
-<p class="entry-kind">${s('detail.category')}: ${s(`category.${p.category}`)} · ${s('detail.kind')}: ${s(`kind.${p.kind}`)}</p>
-<p class="target"><strong>${s('detail.target')}:</strong> ${esc(p.target)}</p>
-<div class="detail-actions">${ext(p.url, t('detail.visit'), 'button primary')}<a class="text-link" href="${categoryHref(p.category)}">${s(`category.${p.category}`)} →</a></div>
-</header>
-<section class="detail-body">
-<p class="detail-summary">${esc(p.summary)}</p>
-${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}
-${guides.related(p.id)}
-<div class="detail-panel">
-<p><span class="evidence-label">${s('detail.relationship')}</span><br>${s(`relationship.${p.relationship}`)}</p>
-<p><span class="evidence-label">${s('detail.scope')}</span><br>${esc(p.evidenceScope)}</p>
-<p><span class="evidence-label">${s('detail.limits')}</span><br>${esc(p.limitation)}</p>
-<p><span class="evidence-label">${s('detail.status')}</span><br>${esc(p.status)}</p>
-<p><span class="evidence-label">${s('detail.license')}</span><br>${p.licenseUrl ? ext(p.licenseUrl, p.license) : esc(p.license)}${p.licenseNote ? `<br>${esc(p.licenseNote)}` : ''}</p>
-<p><span class="evidence-label">${s('detail.checked')}</span><br><time datetime="${p.checked}">${p.checked}</time></p>
-<div class="source-links">${ext(p.evidence, t('detail.evidence'))}${p.secondary ? ext(p.secondary, p.secondaryLabel || t('detail.secondary')) : ''}</div>
-</div>
-</section>`}
+${projectDetail(p, subtitle)}
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">${s('detail.related')}</h2><ul>${related.map(o => `<li><a href="${detailHref(o.id)}">${esc(o.name)}</a><span>${esc(originalName(o.target))}</span></li>`).join('')}</ul></section>
 </main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });

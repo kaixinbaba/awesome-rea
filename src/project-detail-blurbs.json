@@ -300,8 +300,8 @@
     "note": "Claude-polished (run 4a8f9b05b9144e1fa2dea792e517be28); catalog-field-only, no invented facts"
   },
   "forza-horizon1-reimagined": {
-    "en": "What you need: Windows 10/11 64-bit or Linux x86-64 with Vulkan 1.3 (Direct3D 12 also works on Windows), about 4 GB of free RAM, 15 GB of disk and your own copy of the game. The launcher builds the game on your PC from that copy (the README cites about 4.6 minutes on an 8-core PC) and supports Title Update 4 and all 23 DLC packs. The official servers closed in August 2023; the project's Forza Live public server, or one you host, brings back Horizon World free roam for up to 8 players, leaderboards and Rivals. Steam Deck installs through the Flatpak but runs around 15–20 fps in free roam. The README names its GitHub organization, forza.dyotson.dev and its Discord as the only official sources and says it never ships prebuilt game files.",
-    "zh-CN": "需要准备：Windows 10/11 64 位或 Linux x86-64，支持 Vulkan 1.3（Windows 也可用 Direct3D 12），约 4 GB 可用内存、15 GB 磁盘，以及你自己的游戏拷贝。启动器在本机用这份拷贝构建游戏（README 称 8 核 PC 约 4.6 分钟），支持第 4 号标题更新和全部 23 个 DLC。官方服务器已于 2023 年 8 月关闭；项目的 Forza Live 公共服务器或自建服务器恢复了最多 8 人的 Horizon World 自由巡游、排行榜和 Rivals。Steam Deck 可通过 Flatpak 安装，但自由巡游约 15–20 fps。README 说明唯一官方渠道是其 GitHub 组织、forza.dyotson.dev 和 Discord，且从不提供预构建的游戏文件。"
+    "en": "The original online services closed in 2023. The project now uses Forza Live, a community server. Players on the base game and Title Update 4 may have trouble finding each other.",
+    "zh-CN": "官方联机服务已于 2023 年关闭。项目目前使用社区服务器 Forza Live，游戏基础版和安装 Title Update 4 的玩家可能无法互相匹配。"
   },
   "horizon": {
     "en": "Horizon installs through its launcher (Linux x86-64, Apple Silicon Mac, Windows x64), which reuses an existing Minecraft install or downloads 26.3 for a Microsoft account that owns Java Edition. Per the README, vanilla world generation, mobs, redstone, every command, resource and data packs, friend invites, LAN and joining vanilla servers work today, plus optional extras such as distant terrain up to 1024 chunks. Java mod jars do not run; content mods and native Rust mods do. The project reports every harnessed subsystem matching vanilla while its own ledger still lists hundreds of player-visible gaps, so read its parity score as covering what the harnesses compare. Not related to Forza Horizon.",
@@ -378,5 +378,13 @@
   "openshc": {
     "en": "OpenSHC does not replace the game yet: it builds a DLL that loads with Stronghold Crusader 1.41 and swaps original functions for reimplemented ones one at a time, each checked against the original binary with reccmp. The goal is a functionally identical reimplementation that can later serve modding; modding itself is outside the current scope. The authors cite shortcomings the Definitive Edition leaves unaddressed, and its need for modern hardware, as motivation. What you need: Stronghold Crusader 1.41 in a Latin-language version such as English or German, Steam or GOG preferred, plus CMake 3.24+, Python 3 and a C++ toolchain to build it.",
     "zh-CN": "OpenSHC 目前还不能替代游戏本体：它构建一个随《要塞：十字军东征》1.41 启动加载的 DLL，把原版函数逐个替换为重新实现的版本，每个都用 reccmp 与原版二进制比对。目标是做出功能完全一致的重实现，将来方便做模组；模组本身不在当前范围内。作者提到，决定版没有解决原版的一些问题，而且需要较新的硬件，这是项目的出发点。需要准备：拉丁语系版本（如英文或德文）的《要塞：十字军东征》1.41，推荐 Steam 或 GOG 版，以及构建所需的 CMake 3.24+、Python 3 和 C++ 工具链。"
+  },
+  "xc2-recomp": {
+    "en": "The first Xenoblade Chronicles: Definitive Edition and Xenoblade Chronicles X: Definitive Edition are separate games. The Goldmouth report applies only to the second numbered game.",
+    "zh-CN": "《异度神剑 决定版》和《异度神剑 X 决定版》是另外两款游戏。到达 Goldmouth 的记录只适用于《异度神剑 2》。"
+  },
+  "savage-wind-recomp": {
+    "en": "The Alpha 4 report we reviewed on November 2, 2026 covered the opening area and the first Divine Beast. The later Beta 1 report extends that claim to the end of the game.",
+    "zh-CN": "本站在 2026 年 11 月 2 日核对的 Alpha 4 记录只确认了初始区域和首个神兽。后来发布的 Beta 1 说明才把范围扩展到游戏结局。"
   }
 }

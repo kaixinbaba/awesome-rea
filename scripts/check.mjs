@@ -14,12 +14,12 @@ const headers = await readFile('dist/_headers', 'utf8');
 // The prose on each guide is specific to these upstream reports. Review it when the catalog changes.
 const guideRevisions = {
  'b2recomp': 'bec514e9fd8e',
- 'forza-horizon1-reimagined': '1e0a934bbbf1',
+ 'forza-horizon1-reimagined': '6dffcbcc98dd',
  'las-recomp': 'a6b4f03844ec',
  'mkw-recomp': '784a87d4ef71',
- 'savage-wind-recomp': 'bf6146c14c37',
+ 'savage-wind-recomp': '2e40abc5497f',
  'totk-recomp': 'ab1dee5bdb90',
- 'xc2-recomp': 'e9885513a273',
+ 'xc2-recomp': 'cdd4af97b7da',
  'xcx-recomp': '0d1040fc14e0',
  'zelda-wwhd-recomp': '264f53ee0eca',
 };
@@ -188,6 +188,14 @@ for (const locale of Object.keys(locales)) {
   const webPage = graph.find(n => n['@type'] === 'WebPage');
   assert.equal(webPage.dateModified, p.sourceUnavailableOn || p.checked);
   assert.equal(!!webPage.about, !p.sourceUnavailableOn);
+  if (p.reviewFirst && !p.sourceUnavailableOn) {
+   const lead = html.match(/<div class="review-lead">(.+?)<div class="detail-actions">/s)?.[1];
+   assert(lead?.includes(esc(p.summary)) && lead.includes(esc(t('detail.authorReport'))), file);
+   assert(lead.includes(`href="${esc(p.evidence)}"`) && lead.includes(`datetime="${p.checked}"`), file);
+   assert.equal(webPage.description, p.summary);
+   assert.equal(webPage.about.description, p.summary);
+   assert(html.indexOf('class="review-lead"') < html.indexOf('class="project-cover detail-cover'), file);
+  }
  }
  for (const [key] of populatedCategories(projects)) {
   const page = `categories/${key}/`;

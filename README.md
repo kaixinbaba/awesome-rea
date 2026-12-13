@@ -189,7 +189,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [khdays-decomp](<https://github.com/Yokimitsuro/khdays-decomp>) — Matching Kingdom Hearts 358/2 Days (Nintendo DS) decompilation; nearly complete; BYO ROM.
 - [Shiloh](<https://github.com/Asterber/shiloh>) — Rust/SDL2/WASM engine for The X-Files Game (1998); independent rewrite; player's own copy required.
 - [Nanolathe](<https://github.com/nanolathe-gg/nanolathe>) — Clean-room Total Annihilation-focused 2.5D RTS engine in Go; original TA files required; multiplayer and browser demo.
-- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — Xbox 360 Forza Horizon statically recompiled to native Windows/Linux, online restored via Forza Live; BYO copy; no game code shipped.
+- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — Static recompilation of the original Forza Horizon. The Windows and Linux launcher builds the game locally from your own copy.
 - [impacto](<https://github.com/CommitteeOfZero/impacto>) — Open-source MAGES. visual novel engine reimplementation in C++/OpenGL; original game data required; cross-platform WIP.
 - [Knuckles' Chaotix Recompiled](<https://github.com/YuutaTsubasa/ChaotixRecompiled>) — Sega 32X Knuckles' Chaotix statically recompiled to native C++/SDL3; BYO ROM; not an emulator.
 - [Chupathingy](<https://github.com/ChupathingyCE/chupathingyce>) — Native multi-platform port of the Halo: Combat Evolved decompilation; BYO Xbox/PC/CE maps; OpenCE-compatible online.
@@ -223,7 +223,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Downhill Revived](<https://github.com/skuza-oss/downhill-revived>) — Native 64-bit Windows PC port of Downhill Domination PS2 on matching decomp; Mac/Linux experimental; BYO USA disc.
 - [saga](<https://github.com/opensagadev/saga>) — Matching decomp of LEGO Star Wars: The Complete Saga Android x86; foundation for planned saga64; BYO game files.
 - [TotK Recomp](<https://github.com/valentderah/totk-pc-recomp>) — Early static recompilation of Tears of the Kingdom to native Windows/Linux x86-64; built locally from your own legally obtained copy.
-- [Savage Wind Recomp](<https://github.com/Revivedx/SavageWindRecomp>) — Alpha static recompilation of Breath of the Wild 1.9.0 to native Windows/Linux, built on LAS Recomp; own legally obtained copy required.
+- [Savage Wind Recomp](<https://github.com/Revivedx/SavageWindRecomp>) — Static recompilation of Breath of the Wild. The team reports Beta 1 can reach the ending, with crashes still possible. Bring your own Switch copy.
 - [LAS Recomp](<https://github.com/peiikai/LASRecomp>) — Beta static recompilation of Link's Awakening (Switch) to native Windows, Apple Silicon macOS and Linux, with randomizer; own copy required.
 - [GTA VCS Recomp](<https://github.com/gothamor/gta-vcs-recomp>) — In-development native Windows/Linux port of GTA: Vice City Stories (PS2 USA) via static recompilation; built from your own ISO.
 - [PS2 Web Recomp](<https://github.com/snuri00/ps2-web-recomp>) — Static recompilation of PS2 Emotion Engine code to WebAssembly with a WebGPU runtime; Gran Turismo 4 and God of War II run in the browser.
@@ -253,12 +253,12 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [brawl](<https://github.com/doldecomp/brawl>) — WIP matching decomp of Super Smash Bros. Brawl Wii (USA Rev 2 RSBE01\_02); rebuilds from C + owner dump; distinct from SSBU recomp.
 - [Fable-2-Recomp](<https://github.com/himdo/Fable-2-Recomp>) — Static recomp of Fable 2 Xbox 360 GOTY via ReXGlue; Windows launcher extracts a supported disc image; BYO GOTY image.
 - [XCX Recomp](<https://github.com/jmars125/xcx-recomp>) — Static recomp of Xenoblade Chronicles X DE (Switch) to native Windows x86-64 with Vulkan; early development; BYO dump.
-- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — Static recomp of Xenoblade Chronicles 2 (Switch) to native Windows/Linux x86-64 with Vulkan; fork of XCX Recomp; BYO dump.
+- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — Early static recompilation of Xenoblade Chronicles 2 for Windows and Linux. The author reports reaching Goldmouth. Requires your own copy.
 - [Alien Resurrection: Recompiled](<https://github.com/DiegoDeDios/AlienReRecomp>) — Native macOS/Windows/Linux port of Alien Resurrection (PS1 USA) via static MIPS recomp; modern renderer; BYO USA disc.
 - [srw64-recomp](<https://github.com/dyzz/srw64-recomp>) — Unofficial native recomp of Super Robot Wars 64 (N64 JP Rev 0) for desktop, Deck, Android and Switch; translations and widescreen; BYO ROM.
-- [Recompia](<https://github.com/Dittobyte/Recompia>) — Static recomp of Pokémon Pokopia (Switch 2) to native Windows/Linux with Vulkan; launcher builds from the owner's dump; BYO legally obtained 2.0.1a dump.
+- [Recompia](<https://github.com/Dittobyte/Recompia>) — Static recompilation of Pokémon Pokopia for Windows, Linux, macOS and Android. Game update 3.0.0 is the main target. Bring your own copy.
 - [mkw-recomp](<https://github.com/adriadam10/mkw-recomp>) — Static recomp of Mario Kart World (Switch 2, 1.0.0) to native Linux/Windows; AArch64 translated to C, NVN2 on Vulkan; early; BYO dump.
-- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — Independent reimplementation of the Gran Turismo 3 A-Spec (PS2) engine for modern platforms; reads a disc image at runtime; BYO disc.
+- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — An independent Gran Turismo 3 A-Spec engine for desktop, mobile and VR. Requires a disc image of your own copy.
 - [smm2recomp](<https://github.com/smm2recomp/smm2recomp>) — Static recomp of Super Mario Maker 2 (v3.0.3) to a native port for Windows, Linux, macOS, iOS and Android; BYO legally obtained 3.0.3 dump.
 - [BanjoRecomp](<https://github.com/BanjoRecomp/BanjoRecomp>) — Native Windows, Linux and macOS port of Banjo-Kazooie (N64, US 1.0) via N64: Recompiled and RT64; assets not shipped, US 1.0 ROM required.
 - [Donkey Kong 64 Recompiled](<https://github.com/Rainchus/Donkey-Kong-64-Recompiled>) — Native Windows and Linux port of Donkey Kong 64 (N64, US) via N64: Recompiled and RT64; assets not shipped, US ROM required.

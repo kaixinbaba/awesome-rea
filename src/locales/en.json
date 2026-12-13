@@ -35,13 +35,13 @@
   "guide.dated": "Checked",
   "guide.evidence": "Dated source",
   "guide.limits": "Project and limits",
-  "guide.note.xc2-recomp": "The author reports reaching Goldmouth after the opening battle. The notes flag texture shimmer and interface placement on ultrawide displays.",
+  "guide.note.xc2-recomp": "The reported milestone is Goldmouth after the opening battle in Xenoblade Chronicles 2. A full playthrough remains unconfirmed. The team flags flicker in distant cloud textures.",
   "guide.note.xcx-recomp": "The Windows report covers starting a new game, watching cutscenes and entering gameplay. It does not establish a full playthrough.",
   "guide.note.totk-recomp": "The README reports gameplay on Windows and Linux. Visual defects and crashes remain relevant when judging a long session.",
   "guide.note.las-recomp": "The beta notes name Windows, Apple Silicon Macs and Linux. Check the supported game revision and known issues for your setup.",
-  "guide.note.savage-wind-recomp": "The cited alpha report covers the opening area and first Divine Beast. Later areas need separate evidence.",
+  "guide.note.savage-wind-recomp": "The team reports that Beta 1 can reach the ending. Crashes are still possible, and some mechanics can break above 30 fps. The project requires your own Switch copy updated to 1.9.0.",
   "guide.note.zelda-wwhd-recomp": "The project reports a start-to-finish run. The notes distinguish frame interpolation from native 60 fps, which was experimental at the time.",
-  "guide.note.forza-horizon1-reimagined": "The authors describe Windows and Linux launchers for the 2012 Xbox 360 game. Check the current service notes separately for online play.",
+  "guide.note.forza-horizon1-reimagined": "The Windows and Linux launcher needs your own 2012 game. The team lists macOS as a source-build experiment. Online play uses the community service Forza Live.",
   "guide.note.mkw-recomp": "The report covers menus and races on Windows and Linux. The author saw about 30 fps at 720p on a Radeon 660M. At that point, 60 fps was a goal.",
   "guide.note.b2recomp": "The author reports playing through the prologue and part of Chapter 1. Later chapters were still under test.",
   "seo.homeTitle": "Awesome REA — Open-source Reverse Engineering & Alternatives",
@@ -270,5 +270,6 @@
   "history.record": "View history",
   "history.correct": "Suggest a correction",
   "history.limits": "We keep this record for readers with older links. The original project and release links have been withdrawn. We have not tested the software. Any game data must come from your own legally obtained copy.",
-  "method.history": "If the original sources become unavailable, we remove the listing from current recommendations. Its historical page shows the last successful review and when access failed."
+  "method.history": "If the original sources become unavailable, we remove the listing from current recommendations. Its historical page shows the last successful review and when access failed.",
+  "detail.authorReport": "Author report · Awesome REA has not playtested this project."
 }

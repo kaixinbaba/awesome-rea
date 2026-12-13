@@ -189,7 +189,7 @@
 - [khdays-decomp](<https://github.com/Yokimitsuro/khdays-decomp>) — 匹配的《王国之心 358/2 Days》（DS）反编译；接近完成；需自备 ROM。
 - [Shiloh](<https://github.com/Asterber/shiloh>) — 用 Rust/SDL2/WASM 运行 1998《X 档案》游戏；独立重写；需玩家自备副本。
 - [Nanolathe](<https://github.com/nanolathe-gg/nanolathe>) — 净室重实现的《横扫千军》向 2.5D RTS 引擎（Go）；需原版 TA 文件；含多人与浏览器试玩。
-- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — 将 Xbox 360《地平线 1》静态重编译为原生 Windows/Linux，并经 Forza Live 恢复联机；自备游戏；仓内不含游戏代码。
+- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — 初代《极限竞速：地平线》静态重编译，Windows 和 Linux 启动器基于玩家自备的合法原版在本机构建游戏。
 - [impacto](<https://github.com/CommitteeOfZero/impacto>) — 开源 MAGES. 视觉小说引擎重实现（C++/OpenGL）；需原版游戏数据；跨平台进行中。
 - [Knuckles' Chaotix Recompiled](<https://github.com/YuutaTsubasa/ChaotixRecompiled>) — 世嘉 32X《Chaotix》静态重编译为原生 C++/SDL3；自备 ROM；非模拟器。
 - [Chupathingy](<https://github.com/ChupathingyCE/chupathingyce>) — 《光环：战斗进化》反编译的原生多端移植；自备 Xbox/PC/CE 地图；兼容 OpenCE 在线。
@@ -223,7 +223,7 @@
 - [Downhill Revived](<https://github.com/skuza-oss/downhill-revived>) — 《Downhill Domination》PS2 匹配反编译原生 Win PC 移植；Mac/Linux 实验性；自备美版光盘。
 - [saga](<https://github.com/opensagadev/saga>) — 《乐高星球大战：完整传奇》Android x86 匹配反编译；拟作 saga64 基础；自备游戏文件。
 - [TotK Recomp](<https://github.com/valentderah/totk-pc-recomp>) — 《塞尔达传说 王国之泪》早期静态重编译，原生 Windows/Linux x86-64；用你自己合法获得的拷贝在本机构建。
-- [Savage Wind Recomp](<https://github.com/Revivedx/SavageWindRecomp>) — 《塞尔达传说 旷野之息》1.9.0 的 Alpha 版静态重编译，原生 Windows/Linux，基于 LAS Recomp；需自备合法拷贝。
+- [Savage Wind Recomp](<https://github.com/Revivedx/SavageWindRecomp>) — Switch 版《旷野之息》静态重编译。作者报告 Beta 1 已能通关，仍可能崩溃，需自备合法原版。
 - [LAS Recomp](<https://github.com/peiikai/LASRecomp>) — 《塞尔达传说 织梦岛》（Switch）Beta 版静态重编译，原生 Windows、Apple Silicon macOS 与 Linux，含随机化模式；需自备拷贝。
 - [GTA VCS Recomp](<https://github.com/gothamor/gta-vcs-recomp>) — 《侠盗猎车手：罪恶都市传奇》（PS2 美版）开发中的原生 Windows/Linux 静态重编译移植；用你自己的 ISO 构建。
 - [PS2 Web Recomp](<https://github.com/snuri00/ps2-web-recomp>) — 把 PS2 Emotion Engine 代码静态重编译为 WebAssembly，配合 WebGPU 运行时；《GT 赛车 4》与《战神 II》可在浏览器运行。
@@ -253,12 +253,12 @@
 - [brawl](<https://github.com/doldecomp/brawl>) — Wii《大乱斗X》美版 Rev 2 匹配反编译 WIP；自备 dump；异于 SSBU 重编译。
 - [Fable-2-Recomp](<https://github.com/himdo/Fable-2-Recomp>) — Xbox 360《神鬼寓言 2》GOTY 经 ReXGlue 静态重编译；Windows 启动器提取受支持光盘镜像；自备 GOTY 镜像。
 - [XCX Recomp](<https://github.com/jmars125/xcx-recomp>) — 《异度神剑 X 终极版》（Switch）静态重编译为带 Vulkan 的原生 Windows x86-64；早期开发；自备 dump。
-- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — 《异度神剑 2》（Switch）静态重编译为带 Vulkan 的原生 Windows/Linux x86-64；XCX Recomp 的 fork；自备 dump。
+- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — 《异度神剑 2》早期静态重编译，面向 Windows 和 Linux。作者报告可到达 Goldmouth，需自备合法原版。
 - [Alien Resurrection: Recompiled](<https://github.com/DiegoDeDios/AlienReRecomp>) — 《异形：复活》（PS1 美版）经静态 MIPS 重编译的 macOS/Windows/Linux 原生移植；现代渲染；自备美版光盘。
 - [srw64-recomp](<https://github.com/dyzz/srw64-recomp>) — 《超级机器人大战 64》（N64 日版 Rev 0）非官方原生重编译，支持桌面、Deck、Android 与 Switch；有翻译和宽屏；自备 ROM。
-- [Recompia](<https://github.com/Dittobyte/Recompia>) — 将《宝可梦 Pokopia》（Switch 2）静态重编译为 Windows/Linux 原生程序，启动器在本机从自备 dump 构建；需自备合法取得的 2.0.1a dump。
+- [Recompia](<https://github.com/Dittobyte/Recompia>) — 《宝可梦 Pokopia》静态重编译，主要适配游戏更新 3.0.0，覆盖 Windows、Linux、macOS 和 Android，需自备合法原版。
 - [mkw-recomp](<https://github.com/adriadam10/mkw-recomp>) — 将《马里奥赛车 世界》（Switch 2，1.0.0）静态重编译为 Linux/Windows 原生程序；AArch64 先译为 C，NVN2 建在 Vulkan 上；早期；需自备 dump。
-- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — 独立重实现 PS2《GT 赛车 3 A-Spec》引擎，面向现代平台；运行时读取光盘镜像；需自备光盘。
+- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — 独立重实现《GT 赛车 3 A-Spec》引擎，覆盖桌面、移动端和 VR，需自备合法原版光盘映像。
 - [smm2recomp](<https://github.com/smm2recomp/smm2recomp>) — 将《超级马里奥制作大师 2》（v3.0.3）静态重编译为 Windows、Linux、macOS、iOS 与 Android 原生移植；需自备合法取得的 3.0.3 dump。
 - [BanjoRecomp](<https://github.com/BanjoRecomp/BanjoRecomp>) — 《班卓熊大冒险》（N64 美版 1.0）经 N64: Recompiled 与 RT64 原生移植至 Windows/Linux/macOS；不含资源，需自备美版 1.0 ROM。
 - [Donkey Kong 64 Recompiled](<https://github.com/Rainchus/Donkey-Kong-64-Recompiled>) — 《大金刚 64》（N64 美版）经 N64: Recompiled 与 RT64 原生移植至 Windows/Linux；不含资源，需自备美版 ROM。

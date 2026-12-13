@@ -49,6 +49,9 @@ export function validateProjects(projects) {
     assert(['mint','peach','lavender','sand'].includes(p.tone), `${p.id}: invalid tone`);
     assert(/^\d{4}-\d{2}-\d{2}$/.test(p.checked) && new Date(p.checked).toISOString().slice(0,10) === p.checked, `${p.id}: invalid date`);
     assert(p.checked <= new Date().toISOString().slice(0,10), `${p.id}: future source-review date`);
+    if (Object.hasOwn(p, 'reviewFirst')) {
+      assert(p.reviewFirst === true && p.category === 'games', `${p.id}: reviewFirst requires a game review`);
+    }
     if (Object.hasOwn(p, 'sourceUnavailableOn')) {
       const day = p.sourceUnavailableOn;
       assert(typeof day === 'string' && /^\d{4}-\d\d-\d\d$/.test(day) &&
