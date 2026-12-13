@@ -4616,5 +4616,67 @@
     "secondaryLabel": "GNOME 1.14.61 源码标签",
     "licenseNote": "README 写明 LGPL 2.1，OLE2 读写实现的源码头均指定第 2.1 版。",
     "license": "LGPL-2.1-only"
+  },
+  "libqxp": {
+    "sourceHash": "f48bcd7a90a701332e4f1bc572e14020c564eb511e2b8b7d52519882103c4a6f",
+    "name": "libqxp",
+    "tag": "QuarkXPress 导入",
+    "target": "旧版 QuarkXPress 3.1–4.1 文件",
+    "summary": "读取早期 QuarkXPress 版面文件的库及工具；导入 API 将解析后的内容交给 librevenge 绘图接口。",
+    "evidenceScope": "固定版本的 README 明确列出 3.1–4.1；同版本的 QXPDocument 实现会识别输入并调用相应解析器。",
+    "status": "LibreOffice 源码归档提供 0.0.3 版。",
+    "limitation": "不是 QuarkXPress 编辑器，也不面向当前版本文件；未实测具体版面的还原度。",
+    "secondaryLabel": "官方 0.0.3 源码包",
+    "license": "MPL-2.0"
+  },
+  "libpagemaker": {
+    "sourceHash": "91274199bf804c6c67380f7c09101ff8ad9866adf23cbd98cf32551e7f4a9624",
+    "name": "libpagemaker",
+    "tag": "PageMaker 导入",
+    "target": "Windows 和 Mac 上的 PageMaker 6.x 与 7 版面文件",
+    "summary": "读取和转换旧版 PageMaker 文档的库及工具，用于提取版面内容，不用于编辑或保存原生 PageMaker 文件。",
+    "evidenceScope": "固定版本的 README 列出 Windows 和 Mac 上的 6–7 版文档；PMDocument 分别提供格式识别与解析函数。",
+    "status": "LibreOffice 源码归档提供 0.0.5 版。",
+    "limitation": "上游 README 标明更早的文档尚未测试；本站未实测单个文件的版式与字体还原度。",
+    "secondaryLabel": "官方 0.0.5 源码包",
+    "license": "MPL-2.0"
+  },
+  "libzmf": {
+    "sourceHash": "122c45450ef1d0214df0648ab715c43dcad1d59d76baacfd8ca1ae67a2ee3d2c",
+    "name": "libzmf",
+    "tag": "旧版 Zoner 图稿导入",
+    "target": "旧版 Zoner Draw、Zebra 文件与受支持的 BMI 位图",
+    "summary": "导入旧版图稿的库及工具。发行版解析器会将识别出的 Zoner Draw、Zebra 和 BMI 位图输入交给不同的处理器。",
+    "evidenceScope": "固定版本的 ZMFDocument 实现识别并分流这三类输入。Document Liberation Project 将 Zoner Draw 导入范围标为 4 和 5 版。",
+    "status": "LibreOffice 源码归档提供 0.0.3 版。",
+    "limitation": "只做导入；有对应处理器不代表支持该类型的每个文件或版本，本站未实测渲染。",
+    "secondaryLabel": "官方 0.0.3 源码包",
+    "license": "MPL-2.0"
+  },
+  "dexed": {
+    "sourceHash": "faefd7191ca847179e825b8a72ac1b3e583395e8062cb72245856955c6f9a32f",
+    "name": "Dexed",
+    "tag": "DX7 风格 FM 合成",
+    "target": "Yamaha DX7 风格 FM 音色与 DX7 SysEx 音色数据",
+    "summary": "以 Yamaha DX7 为参考的开源软件 FM 乐器，可加载 DX7 SysEx 音色库供软件乐器使用。",
+    "evidenceScope": "固定提交的 README 说明 DX7 兼容目标，并注明独立的 msfa 合成组件；源码中有 DX7 SysEx 文档及音色库处理实现。",
+    "status": "上游发布 v1.1.1，提供源码与 Linux、macOS、Windows 构建件。",
+    "limitation": "不保证与硬件输出完全相同；固定提交的 README 仍将 Yamaha DX21、DX27 和 DX100 的 SysEx 导入列为未完成。",
+    "licenseNote": "固定提交的 README 将 Dexed 标为 GPL v3、msfa 标为 Apache-2.0；此处不概括第三方组件或预设音色数据的权利。",
+    "secondaryLabel": "Dexed v1.1.1 发行版",
+    "license": "GPL-3.0"
+  },
+  "fluidsynth": {
+    "sourceHash": "31b62b32fbd49be94572fd5e8882ad213949acdefb244059328ac0e1c950f697",
+    "name": "FluidSynth",
+    "tag": "SoundFont 2 播放",
+    "target": "SoundFont 2 乐器库及 MIDI 事件或文件",
+    "summary": "实时软件合成器，用 SoundFont 乐器库将 MIDI 输入变成音频，也可以播放已有 MIDI 文件。",
+    "evidenceScope": "固定发行版 README 说明采用 SoundFont 2，可接收 MIDI 设备输入并播放 MIDI 文件；SoundFont 加载器和公开头文件提供乐器库加载的一手证据。",
+    "status": "上游发布 v2.6.3，并附 Windows、Android 和 iOS 构建件。",
+    "limitation": "用于合成和播放，不是 SoundFont 编辑器，也不保证重现某台硬件的音色；实际声音取决于乐器库。",
+    "licenseNote": "SoundFont 加载器和公开头文件明示 LGPL 2.1 或更高版本；外部 SoundFont 采样须另查权利。",
+    "secondaryLabel": "FluidSynth v2.6.3 发行版",
+    "license": "LGPL-2.1-or-later"
   }
 }

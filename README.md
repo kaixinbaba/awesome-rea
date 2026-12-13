@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-348 projects & resources · 6 categories
+353 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -345,6 +345,9 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [libcdr](<https://github.com/LibreOffice/libcdr>) — A library and tools for reading and converting binary CorelDRAW drawings through a librevenge drawing interface.
 - [libetonyek](<https://github.com/LibreOffice/libetonyek>) — A library and tools for reading and converting Apple iWork documents, with separate coverage for presentations, text documents and spreadsheets.
 - [libdxfrw](<https://github.com/LibreCAD/libdxfrw>) — LibreCAD's standalone C++ library for reading and writing ASCII and binary DXF. Its pinned source also documents experimental DWG paths.
+- [libqxp](<https://git.libreoffice.org/libqxp/>) — A library and tools for reading legacy QuarkXPress layouts. The import API passes parsed content to a librevenge drawing interface.
+- [libpagemaker](<https://git.libreoffice.org/libpagemaker/>) — A library and tools for reading and converting legacy PageMaker documents. Use it to extract layout content, not to edit or save native PageMaker files.
+- [libzmf](<https://git.libreoffice.org/libzmf/>) — A library and tools for importing legacy drawing files. The release parser routes recognized Zoner Draw, Zebra and BMI bitmap inputs to separate handlers.
 
 ### Audio, hardware & drivers
 
@@ -361,6 +364,8 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — A Python framework for emulating USB devices on supported boards, such as Cynthion, during authorized hardware and compatibility testing.
 - [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — An open wireless development platform for authorized Bluetooth lab measurement, with host software, firmware and hardware designs.
 - [libxmp](<https://github.com/libxmp/libxmp>) — A C library that replays tracker music modules and renders them to PCM, including Protracker MOD, S3M, XM and IT files.
+- [Dexed](<https://github.com/asb2m10/dexed>) — An open-source software FM instrument modeled on the Yamaha DX7. It can load DX7 SysEx voice banks for use in the software instrument.
+- [FluidSynth](<https://github.com/FluidSynth/fluidsynth>) — A real-time software synthesizer that uses SoundFont banks to turn MIDI input into audio. It can also play existing MIDI files.
 
 ### REA plugins, integrations & packaging
 

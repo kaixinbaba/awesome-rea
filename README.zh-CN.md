@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-348 个项目与资源 · 6 个分类
+353 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -345,6 +345,9 @@
 - [libcdr](<https://github.com/LibreOffice/libcdr>) — 读取与转换 CorelDRAW 二进制图稿的库及工具，通过 librevenge 绘图接口输出内容。
 - [libetonyek](<https://github.com/LibreOffice/libetonyek>) — 读取和转换 Apple iWork 文档的库及工具，对演示文稿、文字文档和电子表格分别提供导入支持。
 - [libdxfrw](<https://github.com/LibreCAD/libdxfrw>) — LibreCAD 的独立 C++ 库，可读写 ASCII 和二进制 DXF；固定提交亦说明了实验性的 DWG 处理路径。
+- [libqxp](<https://git.libreoffice.org/libqxp/>) — 读取早期 QuarkXPress 版面文件的库及工具；导入 API 将解析后的内容交给 librevenge 绘图接口。
+- [libpagemaker](<https://git.libreoffice.org/libpagemaker/>) — 读取和转换旧版 PageMaker 文档的库及工具，用于提取版面内容，不用于编辑或保存原生 PageMaker 文件。
+- [libzmf](<https://git.libreoffice.org/libzmf/>) — 导入旧版图稿的库及工具。发行版解析器会将识别出的 Zoner Draw、Zebra 和 BMI 位图输入交给不同的处理器。
 
 ### 音频、硬件与驱动
 
@@ -361,6 +364,8 @@
 - [Facedancer](<https://github.com/greatscottgadgets/facedancer>) — 一个 Python USB 设备模拟框架，可配合 Cynthion 等兼容开发板用于经授权的硬件与兼容性测试。
 - [Ubertooth](<https://github.com/greatscottgadgets/ubertooth>) — 开放无线开发平台，用于获授权的蓝牙实验室测量，提供主机软件、固件和硬件设计。
 - [libxmp](<https://github.com/libxmp/libxmp>) — 回放 Tracker 音乐模块并输出 PCM 的 C 库，支持 Protracker MOD、S3M、XM 和 IT 等文件。
+- [Dexed](<https://github.com/asb2m10/dexed>) — 以 Yamaha DX7 为参考的开源软件 FM 乐器，可加载 DX7 SysEx 音色库供软件乐器使用。
+- [FluidSynth](<https://github.com/FluidSynth/fluidsynth>) — 实时软件合成器，用 SoundFont 乐器库将 MIDI 输入变成音频，也可以播放已有 MIDI 文件。
 
 ### REA 插件、集成与安装分发
 

@@ -3208,5 +3208,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-12T03:03:23.178Z",
     "checked": "2026-12-12"
+  },
+  "libqxp": {
+    "sourceType": "generated",
+    "src": "/covers/libqxp-cc0fa30c7711.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover, central safe area for 16:9 crop. Illustrate parsing the internal structure of a legacy desktop publishing layout: three overlapping unbranded page layers, dotted guides, a simple image rectangle and abstract vector lines. These are layers of ONE document, never a before/after, no arrows, no other application or output document. Slate and sea-green, minimal tactile screenprint style, readable at thumbnail size. No letters, numbers, visible text, logos, watermark, product UI or brand styling.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-13T03:04:07.145Z",
+    "checked": "2026-12-13"
+  },
+  "libpagemaker": {
+    "sourceType": "generated",
+    "src": "/covers/libpagemaker-9639790c2c12.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover safe for 16:9 crop. An original stylized top-down cutaway of one vintage print newsletter layout being inspected: a wide two-column grid, rectangular placeholder photo and bold rule, on a warm burgundy drafting mat and cream paper with a simple magnifying lens. No actual words: graphic bars only. Show only ONE layout, no arrows, no outgoing page, no app screenshot. No branding, trademarks, commercial artwork or watermark. Clear at small size.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-13T03:04:07.145Z",
+    "checked": "2026-12-13"
+  },
+  "libzmf": {
+    "sourceType": "generated",
+    "src": "/covers/libzmf-c4c3d28cddeb.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial cover safe for 16:9 crop. An abstract vector drawing of a leaf-like geometric form built from color fills and a few Bezier control nodes, visibly separated into colored drawing layers of ONE file beside a small generic geometric bitmap swatch within the same sheet. Violet and chartreuse on light charcoal, flat graphic, not an application screenshot. No arrows, input/output coupling, text, menu, letters, brands, logos, watermark, or existing artwork.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-13T03:04:07.145Z",
+    "checked": "2026-12-13"
+  },
+  "dexed": {
+    "sourceType": "generated",
+    "src": "/covers/dexed-387b6b0f82ce.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 project editorial cover, important details centered for 16:9 crop. Literal subject: digital FM audio synthesis. Render two distinct abstract colored waveforms overlapped in a generic dark oscilloscope grid, one warm orange simple wave and one complex cyan modulated curve, in a restrained technical print style. This is a concept image, not any hardware, plugin screenshot or named product. No hardware design, graphs with axes text, labels, letters, numbers, logos, branding, arrows or watermark.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-13T03:04:07.145Z",
+    "checked": "2026-12-13"
+  },
+  "fluidsynth": {
+    "sourceType": "generated",
+    "src": "/covers/fluidsynth-4d34fc7951ff.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Landscape 3:2 editorial concept cover, centered safe area for 16:9 crop. On a restrained indigo drafting background, a handful of short pale rectangular MIDI piano-roll event bars over a barely visible timing grid, above a warm amber sampled audio waveform, clean one-way music playback concept without arrows. No keyboard hardware, app interface, package or brand. No text, ticks with numbers, logos, watermark, sheet music from any work, or photographic imagery. Simple and recognizable at thumbnail scale.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-13T03:04:07.145Z",
+    "checked": "2026-12-13"
   }
 }
