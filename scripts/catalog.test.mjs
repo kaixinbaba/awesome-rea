@@ -1,11 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProjects, validateProjects, populatedCategories } from './catalog.mjs';
+import { isListed, loadProjects, validateProjects, populatedCategories, relatedProjectIds } from './catalog.mjs';
 import { renderCatalog, updateReadme } from './readme.mjs';
 import { loadCovers, validateCovers } from './covers.mjs';
 const projects = await loadProjects();
 const covers = await loadCovers(projects);
 const changed = modify => { const copy = structuredClone(projects); modify(copy); return copy; };
+
+test('rechecking evidence preserves the related list while an unavailable source leaves it', () => {
+  const records = [
+    { id: 'a', target: 'example console', checked: '2026-01-01' },
+    { id: 'b', target: 'other engine', checked: '2026-01-02' },
+    { id: 'c', target: 'third project', checked: '2026-01-01' },
+  ];
+  const before = relatedProjectIds(records);
+  Object.assign(records[2], { relatedDate: records[2].checked, relatedTarget: records[2].target,
+    checked: '2026-01-03', target: 'example console' });
+  assert.deepEqual(relatedProjectIds(records), before);
+  records[1].sourceUnavailableOn = '2026-01-04';
+  assert.deepEqual(relatedProjectIds(records).get('a'), ['c']);
+});
 
 test('purpose and output type stay independent; empty groups stay hidden', () => {
   assert.equal(projects.find(p => p.id === 'openbattlefield2').category, 'games');
@@ -43,6 +57,14 @@ for (const [name, mutate] of [
   ['overlong list description', p => p[0].listSummary = 'x'.repeat(161)],
   ['missing limitation', p => p[0].limitation = ''],
   ['missing software license', p => p[0].licenseUrl = null],
+  ['invalid game review flag', p => p[0].reviewFirst = 'false'],
+  ['related date after review', p => p[0].relatedDate = '2999-01-01'],
+  ['related target without date', p => p[0].relatedTarget = 'example'],
+  ['impossible failed review date', p => p[0].sourceUnavailableOn = '2026-02-31'],
+  ['failed review before the last successful check', p => p[0].sourceUnavailableOn = '2000-01-01'],
+  ['blank withdrawal reason', p => p[0].withdrawalReason = ' '],
+  ['ambiguous history', p => {p[0].withdrawalReason = 'Other'; p[0].sourceUnavailableOn = p[0].checked;}],
+  ['future failed review', p => p[0].sourceUnavailableOn = '2999-01-01'],
   ['future check date', p => p[0].checked = '2999-01-01'],
   ['invalid date', p => p[0].checked = '2026-02-30'],
   ['unlabeled supporting link', p => { p[0].secondary = 'https://example.com/'; p[0].secondaryLabel = ''; }],
@@ -54,8 +76,11 @@ test('README generation is deterministic, project-linked and preserves surroundi
   assert(result.startsWith('Before\n') && result.endsWith('\nAfter\n'));
   assert.equal(updateReadme(result, projects), result);
   const plain = result.replace(/\\([\\`*_{}\[\]<>|])/g, '$1');
-  for (const p of projects) { assert(result.includes(p.url)); assert(plain.includes(p.listSummary ?? p.summary)); }
-  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.length);
+  for (const p of projects) {
+    assert.equal(result.includes(`(<${p.url}>)`), isListed(p), p.id);
+    if (isListed(p)) assert(plain.includes(p.listSummary ?? p.summary));
+  }
+  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.filter(isListed).length);
   assert.equal(result.split('\n').filter(line => line.startsWith('### ')).length, populatedCategories(projects).length);
   assert(!/^[ \t]+- /m.test(result));
   assert(!result.includes('**Type:**') && !result.includes('**Limits:**'));

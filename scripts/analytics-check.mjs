@@ -2,12 +2,15 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { guidePages } from './guides.mjs';
 import { loadProjects } from './catalog.mjs';
 import { loadCovers } from './covers.mjs';
 const projects=await loadProjects();
 const projectCount=projects.length;
 const coverPaths=Object.values(await loadCovers(projects)).map(cover=>cover.src);
+const guidePaths=Object.values(guidePages).flatMap(page=>['/'+page, '/zh/'+page]);
+const fonts=(await readdir('dist/fonts')).filter(name=>name.endsWith('.woff2')).map(name=>'/fonts/'+name);
 const projectPath=`/projects/${projects[0].id}/`, categoryPath=`/categories/${projects[0].category}/`;
 const ID='G-KFLGGK81K8', KEY='awesomerea.analytics-consent.v1', DAY=86400000;
 const out=process.env.ANALYTICS_OUTPUT||'test-results/analytics-local';
@@ -44,9 +47,9 @@ async function fixture(browser,{origin='https://awesomerea.com',seed,signal,stor
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.origin===origin){
-   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths];
+   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...fonts];
    const file=allowed.includes(path)?(path.endsWith('/')?path+'index.html':path):(path.startsWith('/zh/')?'/zh/404.html':'/404.html');
-   const type=file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/html';
+   const type=file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/html';
    await route.fulfill({status:allowed.includes(path)?200:404,headers:{...headers,'Content-Type':type},body:await readFile('dist'+file)});
   }else if(url.hostname==='www.googletagmanager.com'&&url.pathname==='/gtag/js'){
    traffic.tags++;assert.equal(url.searchParams.get('id'),ID);
@@ -83,6 +86,18 @@ for(const [engine,launcher]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(f.traffic.tags,0);assert.equal(f.traffic.collect.length,0);assert.equal(f.traffic.clarity,0,'Clarity must wait for consent');
    assert(await f.page.locator('#analytics-consent').isVisible());
    await assertFits(f,`${engine}/${locale}/initial-consent`);
+   const viewport=f.page.viewportSize();
+   for(const [width,height] of [[320,568],[375,667],[390,844]]){
+    await f.page.setViewportSize({width,height});
+    const positions=await f.page.evaluate(async()=>{
+     await document.fonts.ready;
+     const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+     return {search:rect('#search').bottom, panel:rect('#analytics-consent').top, buttons:rect('#analytics-accept').bottom};
+    });
+    assert(positions.search>0 && positions.search<=positions.panel && positions.buttons<=height,
+     `${engine}/${locale}/${width} search or consent obscured: ${JSON.stringify(positions)}`);
+   }
+   await f.page.setViewportSize(viewport);
    const a11y=await new AxeBuilder({page:f.page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();assert.deepEqual(a11y.violations.map(v=>v.id),[]);
    await f.page.screenshot({path:`${out}/${engine}-${locale}-consent.png`});
    await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);
@@ -149,7 +164,18 @@ for(const [engine,launcher]of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);assert.deepEqual((await f.context.cookies()).map(c=>c.name),[]);
    results.push({engine,case:'live-consent-expiry',mockPageviews:1});await f.context.close();
   }
-  for(const [path,expected]of [[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']]){
+  for(const guide of [...guidePaths,'/guides/private/','/zh/guides/recomp-status/unknown/']){
+   const f=await fixture(browser,{seed:choice('accepted')});
+   const detail=(guide.startsWith('/zh/')?'/zh':'')+projectPath;
+   await f.page.goto(f.origin+detail+'?q=private#frag',{waitUntil:'networkidle',referer:f.origin+guide+'?q=private#frag'});
+   assert.equal(f.traffic.collect.length,1,guide);
+   assert.equal(f.traffic.collect[0].page_referrer,f.origin+(guidePaths.includes(guide)?guide:''),guide);
+   assert.equal(f.traffic.collect[0].page_location,f.origin+detail);
+   assert.deepEqual(f.traffic.unexpected,[]);
+   results.push({engine,case:'guide referrer '+guide,mockPageviews:1});
+   await f.context.close();
+  }
+  for(const [path,expected]of [[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],...guidePaths.map(p=>[p,p]),['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']]){
    const f=await fixture(browser,{seed:choice('accepted')});
    await f.page.goto(f.origin+path+'?q=private#frag',{waitUntil:'networkidle'});
    assert.equal(f.traffic.collect.length,1,path);assert.equal(f.traffic.collect[0].page_location,f.origin+expected,path);

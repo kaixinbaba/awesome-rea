@@ -2,7 +2,7 @@ import { guidePages, groups as guideGroups } from './guides.mjs';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { loadProjects, issueLinks, populatedCategories, kinds, assertPolicySafe } from './catalog.mjs';
+import { isListed, loadProjects, issueLinks, populatedCategories, kinds, assertPolicySafe } from './catalog.mjs';
 import { locales, loadLocale, localePath, displayFields } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 import { titleLimit, descriptionLimit } from './seo.mjs';
@@ -14,12 +14,11 @@ const headers = await readFile('dist/_headers', 'utf8');
 // The prose on each guide is specific to these upstream reports. Review it when the catalog changes.
 const guideRevisions = {
  'b2recomp': 'bec514e9fd8e',
- 'forza-horizon1-reimagined': '1e0a934bbbf1',
+ 'forza-horizon1-reimagined': '6dffcbcc98dd',
  'las-recomp': 'a6b4f03844ec',
  'mkw-recomp': '784a87d4ef71',
- 'savage-wind-recomp': 'bf6146c14c37',
  'totk-recomp': 'ab1dee5bdb90',
- 'xc2-recomp': 'e9885513a273',
+ 'xc2-recomp': 'cdd4af97b7da',
  'xcx-recomp': '0d1040fc14e0',
  'zelda-wwhd-recomp': '264f53ee0eca',
 };
@@ -31,8 +30,17 @@ for (const [id, revision] of Object.entries(guideRevisions)) {
 for (const line of headers.split('\n')) assert(line.length <= 2000, `_headers line exceeds Cloudflare Pages 2,000-character limit (${line.length}): ${line.slice(0, 40)}`);
 assert(/^  Content-Security-Policy: /m.test(headers), 'Missing enforced CSP');
 const esc = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const historical = data.filter(p => !isListed(p));
+function checkHistory(html, p, t) {
+ assert(html.includes(esc(p.withdrawalReason || t('history.notice', { date: p.sourceUnavailableOn }))), p.id + ': missing reason for archival');
+ assert(html.includes(`<time datetime="${p.checked}">${p.checked}</time>`), p.id + ': missing previous review');
+ for (const url of [p.url, p.evidence, p.secondary, p.licenseUrl].filter(Boolean)) {
+  assert(!html.includes(esc(url)) && !html.includes(url), p.id + ': withdrawn URL still public');
+ }
+}
 for (const locale of Object.keys(locales)) {
  const { lang, projects, og, t } = await loadLocale(locale, data);
+ const current = projects.filter(isListed);
  for (const page of ['', 'method/', '404.html', ...Object.values(guidePages)]) {
   const pagePath = localePath(locale, page);
   const file = `dist${pagePath}${pagePath.endsWith('/') ? 'index.html' : ''}`;
@@ -75,6 +83,10 @@ for (const locale of Object.keys(locales)) {
      assert(html.includes(`href="${localePath(locale, `projects/${p.id}/`)}"`), `${p.id}: detail permalink missing`);
     }
     assert(html.includes(`id="${p.id}" class="project-card" data-category="${p.category}" data-kind="${p.kind}"`));
+    if (!isListed(p)) {
+     checkHistory(html, p, t);
+     continue;
+    }
     assert(html.includes(p.evidence), `${p.id}: primary evidence missing`);
     for (const key of displayFields.filter(k => k !== 'listSummary' && Object.hasOwn(p, k))) assert(html.includes(esc(p[key])), `${locale}/${p.id}: missing ${key}`);
    }
@@ -88,18 +100,23 @@ for (const locale of Object.keys(locales)) {
    const itemList = graph.find(n => n['@type'] === 'ItemList');
    assert.equal(website?.name, 'Awesome REA');
    assert.equal(website?.alternateName, 'awesome-rea');
+   assert.equal(website.url, origin + pagePath);
+   assert.equal(website.sameAs, 'https://github.com/kaixinbaba/awesome-rea');
+   assert(html.includes(esc(t('hero.eyebrow'))) && html.includes(`href="${website.sameAs}"`));
+   for (const path of [...Object.values(guidePages), ...populatedCategories(projects).map(([key]) => `categories/${key}/`)]) {
+    assert(html.includes(`href="${localePath(locale, path)}"`), `Missing homepage navigation: ${path}`);
+   }
    assert.equal(website?.inLanguage, lang);
    assert.equal(itemList?.inLanguage, lang);
-   assert.equal(itemList?.numberOfItems, projects.length);
-   assert.equal(itemList?.itemListElement.length, projects.length);
-   assert.deepEqual(itemList.itemListElement.map(item => item.url), projects.map(p => `${origin}${localePath(locale, `projects/${p.id}/`)}`));
+   assert.equal(itemList?.numberOfItems, current.length);
+   assert.deepEqual(itemList.itemListElement.map(item => item.url), current.map(p => `${origin}${localePath(locale, `projects/${p.id}/`)}`));
    assert(html.includes(esc(t('hero.optional'))));
   }
   if (Object.values(guidePages).includes(page)) {
    const series = page === 'guides/xenoblade-chronicles-recomp/';
    const key = series ? 'xenoblade' : 'status';
    const ids = series ? guideGroups.xenoblade : Object.values(guideGroups).flat();
-   assert.equal(ids.length, series ? 2 : 9);
+   assert.equal(ids.length, series ? 2 : 8);
    assert(html.includes(`<h1>${esc(t(`guide.${key}.h1`))}</h1>`));
    assert(html.includes(esc(t(`guide.${key}.lead`))));
    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
@@ -119,14 +136,23 @@ for (const locale of Object.keys(locales)) {
     assert(html.includes(`href="${esc(project.evidence)}"`));
     assert(html.includes(`datetime="${project.checked}"`));
    }
+   for (const old of historical) assert(!html.includes(old.url), old.id + ': guide must not link to a withdrawn project');
+   if (!series) {
+    const old = projects.find(p => p.id === 'savage-wind-recomp' && !isListed(p));
+    if (old) assert(html.includes(`id="${old.id}"`) && html.includes(esc(t('guide.archived', { name: old.name }))));
+   }
    if (series) {
+    assert(html.includes('/products/xenoblade-chronicles-definitive-edition-110714/'));
     assert.equal((html.match(/www\.nintendo\.com\/us\/store\/products\//g) || []).length, 4);
     assert.deepEqual(data.filter(p => p.category === 'games' && /Xenoblade Chronicles/i.test(p.target)).map(p => p.id).sort(),
      [...guideGroups.xenoblade].sort(), 'Recheck the title comparison when catalog coverage changes');
    }
   }
   if (page === 'method/') {
-   assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@type'], 'AboutPage');
+   const about = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+   assert.equal(about['@type'], 'AboutPage');
+   assert.equal(about.isPartOf.url, origin + localePath(locale));
+   assert(html.includes(esc(t('method.history'))));
    for (const url of Object.values(issueLinks)) assert(html.includes(url));
    assert(html.includes(esc(t('method.lead'))));
   }
@@ -150,22 +176,40 @@ for (const locale of Object.keys(locales)) {
   const html = await readFile(file, 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
-  assert(html.includes(esc(p.summary)));
-  assert(html.includes(esc(p.evidenceScope)));
-  assert(html.includes(esc(p.limitation)));
-  assert(html.includes(p.evidence));
+  if (!isListed(p)) {
+   checkHistory(html, p, t);
+   assert(html.includes(esc(t('history.correct'))));
+   if (p.withdrawalReason) assert(html.includes(esc(p.summary)) && !html.includes(esc(t('history.label'))));
+  } else {
+   assert(html.includes(esc(p.summary)));
+   assert(html.includes(esc(p.evidenceScope)));
+   assert(html.includes(esc(p.limitation)));
+   assert(html.includes(p.evidence));
+  }
   if (covers[p.id]) assert(html.includes(`src="${covers[p.id].src}"`));
   if (locale === 'en') {
    assert(html.match(/<title>(.*?)<\/title>/)[1].replace(/&[a-z#0-9]+;/g, 'x').length <= titleLimit, `${file}: title exceeds ${titleLimit} characters`);
    assert(html.match(/name="description" content="(.*?)"/)[1].replace(/&[a-z#0-9]+;/g, 'x').length <= descriptionLimit, `${file}: description exceeds ${descriptionLimit} characters`);
   }
   const relatedLinks = new Set([...(html.match(/<section class="related".*?<\/section>/s)?.[0] || '').matchAll(/href="([^"]+)"/g)].map(m => m[1]));
+  for (const old of historical) assert(!relatedLinks.has(localePath(locale, `projects/${old.id}/`)));
   assert(relatedLinks.size >= 4 && [...relatedLinks].every(href => href.startsWith(localePath(locale, 'projects/')) && href !== localePath(locale, page)), `${file}: at least four related project links required`);
   if (guideGroups.xenoblade.includes(p.id)) assert(html.includes(`href="${localePath(locale, guidePages.xenoblade)}"`));
   if (Object.values(guideGroups).flat().includes(p.id)) assert(html.includes(`href="${localePath(locale, guidePages.status)}"`));
   if (['reaguide', 'rea-french-guide'].includes(p.id)) assert(html.includes(`href="${localePath(locale, 'projects/rea/')}"`));
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   assert.deepEqual(graph.find(n => n['@type'] === 'BreadcrumbList')?.itemListElement.at(-1).item, `${origin}${localePath(locale, page)}`, `${file}: breadcrumb JSON-LD required`);
+  const webPage = graph.find(n => n['@type'] === 'WebPage');
+  assert.equal(webPage.dateModified, p.sourceUnavailableOn || p.checked);
+  assert.equal(!!webPage.about, isListed(p));
+  if (p.reviewFirst && isListed(p)) {
+   const lead = html.match(/<div class="review-lead">(.+?)<div class="detail-actions">/s)?.[1];
+   assert(lead?.includes(esc(p.summary)) && lead.includes(esc(t('detail.authorReport'))), file);
+   assert(lead.includes(`href="${esc(p.evidence)}"`) && lead.includes(`datetime="${p.checked}"`), file);
+   assert.equal(webPage.description, p.summary);
+   assert.equal(webPage.about.description, p.summary);
+   assert(html.indexOf('class="review-lead"') < html.indexOf('class="project-cover detail-cover'), file);
+  }
  }
  for (const [key] of populatedCategories(projects)) {
   const page = `categories/${key}/`;
@@ -175,6 +219,14 @@ for (const locale of Object.keys(locales)) {
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
   if (key === 'games') for (const guide of Object.values(guidePages)) assert(html.includes(`href="${localePath(locale, guide)}"`));
   assert.equal((html.match(/class="project-card"/g) || []).length, projects.filter(p => p.category === key).length);
+  const list = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).mainEntity;
+  const current = projects.filter(p => p.category === key && isListed(p));
+  assert.equal(list.numberOfItems, current.length);
+  assert(html.includes(esc(t('category.count', {count: current.length}))));
+  const previous = projects.filter(p => p.category === key && !isListed(p));
+  if (previous.length) assert(html.includes(esc(t('category.history', {count: previous.length}))));
+  assert.deepEqual(list.itemListElement.map(i => i.url), current.map(p => origin + localePath(locale, `projects/${p.id}/`)));
+  for (const old of previous) checkHistory(html, old, t);
  }
 }
 for (const [id, byLocale] of Object.entries(JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8')))) for (const [locale, text] of Object.entries(byLocale)) assertPolicySafe(`${id} blurb (${locale})`, text);

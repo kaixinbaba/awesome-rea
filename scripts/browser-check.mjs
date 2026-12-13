@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { loadProjects, populatedCategories, kinds, issueLinks } from './catalog.mjs';
+import { isListed, loadProjects, populatedCategories, kinds, issueLinks } from './catalog.mjs';
 import { locales, loadLocale, localePath } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 const catalog = await loadProjects();
@@ -49,9 +49,15 @@ for(const locale of Object.keys(locales)) {
    assert.equal(await page.locator('[data-language][aria-current="page"]').getAttribute('data-language'),locale);
    for(const entry of translated) {
     const card=page.locator('#'+entry.id);
-    assert.equal(await card.locator('.summary').textContent(),entry.summary);
-    assert.equal(await card.locator('.evidence-label').textContent(),t(`relationship.${entry.relationship}`));
-    assert((await card.locator('.evidence-body').textContent()).includes(entry.limitation));
+    if (!isListed(entry)) {
+     assert.equal(await card.locator('.history-notice').textContent(), entry.withdrawalReason || t('history.notice', {date: entry.sourceUnavailableOn}));
+     assert.equal(await card.locator('.history-date time').textContent(), entry.checked);
+     assert.equal(await card.locator('a[href^="https:"]').count(), 0);
+    } else {
+     assert.equal(await card.locator('.summary').textContent(),entry.summary);
+     assert.equal(await card.locator('.evidence-label').textContent(),t(`relationship.${entry.relationship}`));
+     assert((await card.locator('.evidence-body').textContent()).includes(entry.limitation));
+    }
     const image = card.locator('.cover-image');
     assert.equal(await image.count(), covers[entry.id] ? 1 : 0);
     assert.equal(await card.locator('.cover-fallback').count(), 1);
@@ -83,7 +89,7 @@ for(const locale of Object.keys(locales)) {
    assert.equal(visual.select.height,46);
    if(width>=768) assert(Math.abs(visual.search.top-visual.select.top)<=1,'Desktop toolbar alignment');
    if(width===1440) assert(visual.search.bottom<=950,`Search must fit in the first desktop screen: ${locale}/${name} ${JSON.stringify(visual)}`);
-   if(width===390) assert(visual.directory.top<(locale==='en'?1081:1041),'Mobile directory must start earlier');
+   if (width <= 390) assert(visual.search.bottom <= 568, 'Mobile search must be in view on arrival');
    if(width<=620) assert(visual.date.top>=visual.heading.bottom,'Mobile review date must not squeeze the heading');
    await page.keyboard.press(name === 'webkit' ? 'Alt+Tab' : 'Tab');
    assert.equal(await page.evaluate(()=>document.activeElement?.textContent),t('nav.skip'));
@@ -102,7 +108,8 @@ for(const locale of Object.keys(locales)) {
     await page.locator(`[data-filter="${purpose}"]`).click();
     for(const type of types){
      await page.locator('#kind-filter').selectOption(type);
-     const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type)).map(p=>p.id);
+     const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type))
+       .sort((a,b)=>Number(isListed(b))-Number(isListed(a))).map(p=>p.id);
      const actual=await page.locator('.project-card:visible').evaluateAll(nodes=>nodes.map(n=>n.id));
      assert.deepEqual(actual,expected,`${purpose} + ${type}`);
      assert.equal(await page.locator('#empty-results').isVisible(),expected.length===0);
@@ -112,7 +119,29 @@ for(const locale of Object.keys(locales)) {
    }
    await page.locator('[data-filter="all"]').click();
    await page.locator('#kind-filter').selectOption('all');
+   for (const [query, guide] of [
+    ['Recomp status', 'status'], ['重编译进度', 'status'],
+    ['Ｘｅｎｏｂｌａｄｅ Chronicles', 'xenoblade'], ['异度神剑', 'xenoblade'],
+   ]) {
+    await page.locator('#search').fill(query);
+    const match = page.locator('#guide-links a:visible');
+    assert.equal(await match.count(), 1, query);
+    assert.equal(await match.getAttribute('href'), localePath(locale, guidePages[guide]));
+    assert((await page.locator('#result-count').textContent()).includes(t('directory.guideCount', {guides: 1})));
+    assert(!await page.locator('#empty-results').isVisible());
+   }
+   await page.locator('[data-filter="apps"]').click();
+   assert(!await page.locator('#guide-links').isVisible());
+   await page.locator('#reset-search').click();
+   assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
+   const historical = translated.find(entry => entry.sourceUnavailableOn);
+   if (historical) {
+    await page.locator('#search').fill(historical.name);
+    assert(await page.locator('#source-history #' + historical.id).isVisible());
+    assert.equal(await page.locator('#guide-links a:visible').count(), 0);
+   }
    await page.locator('#search').fill('NOTION');
+   assert(!await page.locator('#source-history').isVisible());
    assert.equal(await page.locator('.project-card:visible').count(),1);
    assert(await page.locator('#notion').isVisible());
    if(locale==='zh-CN') {
@@ -147,6 +176,21 @@ for(const locale of Object.keys(locales)) {
    assert.equal(requests.filter(unexpectedThirdParty).length,0,'Unexpected third-party network requests');
    assert.equal((await context.cookies()).length,0);
    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[consentKey]);
+   if (width === 390) {
+    for (const entry of translated.filter(p => p.reviewFirst || !isListed(p))) {
+     await page.goto(base + localePath(locale, 'projects/' + entry.id + '/'));
+     await page.evaluate(() => document.fonts.ready);
+     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), entry.id + ' overflow');
+     if (!isListed(entry)) {
+      assert(await page.locator('.history-panel').isVisible());
+      assert.equal(await page.locator('.detail-actions a').getAttribute('href'), localePath(locale,'method/') + '#corrections');
+     } else {
+      assert.equal(await page.locator('.review-reference a').getAttribute('href'), entry.evidence);
+      assert.equal(await page.locator('.review-lead time').textContent(), entry.checked);
+      assert.equal(await page.locator('.review-lead .detail-summary').textContent(), entry.summary);
+     }
+    }
+   }
    if(name==='chromium'&&width===1440){
     await context.grantPermissions(['clipboard-read','clipboard-write']);
     await page.locator('#copy-command').click();
@@ -168,6 +212,15 @@ for(const locale of Object.keys(locales)) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), guide + ' overflow');
     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
+   }
+   if (width === 320 || (name === 'webkit' && width === 390)) {
+    for (const key of purposes.filter(key => key !== 'all')) {
+     await page.goto(base + localePath(locale, 'categories/' + key + '/'));
+     await page.evaluate(() => document.fonts.ready);
+     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), key + ' category overflow');
+     const current = translated.filter(p => p.category === key && isListed(p));
+     assert((await page.locator('main .review-date').textContent()).includes(t('category.count', {count: current.length})));
+    }
    }
    await page.goto(base+localePath(locale,'method/')+'?language-check=1#inclusion',{waitUntil:'networkidle'});
    await page.locator(`[data-language="${other}"]`).click();
@@ -193,6 +246,14 @@ for(const locale of Object.keys(locales)) {
   await p.goto(home);
   assert.equal(await p.locator('.project-card:visible').count(),total);
   assert.equal(await p.locator('.directory-tools:visible').count(),0);
+  assert.equal(await p.locator('.filters:visible').count(),0);
+  assert.equal(await p.locator('#guide-links a:visible').count(), Object.keys(guidePages).length);
+  await p.locator('.category-links summary').click();
+  assert.equal(await p.locator('.category-links a:visible').count(), purposes.length-1);
+  await p.locator(`.category-links a[href="${localePath(locale, 'categories/games/')}"]`).click();
+  await p.waitForURL(base+localePath(locale, 'categories/games/'));
+  assert.equal(await p.locator('h1').textContent(), t('category.games'));
+  await p.goto(home);
   assert.equal(await p.locator('.cover-image').count(),Object.keys(covers).length);
   await p.locator('#dx-ball .cover-image').scrollIntoViewIfNeeded();
   await p.waitForFunction(()=>document.querySelector('#dx-ball .cover-image').naturalWidth>0);

@@ -128,7 +128,7 @@ https://github.com/codingncaffeine/SiegeFX/blob/0ab34e94f64ec4e1d7a3cb45c3d11e34
 https://raw.githubusercontent.com/codingncaffeine/SiegeFX/0ab34e94f64ec4e1d7a3cb45c3d11e340cfd3c71/siegeFX_logo.png
 
 openblack
-https://github.com/openblack/openblack/blob/a243c6b2fbd251b5d54c1b5f09f59ded9b3b4c81/README.md
+https://github.com/openblack/openblack/blob/a243c6b2fbd251b5d54c1b5f09f59ded9b3b4c81/readme.md
 https://user-images.githubusercontent.com/32263167/184559293-56cfc6a7-a7da-4876-8fce-434ba8827eae.png
 
 pvz-portable

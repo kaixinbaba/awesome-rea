@@ -1,12 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { loadProjects, populatedCategories } from './catalog.mjs';
+import { isListed, loadProjects, populatedCategories } from './catalog.mjs';
 import { locales, loadLocale } from './i18n.mjs';
 const { t: english } = await loadLocale('en', []);
 const start = '<!-- catalog:start -->', end = '<!-- catalog:end -->';
 const md = value => String(value).replace(/[\\`*_{}\[\]<>|]/g, '\\$&');
 const link = (url, label) => `[${md(label)}](<${url}>)`;
-export function renderCatalog(projects, t = english) {
+export function renderCatalog(records, t = english) {
+  const projects = records.filter(isListed);
   const groups = populatedCategories(projects);
   const lines = ['<!-- Generated from src/projects.json and src/locales by npm run readme. -->', '', t('readme.count', { total: projects.length, groups: groups.length }), ''];
   for (const [key] of groups) {

@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict';
 import { localePath } from './i18n.mjs';
+import { isListed } from './catalog.mjs';
 
 // Curated reading lists. Keep project metadata and evidence in the catalog.
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
   status: 'guides/recomp-status/',
 };
-export const guideDate = '2026-12-12';
+export const guideDate = '2026-12-13';
 export const groups = {
   xenoblade: ['xc2-recomp', 'xcx-recomp'],
-  zelda: ['totk-recomp', 'las-recomp', 'savage-wind-recomp', 'zelda-wwhd-recomp'],
+  zelda: ['totk-recomp', 'las-recomp', 'zelda-wwhd-recomp'],
   racing: ['forza-horizon1-reimagined', 'mkw-recomp'],
   action: ['b2recomp'],
 };
 const editionNames = [
-  ['original', 'xenoblade-chronicles-definitive-edition-switch', null],
+  ['original', 'xenoblade-chronicles-definitive-edition-110714', null],
   ['x', 'xenoblade-chronicles-x-definitive-edition-switch', 'xcx-recomp'],
   ['two', 'xenoblade-chronicles-2-switch', 'xc2-recomp'],
   ['three', 'xenoblade-chronicles-3-switch', null],
@@ -22,12 +23,23 @@ const editionNames = [
 const records = Object.values(groups).flat();
 assert.equal(records.length, new Set(records).size, 'Duplicate guide record');
 
+// Readers use both the original titles and localized names in either language.
+const searchTerms = {
+  xenoblade: 'Xenoblade Chronicles recomp XC2 XCX editions comparison 异度神剑 异度之刃 重编译版本对照',
+  status: 'game recomp status recompilation progress playability playable 游戏重编译进度 可玩性 能玩到哪',
+};
+
 export function guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
-  const catalog = new Map(projects.map(p => [p.id, p]));
+  const catalog = new Map(projects.filter(isListed).map(p => [p.id, p]));
+  const withdrawn = projects.find(p => p.id === 'savage-wind-recomp' && !isListed(p));
   for (const id of records) assert.equal(catalog.get(id)?.category, 'games', 'Review guide record: ' + id);
   const path = key => localePath(locale, guidePages[key]);
   const link = key => `<a href="${path(key)}">${s('guide.' + key + '.link')}</a>`;
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
+  const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
+    <strong>${s('guide.label')}</strong>
+    ${['status', 'xenoblade'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${s('guide.' + key + '.link')}</a>`).join('')}
+  </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {
       return `<p class="reading-note">${s('guide.community')} <a href="${detailHref('rea')}">${s('guide.rea')}</a></p>`;
@@ -83,10 +95,11 @@ export function guideRenderer({ locale, lang, projects, origin, home, methodPath
       <h2 id="group-${k}">${s('guide.group.' + k)}</h2>
       <div class="record-grid">${groups[k].map(projectNote).join('')}</div>
       </section>`).join('')}
+    ${!isSeries && withdrawn ? `<p id="${withdrawn.id}" class="reading-note">${s('guide.archived', {name: withdrawn.name})} <a href="${detailHref(withdrawn.id)}">${s('history.record')}</a></p>` : ''}
     <section class="guide-question"><h2>${s('guide.' + key + '.question')}</h2><p>${s('guide.' + key + '.answer')}</p></section>
     ${links([isSeries ? 'status' : 'xenoblade'])}
     </main>`;
     return { headData: { title, description, extraJsonLd }, body, lastmod };
   }
-  return { related, links, render };
+  return { related, links, render, directory };
 }

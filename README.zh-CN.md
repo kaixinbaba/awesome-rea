@@ -6,14 +6,14 @@
 
 [中文网站](https://awesomerea.com/zh/) · [推荐项目](https://github.com/kaixinbaba/awesome-rea/issues/new?template=1-project.yml) · [贡献指南](CONTRIBUTING.zh-CN.md)
 
-独立维护的非官方目录。已核对来源，未独立测试所列软件。[网站](https://awesomerea.com/zh/#directory) 提供完整证据、许可与限制说明。
+Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea) 维护 **Awesome REA（awesomerea.com）**。这个独立目录[核对公开来源](https://awesomerea.com/zh/method/)，未独立测试所列软件。可查阅[游戏重编译进度](https://awesomerea.com/zh/guides/recomp-status/)和[异度神剑版本对照](https://awesomerea.com/zh/guides/xenoblade-chronicles-recomp/)。
 
 ## 项目目录
 
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-353 个项目与资源 · 6 个分类
+348 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -189,7 +189,7 @@
 - [khdays-decomp](<https://github.com/Yokimitsuro/khdays-decomp>) — 匹配的《王国之心 358/2 Days》（DS）反编译；接近完成；需自备 ROM。
 - [Shiloh](<https://github.com/Asterber/shiloh>) — 用 Rust/SDL2/WASM 运行 1998《X 档案》游戏；独立重写；需玩家自备副本。
 - [Nanolathe](<https://github.com/nanolathe-gg/nanolathe>) — 净室重实现的《横扫千军》向 2.5D RTS 引擎（Go）；需原版 TA 文件；含多人与浏览器试玩。
-- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — 将 Xbox 360《地平线 1》静态重编译为原生 Windows/Linux，并经 Forza Live 恢复联机；自备游戏；仓内不含游戏代码。
+- [Forza Horizon 1: ReImagined](<https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined>) — 初代《极限竞速：地平线》静态重编译，Windows 和 Linux 启动器基于玩家自备的合法原版在本机构建游戏。
 - [impacto](<https://github.com/CommitteeOfZero/impacto>) — 开源 MAGES. 视觉小说引擎重实现（C++/OpenGL）；需原版游戏数据；跨平台进行中。
 - [Knuckles' Chaotix Recompiled](<https://github.com/YuutaTsubasa/ChaotixRecompiled>) — 世嘉 32X《Chaotix》静态重编译为原生 C++/SDL3；自备 ROM；非模拟器。
 - [Chupathingy](<https://github.com/ChupathingyCE/chupathingyce>) — 《光环：战斗进化》反编译的原生多端移植；自备 Xbox/PC/CE 地图；兼容 OpenCE 在线。
@@ -223,7 +223,6 @@
 - [Downhill Revived](<https://github.com/skuza-oss/downhill-revived>) — 《Downhill Domination》PS2 匹配反编译原生 Win PC 移植；Mac/Linux 实验性；自备美版光盘。
 - [saga](<https://github.com/opensagadev/saga>) — 《乐高星球大战：完整传奇》Android x86 匹配反编译；拟作 saga64 基础；自备游戏文件。
 - [TotK Recomp](<https://github.com/valentderah/totk-pc-recomp>) — 《塞尔达传说 王国之泪》早期静态重编译，原生 Windows/Linux x86-64；用你自己合法获得的拷贝在本机构建。
-- [Savage Wind Recomp](<https://github.com/Revivedx/SavageWindRecomp>) — 《塞尔达传说 旷野之息》1.9.0 的 Alpha 版静态重编译，原生 Windows/Linux，基于 LAS Recomp；需自备合法拷贝。
 - [LAS Recomp](<https://github.com/peiikai/LASRecomp>) — 《塞尔达传说 织梦岛》（Switch）Beta 版静态重编译，原生 Windows、Apple Silicon macOS 与 Linux，含随机化模式；需自备拷贝。
 - [GTA VCS Recomp](<https://github.com/gothamor/gta-vcs-recomp>) — 《侠盗猎车手：罪恶都市传奇》（PS2 美版）开发中的原生 Windows/Linux 静态重编译移植；用你自己的 ISO 构建。
 - [PS2 Web Recomp](<https://github.com/snuri00/ps2-web-recomp>) — 把 PS2 Emotion Engine 代码静态重编译为 WebAssembly，配合 WebGPU 运行时；《GT 赛车 4》与《战神 II》可在浏览器运行。
@@ -232,7 +231,6 @@
 - [SpeedBreaker](<https://github.com/SpeedBreakerProject/speedbreaker>) — 《极品飞车：最高通缉》（Xbox 360）静态重编译，支持 Steam Deck、Linux 和 Mac，Windows 测试中；最高 4K、超宽屏与分屏。需自备光盘。
 - [Takedawn](<https://github.com/xenophobentx/takedawn>) — 《火爆狂飙 3》（Xbox）静态重编译，支持 Mac、Windows、Linux、Steam Deck 和 Android，4 倍分辨率与超宽屏。需自备美版光盘。
 - [Conker’s Bad Fur Day: Recompiled](<https://github.com/sciaschi/CBFD-Recompiled>) — 《坏松鼠的倒霉日》（美版）N64Recomp 移植，支持 Windows、Linux 和 macOS，含宽屏、鼠标瞄准、模组和材质包；需自备拷贝。
-- [Metroid Prime Unbound](<https://github.com/Odrannnn/MetroidPrimePort>) — 基于 PrimeDecomp 的《密特罗德 Prime》原生移植，支持 Windows、Linux、macOS、Android 和 iOS，含现代操作、宽屏和随机化；需自备光盘。
 - [ico-pc](<https://github.com/nathanialf/ico-pc>) — 《ICO》（PS2）反编译原生移植，支持 Windows、Linux、Steam Deck、Android、Mac 和 iPhone；可选宽屏与更清晰画面。需自备光盘。
 - [The Darkness Recomp](<https://github.com/portingpete/The-Darkness-Recomp>) — 《黑暗领域》（Xbox 360）静态重编译为原生 Windows，Direct3D 11、键鼠操作和画面选项；需自备解出的游戏文件。
 - [ReStreet](<https://github.com/samuelit0davila/fifa-street-pc-port>) — 由 Xbox 360 版重编译的《FIFA 街头足球》（2012）Windows 版，带启动器、好友和社区服务器在线对战。需自备拷贝。
@@ -244,7 +242,6 @@
 - [nsmb（NSMB-Decomp）](<https://github.com/NSMB-Decomp/nsmb>) — 《新超级马里奥兄弟》DS 早期匹配反编译；尚不能编出完整 ROM；自备 dump；异于 NSMBU recomp。
 - [Vandal Hearts PC Port](<https://github.com/HalmyLyseas/VandalHearts-PcPort>) — 《破坏神》PS1 字节级匹配反编译原生 Windows/Linux 移植；自动识别美/亚/日光盘；自备光盘。
 - [MarioKart64Recomp](<https://github.com/sonicdcer/MarioKart64Recomp>) — 《马里奥卡丁车64》经 N64: Recompiled 与 RT64 静态重编译原生移植；高帧率与宽屏；自备 ROM。
-- [COGBox](<https://github.com/Shagg88/COGBox>) — Xbox 360《战争机器 2/3/审判》启动器 + 静态重编译 PC 移植；D3D12/Vulkan；自备 360 拷贝。
 - [sly1](<https://github.com/TheOnlyZac/sly1>) — 《狡狐大冒险》PS2（NTSC-U SCUS\_971.98）WIP 匹配反编译；目标匹配源码重建引擎；自备光盘。
 - [gow-psp-recomp](<https://github.com/DrummingBird1/gow-psp-recomp>) — 《战神》PSP（奥林巴斯之链/斯巴达之魂）非官方静态重编译 Windows 移植；启动器；自备美版光盘。
 - [redalert2-recomp](<https://github.com/sp00nznet/redalert2-recomp>) — RA2 / 《尤里的复仇》Win32 二进制静态重编译为原生 C + D3D11；非 OpenRA；自备安装。
@@ -255,20 +252,18 @@
 - [brawl](<https://github.com/doldecomp/brawl>) — Wii《大乱斗X》美版 Rev 2 匹配反编译 WIP；自备 dump；异于 SSBU 重编译。
 - [Fable-2-Recomp](<https://github.com/himdo/Fable-2-Recomp>) — Xbox 360《神鬼寓言 2》GOTY 经 ReXGlue 静态重编译；Windows 启动器提取受支持光盘镜像；自备 GOTY 镜像。
 - [XCX Recomp](<https://github.com/jmars125/xcx-recomp>) — 《异度神剑 X 终极版》（Switch）静态重编译为带 Vulkan 的原生 Windows x86-64；早期开发；自备 dump。
-- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — 《异度神剑 2》（Switch）静态重编译为带 Vulkan 的原生 Windows/Linux x86-64；XCX Recomp 的 fork；自备 dump。
+- [XC2 Recomp](<https://github.com/AksharDP/xc2-recomp>) — 《异度神剑 2》早期静态重编译，面向 Windows 和 Linux。作者报告可到达 Goldmouth，需自备合法原版。
 - [Alien Resurrection: Recompiled](<https://github.com/DiegoDeDios/AlienReRecomp>) — 《异形：复活》（PS1 美版）经静态 MIPS 重编译的 macOS/Windows/Linux 原生移植；现代渲染；自备美版光盘。
 - [srw64-recomp](<https://github.com/dyzz/srw64-recomp>) — 《超级机器人大战 64》（N64 日版 Rev 0）非官方原生重编译，支持桌面、Deck、Android 与 Switch；有翻译和宽屏；自备 ROM。
-- [Recompia](<https://github.com/Dittobyte/Recompia>) — 将《宝可梦 Pokopia》（Switch 2）静态重编译为 Windows/Linux 原生程序，启动器在本机从自备 dump 构建；需自备合法取得的 2.0.1a dump。
-- [fefw-recomp](<https://github.com/Goldoire/fefw-recomp>) — 将 Fire Emblem: Fortune's Weave（Switch 2）静态重编译为 Windows（及 Linux/Proton）原生程序；启动器从 dump 构建；需自备 update 131072 dump。
+- [Recompia](<https://github.com/Dittobyte/Recompia>) — 《宝可梦 Pokopia》静态重编译，主要适配游戏更新 3.0.0，覆盖 Windows、Linux、macOS 和 Android，需自备合法原版。
 - [mkw-recomp](<https://github.com/adriadam10/mkw-recomp>) — 将《马里奥赛车 世界》（Switch 2，1.0.0）静态重编译为 Linux/Windows 原生程序；AArch64 先译为 C，NVN2 建在 Vulkan 上；早期；需自备 dump。
-- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — 独立重实现 PS2《GT 赛车 3 A-Spec》引擎，面向现代平台；运行时读取光盘镜像；需自备光盘。
+- [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — 独立重实现《GT 赛车 3 A-Spec》引擎，覆盖桌面、移动端和 VR，需自备合法原版光盘映像。
 - [smm2recomp](<https://github.com/smm2recomp/smm2recomp>) — 将《超级马里奥制作大师 2》（v3.0.3）静态重编译为 Windows、Linux、macOS、iOS 与 Android 原生移植；需自备合法取得的 3.0.3 dump。
 - [BanjoRecomp](<https://github.com/BanjoRecomp/BanjoRecomp>) — 《班卓熊大冒险》（N64 美版 1.0）经 N64: Recompiled 与 RT64 原生移植至 Windows/Linux/macOS；不含资源，需自备美版 1.0 ROM。
 - [Donkey Kong 64 Recompiled](<https://github.com/Rainchus/Donkey-Kong-64-Recompiled>) — 《大金刚 64》（N64 美版）经 N64: Recompiled 与 RT64 原生移植至 Windows/Linux；不含资源，需自备美版 ROM。
 - [REDRIVER2](<https://github.com/OpenDriver2/REDRIVER2>) — 将《Driver 2》从 PlayStation MIPS 逆向到 C 的 Windows/Linux 原生移植；不含游戏数据。
 - [SDLPAL](<https://github.com/sdlpal/sdlpal>) — 以 SDL 重实现经典中文 RPG《仙剑奇侠传》（PAL）；不含原作游戏数据。
 - [The Minish Cap 3DS](<https://github.com/EstebanPdN/zelda-tmc-3ds>) — 基于 tmc 反编译的《缩小帽》任天堂 3DS 双屏原生移植；不含 ROM 或任天堂资源。
-- [AC6Recomp](<https://github.com/sal063/AC6_recomp>) — 经 Xbox 360 静态重编译到 x86-64 的《皇牌空战 6》非官方 Windows 原生移植；不含游戏数据，需自备美版拷贝。
 - [DownpourRecomp](<https://github.com/LittleBitUA/DownpourRecomp>) — 经 Xbox 360 静态重编译到 x86-64 的《寂静岭：暴雨》非官方 Windows 原生移植；不含游戏数据，需自备美版或欧版拷贝。
 - [Dinosaur Planet Recompiled](<https://github.com/DinosaurPlanetRecomp/dino-recomp>) — 经 N64: Recompiled 与 RT64 将 2000 年 12 月《恐龙星球》N64 原型原生移植至 Windows/Linux；不含资源，需自备该原型 ROM。
 - [Goemon64Recomp](<https://github.com/klorfmorf/Goemon64Recomp>) — 经 N64: Recompiled 与 RT64 将《神秘忍者：五右卫门主演》（N64 美版）非官方原生移植至 Windows、Linux 和 macOS；不含资源，需自备美版 ROM。

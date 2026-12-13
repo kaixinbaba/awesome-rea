@@ -1207,18 +1207,18 @@
     "secondaryLabel": "项目站点 / 安装器 / 浏览器试玩"
   },
   "forza-horizon1-reimagined": {
-    "sourceHash": "1ab2e0921ba058a85161226c3ae22974c74016b5f5e76bc5de900e9911cc5698",
+    "sourceHash": "cb9c2b0d1f411159abfc43f0f75db5596fc70da429cde874c7a284fe8722337e",
     "name": "Forza Horizon 1: ReImagined",
     "tag": "静态重编译移植",
-    "target": "《极限竞速：地平线》（Xbox 360，2012）· ReXGlue 静态重编译",
-    "summary": "借助项目自有的 ReXGlue SDK 分支 ReIGlue，将 Xbox 360 版《极限竞速：地平线》PowerPC 可执行文件静态重编译为 C++，在 Windows 与 Linux 上原生运行，并通过自建的 Forza Live 服务器恢复联机。",
-    "listSummary": "将 Xbox 360《地平线 1》静态重编译为原生 Windows/Linux，并经 Forza Live 恢复联机；自备游戏；仓内不含游戏代码。",
-    "evidenceScope": "上游 README 说明以 ReIGlue（ReXGlue SDK 分支）做 PowerPC→C++ 静态重编译，启动器在本机用用户自有拷贝构建游戏，并声明仓库不含游戏代码或数据。本站不声称 REA 参与该项目。",
-    "status": "积极维护；提供 Windows 与 Linux 启动器；经 Forza Live 联机",
-    "limitation": "需自备《极限竞速：地平线》（光盘镜像、Games on Demand 包或解压目录），启动器在本机构建游戏。macOS 仅为源码构建实验。低端 CPU 与 Steam Deck 自由巡游约 15–20 fps；NVIDIA 卡顿与部分崩溃仍未解决。我们未独立测试。",
+    "target": "《极限竞速：地平线》（Xbox 360，2012）· 使用 ReIGlue 静态重编译",
+    "summary": "Forza Horizon 1: ReImagined 的启动器支持 Windows 和 Linux。作者将 macOS 列为实验性源码构建平台，暂未提供 Mac 启动器。运行需要自备合法取得的 2012 年原版《极限竞速：地平线》。",
+    "listSummary": "初代《极限竞速：地平线》静态重编译，Windows 和 Linux 启动器基于玩家自备的合法原版在本机构建游戏。",
+    "evidenceScope": "README 说明了基于 ReXGlue SDK 分支 ReIGlue 的重编译方式，并列出启动器支持范围、macOS 实验进度和社区联机服务。",
+    "status": "启动器在本机构建游戏。项目组使用自建的 Forza Live 服务提供联机功能。",
+    "limitation": "作者列出的已知问题包括 Steam Deck 帧率偏低、部分 NVIDIA 设备卡顿以及偶发崩溃。本站未实测性能或核验联机服务的可用性。",
     "license": "GPL-3.0-or-later",
-    "licenseNote": "GPL-3.0-or-later，并对平台组件附加许可（见 NOTICE.md）；许可变更前的版本仍为 MIT。Forza Live 服务器与网站为 AGPL-3.0-or-later。《极限竞速：地平线》/ Xbox 素材仍属微软。粉丝项目，未声称隶属关系。",
-    "secondaryLabel": "项目站点"
+    "licenseNote": "项目代码适用 GPL-3.0-or-later，NOTICE.md 另行说明了平台组件的附加许可。游戏及其素材仍受原权利约束。",
+    "secondaryLabel": "项目许可说明"
   },
   "impacto": {
     "sourceHash": "528980cef1276941dca7484b3d427ba00d834b4e2b8ea292dd5dae669f219be3",
@@ -1696,18 +1696,19 @@
     "secondaryLabel": "发行页"
   },
   "savage-wind-recomp": {
-    "sourceHash": "709726b84aba5a32790fe4be1f14d4d19f6791d4a240e01f0ec72b356166fc81",
+    "sourceHash": "f235c67f492745b8dd28ab00c1448e01524e02e6fc23ae7b15d71b0743aaa61b",
     "name": "Savage Wind Recomp",
     "tag": "静态重编译",
-    "target": "《塞尔达传说 旷野之息》1.9.0（Switch）· 静态重编译 · Windows / Linux",
-    "summary": "进行中的《塞尔达传说 旷野之息》（Switch 1.9.0）静态重编译，目标是带启动器、PC 画面选项及手柄与键鼠支持的原生 Windows 与 Linux 程序，游戏代码在本机由玩家自行解出的文件重编译。",
-    "listSummary": "《塞尔达传说 旷野之息》1.9.0 的 Alpha 版静态重编译，原生 Windows/Linux，基于 LAS Recomp；需自备合法拷贝。",
-    "evidenceScope": "上游 README 介绍基于 LAS Recomp 的《旷野之息》1.9.0 静态重编译，声明不提供游戏文件、密钥、固件或提取工具，重编译在本机进行；并说明几乎全部代码由 AI（Claude Code）在人工指导下编写。本站不声称 REA 参与。",
-    "status": "Alpha 4（0.4.1）；初始台地与第一个神兽据报可玩",
-    "limitation": "主线后续尚未确认，可能出现错误与崩溃。需自备合法获得、已更新到 1.9.0 的拷贝（不支持 1.8.2）、支持 Vulkan 1.3 的显卡与 16 GB 内存；Linux ARM 版高度实验性。我们未独立测试。",
+    "target": "《塞尔达传说 旷野之息》1.9.0（Switch）· 静态重编译 · Windows、Linux、Apple 芯片 Mac",
+    "summary": "Savage Wind Recomp 作者称 Beta 1 可从头玩到《塞尔达传说 旷野之息》结局，仍可能出错或崩溃。此记录仅适用于自备合法原版并更新至 1.9.0 的 Switch 版游戏。",
+    "listSummary": "Switch 版《旷野之息》静态重编译。作者报告 Beta 1 已能通关，仍可能崩溃，需自备合法原版。",
+    "evidenceScope": "本次核对的 README 记录了 Beta 1 进度和与 amiibo 手办相关的可选奖励，早期 Alpha 4 报告仅涉及初始区域和首个神兽。",
+    "status": "Beta 1 为预发布版，作者提醒部分游戏机制在超过 30 帧时可能失效。",
+    "limitation": "作者列出的 Windows 与 Linux 版本要求 Vulkan 1.3。ARM Linux 和 Apple 芯片 Mac 版本仍处于实验阶段，不支持 Intel Mac。追加内容需另行自备合法副本。",
     "license": "MIT",
-    "licenseNote": "MIT 覆盖 Savage Wind 与 LAS Recomp 的自有代码，不覆盖《旷野之息》、由用户拷贝生成的代码或 third_party/ 组件。与任天堂无关联。",
-    "secondaryLabel": "发行页"
+    "licenseNote": "MIT 覆盖本项目及所含 LAS Recomp 的自有代码，不涵盖任天堂游戏、从玩家副本生成的代码或第三方组件。",
+    "secondaryLabel": "早期 Alpha 4 记录",
+    "withdrawalReason": "该项目的可选奖励包含通常需另购 amiibo 手办才能获得的道具。0.7.1-beta.1 版默认关闭此功能。按本站对付费内容的收录规则，已撤下推荐。"
   },
   "las-recomp": {
     "sourceHash": "9abcf8572d762d9392666e129e1ad63210d5e7d66291ac3914b034d47938f10c",
@@ -1821,7 +1822,7 @@
     "secondaryLabel": "发行页"
   },
   "metroid-prime-port": {
-    "sourceHash": "9362c6772b59661bf67063dd6e81727ab1dca5a26bb15f8c92c2572bfb4fa6bd",
+    "sourceHash": "1886ec6d3c4f00c2fe88c22adb0278978b6a057395141bd850b04b8f295d7c92",
     "name": "Metroid Prime Unbound",
     "tag": "原生反编译移植",
     "target": "《密特罗德 Prime》（GameCube / Wii 三部曲）· 基于 PrimeDecomp 的原生移植 · Windows / Linux / macOS / Android / iOS",
@@ -2002,7 +2003,7 @@
     "secondaryLabel": "发行页（GitLab）"
   },
   "cogbox": {
-    "sourceHash": "f70ba9b95bc05a13fadf9c58c0d8406b5fc30c47610170fe6c186b18b8dfb998",
+    "sourceHash": "3e66cdad8c86c5d1d22148294e2673a4a19b9056cdac4bff142c6768b2de1e33",
     "name": "COGBox",
     "tag": "静态重编译",
     "target": "《战争机器 2/3/审判》（Xbox 360）· 静态重编译 · Windows",
@@ -2156,18 +2157,18 @@
     "secondaryLabel": "仓库"
   },
   "xc2-recomp": {
-    "sourceHash": "d514805c3f336d1da25c0260ec27f2291c49c2d8b3b2619e3e6008b2d080aeb2",
+    "sourceHash": "0c2ed271f5174e853012b03a0279fc8d7ac17d7146f27c317b4ed749c409ecab",
     "name": "XC2 Recomp",
     "tag": "静态重编译",
     "target": "《异度神剑 2》（Switch，2017）· 静态重编译 · Windows / Linux",
-    "summary": "将《异度神剑 2》（Nintendo Switch，2017）静态重编译为带 Vulkan 渲染器的原生 x86-64 应用，支持 Windows 与 Linux；本地安装器根据用户自备、合法取得的 dump 构建。文档写明为 XCX Recomp 的 fork，面向另一款游戏。不是模拟器。仓库不含游戏文件。",
-    "listSummary": "《异度神剑 2》（Switch）静态重编译为带 Vulkan 的原生 Windows/Linux x86-64；XCX Recomp 的 fork；自备 dump。",
-    "evidenceScope": "上游 README 写明这是将《异度神剑 2》静态重编译为 Windows/Linux 原生 x86-64 应用，是 XCX Recomp 的 fork，不含游戏文件，并且在本地用自备合法拷贝（本体加 3.0.1 更新，日版为 3.0.0）构建。作者称可进标题画面，并能从新游戏打到开场后的黄金乡。本站不声称 REA 参与。",
-    "status": "早期开发；作者称可从新游戏打到开场后的黄金乡",
-    "limitation": "已知问题包括超宽 HUD 布局、云海纹理闪烁和额外的 GPU 拷贝内存。自定义宽高比与 VRR 仍在计划中。需要 AVX2、Vulkan 1.3 及自备合法 dump。状态与可玩性来自上游。异于 xcx-recomp。我们未独立测试。",
+    "summary": "XC2 Recomp 作者报告，《异度神剑 2》新游戏可打完开场战斗并进入 Goldmouth，后续章节能否通关仍待证实。需自备合法取得的 Switch 版游戏本体和更新。",
+    "listSummary": "《异度神剑 2》早期静态重编译，面向 Windows 和 Linux。作者报告可到达 Goldmouth，需自备合法原版。",
+    "evidenceScope": "作者在 README 中说明了 Windows 和 Linux 原生 x86-64 版本，报告开场流程已有声音、文字和输入。",
+    "status": "仍在早期开发。作者列出的美版和欧版更新为 3.0.1，日版为 3.0.0。",
+    "limitation": "作者报告远处云海纹理会闪烁，复制 GPU 数据时会额外占用内存。Windows 和 Linux 版本均需 AVX2，以及支持外部主机内存扩展的 Vulkan 1.3。本站未实测这两个版本。",
     "license": "MIT",
-    "licenseNote": "MIT 仅覆盖项目自有代码，不授予任天堂游戏任何权利；第三方组件保留各自条款。需自备合法取得的本体及更新。与任天堂无关联。异于 XCX Recomp（另一款作品）。",
-    "secondaryLabel": "仓库"
+    "licenseNote": "MIT 覆盖项目自有代码，任天堂游戏与第三方组件另有权利归属。",
+    "secondaryLabel": "第三方许可声明"
   },
   "alienrerecomp": {
     "sourceHash": "8756c56832aaf75c5c0df63e7e30d798630d4eca49515cbed28db2aeee1bd8a1",
@@ -2296,21 +2297,21 @@
     "secondaryLabel": "文档"
   },
   "recompia": {
-    "sourceHash": "13531cd624d7782e0680bfa4a592171713392a62fdd659730f936f7fa6c6615f",
+    "sourceHash": "47b9dbda7d9709317c39696d15c43f59e4df5714fd23312bf8b624aabf31fb6a",
     "name": "Recompia",
     "tag": "静态重编译",
-    "target": "《宝可梦 Pokopia》（Switch 2）· 静态重编译 · Windows / Linux",
-    "summary": "将《宝可梦 Pokopia》（任天堂 Switch 2，dump 版本 2.0.1a）静态重编译为 Windows / Linux 原生程序：启动器在本机根据所有者的 dump 编译游戏，运行时用 Vulkan 绘制。并非通常意义上的模拟器。不含游戏二进制、密钥或资产。",
-    "listSummary": "将《宝可梦 Pokopia》（Switch 2）静态重编译为 Windows/Linux 原生程序，启动器在本机从自备 dump 构建；需自备合法取得的 2.0.1a dump。",
-    "evidenceScope": "上游 README 写明不含游戏文件，需要自备已提取的游戏副本（版本 2.0.1a），本项目不提供游戏文件、密钥或提取工具，首次设置会在本机从 dump 编译游戏；并声明与任天堂、宝可梦公司和光荣特库摩无关。本站不声称 REA 参与。",
-    "status": "活跃；README 描述了 Windows 与 Linux/Steam Deck 启动器、Link Play 以及图形/模组选项",
-    "limitation": "部分升频器和首次着色器编译被上游称为尚不完善。可玩性与性能宣称来自上游。需自备合法取得的 2.0.1a dump。该仓库曾以 featureJosh/pokopia-recomp 发布。我们未独立测试。",
+    "target": "《宝可梦 Pokopia》（Switch 2）· 静态重编译 · Windows、Linux、macOS、Android",
+    "summary": "从 Recompia 0.25.0 起，项目主要支持《宝可梦 Pokopia》3.0.0，游戏旧版 2.0.1a 仅保留有限兼容。作者说明，Steam Deck 可以在 SteamOS 上运行启动器。需自备合法取得的游戏副本。",
+    "listSummary": "《宝可梦 Pokopia》静态重编译，主要适配游戏更新 3.0.0，覆盖 Windows、Linux、macOS 和 Android，需自备合法原版。",
+    "evidenceScope": "项目 README 区分了启动器版本与游戏更新版本，说明了 SteamOS 原生支持和 Android 本机构建方式。",
+    "status": "作者列出 Windows、Linux（含 SteamOS）、macOS 和 Android，并计划停止支持 2.0.1a。",
+    "limitation": "README 说明 0.25.0 暂停了合作模式和 Link Play，联机前需核对自己使用的版本。本站未实测游戏流程或性能。",
     "license": "GPL-3.0",
-    "licenseNote": "GPL-3.0 仅覆盖项目自有代码，不授予任天堂 / 宝可梦公司 / 光荣特库摩游戏数据任何权利。不重新分发游戏文件——自备合法取得的 Pokopia dump（版本 2.0.1a）。与上述权利人无关。",
+    "licenseNote": "GPL-3.0 覆盖项目自有代码，第三方组件沿用各自的许可。该许可不授予《宝可梦 Pokopia》游戏或素材的使用权。",
     "secondaryLabel": "发行页"
   },
   "fefw-recomp": {
-    "sourceHash": "fc8815ed80814e9e478c54a9629a3f7c2e1cb3e88e294fda87380a534b4f036e",
+    "sourceHash": "c8f544b8826b76f1a41426ef5c17887bac5a6fae24f6fa4e75ed3ac1c84ea65c",
     "name": "fefw-recomp",
     "tag": "静态重编译",
     "target": "Fire Emblem: Fortune's Weave（Switch 2）· 静态重编译 · Windows / Linux",
@@ -2338,17 +2339,17 @@
     "secondaryLabel": "仓库"
   },
   "gt3-revisited": {
-    "sourceHash": "a362fc95a07c84816531b46c9e5a2cbbbad90bca2cb644da9dfe49c9d4d35e2f",
+    "sourceHash": "80b5e70c6edc2216b775ae29009114f81210aaf510454dc45957c29f65dfbe37",
     "name": "GT3 Revisited",
     "tag": "引擎重实现",
     "target": "《GT 赛车 3 A-Spec》（PS2）· 引擎重实现 · 多平台",
-    "summary": "独立重实现 PS2《GT 赛车 3 A-Spec》引擎，面向现代平台（Windows、macOS、Linux、Android、iOS 与 Meta Quest）。不是静态重编译，也不是泄露源码的移植：格式与行为被文档化，引擎以 C++ 重建。不含游戏数据或资产——运行时读取合法取得的光盘镜像，不提取或再分发资产。",
-    "listSummary": "独立重实现 PS2《GT 赛车 3 A-Spec》引擎，面向现代平台；运行时读取光盘镜像；需自备光盘。",
-    "evidenceScope": "上游 README 将其描述为《GT 赛车 3 A-Spec》引擎的开源重实现，不含游戏数据或资产，需要来自自备副本的光盘镜像；并写明这是独立重实现，光盘文件格式已文档化，且对照原作做了并排验证和自动化测试。本站不声称 REA 参与。",
-    "status": "活跃；上游称整部游戏可玩，剩余差异列于 README",
-    "limitation": "与原作的剩余差异列于 README。物理被宣称已对照原作验证。可玩性与完成度宣称来自上游。需自备合法取得的光盘镜像。我们未独立测试。",
+    "summary": "GT3 Revisited 是《GT 赛车 3 A-Spec》的独立引擎重实现。作者列出 Windows、macOS、Linux、Android、iOS、Meta Quest 和 PC VR。游戏数据来自玩家自备的合法原版光盘映像。",
+    "listSummary": "独立重实现《GT 赛车 3 A-Spec》引擎，覆盖桌面、移动端和 VR，需自备合法原版光盘映像。",
+    "evidenceScope": "作者在 README 中说明了引擎如何读取原盘数据，并列出存档、联机和特效与原作的差异。",
+    "status": "开发者报告可完成游戏全流程，包括 GT 模式与街机模式。本站未实测通关。",
+    "limitation": "作者验证过 Quest 3，尚未测试 Quest 2、3S、Pro。PC VR 需要 64 位 Windows 和 OpenXR 运行环境。部分原版特效只能近似还原。",
     "license": "MIT",
-    "licenseNote": "MIT 仅覆盖项目自有代码，不授予索尼 / Polyphony Digital 游戏数据任何权利。不重新分发游戏文件——自备《GT 赛车 3》光盘镜像。与索尼或 Polyphony Digital 无关，亦未经其背书。",
+    "licenseNote": "MIT 覆盖项目自有代码。游戏数据权利仍归索尼和 Polyphony Digital，第三方组件另有许可。",
     "secondaryLabel": "发行页"
   },
   "smm2recomp": {
@@ -2685,7 +2686,7 @@
     "secondaryLabel": "发行页"
   },
   "ac6recomp": {
-    "sourceHash": "078442311317883e24e598633c3c8d8ba2f8f2fd3788fe419f7f61638cf7ed54",
+    "sourceHash": "3db6ae4576394bc5b2d137b59b44190e601018d108f8f4479473ba809f27785c",
     "name": "AC6Recomp",
     "tag": "静态重编译",
     "target": "《皇牌空战 6：解放的战火》（Xbox 360，美版）· ReXGlue · Windows · C++",

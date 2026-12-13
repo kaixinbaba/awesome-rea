@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { guideDate, guidePages, guideRenderer } from './guides.mjs';
 import { createHash } from 'node:crypto';
-import { loadProjects, kinds, relationships, populatedCategories, repository, issueLinks } from './catalog.mjs';
+import { loadProjects, kinds, relationships, populatedCategories, repository, issueLinks, isListed, modifiedOn, relatedProjectIds } from './catalog.mjs';
 import { locales, loadLocale, localePath } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 import { loadSeo, titleLimit, descriptionLimit } from './seo.mjs';
@@ -13,17 +13,10 @@ const source = await loadProjects();
 const covers = await loadCovers(source);
 const blurbs = JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8'));
 const seo = await loadSeo(source);
-// Related links: same category first, then shared target words (usually the same original game), then most recently reviewed.
-const targetWords = p => new Set(String(p.target).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4));
-const relatedIds = new Map(source.map(p => {
-  const words = targetWords(p);
-  const ranked = source.filter(o => o.id !== p.id).map(o => ({ id: o.id, checked: o.checked, same: o.category === p.category ? 1 : 0, shared: [...targetWords(o)].filter(w => words.has(w)).length }))
-    .sort((a, b) => b.same - a.same || b.shared - a.shared || b.checked.localeCompare(a.checked) || a.id.localeCompare(b.id));
-  return [p.id, ranked.slice(0, 6).map(o => o.id)];
-}));
+const relatedIds = relatedProjectIds(source);
 const assetVersions = Object.fromEntries(await Promise.all(['styles.css', 'locale.js', 'analytics.js', 'app.js'].map(async name => [name, createHash('sha256').update(await readFile(`public/${name}`)).digest('hex').slice(0, 12)])));
 const assetUrl = name => `/${name}?v=${assetVersions[name]}`;
-const checked = source.map(p => p.checked).sort().at(-1);
+const checked = source.map(modifiedOn).sort().at(-1);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ext = (url, label, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span aria-hidden="true"> ↗</span></a>`;
 const originalName = target => String(target).split(/\s*[·•]\s*/)[0].trim();
@@ -63,8 +56,16 @@ for (const locale of Object.keys(locales)) {
   const detailHref = id => localePath(locale, projectPage(id));
   const categoryHref = key => localePath(locale, categoryPage(key));
   const guides = guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
-  const itemListLd = { '@type': 'ItemList', name: t('seo.catalogName'), inLanguage: lang, numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${origin}${detailHref(p.id)}` })) };
-  const websiteLd = { '@type': 'WebSite', name: 'Awesome REA', alternateName: 'awesome-rea', url: `${origin}${home}`, inLanguage: lang };
+  const itemList = records => {
+    const items = records.filter(isListed);
+    return { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: origin + detailHref(p.id) })) };
+  };
+  const itemListLd = { ...itemList(projects), name: t('seo.catalogName'), inLanguage: lang };
+  const websiteLd = {
+    '@type': 'WebSite', '@id': origin + home + '#website', url: origin + home, inLanguage: lang,
+    name: 'Awesome REA', alternateName: 'awesome-rea', sameAs: repository,
+    publisher: { '@type': 'Person', name: 'Jeff Xun', url: 'https://github.com/kaixinbaba' },
+  };
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [websiteLd, itemListLd] }).replaceAll('<', '\\u003c');
 
   function head(page, { title, description, noindex = false, includeApp = false, extraJsonLd = '' } = {}) {
@@ -91,16 +92,52 @@ for (const locale of Object.keys(locales)) {
     const cls = detail ? 'project-cover detail-cover' : 'project-cover';
     return `<div class="${cls} ${p.tone}${image ? ' has-image' : ''}">${fallback}${image ? `<img class="cover-image" src="${image.src}" width="${image.width}" height="${image.height}" alt="${detail ? s('detail.heroAlt', { name: p.name }) : alt}" ${detail ? '' : 'loading="lazy" '}decoding="async">${credit}` : ''}</div>`;
   }
+  const historyLabel = p => s(p.withdrawalReason ? 'history.withdrawn' : 'history.label');
+  const historyNotice = p => p.withdrawalReason || t('history.notice', { date: p.sourceUnavailableOn });
+  function historyMessage(p) {
+    return `<p class="history-notice">${esc(historyNotice(p))}</p>
+      <p class="history-date">${s(p.withdrawalReason ? 'detail.checked' : 'history.last')} <time datetime="${p.checked}">${p.checked}</time></p>`;
+  }
+  function catalogGrid(records, category = false) {
+    const current = records.filter(isListed);
+    const history = records.filter(p => !isListed(p));
+    const grid = items => `<div class="project-grid${category ? ' category-grid' : ''}">${items.map(card).join('')}</div>`;
+    return grid(current) + (history.length ? `<section id="source-history" aria-labelledby="history-title">
+      <h2 id="history-title">${s('history.title')}</h2>${grid(history)}
+    </section>` : '');
+  }
   function card(p) {
     const detail = detailHref(p.id);
+    if (!isListed(p)) {
+      return `<article id="${p.id}" class="project-card" data-category="${p.category}" data-kind="${p.kind}" data-historical>
+        ${cover(p)}<p class="eyebrow">${historyLabel(p)}</p>
+        <h3><a href="${detail}">${esc(p.name)}</a></h3>
+        <p class="target">${esc(originalName(p.target))}</p>
+        ${historyMessage(p)}
+        <a class="text-link" href="${detail}">${s('history.record')} →</a>
+      </article>`;
+    }
     return `<article id="${p.id}" class="project-card" data-category="${p.category}" data-kind="${p.kind}">${cover(p)}<div class="card-top"><div class="project-icon ${p.tone}" aria-hidden="true">${esc(p.initial)}</div><span class="category-label">${esc(p.tag)}</span><a class="permalink" href="${detail}" aria-label="${s('card.permalink', { name: p.name })}">#</a></div><h3><a href="${detail}">${esc(p.name)}</a></h3><p class="entry-kind">${s(`category.${p.category}`)} · ${s(`kind.${p.kind}`)}</p><p class="target">${esc(p.target)}</p><p class="summary">${esc(p.summary)}</p><div class="status"><span class="status-dot" aria-hidden="true"></span>${esc(p.status)}</div><details><summary>${s('card.details')} <span aria-hidden="true">+</span></summary><div class="evidence-body"><p class="evidence-label">${s(`relationship.${p.relationship}`)}</p><p>${esc(p.evidenceScope)}</p><p><strong>${s('card.before')}</strong> ${esc(p.limitation)}</p>${p.licenseNote ? `<p>${esc(p.licenseNote)}</p>` : ''}<div class="source-links"><a href="${detail}">${s('card.openDetail')}</a>${ext(p.evidence, t('card.evidence'))}${p.secondary ? ext(p.secondary, p.secondaryLabel) : ''}${ext(p.url, t('detail.visit'))}</div></div></details><div class="card-bottom"><span>${p.licenseUrl ? ext(p.licenseUrl, p.license) : esc(p.license)}</span><span>${s('common.checked')} <time datetime="${p.checked}">${p.checked}</time></span></div></article>`;
   }
   const buttons = [['all', t('directory.all'), projects.length], ...groups.map(([key]) => [key, t(`category.${key}`), projects.filter(p => p.category === key).length])].map(([key, label, count]) => `<button type="button" data-filter="${key}" aria-pressed="${key === 'all'}">${esc(label)} <span>${count}</span></button>`).join('');
   const options = Object.keys(kinds).filter(key => projects.some(p => p.kind === key)).map(key => `<option value="${key}">${s(`kind.${key}`)}</option>`).join('');
   const flow = [1, 2, 3].map(i => `${i > 1 ? '<div class="flow-line" aria-hidden="true">↓</div>' : ''}<div class="flow-row${i === 2 ? ' highlight' : ''}"><span class="flow-index">0${i}</span><div><strong>${s(`hero.step${i}`)}</strong><span>${s(`hero.detail${i}`)}</span></div><span class="flow-symbol" aria-hidden="true">${['⌘', '⌕', '&lt;/&gt;'][i - 1]}</span></div>`).join('');
-  const index = head('', { title: t('seo.homeTitle'), description: t('seo.homeDescription'), includeApp: true }) + nav('') + `<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>${s('hero.eyebrow')}</p><h1>${s('hero.title1')}<br><span>${s('hero.title2')}</span></h1><p class="hero-lead">${s('hero.lead')} <strong>${s('hero.optional')}</strong> ${s('hero.sources')}</p><div class="hero-actions"><a class="button primary" href="#directory">${s('hero.explore')} <span aria-hidden="true">↓</span></a><a class="text-link" href="#get-started">${s('hero.start')} <span aria-hidden="true">↗</span></a></div><p class="hero-note">${s('hero.note')}</p></div><div class="hero-visual" aria-label="${s('hero.visual')}"><div class="terminal-bar"><span aria-hidden="true">● ● ●</span><span>${s('hero.loop')}</span><span aria-hidden="true">↗</span></div><div class="terminal-body"><p class="terminal-comment">${s('hero.comment')}</p>${flow}<div class="terminal-bottom"><span class="live-dot" aria-hidden="true"></span>${s('hero.bottom')}<span class="terminal-cursor" aria-hidden="true">▍</span></div></div></div></section>
-<section class="trust-strip wrap" aria-label="${s('stats.label')}"><div><strong>${projects.length}</strong><span>${s('stats.entries')}</span></div><div><strong>${groups.length}</strong><span>${s('stats.categories')}</span></div><div><strong>100%</strong><span>${s('stats.sources')}</span></div><p>${s('stats.read')}<br><span>${s('stats.limits')}</span></p></section>
-<section class="directory wrap section" id="directory"><div class="section-heading"><div><p class="eyebrow">${s('directory.eyebrow')}</p><h2>${s('directory.title')}</h2><p>${s('directory.lead')}</p></div><span class="review-date">${s('common.review')} <time datetime="${checked}">${checked}</time></span></div><div class="directory-tools" hidden><div class="search-wrap"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">${s('directory.searchLabel')}</label><input id="search" type="search" maxlength="200" placeholder="${s('directory.searchPlaceholder')}" autocomplete="off" data-clarity-mask="true"></div><div class="kind-filter"><label for="kind-filter">${s('directory.type')}</label><select id="kind-filter"><option value="all">${s('directory.allTypes')}</option>${options}</select></div><div class="filters" role="group" aria-label="${s('directory.filterLabel')}">${buttons}</div></div><div class="results-line"><p id="result-count" data-template="${esc(t('directory.count', { visible: '{visible}', total: '{total}' }))}" role="status" aria-live="polite">${s('directory.initialCount', { total: projects.length })}</p><span>${s('directory.audit')} <a href="${methodPath}" aria-label="${s('directory.method')}">↗</a></span></div><div class="project-grid">${projects.map(card).join('')}</div><div id="empty-results" class="empty-results" hidden><h3>${s('directory.emptyTitle')}</h3><p>${s('directory.emptyText')}</p><button class="button primary" type="button" id="reset-search">${s('directory.reset')}</button></div><noscript><p class="notice">${s('directory.nojs')}</p></noscript></section>
+  const index = head('', { title: t('seo.homeTitle'), description: t('seo.homeDescription'), includeApp: true }) + nav('') + `<main id="main"><section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>${s('hero.eyebrow')}</p><h1>${s('hero.title1')}<br><span>${s('hero.title2')}</span></h1><p class="hero-lead">${s('hero.lead')} <strong>${s('hero.optional')}</strong> ${s('hero.sources')}</p><div class="hero-actions"><a class="button primary" href="#directory">${s('hero.explore')} <span aria-hidden="true">↓</span></a><a class="text-link" href="#get-started">${s('hero.start')} <span aria-hidden="true">↗</span></a></div><p class="hero-note">${s('hero.note')} · ${ext(repository, 'kaixinbaba/awesome-rea')}</p></div><div class="hero-visual" aria-label="${s('hero.visual')}"><div class="terminal-bar"><span aria-hidden="true">● ● ●</span><span>${s('hero.loop')}</span><span aria-hidden="true">↗</span></div><div class="terminal-body"><p class="terminal-comment">${s('hero.comment')}</p>${flow}<div class="terminal-bottom"><span class="live-dot" aria-hidden="true"></span>${s('hero.bottom')}<span class="terminal-cursor" aria-hidden="true">▍</span></div></div></div></section>
+<section class="trust-strip wrap" aria-label="${s('stats.label')}"><div><strong>${projects.length}</strong><span>${s('stats.entries')}</span></div><div><strong>${groups.length}</strong><span>${s('stats.categories')}</span></div><div><strong>${projects.filter(isListed).length}</strong><span>${s('stats.sources')}</span></div><p>${s('stats.read')}<br><span>${s('stats.limits')}</span></p></section>
+<section class="directory wrap section" id="directory"><div class="section-heading"><div><p class="eyebrow">${s('directory.eyebrow')}</p><h2>${s('directory.title')}</h2><p>${s('directory.lead')}</p></div><span class="review-date">${s('common.review')} <time datetime="${checked}">${checked}</time></span></div>
+<div class="directory-tools" hidden><div class="search-wrap"><span aria-hidden="true">⌕</span><label class="sr-only" for="search">${s('directory.searchLabel')}</label><input id="search" type="search" maxlength="200" placeholder="${s('directory.searchPlaceholder')}" autocomplete="off" data-clarity-mask="true"></div><div class="kind-filter"><label for="kind-filter">${s('directory.type')}</label><select id="kind-filter"><option value="all">${s('directory.allTypes')}</option>${options}</select></div></div>
+<div class="directory-nav">
+  ${guides.directory}
+  <details class="category-links"><summary>${s('directory.categoryPages')} <span aria-hidden="true">+</span></summary>
+    <nav aria-label="${s('directory.categoryPages')}">${groups.map(([key]) => `<a href="${categoryHref(key)}">${s(`category.${key}`)}</a>`).join('')}</nav>
+  </details>
+</div>
+<div class="filters" role="group" aria-label="${s('directory.filterLabel')}" hidden>${buttons}</div>
+<noscript><p class="notice">${s('directory.nojs')}</p></noscript>
+<div class="results-line"><p id="result-count" data-guides="${s('directory.guideCount', { guides: '{guides}' })}" data-template="${esc(t('directory.count', { visible: '{visible}', total: '{total}' }))}" role="status" aria-live="polite">${s('directory.initialCount', { total: projects.length })}</p><button class="text-link" type="button" id="reset-search" hidden>${s('directory.reset')}</button><span>${s('directory.audit')} <a href="${methodPath}" aria-label="${s('directory.method')}">↗</a></span></div>
+${catalogGrid(projects)}
+<div id="empty-results" class="empty-results" hidden><h3>${s('directory.emptyTitle')}</h3><p>${s('directory.emptyText')}</p></div>
+</section>
 <section class="alternatives wrap" id="alternatives"><div class="zero" aria-hidden="true">≠<span>${s('alternatives.parity')}</span></div><div><p class="eyebrow">${s('alternatives.eyebrow')}</p><h2>${s('alternatives.title')}</h2><p>${s('alternatives.text')}</p><a class="text-link" href="${methodPath}#inclusion">${s('alternatives.method')} <span aria-hidden="true">→</span></a></div></section>
 <section class="start-section wrap section" id="get-started"><div><p class="eyebrow">${s('start.eyebrow')}</p><h2>${s('start.title1')}<br>${s('start.title2')}</h2><p>${s('start.text1')}</p><p>${s('start.text2')}</p>${ext('https://rea.tools/guides/', t('start.guides'), 'text-link')}</div><div class="setup-card"><span class="setup-step">${s('setup.eyebrow')}</span><h3>${s('setup.title')}</h3><div class="command"><code>npx rea-agents setup</code><button type="button" id="copy-command" aria-label="${s('setup.copyLabel')}" hidden>${s('setup.copy')}</button></div><p id="copy-status" class="copy-status" data-success="${s('setup.success')}" data-failure="${s('setup.failure')}" role="status" aria-live="polite"></p><p>${s('setup.requirements')}</p>${ext('https://github.com/morluto/rea#quick-start', t('setup.quickStart'), 'text-link')}<div class="official-sources"><strong>${s('setup.official')}</strong><div>${ext('https://github.com/morluto/rea', 'GitHub')}${ext('https://www.npmjs.com/package/rea-agents', 'npm: rea-agents')}${ext('https://rea.tools/', 'rea.tools')}</div><p>${s('setup.token')}</p></div></div></section>
 <section class="faq-section wrap section" id="faq"><div><p class="eyebrow">${s('faq.eyebrow')}</p><h2>${s('faq.title1')}<br>${s('faq.title2')}</h2></div><div class="faq-list">${[1, 2, 3, 4, 5, 6].map(i => `<details><summary>${s(`faq.q${i}`)}<span aria-hidden="true">+</span></summary><p>${s(`faq.a${i}`)}</p>${i === 6 ? `<p><a href="${issueLinks.suggest}">${s('footer.suggest')}</a> · <a href="${issueLinks.correction}">${s('footer.correct')}</a></p>` : ''}</details>`).join('')}</div></section><section class="contribute wrap"><div><p class="eyebrow">${s('contribute.eyebrow')}</p><h2>${s('contribute.title')}</h2><p>${s('contribute.text')}</p></div><a class="button primary" href="${issueLinks.suggest}">${s('footer.suggest')} <span aria-hidden="true">↗</span></a></section></main>` + footer('');
@@ -108,11 +145,11 @@ for (const locale of Object.keys(locales)) {
   const section = (title, keys, id = '', links = '') => `<section${id ? ` id="${id}"` : ''}><h2>${s(title)}</h2>${paragraphs(...keys)}${links}</section>`;
   const methodLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'AboutPage', url: origin + methodPath, inLanguage: lang,
-    name: t('seo.methodTitle'), description: t('seo.methodDescription'),
+    name: t('seo.methodTitle'), description: t('seo.methodDescription'), isPartOf: websiteLd,
   }).replaceAll('<', '\\u003c');
   const method = head('method/', { title: t('seo.methodTitle'), description: t('seo.methodDescription'),
-    extraJsonLd: `<script type="application/ld+json">${methodLd}</script>` }) + nav('method/') + `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s('method.eyebrow')}</p><h1>${s('method.title1')}<br>${s('method.title2')}</h1><p class="method-lead">${s('method.lead')}</p>
-${section('method.checkedTitle', ['method.checked1', 'method.checked2'])}
+    extraJsonLd: `<script type="application/ld+json">${methodLd}</script>` }) + nav('method/') + `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s('method.eyebrow')}</p><h1>${s('method.title1')}<br>${s('method.title2')}</h1><p class="method-lead">${s('method.lead')}</p><p>${ext(repository, 'kaixinbaba/awesome-rea', 'text-link')}</p>
+${section('method.checkedTitle', ['method.checked1', 'method.checked2', 'method.history'])}
 <section><h2>${s('method.relationshipsTitle')}</h2><dl>${relationships.map((key, i) => `<dt>${s(`relationship.${key}`)}</dt><dd>${s(`method.relationship${i + 1}`)}</dd>`).join('')}</dl></section>
 ${section('method.taxonomyTitle', ['method.taxonomy1', 'method.taxonomy2', 'method.taxonomy3'], '', `<p>${ext(repository + '/blob/main/src/projects.json', t('method.catalogLink'))}</p>`)}
 ${section('method.inclusionTitle', ['method.inclusion1', 'method.inclusion2', 'method.inclusion3'], 'inclusion')}
@@ -141,13 +178,62 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     const catTitle = t('seo.categoryTitle', { category: t(`category.${key}`) });
     const catDesc = t('seo.categoryDescription', { category: t(`category.${key}`) });
     const catUrl = `${origin}${categoryHref(key)}`;
-    const catLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': catUrl, url: catUrl, name: catTitle, description: catDesc, inLanguage: lang, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${origin}${detailHref(p.id)}` })) } }).replaceAll('<', '\\u003c');
-    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${s('category.count', { count: items.length })} · ${s('common.review')} <time datetime="${checked}">${checked}</time></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<div class="project-grid category-grid">${items.map(card).join('')}</div></main>` + footer(page);
+    const activeCount = items.filter(isListed).length;
+    const historyCount = items.length - activeCount;
+    const countText = [s('category.count', { count: activeCount })];
+    if (historyCount) countText.push(s('category.history', { count: historyCount }));
+    const catLastmod = items.map(modifiedOn).sort().at(-1) || checked;
+    const catLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': catUrl, url: catUrl, name: catTitle, description: catDesc, inLanguage: lang, mainEntity: itemList(items) }).replaceAll('<', '\\u003c');
+    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${countText.map(text => `<span>${text}</span>`).join(' ')} <span>${s('common.review')} <time datetime="${catLastmod}">${catLastmod}</time></span></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<h2 class="sr-only">${s('directory.title')}</h2>${catalogGrid(items, true)}</main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
-    const catLastmod = items.map(p => p.checked).sort().at(-1) || checked;
     noteSitemapPage(page, catLastmod);
     if (key === 'games') noteSitemapPage(page, guideDate);
+  }
+
+  function projectDetail(p, subtitle) {
+    const archived = !isListed(p);
+    const image = cover(p, { detail: true });
+    const heading = `<p class="eyebrow">${archived ? historyLabel(p) : esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>`;
+    if (archived) {
+      return `<header class="detail-header">${heading}
+<div class="history-panel">${historyMessage(p)}
+<p>${s('history.limits')}</p>
+<div class="detail-actions"><a class="text-link" href="${methodPath}#corrections">${s('history.correct')} →</a></div></div></header>
+${p.withdrawalReason ? `<section class="history-context"><h2>${s('history.report')}</h2>
+<p class="detail-summary">${esc(p.summary)}</p>
+${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}</section>` : ''}
+${image}`;
+    }
+
+    const classification = `<p class="entry-kind">${s('detail.category')}: ${s(`category.${p.category}`)} · ${s('detail.kind')}: ${s(`kind.${p.kind}`)}</p>
+<p class="target"><strong>${s('detail.target')}:</strong> ${esc(p.target)}</p>`;
+    const summary = `<p class="detail-summary">${esc(p.summary)}</p>`;
+    const evidence = ext(p.evidence, t('detail.evidence'));
+    const date = `<time datetime="${p.checked}">${p.checked}</time>`;
+    const review = `<div class="review-lead">${summary}
+      <div class="review-reference"><span>${s('detail.checked')} ${date}</span>${evidence}</div>
+      <p class="review-note">${s('detail.authorReport')}</p></div>`;
+    const header = `<header class="detail-header">${heading}
+${p.reviewFirst ? review : classification}
+<div class="detail-actions">${ext(p.url, t('detail.visit'), 'button primary')}<a class="text-link" href="${categoryHref(p.category)}">${s(`category.${p.category}`)} →</a></div>
+</header>`;
+    const intro = p.reviewFirst ? `<div class="review-intro">${header}${image}</div>` : image + header;
+    return `${intro}
+<section class="detail-body">
+${p.reviewFirst ? classification : summary}
+${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}
+${guides.related(p.id)}
+<div class="detail-panel">
+<p><span class="evidence-label">${s('detail.relationship')}</span><br>${s(`relationship.${p.relationship}`)}</p>
+<p><span class="evidence-label">${s('detail.scope')}</span><br>${esc(p.evidenceScope)}</p>
+<p><span class="evidence-label">${s('detail.limits')}</span><br>${esc(p.limitation)}</p>
+<p><span class="evidence-label">${s('detail.status')}</span><br>${esc(p.status)}</p>
+<p><span class="evidence-label">${s('detail.license')}</span><br>${p.licenseUrl ? ext(p.licenseUrl, p.license) : esc(p.license)}${p.licenseNote ? `<br>${esc(p.licenseNote)}` : ''}</p>
+${p.reviewFirst ? '' : `<p><span class="evidence-label">${s('detail.checked')}</span><br>${date}</p>`}
+<div class="source-links">${p.reviewFirst ? '' : evidence}${p.secondary ? ext(p.secondary, p.secondaryLabel || t('detail.secondary')) : ''}</div>
+</div>
+</section>`;
   }
 
   for (const p of projects) {
@@ -160,6 +246,7 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     const description = override.description || clipMeta(t('seo.projectDescription', { status: trimSentenceEnd(p.status), limitation: p.limitation, summary: p.summary }), descriptionLimit);
     const subtitle = override.subtitle || original;
     const url = `${origin}${detailHref(p.id)}`;
+    const archived = !isListed(p);
     const about = ['analysis', 'resource'].includes(p.kind)
       ? { '@type': 'CreativeWork', name: p.name, url: p.url, description: p.summary }
       : { '@type': 'SoftwareSourceCode', name: p.name, codeRepository: p.url, description: p.summary, license: p.licenseUrl || undefined };
@@ -171,7 +258,9 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
           { '@type': 'ListItem', position: 2, name: t(`category.${p.category}`), item: `${origin}${categoryHref(p.category)}` },
           { '@type': 'ListItem', position: 3, name: p.name, item: url },
         ] },
-        { '@type': 'WebPage', '@id': url, url, name: title, description, inLanguage: lang, dateModified: p.checked, about },
+        { '@type': 'WebPage', '@id': url, url, name: title, inLanguage: lang, dateModified: modifiedOn(p),
+          description: archived ? historyNotice(p) : (p.reviewFirst ? p.summary : description),
+          about: archived ? undefined : about },
       ],
     }).replaceAll('<', '\\u003c');
     const related = relatedIds.get(p.id).map(id => projects.find(o => o.id === id));
@@ -181,31 +270,12 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
       extraJsonLd: `<script type="application/ld+json">${projectLd}</script>`,
     }) + nav(page) + `<main id="main" class="project-detail wrap">
 <nav class="detail-nav" aria-label="breadcrumb"><a class="text-link" href="${home}#directory">← ${s('detail.backHome')}</a><a class="text-link" href="${categoryHref(p.category)}">${s('detail.backCategory', { category: t(`category.${p.category}`) })}</a></nav>
-${cover(p, { detail: true })}
-<header class="detail-header"><p class="eyebrow">${esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>
-<p class="entry-kind">${s('detail.category')}: ${s(`category.${p.category}`)} · ${s('detail.kind')}: ${s(`kind.${p.kind}`)}</p>
-<p class="target"><strong>${s('detail.target')}:</strong> ${esc(p.target)}</p>
-<div class="detail-actions">${ext(p.url, t('detail.visit'), 'button primary')}<a class="text-link" href="${categoryHref(p.category)}">${s(`category.${p.category}`)} →</a></div>
-</header>
-<section class="detail-body">
-<p class="detail-summary">${esc(p.summary)}</p>
-${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}
-${guides.related(p.id)}
-<div class="detail-panel">
-<p><span class="evidence-label">${s('detail.relationship')}</span><br>${s(`relationship.${p.relationship}`)}</p>
-<p><span class="evidence-label">${s('detail.scope')}</span><br>${esc(p.evidenceScope)}</p>
-<p><span class="evidence-label">${s('detail.limits')}</span><br>${esc(p.limitation)}</p>
-<p><span class="evidence-label">${s('detail.status')}</span><br>${esc(p.status)}</p>
-<p><span class="evidence-label">${s('detail.license')}</span><br>${p.licenseUrl ? ext(p.licenseUrl, p.license) : esc(p.license)}${p.licenseNote ? `<br>${esc(p.licenseNote)}` : ''}</p>
-<p><span class="evidence-label">${s('detail.checked')}</span><br><time datetime="${p.checked}">${p.checked}</time></p>
-<div class="source-links">${ext(p.evidence, t('detail.evidence'))}${p.secondary ? ext(p.secondary, p.secondaryLabel || t('detail.secondary')) : ''}</div>
-</div>
-</section>
+${projectDetail(p, subtitle)}
 <section class="related" aria-labelledby="related-title"><h2 id="related-title">${s('detail.related')}</h2><ul>${related.map(o => `<li><a href="${detailHref(o.id)}">${esc(o.name)}</a><span>${esc(originalName(o.target))}</span></li>`).join('')}</ul></section>
 </main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
-    noteSitemapPage(page, p.checked);
+    noteSitemapPage(page, modifiedOn(p));
     if (guides.related(p.id)) noteSitemapPage(page, guideDate);
   }
 }
