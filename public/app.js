@@ -5,6 +5,7 @@ const kind = document.querySelector('#kind-filter');
 const filters = [...document.querySelectorAll('[data-filter]')];
 const count = document.querySelector('#result-count');
 const empty = document.querySelector('#empty-results');
+const historySection = document.querySelector('#source-history');
 // Keep the reserved cover area and useful card content when an image is unavailable.
 for (const image of document.querySelectorAll('.cover-image')) {
   const showFallback = () => image.closest('.project-cover').classList.add('image-missing');
@@ -25,6 +26,7 @@ function render() {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
   count.textContent = count.dataset.template.replace('{visible}', String(visible)).replace('{total}', String(cards.length));
   empty.hidden = visible !== 0;
+  if (historySection) historySection.hidden = !historySection.querySelector('.project-card:not([hidden])');
 }
 search.addEventListener('input', render);
 kind.addEventListener('change', render);

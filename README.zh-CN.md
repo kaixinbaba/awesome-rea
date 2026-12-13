@@ -13,7 +13,7 @@
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-353 个项目与资源 · 6 个分类
+349 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -232,7 +232,6 @@
 - [SpeedBreaker](<https://github.com/SpeedBreakerProject/speedbreaker>) — 《极品飞车：最高通缉》（Xbox 360）静态重编译，支持 Steam Deck、Linux 和 Mac，Windows 测试中；最高 4K、超宽屏与分屏。需自备光盘。
 - [Takedawn](<https://github.com/xenophobentx/takedawn>) — 《火爆狂飙 3》（Xbox）静态重编译，支持 Mac、Windows、Linux、Steam Deck 和 Android，4 倍分辨率与超宽屏。需自备美版光盘。
 - [Conker’s Bad Fur Day: Recompiled](<https://github.com/sciaschi/CBFD-Recompiled>) — 《坏松鼠的倒霉日》（美版）N64Recomp 移植，支持 Windows、Linux 和 macOS，含宽屏、鼠标瞄准、模组和材质包；需自备拷贝。
-- [Metroid Prime Unbound](<https://github.com/Odrannnn/MetroidPrimePort>) — 基于 PrimeDecomp 的《密特罗德 Prime》原生移植，支持 Windows、Linux、macOS、Android 和 iOS，含现代操作、宽屏和随机化；需自备光盘。
 - [ico-pc](<https://github.com/nathanialf/ico-pc>) — 《ICO》（PS2）反编译原生移植，支持 Windows、Linux、Steam Deck、Android、Mac 和 iPhone；可选宽屏与更清晰画面。需自备光盘。
 - [The Darkness Recomp](<https://github.com/portingpete/The-Darkness-Recomp>) — 《黑暗领域》（Xbox 360）静态重编译为原生 Windows，Direct3D 11、键鼠操作和画面选项；需自备解出的游戏文件。
 - [ReStreet](<https://github.com/samuelit0davila/fifa-street-pc-port>) — 由 Xbox 360 版重编译的《FIFA 街头足球》（2012）Windows 版，带启动器、好友和社区服务器在线对战。需自备拷贝。
@@ -244,7 +243,6 @@
 - [nsmb（NSMB-Decomp）](<https://github.com/NSMB-Decomp/nsmb>) — 《新超级马里奥兄弟》DS 早期匹配反编译；尚不能编出完整 ROM；自备 dump；异于 NSMBU recomp。
 - [Vandal Hearts PC Port](<https://github.com/HalmyLyseas/VandalHearts-PcPort>) — 《破坏神》PS1 字节级匹配反编译原生 Windows/Linux 移植；自动识别美/亚/日光盘；自备光盘。
 - [MarioKart64Recomp](<https://github.com/sonicdcer/MarioKart64Recomp>) — 《马里奥卡丁车64》经 N64: Recompiled 与 RT64 静态重编译原生移植；高帧率与宽屏；自备 ROM。
-- [COGBox](<https://github.com/Shagg88/COGBox>) — Xbox 360《战争机器 2/3/审判》启动器 + 静态重编译 PC 移植；D3D12/Vulkan；自备 360 拷贝。
 - [sly1](<https://github.com/TheOnlyZac/sly1>) — 《狡狐大冒险》PS2（NTSC-U SCUS\_971.98）WIP 匹配反编译；目标匹配源码重建引擎；自备光盘。
 - [gow-psp-recomp](<https://github.com/DrummingBird1/gow-psp-recomp>) — 《战神》PSP（奥林巴斯之链/斯巴达之魂）非官方静态重编译 Windows 移植；启动器；自备美版光盘。
 - [redalert2-recomp](<https://github.com/sp00nznet/redalert2-recomp>) — RA2 / 《尤里的复仇》Win32 二进制静态重编译为原生 C + D3D11；非 OpenRA；自备安装。
@@ -259,7 +257,6 @@
 - [Alien Resurrection: Recompiled](<https://github.com/DiegoDeDios/AlienReRecomp>) — 《异形：复活》（PS1 美版）经静态 MIPS 重编译的 macOS/Windows/Linux 原生移植；现代渲染；自备美版光盘。
 - [srw64-recomp](<https://github.com/dyzz/srw64-recomp>) — 《超级机器人大战 64》（N64 日版 Rev 0）非官方原生重编译，支持桌面、Deck、Android 与 Switch；有翻译和宽屏；自备 ROM。
 - [Recompia](<https://github.com/Dittobyte/Recompia>) — 将《宝可梦 Pokopia》（Switch 2）静态重编译为 Windows/Linux 原生程序，启动器在本机从自备 dump 构建；需自备合法取得的 2.0.1a dump。
-- [fefw-recomp](<https://github.com/Goldoire/fefw-recomp>) — 将 Fire Emblem: Fortune's Weave（Switch 2）静态重编译为 Windows（及 Linux/Proton）原生程序；启动器从 dump 构建；需自备 update 131072 dump。
 - [mkw-recomp](<https://github.com/adriadam10/mkw-recomp>) — 将《马里奥赛车 世界》（Switch 2，1.0.0）静态重编译为 Linux/Windows 原生程序；AArch64 先译为 C，NVN2 建在 Vulkan 上；早期；需自备 dump。
 - [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — 独立重实现 PS2《GT 赛车 3 A-Spec》引擎，面向现代平台；运行时读取光盘镜像；需自备光盘。
 - [smm2recomp](<https://github.com/smm2recomp/smm2recomp>) — 将《超级马里奥制作大师 2》（v3.0.3）静态重编译为 Windows、Linux、macOS、iOS 与 Android 原生移植；需自备合法取得的 3.0.3 dump。
@@ -268,7 +265,6 @@
 - [REDRIVER2](<https://github.com/OpenDriver2/REDRIVER2>) — 将《Driver 2》从 PlayStation MIPS 逆向到 C 的 Windows/Linux 原生移植；不含游戏数据。
 - [SDLPAL](<https://github.com/sdlpal/sdlpal>) — 以 SDL 重实现经典中文 RPG《仙剑奇侠传》（PAL）；不含原作游戏数据。
 - [The Minish Cap 3DS](<https://github.com/EstebanPdN/zelda-tmc-3ds>) — 基于 tmc 反编译的《缩小帽》任天堂 3DS 双屏原生移植；不含 ROM 或任天堂资源。
-- [AC6Recomp](<https://github.com/sal063/AC6_recomp>) — 经 Xbox 360 静态重编译到 x86-64 的《皇牌空战 6》非官方 Windows 原生移植；不含游戏数据，需自备美版拷贝。
 - [DownpourRecomp](<https://github.com/LittleBitUA/DownpourRecomp>) — 经 Xbox 360 静态重编译到 x86-64 的《寂静岭：暴雨》非官方 Windows 原生移植；不含游戏数据，需自备美版或欧版拷贝。
 - [Dinosaur Planet Recompiled](<https://github.com/DinosaurPlanetRecomp/dino-recomp>) — 经 N64: Recompiled 与 RT64 将 2000 年 12 月《恐龙星球》N64 原型原生移植至 Windows/Linux；不含资源，需自备该原型 ROM。
 - [Goemon64Recomp](<https://github.com/klorfmorf/Goemon64Recomp>) — 经 N64: Recompiled 与 RT64 将《神秘忍者：五右卫门主演》（N64 美版）非官方原生移植至 Windows、Linux 和 macOS；不含资源，需自备美版 ROM。

@@ -63,11 +63,11 @@ test('both README catalogs are flat, complete, deterministic and generated in th
   const text = await readFile(view.readme, 'utf8');
   assert.equal(updateReadme(text, view.projects, view.t), text);
   const rendered = renderCatalog(view.projects, view.t);
-  assert.equal(rendered.split('\n').filter(line => line.startsWith('- ')).length, source.length);
+  assert.equal(rendered.split('\n').filter(line => line.startsWith('- ')).length, source.filter(p => !p.sourceUnavailableOn).length);
   assert.equal(rendered.split('\n').filter(line => line.startsWith('### ')).length, 6);
   assert(!/^[ \t]+- /m.test(rendered));
   assert(text.includes(view.locale === 'en' ? 'README.zh-CN.md' : '(README.md)'));
-  for (const p of view.projects) assert(rendered.includes(p.url));
+  for (const p of view.projects) assert.equal(rendered.includes(`(<${p.url}>)`), !p.sourceUnavailableOn, p.id);
  }
  assert(renderCatalog(zh.projects, zh.t).includes('桌面与效率应用'));
  assert(!renderCatalog(zh.projects, zh.t).includes('Early-alpha Photoshop-style'));

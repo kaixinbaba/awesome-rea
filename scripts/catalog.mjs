@@ -15,6 +15,9 @@ export const kinds = {
 };
 export const relationships = ['Independent reimplementation', 'Compatibility project', 'Upstream REA project', 'Author documents REA use', 'REA maintainer case study', 'REA tooling present', 'REA integration / packaging', 'REA learning resource'];
 export const repository = 'https://github.com/kaixinbaba/awesome-rea';
+// A failed availability check must not advance the last successful source review.
+export const isListed = p => !p.sourceUnavailableOn;
+export const modifiedOn = p => p.sourceUnavailableOn ?? p.checked;
 export const issueLinks = {
   suggest: `${repository}/issues/new?template=1-project.yml`,
   correction: `${repository}/issues/new?template=2-correction.yml`,
@@ -46,6 +49,12 @@ export function validateProjects(projects) {
     assert(['mint','peach','lavender','sand'].includes(p.tone), `${p.id}: invalid tone`);
     assert(/^\d{4}-\d{2}-\d{2}$/.test(p.checked) && new Date(p.checked).toISOString().slice(0,10) === p.checked, `${p.id}: invalid date`);
     assert(p.checked <= new Date().toISOString().slice(0,10), `${p.id}: future source-review date`);
+    if (Object.hasOwn(p, 'sourceUnavailableOn')) {
+      const day = p.sourceUnavailableOn;
+      assert(typeof day === 'string' && /^\d{4}-\d\d-\d\d$/.test(day) &&
+        !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day &&
+        day >= p.checked && day <= new Date().toISOString().slice(0, 10), `${p.id}: invalid source availability date`);
+    }
     for (const key of ['url','evidence','secondary','licenseUrl']) if (p[key]) {
       const u = new URL(p[key]);
       assert(u.protocol === 'https:' && !u.username && !u.password, `${p.id}: unsafe ${key}`);

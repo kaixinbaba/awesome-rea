@@ -13,7 +13,7 @@ An independent, unofficial directory. Sources reviewed, software not independent
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-353 projects & resources · 6 categories
+349 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -232,7 +232,6 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [SpeedBreaker](<https://github.com/SpeedBreakerProject/speedbreaker>) — Static recompilation of NFS: Most Wanted (Xbox 360) for Steam Deck, Linux and Mac, Windows in beta; up to 4K, ultrawide and split screen. Own disc.
 - [Takedawn](<https://github.com/xenophobentx/takedawn>) — Static recompilation of Burnout 3: Takedown (Xbox) for Mac, Windows, Linux, Steam Deck and Android, with 4x resolution and ultrawide. Own NTSC-U disc.
 - [Conker’s Bad Fur Day: Recompiled](<https://github.com/sciaschi/CBFD-Recompiled>) — N64Recomp port of Conker’s Bad Fur Day (US) for Windows, Linux and macOS, with widescreen, mouse aiming, mods and texture packs; own copy required.
-- [Metroid Prime Unbound](<https://github.com/Odrannnn/MetroidPrimePort>) — Native Metroid Prime port built from PrimeDecomp for Windows, Linux, macOS, Android and iOS, with modern controls, widescreen and randomizer; own disc.
 - [ico-pc](<https://github.com/nathanialf/ico-pc>) — Native port of the ICO (PS2) decompilation for Windows, Linux, Steam Deck, Android, Mac and iPhone; optional widescreen and sharper picture. Own disc.
 - [The Darkness Recomp](<https://github.com/portingpete/The-Darkness-Recomp>) — Static recompilation of The Darkness (Xbox 360) to native Windows with Direct3D 11, mouse and keyboard and graphics options; own extracted game files required.
 - [ReStreet](<https://github.com/samuelit0davila/fifa-street-pc-port>) — FIFA Street (2012) recompiled from Xbox 360 for Windows, with a launcher, friends and online play on community servers. Own copy required.
@@ -244,7 +243,6 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [nsmb (NSMB-Decomp)](<https://github.com/NSMB-Decomp/nsmb>) — Early matching decomp of New Super Mario Bros. DS; cannot build a full ROM yet; BYO dump; distinct from NSMBU recomp.
 - [Vandal Hearts PC Port](<https://github.com/HalmyLyseas/VandalHearts-PcPort>) — Native Windows/Linux PC port of PS1 Vandal Hearts on byte-exact matching decomp; auto-detects USA/Asia/Japan discs; BYO disc.
 - [MarioKart64Recomp](<https://github.com/sonicdcer/MarioKart64Recomp>) — Static recomp of Mario Kart 64 into a native PC port via N64: Recompiled and RT64; high FPS and widescreen; BYO ROM.
-- [COGBox](<https://github.com/Shagg88/COGBox>) — Launcher + static-recomp PC ports for Xbox 360 Gears of War 2/3/Judgment; D3D12/Vulkan; BYO 360 copies.
 - [sly1](<https://github.com/TheOnlyZac/sly1>) — WIP matching decomp of Sly Cooper PS2 (NTSC-U SCUS\_971.98); rebuilds engine as matching source; BYO disc.
 - [gow-psp-recomp](<https://github.com/DrummingBird1/gow-psp-recomp>) — Unofficial native Windows ports of God of War PSP (CoO/GoS) via static recomp; launcher setup; BYO US discs.
 - [redalert2-recomp](<https://github.com/sp00nznet/redalert2-recomp>) — Static recomp of RA2 / Yuri's Revenge Win32 binaries to native C with D3D11 presenter; not OpenRA; BYO install.
@@ -259,7 +257,6 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [Alien Resurrection: Recompiled](<https://github.com/DiegoDeDios/AlienReRecomp>) — Native macOS/Windows/Linux port of Alien Resurrection (PS1 USA) via static MIPS recomp; modern renderer; BYO USA disc.
 - [srw64-recomp](<https://github.com/dyzz/srw64-recomp>) — Unofficial native recomp of Super Robot Wars 64 (N64 JP Rev 0) for desktop, Deck, Android and Switch; translations and widescreen; BYO ROM.
 - [Recompia](<https://github.com/Dittobyte/Recompia>) — Static recomp of Pokémon Pokopia (Switch 2) to native Windows/Linux with Vulkan; launcher builds from the owner's dump; BYO legally obtained 2.0.1a dump.
-- [fefw-recomp](<https://github.com/Goldoire/fefw-recomp>) — Static recomp of Fire Emblem: Fortune's Weave (Switch 2) to native Windows (Linux/Proton) with Vulkan; launcher builds from the dump; BYO dump (update 131072).
 - [mkw-recomp](<https://github.com/adriadam10/mkw-recomp>) — Static recomp of Mario Kart World (Switch 2, 1.0.0) to native Linux/Windows; AArch64 translated to C, NVN2 on Vulkan; early; BYO dump.
 - [GT3 Revisited](<https://github.com/matt-pulsipher/GT3-revisited>) — Independent reimplementation of the Gran Turismo 3 A-Spec (PS2) engine for modern platforms; reads a disc image at runtime; BYO disc.
 - [smm2recomp](<https://github.com/smm2recomp/smm2recomp>) — Static recomp of Super Mario Maker 2 (v3.0.3) to a native port for Windows, Linux, macOS, iOS and Android; BYO legally obtained 3.0.3 dump.
@@ -268,7 +265,6 @@ An independent, unofficial directory. Sources reviewed, software not independent
 - [REDRIVER2](<https://github.com/OpenDriver2/REDRIVER2>) — Native Windows and Linux port of Driver 2, reverse-engineered from PlayStation MIPS to C; game data not shipped.
 - [SDLPAL](<https://github.com/sdlpal/sdlpal>) — SDL reimplementation of the classic Chinese RPG Legend of Sword and Fairy (PAL); original game data is not shipped.
 - [The Minish Cap 3DS](<https://github.com/EstebanPdN/zelda-tmc-3ds>) — Native Nintendo 3DS dual-screen port of The Minish Cap, based on the tmc decompilation; no ROM or Nintendo assets shipped.
-- [AC6Recomp](<https://github.com/sal063/AC6_recomp>) — Unofficial native Windows port of Ace Combat 6 via Xbox 360 static recomp to x86-64; game data not shipped, US copy required.
 - [DownpourRecomp](<https://github.com/LittleBitUA/DownpourRecomp>) — Unofficial native Windows port of Silent Hill: Downpour via Xbox 360 static recomp to x86-64; game data not shipped, USA or EUR copy required.
 - [Dinosaur Planet Recompiled](<https://github.com/DinosaurPlanetRecomp/dino-recomp>) — Native Windows/Linux port of the December 2000 Dinosaur Planet N64 prototype via N64: Recompiled and RT64; assets not shipped, that prototype ROM required.
 - [Goemon64Recomp](<https://github.com/klorfmorf/Goemon64Recomp>) — Unofficial native Windows, Linux and macOS port of Mystical Ninja Starring Goemon (N64, US) via N64: Recompiled and RT64; assets not shipped, US ROM required.

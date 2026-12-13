@@ -43,6 +43,9 @@ for (const [name, mutate] of [
   ['overlong list description', p => p[0].listSummary = 'x'.repeat(161)],
   ['missing limitation', p => p[0].limitation = ''],
   ['missing software license', p => p[0].licenseUrl = null],
+  ['impossible failed review date', p => p[0].sourceUnavailableOn = '2026-02-31'],
+  ['failed review before the last successful check', p => p[0].sourceUnavailableOn = '2000-01-01'],
+  ['future failed review', p => p[0].sourceUnavailableOn = '2999-01-01'],
   ['future check date', p => p[0].checked = '2999-01-01'],
   ['invalid date', p => p[0].checked = '2026-02-30'],
   ['unlabeled supporting link', p => { p[0].secondary = 'https://example.com/'; p[0].secondaryLabel = ''; }],
@@ -54,8 +57,11 @@ test('README generation is deterministic, project-linked and preserves surroundi
   assert(result.startsWith('Before\n') && result.endsWith('\nAfter\n'));
   assert.equal(updateReadme(result, projects), result);
   const plain = result.replace(/\\([\\`*_{}\[\]<>|])/g, '$1');
-  for (const p of projects) { assert(result.includes(p.url)); assert(plain.includes(p.listSummary ?? p.summary)); }
-  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.length);
+  for (const p of projects) {
+    assert.equal(result.includes(`(<${p.url}>)`), !p.sourceUnavailableOn, p.id);
+    if (!p.sourceUnavailableOn) assert(plain.includes(p.listSummary ?? p.summary));
+  }
+  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.filter(p => !p.sourceUnavailableOn).length);
   assert.equal(result.split('\n').filter(line => line.startsWith('### ')).length, populatedCategories(projects).length);
   assert(!/^[ \t]+- /m.test(result));
   assert(!result.includes('**Type:**') && !result.includes('**Limits:**'));

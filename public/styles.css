@@ -53,6 +53,13 @@ body.analytics-open{padding-bottom:160px}.analytics-consent{position:fixed;z-ind
 .category-grid{margin-top:8px}
 .project-card h3>a{color:inherit}
 .project-card h3>a:hover{text-decoration:underline;text-underline-offset:3px}
+#source-history{margin-top:48px;border-top:1px solid var(--line);padding-top:24px}
+#source-history h2{margin:0 0 18px;font:700 26px/1.25 var(--display)}
+.history-panel{margin-top:24px;padding:20px;background:var(--accent-soft);border-inline-start:3px solid var(--accent)}
+.history-panel p{margin:0 0 10px}
+.history-notice{font-weight:600;line-height:1.55}
+.history-date{font:12px/1.5 var(--mono);color:var(--muted)}
+.project-card[data-historical] .text-link{margin-top:auto}
 @media(max-width:620px){.detail-header h1{font-size:36px}.detail-panel{padding:18px}.detail-summary{font-size:15px}}
 
 .detail-blurb{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 22px;text-wrap:pretty}

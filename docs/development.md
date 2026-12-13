@@ -51,6 +51,7 @@ Preview at `http://127.0.0.1:4387`. Build output is in `dist/`; it is not commit
 | `licenseNote` | Optional detail about separate asset or third-party terms |
 | `secondary`, `secondaryLabel` | Optional supporting source and link label |
 | `checked` | Actual source-review date in `YYYY-MM-DD`; never set to a future date |
+| `sourceUnavailableOn` | Optional date a formerly listed source failed review. Keep the last successful `checked` date. The site keeps a searchable history page and withdraws outbound claims, README entries and recommendations. Recheck the repository, license, cover and translations before clearing this field. |
 | `initial`, `tag`, `tone` | Small display mark, specific subtitle and one of `mint`, `peach`, `lavender`, `sand` |
 
 Purpose, output type, project relationship and maturity are independent. REA usage is not an inclusion requirement; early/alpha projects may be listed with accurate limitations. Empty purpose groups are hidden. Search covers visible card text and evidence details; purpose and type filters combine. Entries remain readable without JavaScript.

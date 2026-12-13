@@ -31,8 +31,17 @@ for (const [id, revision] of Object.entries(guideRevisions)) {
 for (const line of headers.split('\n')) assert(line.length <= 2000, `_headers line exceeds Cloudflare Pages 2,000-character limit (${line.length}): ${line.slice(0, 40)}`);
 assert(/^  Content-Security-Policy: /m.test(headers), 'Missing enforced CSP');
 const esc = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const unavailable = data.filter(p => p.sourceUnavailableOn);
+function checkHistory(html, p, t) {
+ assert(html.includes(esc(t('history.notice', { date: p.sourceUnavailableOn }))), p.id + ': missing availability date');
+ assert(html.includes(`<time datetime="${p.checked}">${p.checked}</time>`), p.id + ': missing previous review');
+ for (const url of [p.url, p.evidence, p.secondary, p.licenseUrl].filter(Boolean)) {
+  assert(!html.includes(esc(url)) && !html.includes(url), p.id + ': withdrawn URL still public');
+ }
+}
 for (const locale of Object.keys(locales)) {
  const { lang, projects, og, t } = await loadLocale(locale, data);
+ const current = projects.filter(p => !p.sourceUnavailableOn);
  for (const page of ['', 'method/', '404.html', ...Object.values(guidePages)]) {
   const pagePath = localePath(locale, page);
   const file = `dist${pagePath}${pagePath.endsWith('/') ? 'index.html' : ''}`;
@@ -75,6 +84,10 @@ for (const locale of Object.keys(locales)) {
      assert(html.includes(`href="${localePath(locale, `projects/${p.id}/`)}"`), `${p.id}: detail permalink missing`);
     }
     assert(html.includes(`id="${p.id}" class="project-card" data-category="${p.category}" data-kind="${p.kind}"`));
+    if (p.sourceUnavailableOn) {
+     checkHistory(html, p, t);
+     continue;
+    }
     assert(html.includes(p.evidence), `${p.id}: primary evidence missing`);
     for (const key of displayFields.filter(k => k !== 'listSummary' && Object.hasOwn(p, k))) assert(html.includes(esc(p[key])), `${locale}/${p.id}: missing ${key}`);
    }
@@ -90,9 +103,8 @@ for (const locale of Object.keys(locales)) {
    assert.equal(website?.alternateName, 'awesome-rea');
    assert.equal(website?.inLanguage, lang);
    assert.equal(itemList?.inLanguage, lang);
-   assert.equal(itemList?.numberOfItems, projects.length);
-   assert.equal(itemList?.itemListElement.length, projects.length);
-   assert.deepEqual(itemList.itemListElement.map(item => item.url), projects.map(p => `${origin}${localePath(locale, `projects/${p.id}/`)}`));
+   assert.equal(itemList?.numberOfItems, current.length);
+   assert.deepEqual(itemList.itemListElement.map(item => item.url), current.map(p => `${origin}${localePath(locale, `projects/${p.id}/`)}`));
    assert(html.includes(esc(t('hero.optional'))));
   }
   if (Object.values(guidePages).includes(page)) {
@@ -120,6 +132,7 @@ for (const locale of Object.keys(locales)) {
     assert(html.includes(`datetime="${project.checked}"`));
    }
    if (series) {
+    assert(html.includes('/products/xenoblade-chronicles-definitive-edition-110714/'));
     assert.equal((html.match(/www\.nintendo\.com\/us\/store\/products\//g) || []).length, 4);
     assert.deepEqual(data.filter(p => p.category === 'games' && /Xenoblade Chronicles/i.test(p.target)).map(p => p.id).sort(),
      [...guideGroups.xenoblade].sort(), 'Recheck the title comparison when catalog coverage changes');
@@ -150,22 +163,31 @@ for (const locale of Object.keys(locales)) {
   const html = await readFile(file, 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
-  assert(html.includes(esc(p.summary)));
-  assert(html.includes(esc(p.evidenceScope)));
-  assert(html.includes(esc(p.limitation)));
-  assert(html.includes(p.evidence));
+  if (p.sourceUnavailableOn) {
+   checkHistory(html, p, t);
+   assert(html.includes(esc(t('history.correct'))));
+  } else {
+   assert(html.includes(esc(p.summary)));
+   assert(html.includes(esc(p.evidenceScope)));
+   assert(html.includes(esc(p.limitation)));
+   assert(html.includes(p.evidence));
+  }
   if (covers[p.id]) assert(html.includes(`src="${covers[p.id].src}"`));
   if (locale === 'en') {
    assert(html.match(/<title>(.*?)<\/title>/)[1].replace(/&[a-z#0-9]+;/g, 'x').length <= titleLimit, `${file}: title exceeds ${titleLimit} characters`);
    assert(html.match(/name="description" content="(.*?)"/)[1].replace(/&[a-z#0-9]+;/g, 'x').length <= descriptionLimit, `${file}: description exceeds ${descriptionLimit} characters`);
   }
   const relatedLinks = new Set([...(html.match(/<section class="related".*?<\/section>/s)?.[0] || '').matchAll(/href="([^"]+)"/g)].map(m => m[1]));
+  for (const old of unavailable) assert(!relatedLinks.has(localePath(locale, `projects/${old.id}/`)));
   assert(relatedLinks.size >= 4 && [...relatedLinks].every(href => href.startsWith(localePath(locale, 'projects/')) && href !== localePath(locale, page)), `${file}: at least four related project links required`);
   if (guideGroups.xenoblade.includes(p.id)) assert(html.includes(`href="${localePath(locale, guidePages.xenoblade)}"`));
   if (Object.values(guideGroups).flat().includes(p.id)) assert(html.includes(`href="${localePath(locale, guidePages.status)}"`));
   if (['reaguide', 'rea-french-guide'].includes(p.id)) assert(html.includes(`href="${localePath(locale, 'projects/rea/')}"`));
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   assert.deepEqual(graph.find(n => n['@type'] === 'BreadcrumbList')?.itemListElement.at(-1).item, `${origin}${localePath(locale, page)}`, `${file}: breadcrumb JSON-LD required`);
+  const webPage = graph.find(n => n['@type'] === 'WebPage');
+  assert.equal(webPage.dateModified, p.sourceUnavailableOn || p.checked);
+  assert.equal(!!webPage.about, !p.sourceUnavailableOn);
  }
  for (const [key] of populatedCategories(projects)) {
   const page = `categories/${key}/`;
@@ -175,6 +197,11 @@ for (const locale of Object.keys(locales)) {
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
   if (key === 'games') for (const guide of Object.values(guidePages)) assert(html.includes(`href="${localePath(locale, guide)}"`));
   assert.equal((html.match(/class="project-card"/g) || []).length, projects.filter(p => p.category === key).length);
+  const list = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).mainEntity;
+  const current = projects.filter(p => p.category === key && !p.sourceUnavailableOn);
+  assert.equal(list.numberOfItems, current.length);
+  assert.deepEqual(list.itemListElement.map(i => i.url), current.map(p => origin + localePath(locale, `projects/${p.id}/`)));
+  for (const old of unavailable.filter(p => p.category === key)) checkHistory(html, old, t);
  }
 }
 for (const [id, byLocale] of Object.entries(JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8')))) for (const [locale, text] of Object.entries(byLocale)) assertPolicySafe(`${id} blurb (${locale})`, text);

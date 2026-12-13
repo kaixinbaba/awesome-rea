@@ -49,9 +49,15 @@ for(const locale of Object.keys(locales)) {
    assert.equal(await page.locator('[data-language][aria-current="page"]').getAttribute('data-language'),locale);
    for(const entry of translated) {
     const card=page.locator('#'+entry.id);
-    assert.equal(await card.locator('.summary').textContent(),entry.summary);
-    assert.equal(await card.locator('.evidence-label').textContent(),t(`relationship.${entry.relationship}`));
-    assert((await card.locator('.evidence-body').textContent()).includes(entry.limitation));
+    if (entry.sourceUnavailableOn) {
+     assert.equal(await card.locator('.history-notice').textContent(), t('history.notice', {date: entry.sourceUnavailableOn}));
+     assert.equal(await card.locator('.history-date time').textContent(), entry.checked);
+     assert.equal(await card.locator('a[href^="https:"]').count(), 0);
+    } else {
+     assert.equal(await card.locator('.summary').textContent(),entry.summary);
+     assert.equal(await card.locator('.evidence-label').textContent(),t(`relationship.${entry.relationship}`));
+     assert((await card.locator('.evidence-body').textContent()).includes(entry.limitation));
+    }
     const image = card.locator('.cover-image');
     assert.equal(await image.count(), covers[entry.id] ? 1 : 0);
     assert.equal(await card.locator('.cover-fallback').count(), 1);
@@ -102,7 +108,8 @@ for(const locale of Object.keys(locales)) {
     await page.locator(`[data-filter="${purpose}"]`).click();
     for(const type of types){
      await page.locator('#kind-filter').selectOption(type);
-     const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type)).map(p=>p.id);
+     const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type))
+       .sort((a,b)=>Number(!!a.sourceUnavailableOn)-Number(!!b.sourceUnavailableOn)).map(p=>p.id);
      const actual=await page.locator('.project-card:visible').evaluateAll(nodes=>nodes.map(n=>n.id));
      assert.deepEqual(actual,expected,`${purpose} + ${type}`);
      assert.equal(await page.locator('#empty-results').isVisible(),expected.length===0);

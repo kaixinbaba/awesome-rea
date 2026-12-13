@@ -3146,7 +3146,8 @@
     "licenseNote": "The MIT grant covers the port’s own platform layer, scripts, tests, tools and documentation, not the decompiled game code; see the upstream NOTICE. Not affiliated with Nintendo, Retro Studios or PrimeDecomp.",
     "status": "Active; desktop and mobile releases",
     "limitation": "Requires your own legally obtained disc (GameCube USA 1.00–1.02, PAL, or Wii Trilogy). Remastered asset import is experimental and needs your own copy of Metroid Prime Remastered; the iPhone/iPad build is experimental. We have not independently tested it.",
-    "checked": "2026-11-02"
+    "checked": "2026-11-02",
+    "sourceUnavailableOn": "2026-12-13"
   },
   {
     "id": "ico-pc",
@@ -3456,7 +3457,8 @@
     "licenseNote": "No Microsoft / The Coalition / Epic game data redistributed — owners supply their own Xbox 360 copies (title updates recommended per README). Unofficial series umbrella.",
     "status": "Active; README calls ports Fully Playable with known hiccups",
     "limitation": "GoW1 not a priority. Playability and feature claims are upstream’s. Separate single-title GoW2/GoW3 recomp repos exist; this is the series launcher + ports umbrella. We have not independently tested it.",
-    "checked": "2026-11-03"
+    "checked": "2026-11-03",
+    "sourceUnavailableOn": "2026-12-13"
   },
   {
     "id": "sly1",
@@ -3984,7 +3986,8 @@
     "licenseNote": "GPL-3.0 covers the project's own code only and grants nothing for Nintendo / Intelligent Systems game data. No game files redistributed — owners supply their own legally obtained Fortune's Weave dump (update 131072). Not affiliated with those rights holders.",
     "status": "Active; README describes a launcher that builds the game from the dump, plus 60/120 FPS, ultrawide and an in-game overlay",
     "limitation": "Feature and playability claims are upstream's. Requires Windows 10/11 or Linux/Proton plus your own legally obtained dump; CPU needs FMA3/AVX and a Vulkan 1.3 GPU per upstream. We have not independently tested it.",
-    "checked": "2026-11-11"
+    "checked": "2026-11-11",
+    "sourceUnavailableOn": "2026-12-13"
   },
   {
     "id": "mkw-recomp",
@@ -4626,7 +4629,8 @@
     "licenseNote": "BSD-3-Clause covers this project. The LICENSE file is marked Copyright (c) 2026, rexglue. Ace Combat 6 assets, disc images, DLC and console keys are not included; users must supply a legally obtained US copy. ReXGlue / Xenia and other vendored third-party components keep their own terms. The README states the project is unofficial and not affiliated with Bandai Namco, Project Aces or Microsoft.",
     "status": "Work in progress (default branch main); latest GitHub pre-release v1.0.0-beta.2 (2026-08-18)",
     "limitation": "The README says the port can boot and run in-game but remains experimental: a native renderer is not yet implemented (a powerful GPU is recommended for 60 FPS at high resolution), AVX2 and Direct3D 12 are required, and only the US region is supported. Feature claims (60 FPS, higher-resolution terrain, ultrawide, keyboard/mouse) are upstream's. We have not independently tested it.",
-    "checked": "2026-11-14"
+    "checked": "2026-11-14",
+    "sourceUnavailableOn": "2026-12-13"
   },
   {
     "id": "downpourrecomp",

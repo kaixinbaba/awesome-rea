@@ -1821,7 +1821,7 @@
     "secondaryLabel": "发行页"
   },
   "metroid-prime-port": {
-    "sourceHash": "9362c6772b59661bf67063dd6e81727ab1dca5a26bb15f8c92c2572bfb4fa6bd",
+    "sourceHash": "1886ec6d3c4f00c2fe88c22adb0278978b6a057395141bd850b04b8f295d7c92",
     "name": "Metroid Prime Unbound",
     "tag": "原生反编译移植",
     "target": "《密特罗德 Prime》（GameCube / Wii 三部曲）· 基于 PrimeDecomp 的原生移植 · Windows / Linux / macOS / Android / iOS",
@@ -2002,7 +2002,7 @@
     "secondaryLabel": "发行页（GitLab）"
   },
   "cogbox": {
-    "sourceHash": "f70ba9b95bc05a13fadf9c58c0d8406b5fc30c47610170fe6c186b18b8dfb998",
+    "sourceHash": "3e66cdad8c86c5d1d22148294e2673a4a19b9056cdac4bff142c6768b2de1e33",
     "name": "COGBox",
     "tag": "静态重编译",
     "target": "《战争机器 2/3/审判》（Xbox 360）· 静态重编译 · Windows",
@@ -2310,7 +2310,7 @@
     "secondaryLabel": "发行页"
   },
   "fefw-recomp": {
-    "sourceHash": "fc8815ed80814e9e478c54a9629a3f7c2e1cb3e88e294fda87380a534b4f036e",
+    "sourceHash": "c8f544b8826b76f1a41426ef5c17887bac5a6fae24f6fa4e75ed3ac1c84ea65c",
     "name": "fefw-recomp",
     "tag": "静态重编译",
     "target": "Fire Emblem: Fortune's Weave（Switch 2）· 静态重编译 · Windows / Linux",
@@ -2685,7 +2685,7 @@
     "secondaryLabel": "发行页"
   },
   "ac6recomp": {
-    "sourceHash": "078442311317883e24e598633c3c8d8ba2f8f2fd3788fe419f7f61638cf7ed54",
+    "sourceHash": "3db6ae4576394bc5b2d137b59b44190e601018d108f8f4479473ba809f27785c",
     "name": "AC6Recomp",
     "tag": "静态重编译",
     "target": "《皇牌空战 6：解放的战火》（Xbox 360，美版）· ReXGlue · Windows · C++",
