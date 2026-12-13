@@ -52,6 +52,7 @@ Preview at `http://127.0.0.1:4387`. Build output is in `dist/`; it is not commit
 | `secondary`, `secondaryLabel` | Optional supporting source and link label |
 | `checked` | Actual source-review date in `YYYY-MM-DD`; never set to a future date |
 | `reviewFirst` | Set to `true` for games with a self-contained, source-backed answer suitable for the top of the page. Give the relevant edition, limits and ownership requirements in both languages. |
+| `relatedDate`, `relatedTarget` | Optional prior review date and target text for ranking related projects only. On an editorial refresh, copy the previous `checked` and, if changed, `target` once. Keep existing ranking inputs on later reviews. Display and sitemap dates still follow the actual evidence. |
 | `sourceUnavailableOn` | Optional date a formerly listed source failed review. Keep the last successful `checked` date. The site keeps a searchable history page and withdraws outbound claims, README entries and recommendations. Recheck the repository, license, cover and translations before clearing this field. |
 | `initial`, `tag`, `tone` | Small display mark, specific subtitle and one of `mint`, `peach`, `lavender`, `sand` |
 

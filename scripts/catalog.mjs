@@ -18,6 +18,22 @@ export const repository = 'https://github.com/kaixinbaba/awesome-rea';
 // A failed availability check must not advance the last successful source review.
 export const isListed = p => !p.sourceUnavailableOn;
 export const modifiedOn = p => p.sourceUnavailableOn ?? p.checked;
+
+// A new evidence date or revised platform list shouldn't promote a project
+// across unrelated pages. Retain the prior ranking inputs on editorial refreshes.
+export function relatedProjectIds(projects) {
+  const words = new Map(projects.map(p => [
+    p.id, new Set((p.relatedTarget ?? p.target).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(word => word.length >= 4)),
+  ]));
+  const current = projects.filter(isListed);
+  return new Map(projects.map(p => {
+    const ranked = current.filter(o => o.id !== p.id).map(o => ({
+      id: o.id, date: o.relatedDate ?? o.checked, same: Number(o.category === p.category),
+      shared: [...words.get(o.id)].filter(word => words.get(p.id).has(word)).length,
+    })).sort((a, b) => b.same - a.same || b.shared - a.shared || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+    return [p.id, ranked.slice(0, 6).map(o => o.id)];
+  }));
+}
 export const issueLinks = {
   suggest: `${repository}/issues/new?template=1-project.yml`,
   correction: `${repository}/issues/new?template=2-correction.yml`,
@@ -51,6 +67,15 @@ export function validateProjects(projects) {
     assert(p.checked <= new Date().toISOString().slice(0,10), `${p.id}: future source-review date`);
     if (Object.hasOwn(p, 'reviewFirst')) {
       assert(p.reviewFirst === true && p.category === 'games', `${p.id}: reviewFirst requires a game review`);
+    }
+    if (Object.hasOwn(p, 'relatedDate')) {
+      const day = p.relatedDate;
+      assert(typeof day === 'string' && /^\d{4}-\d\d-\d\d$/.test(day) && !Number.isNaN(Date.parse(day)) &&
+        new Date(day).toISOString().slice(0, 10) === day && day <= p.checked, `${p.id}: invalid related date`);
+    }
+    if (Object.hasOwn(p, 'relatedTarget')) {
+      assert(p.relatedDate && typeof p.relatedTarget === 'string' && p.relatedTarget.trim() &&
+        !/[\u0000-\u001f\u007f]/u.test(p.relatedTarget), `${p.id}: invalid related target`);
     }
     if (Object.hasOwn(p, 'sourceUnavailableOn')) {
       const day = p.sourceUnavailableOn;

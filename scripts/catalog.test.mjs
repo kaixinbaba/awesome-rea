@@ -1,11 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProjects, validateProjects, populatedCategories } from './catalog.mjs';
+import { loadProjects, validateProjects, populatedCategories, relatedProjectIds } from './catalog.mjs';
 import { renderCatalog, updateReadme } from './readme.mjs';
 import { loadCovers, validateCovers } from './covers.mjs';
 const projects = await loadProjects();
 const covers = await loadCovers(projects);
 const changed = modify => { const copy = structuredClone(projects); modify(copy); return copy; };
+
+test('rechecking evidence preserves the related list while an unavailable source leaves it', () => {
+  const records = [
+    { id: 'a', target: 'example console', checked: '2026-01-01' },
+    { id: 'b', target: 'other engine', checked: '2026-01-02' },
+    { id: 'c', target: 'third project', checked: '2026-01-01' },
+  ];
+  const before = relatedProjectIds(records);
+  Object.assign(records[2], { relatedDate: records[2].checked, relatedTarget: records[2].target,
+    checked: '2026-01-03', target: 'example console' });
+  assert.deepEqual(relatedProjectIds(records), before);
+  records[1].sourceUnavailableOn = '2026-01-04';
+  assert.deepEqual(relatedProjectIds(records).get('a'), ['c']);
+});
 
 test('purpose and output type stay independent; empty groups stay hidden', () => {
   assert.equal(projects.find(p => p.id === 'openbattlefield2').category, 'games');
@@ -44,6 +58,8 @@ for (const [name, mutate] of [
   ['missing limitation', p => p[0].limitation = ''],
   ['missing software license', p => p[0].licenseUrl = null],
   ['invalid game review flag', p => p[0].reviewFirst = 'false'],
+  ['related date after review', p => p[0].relatedDate = '2999-01-01'],
+  ['related target without date', p => p[0].relatedTarget = 'example'],
   ['impossible failed review date', p => p[0].sourceUnavailableOn = '2026-02-31'],
   ['failed review before the last successful check', p => p[0].sourceUnavailableOn = '2000-01-01'],
   ['future failed review', p => p[0].sourceUnavailableOn = '2999-01-01'],

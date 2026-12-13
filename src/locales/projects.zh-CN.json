@@ -1207,7 +1207,7 @@
     "secondaryLabel": "项目站点 / 安装器 / 浏览器试玩"
   },
   "forza-horizon1-reimagined": {
-    "sourceHash": "bcd71edde926e5f9576eaf859a51aa58625a17039189bb7b5cf6151e6a401aca",
+    "sourceHash": "cb9c2b0d1f411159abfc43f0f75db5596fc70da429cde874c7a284fe8722337e",
     "name": "Forza Horizon 1: ReImagined",
     "tag": "静态重编译移植",
     "target": "《极限竞速：地平线》（Xbox 360，2012）· 使用 ReIGlue 静态重编译",
@@ -1696,7 +1696,7 @@
     "secondaryLabel": "发行页"
   },
   "savage-wind-recomp": {
-    "sourceHash": "b372c64e0b92b2e113c8808f8b939ece83635795429830d7cc82567deefb165f",
+    "sourceHash": "a33734fc600762ec06215c8b818269d3a93774f67f351d510fd60c9e8dbf7272",
     "name": "Savage Wind Recomp",
     "tag": "静态重编译",
     "target": "《塞尔达传说 旷野之息》1.9.0（Switch）· 静态重编译 · Windows、Linux、Apple 芯片 Mac",
@@ -2156,7 +2156,7 @@
     "secondaryLabel": "仓库"
   },
   "xc2-recomp": {
-    "sourceHash": "3c897ca9b05214696410fa5b921da97dabffaa401004100bda7fe9d0591ad612",
+    "sourceHash": "0c2ed271f5174e853012b03a0279fc8d7ac17d7146f27c317b4ed749c409ecab",
     "name": "XC2 Recomp",
     "tag": "静态重编译",
     "target": "《异度神剑 2》（Switch，2017）· 静态重编译 · Windows / Linux",
@@ -2296,7 +2296,7 @@
     "secondaryLabel": "文档"
   },
   "recompia": {
-    "sourceHash": "d5d43ad1c6fe0fbadf15cd3a85ce1e7ef05417547b43f28f2b1579a1264b0eb4",
+    "sourceHash": "47b9dbda7d9709317c39696d15c43f59e4df5714fd23312bf8b624aabf31fb6a",
     "name": "Recompia",
     "tag": "静态重编译",
     "target": "《宝可梦 Pokopia》（Switch 2）· 静态重编译 · Windows、Linux、macOS、Android",
@@ -2338,7 +2338,7 @@
     "secondaryLabel": "仓库"
   },
   "gt3-revisited": {
-    "sourceHash": "34cdb1541614d218c1ab328b0f7c3889f5a47f7da7aad154137ecdccc069c7da",
+    "sourceHash": "80b5e70c6edc2216b775ae29009114f81210aaf510454dc45957c29f65dfbe37",
     "name": "GT3 Revisited",
     "tag": "引擎重实现",
     "target": "《GT 赛车 3 A-Spec》（PS2）· 引擎重实现 · 多平台",

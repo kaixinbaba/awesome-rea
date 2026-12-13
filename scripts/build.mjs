@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { guideDate, guidePages, guideRenderer } from './guides.mjs';
 import { createHash } from 'node:crypto';
-import { loadProjects, kinds, relationships, populatedCategories, repository, issueLinks, isListed, modifiedOn } from './catalog.mjs';
+import { loadProjects, kinds, relationships, populatedCategories, repository, issueLinks, isListed, modifiedOn, relatedProjectIds } from './catalog.mjs';
 import { locales, loadLocale, localePath } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 import { loadSeo, titleLimit, descriptionLimit } from './seo.mjs';
@@ -13,14 +13,7 @@ const source = await loadProjects();
 const covers = await loadCovers(source);
 const blurbs = JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8'));
 const seo = await loadSeo(source);
-// Related links: same category first, then shared target words (usually the same original game), then most recently reviewed.
-const targetWords = p => new Set(String(p.target).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4));
-const relatedIds = new Map(source.map(p => {
-  const words = targetWords(p);
-  const ranked = source.filter(o => isListed(o) && o.id !== p.id).map(o => ({ id: o.id, checked: o.checked, same: o.category === p.category ? 1 : 0, shared: [...targetWords(o)].filter(w => words.has(w)).length }))
-    .sort((a, b) => b.same - a.same || b.shared - a.shared || b.checked.localeCompare(a.checked) || a.id.localeCompare(b.id));
-  return [p.id, ranked.slice(0, 6).map(o => o.id)];
-}));
+const relatedIds = relatedProjectIds(source);
 const assetVersions = Object.fromEntries(await Promise.all(['styles.css', 'locale.js', 'analytics.js', 'app.js'].map(async name => [name, createHash('sha256').update(await readFile(`public/${name}`)).digest('hex').slice(0, 12)])));
 const assetUrl = name => `/${name}?v=${assetVersions[name]}`;
 const checked = source.map(modifiedOn).sort().at(-1);

@@ -52,6 +52,7 @@ npm run dev
 | `secondary`、`secondaryLabel` | 可选辅助来源及链接名称 |
 | `checked` | 实际核对来源的日期，格式为 `YYYY-MM-DD`，不可填未来日期 |
 | `reviewFirst` | 游戏条目可设为 `true`，将经过复核的双语摘要、核对日期和一手证据放在页首。摘要需独立说明版本或平台、适用范围和自备原版要求。 |
+| `relatedDate`、`relatedTarget` | 可选，仅用于相关推荐排序。首次改稿时保留原 `checked` 和发生变化的原 `target`，后续复核沿用这组排序依据。页面和站点地图仍用真实核验日期。 |
 | `sourceUnavailableOn` | 可选，记录原来源无法复核的日期，保留上次成功核验的 `checked`。历史页和搜索入口仍可用，撤下项目外链、现状声明、README 条目及相关推荐。恢复前应重新核对仓库、许可、封面和译文。 |
 | `initial`、`tag`、`tone` | 小图标文字、副标签与 `mint`、`peach`、`lavender`、`sand` 配色之一 |
 

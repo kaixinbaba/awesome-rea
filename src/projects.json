@@ -2095,7 +2095,9 @@
     "secondary": "https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined/blob/6dffcbcc98dd6f95d1c3d2a2ddb7ccf76a7acca0/NOTICE.md",
     "secondaryLabel": "Project notices",
     "checked": "2026-12-13",
-    "reviewFirst": true
+    "reviewFirst": true,
+    "relatedDate": "2026-11-02",
+    "relatedTarget": "Forza Horizon (Xbox 360, 2012) · ReXGlue static recomp"
   },
   {
     "id": "impacto",
@@ -2934,7 +2936,9 @@
     "status": "Beta 1 is a prerelease. The team flags some game mechanics that can break above 30 fps.",
     "limitation": "The project lists Vulkan 1.3 on Windows and Linux. Linux on ARM and macOS on Apple Silicon are experimental. Intel Macs are unsupported. Any add-on content must come from your own copy.",
     "checked": "2026-12-13",
-    "reviewFirst": true
+    "reviewFirst": true,
+    "relatedDate": "2026-11-02",
+    "relatedTarget": "The Legend of Zelda: Breath of the Wild 1.9.0 (Switch) · static recomp · Windows / Linux"
   },
   {
     "id": "las-recomp",
@@ -3725,7 +3729,8 @@
     "status": "Early development. The documented update is 3.0.1 for North America and Europe, or 3.0.0 for Japan.",
     "limitation": "The team reports flicker in distant cloud textures and extra memory use when copying data to the GPU. Windows and Linux builds require AVX2 and Vulkan 1.3 with external host memory support. Awesome REA has not tested either build.",
     "checked": "2026-12-13",
-    "reviewFirst": true
+    "reviewFirst": true,
+    "relatedDate": "2026-11-10"
   },
   {
     "id": "alienrerecomp",
@@ -3966,7 +3971,9 @@
     "status": "The team lists Windows, Linux including SteamOS, macOS and Android. It plans to retire support for 2.0.1a.",
     "limitation": "The release notes in the README say co-op and Link Play were disabled in 0.25.0. Check your exact release before relying on multiplayer. We have not tested gameplay or performance.",
     "checked": "2026-12-13",
-    "reviewFirst": true
+    "reviewFirst": true,
+    "relatedDate": "2026-11-11",
+    "relatedTarget": "Pokémon Pokopia (Switch 2) · static recomp · Windows / Linux"
   },
   {
     "id": "fefw-recomp",
@@ -4040,7 +4047,8 @@
     "status": "The developers report that the full game is playable, including GT Mode and Arcade. Awesome REA has not verified a full playthrough.",
     "limitation": "The team tested Quest 3 and lists Quest 2, 3S and Pro as untested. PC VR requires 64-bit Windows and an OpenXR runtime. Some original visual effects are approximations.",
     "checked": "2026-12-13",
-    "reviewFirst": true
+    "reviewFirst": true,
+    "relatedDate": "2026-11-11"
   },
   {
     "id": "smm2recomp",
