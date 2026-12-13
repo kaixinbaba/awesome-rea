@@ -1696,7 +1696,7 @@
     "secondaryLabel": "发行页"
   },
   "savage-wind-recomp": {
-    "sourceHash": "acdbb4b5d15fda37fbec3ff891dfcdf64610fd8705d200032bbf3ecf7bff48a3",
+    "sourceHash": "f235c67f492745b8dd28ab00c1448e01524e02e6fc23ae7b15d71b0743aaa61b",
     "name": "Savage Wind Recomp",
     "tag": "静态重编译",
     "target": "《塞尔达传说 旷野之息》1.9.0（Switch）· 静态重编译 · Windows、Linux、Apple 芯片 Mac",
@@ -1708,7 +1708,7 @@
     "license": "MIT",
     "licenseNote": "MIT 覆盖本项目及所含 LAS Recomp 的自有代码，不涵盖任天堂游戏、从玩家副本生成的代码或第三方组件。",
     "secondaryLabel": "早期 Alpha 4 记录",
-    "withdrawalReason": "该项目的可选奖励包含通常需另购 amiibo 手办才能获得的道具，Beta 1 默认关闭此功能。按本站对付费内容的收录规则，已撤下推荐。"
+    "withdrawalReason": "该项目的可选奖励包含通常需另购 amiibo 手办才能获得的道具。0.7.1-beta.1 版默认关闭此功能。按本站对付费内容的收录规则，已撤下推荐。"
   },
   "las-recomp": {
     "sourceHash": "9abcf8572d762d9392666e129e1ad63210d5e7d66291ac3914b034d47938f10c",
