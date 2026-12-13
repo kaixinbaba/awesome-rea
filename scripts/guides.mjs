@@ -10,7 +10,7 @@ export const guidePages = {
 export const guideDate = '2026-12-13';
 export const groups = {
   xenoblade: ['xc2-recomp', 'xcx-recomp'],
-  zelda: ['totk-recomp', 'las-recomp', 'savage-wind-recomp', 'zelda-wwhd-recomp'],
+  zelda: ['totk-recomp', 'las-recomp', 'zelda-wwhd-recomp'],
   racing: ['forza-horizon1-reimagined', 'mkw-recomp'],
   action: ['b2recomp'],
 };
@@ -31,6 +31,7 @@ const searchTerms = {
 
 export function guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
   const catalog = new Map(projects.filter(isListed).map(p => [p.id, p]));
+  const withdrawn = projects.find(p => p.id === 'savage-wind-recomp' && !isListed(p));
   for (const id of records) assert.equal(catalog.get(id)?.category, 'games', 'Review guide record: ' + id);
   const path = key => localePath(locale, guidePages[key]);
   const link = key => `<a href="${path(key)}">${s('guide.' + key + '.link')}</a>`;
@@ -94,6 +95,7 @@ export function guideRenderer({ locale, lang, projects, origin, home, methodPath
       <h2 id="group-${k}">${s('guide.group.' + k)}</h2>
       <div class="record-grid">${groups[k].map(projectNote).join('')}</div>
       </section>`).join('')}
+    ${!isSeries && withdrawn ? `<p id="${withdrawn.id}" class="reading-note">${s('guide.archived', {name: withdrawn.name})} <a href="${detailHref(withdrawn.id)}">${s('history.record')}</a></p>` : ''}
     <section class="guide-question"><h2>${s('guide.' + key + '.question')}</h2><p>${s('guide.' + key + '.answer')}</p></section>
     ${links([isSeries ? 'status' : 'xenoblade'])}
     </main>`;

@@ -39,7 +39,6 @@
   "guide.note.xcx-recomp": "The Windows report covers starting a new game, watching cutscenes and entering gameplay. It does not establish a full playthrough.",
   "guide.note.totk-recomp": "The README reports gameplay on Windows and Linux. Visual defects and crashes remain relevant when judging a long session.",
   "guide.note.las-recomp": "The beta notes name Windows, Apple Silicon Macs and Linux. Check the supported game revision and known issues for your setup.",
-  "guide.note.savage-wind-recomp": "The team reports that Beta 1 can reach the ending. Crashes are still possible, and some mechanics can break above 30 fps. The project requires your own Switch copy updated to 1.9.0.",
   "guide.note.zelda-wwhd-recomp": "The project reports a start-to-finish run. The notes distinguish frame interpolation from native 60 fps, which was experimental at the time.",
   "guide.note.forza-horizon1-reimagined": "The Windows and Linux launcher needs your own 2012 game. The team lists macOS as a source-build experiment. Online play uses the community service Forza Live.",
   "guide.note.mkw-recomp": "The report covers menus and races on Windows and Linux. The author saw about 30 fps at 720p on a Radeon 660M. At that point, 60 fps was a goal.",
@@ -261,8 +260,8 @@
   "detail.related": "Related projects",
   "detail.heroAlt": "{name} cover",
   "category.back": "Back to directory",
-  "category.count": "{count} listings",
-  "category.lead": "Source-checked entries in this category. Open a listing for evidence, limits and license notes.",
+  "category.count": "{count} current listings",
+  "category.lead": "Open a current listing for its evidence, limitations and license notes. Any historical records appear separately below.",
   "history.title": "Historical records",
   "history.label": "Source unavailable",
   "history.notice": "The original repository was unavailable on {date}. We cannot confirm the current project status or license.",
@@ -270,8 +269,12 @@
   "history.record": "View history",
   "history.correct": "Suggest a correction",
   "history.limits": "We keep this record for readers with older links. The original project and release links have been withdrawn. We have not tested the software. Any game data must come from your own legally obtained copy.",
-  "method.history": "If the original sources become unavailable, we remove the listing from current recommendations. Its historical page shows the last successful review and when access failed.",
+  "method.history": "We keep historical pages for older links when a source becomes unavailable or a listing no longer meets our criteria. We exclude projects that offer paid extras without the corresponding purchase. Historical records are separate from the current directory and have no project or release links.",
   "detail.authorReport": "Author report · Awesome REA has not playtested this project.",
   "directory.categoryPages": "Browse category pages",
-  "directory.guideCount": "Matching guides · {guides}"
+  "directory.guideCount": "Matching guides · {guides}",
+  "guide.archived": "{name} has moved to the historical records.",
+  "history.withdrawn": "Listing withdrawn",
+  "history.report": "Earlier project reports",
+  "category.history": "{count} historical records"
 }

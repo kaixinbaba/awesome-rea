@@ -2925,9 +2925,9 @@
     "target": "The Legend of Zelda: Breath of the Wild 1.9.0 (Switch) · static recompilation · Windows, Linux, macOS on Apple Silicon",
     "relationship": "Independent reimplementation",
     "listSummary": "Static recompilation of Breath of the Wild. The team reports Beta 1 can reach the ending, with crashes still possible. Bring your own Switch copy.",
-    "summary": "The Savage Wind Recomp team reports that Breath of the Wild can be played from start to finish in Beta 1. Bugs and crashes remain possible. You need your own legally obtained Switch copy updated to 1.9.0. Awesome REA has not verified a full playthrough.",
+    "summary": "The Savage Wind Recomp authors reported that Beta 1 could reach the end of Breath of the Wild, with bugs and crashes still possible. Their report concerns the Switch version updated to 1.9.0 and requires a legally obtained copy.",
     "evidence": "https://github.com/Revivedx/SavageWindRecomp/blob/2e40abc5497fac3239592e7412a964d42472c3e6/README.md",
-    "evidenceScope": "The project README describes local recompilation from the owner’s files, the Beta 1 milestone and platform requirements. The earlier Alpha 4 report is linked for comparison.",
+    "evidenceScope": "The dated README reports the Beta 1 milestone and describes optional rewards tied to amiibo figures. The earlier Alpha 4 report covered the opening area and the first Divine Beast.",
     "secondary": "https://github.com/Revivedx/SavageWindRecomp/blob/bf6146c14c37fee8781a601e5a544b93dff6d75e/README.md",
     "secondaryLabel": "Earlier Alpha 4 report",
     "license": "MIT",
@@ -2936,9 +2936,7 @@
     "status": "Beta 1 is a prerelease. The team flags some game mechanics that can break above 30 fps.",
     "limitation": "The project lists Vulkan 1.3 on Windows and Linux. Linux on ARM and macOS on Apple Silicon are experimental. Intel Macs are unsupported. Any add-on content must come from your own copy.",
     "checked": "2026-12-13",
-    "reviewFirst": true,
-    "relatedDate": "2026-11-02",
-    "relatedTarget": "The Legend of Zelda: Breath of the Wild 1.9.0 (Switch) · static recomp · Windows / Linux"
+    "withdrawalReason": "This project offers rewards normally tied to separately sold amiibo figures. The feature is off by default in Beta 1. We withdrew the listing under our policy on paid extras."
   },
   {
     "id": "las-recomp",

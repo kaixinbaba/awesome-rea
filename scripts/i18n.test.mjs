@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { loadProjects } from './catalog.mjs';
+import { isListed, loadProjects } from './catalog.mjs';
 import { displayFields, locales, localePath, loadLocale, sourceHash, validateMessages, validateTranslations } from './i18n.mjs';
 import { renderCatalog, updateReadme } from './readme.mjs';
 const source = await loadProjects();
@@ -56,18 +56,18 @@ test('missing UI keys, extra keys, empty values, unsafe markup and mismatched pl
  }
  assert.throws(() => zh.t('nonexistent'));
  assert.throws(() => zh.t('directory.count', { total: 36 }));
- assert.equal(zh.t('directory.count', { visible: 0, total: 36 }), '显示 0 个，共 36 个条目');
+ assert.equal(zh.t('directory.count', { visible: 0, total: 36 }), '显示 0 条，共 36 条记录');
 });
 test('both README catalogs are flat, complete, deterministic and generated in their own language', async () => {
  for (const view of [en, zh]) {
   const text = await readFile(view.readme, 'utf8');
   assert.equal(updateReadme(text, view.projects, view.t), text);
   const rendered = renderCatalog(view.projects, view.t);
-  assert.equal(rendered.split('\n').filter(line => line.startsWith('- ')).length, source.filter(p => !p.sourceUnavailableOn).length);
+  assert.equal(rendered.split('\n').filter(line => line.startsWith('- ')).length, source.filter(isListed).length);
   assert.equal(rendered.split('\n').filter(line => line.startsWith('### ')).length, 6);
   assert(!/^[ \t]+- /m.test(rendered));
   assert(text.includes(view.locale === 'en' ? 'README.zh-CN.md' : '(README.md)'));
-  for (const p of view.projects) assert.equal(rendered.includes(`(<${p.url}>)`), !p.sourceUnavailableOn, p.id);
+  for (const p of view.projects) assert.equal(rendered.includes(`(<${p.url}>)`), isListed(p), p.id);
  }
  assert(renderCatalog(zh.projects, zh.t).includes('桌面与效率应用'));
  assert(!renderCatalog(zh.projects, zh.t).includes('Early-alpha Photoshop-style'));

@@ -59,6 +59,8 @@ body.analytics-open{padding-bottom:160px}.analytics-consent{position:fixed;z-ind
 .history-panel p{margin:0 0 10px}
 .history-notice{font-weight:600;line-height:1.55}
 .history-date{font:12px/1.5 var(--mono);color:var(--muted)}
+.category-page .review-date{display:flex;flex-wrap:wrap;gap:3px 18px;white-space:normal}
+.category-page .review-date time{display:inline}
 .review-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px;margin-bottom:26px}
 .review-intro .detail-cover{margin:0;width:100%}
 .review-intro .detail-summary{margin:20px 0 12px;color:var(--ink)}

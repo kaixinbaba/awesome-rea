@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProjects, validateProjects, populatedCategories, relatedProjectIds } from './catalog.mjs';
+import { isListed, loadProjects, validateProjects, populatedCategories, relatedProjectIds } from './catalog.mjs';
 import { renderCatalog, updateReadme } from './readme.mjs';
 import { loadCovers, validateCovers } from './covers.mjs';
 const projects = await loadProjects();
@@ -62,6 +62,8 @@ for (const [name, mutate] of [
   ['related target without date', p => p[0].relatedTarget = 'example'],
   ['impossible failed review date', p => p[0].sourceUnavailableOn = '2026-02-31'],
   ['failed review before the last successful check', p => p[0].sourceUnavailableOn = '2000-01-01'],
+  ['blank withdrawal reason', p => p[0].withdrawalReason = ' '],
+  ['ambiguous history', p => {p[0].withdrawalReason = 'Other'; p[0].sourceUnavailableOn = p[0].checked;}],
   ['future failed review', p => p[0].sourceUnavailableOn = '2999-01-01'],
   ['future check date', p => p[0].checked = '2999-01-01'],
   ['invalid date', p => p[0].checked = '2026-02-30'],
@@ -75,10 +77,10 @@ test('README generation is deterministic, project-linked and preserves surroundi
   assert.equal(updateReadme(result, projects), result);
   const plain = result.replace(/\\([\\`*_{}\[\]<>|])/g, '$1');
   for (const p of projects) {
-    assert.equal(result.includes(`(<${p.url}>)`), !p.sourceUnavailableOn, p.id);
-    if (!p.sourceUnavailableOn) assert(plain.includes(p.listSummary ?? p.summary));
+    assert.equal(result.includes(`(<${p.url}>)`), isListed(p), p.id);
+    if (isListed(p)) assert(plain.includes(p.listSummary ?? p.summary));
   }
-  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.filter(p => !p.sourceUnavailableOn).length);
+  assert.equal(result.split('\n').filter(line => line.startsWith('- ')).length, projects.filter(isListed).length);
   assert.equal(result.split('\n').filter(line => line.startsWith('### ')).length, populatedCategories(projects).length);
   assert(!/^[ \t]+- /m.test(result));
   assert(!result.includes('**Type:**') && !result.includes('**Limits:**'));

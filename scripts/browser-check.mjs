@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { loadProjects, populatedCategories, kinds, issueLinks } from './catalog.mjs';
+import { isListed, loadProjects, populatedCategories, kinds, issueLinks } from './catalog.mjs';
 import { locales, loadLocale, localePath } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 const catalog = await loadProjects();
@@ -49,8 +49,8 @@ for(const locale of Object.keys(locales)) {
    assert.equal(await page.locator('[data-language][aria-current="page"]').getAttribute('data-language'),locale);
    for(const entry of translated) {
     const card=page.locator('#'+entry.id);
-    if (entry.sourceUnavailableOn) {
-     assert.equal(await card.locator('.history-notice').textContent(), t('history.notice', {date: entry.sourceUnavailableOn}));
+    if (!isListed(entry)) {
+     assert.equal(await card.locator('.history-notice').textContent(), entry.withdrawalReason || t('history.notice', {date: entry.sourceUnavailableOn}));
      assert.equal(await card.locator('.history-date time').textContent(), entry.checked);
      assert.equal(await card.locator('a[href^="https:"]').count(), 0);
     } else {
@@ -109,7 +109,7 @@ for(const locale of Object.keys(locales)) {
     for(const type of types){
      await page.locator('#kind-filter').selectOption(type);
      const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type))
-       .sort((a,b)=>Number(!!a.sourceUnavailableOn)-Number(!!b.sourceUnavailableOn)).map(p=>p.id);
+       .sort((a,b)=>Number(isListed(b))-Number(isListed(a))).map(p=>p.id);
      const actual=await page.locator('.project-card:visible').evaluateAll(nodes=>nodes.map(n=>n.id));
      assert.deepEqual(actual,expected,`${purpose} + ${type}`);
      assert.equal(await page.locator('#empty-results').isVisible(),expected.length===0);
@@ -177,11 +177,11 @@ for(const locale of Object.keys(locales)) {
    assert.equal((await context.cookies()).length,0);
    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[consentKey]);
    if (width === 390) {
-    for (const entry of translated.filter(p => p.reviewFirst || p.sourceUnavailableOn)) {
+    for (const entry of translated.filter(p => p.reviewFirst || !isListed(p))) {
      await page.goto(base + localePath(locale, 'projects/' + entry.id + '/'));
      await page.evaluate(() => document.fonts.ready);
      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), entry.id + ' overflow');
-     if (entry.sourceUnavailableOn) {
+     if (!isListed(entry)) {
       assert(await page.locator('.history-panel').isVisible());
       assert.equal(await page.locator('.detail-actions a').getAttribute('href'), localePath(locale,'method/') + '#corrections');
      } else {
@@ -212,6 +212,15 @@ for(const locale of Object.keys(locales)) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), guide + ' overflow');
     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
+   }
+   if (width === 320 || (name === 'webkit' && width === 390)) {
+    for (const key of purposes.filter(key => key !== 'all')) {
+     await page.goto(base + localePath(locale, 'categories/' + key + '/'));
+     await page.evaluate(() => document.fonts.ready);
+     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), key + ' category overflow');
+     const current = translated.filter(p => p.category === key && isListed(p));
+     assert((await page.locator('main .review-date').textContent()).includes(t('category.count', {count: current.length})));
+    }
    }
    await page.goto(base+localePath(locale,'method/')+'?language-check=1#inclusion',{waitUntil:'networkidle'});
    await page.locator(`[data-language="${other}"]`).click();

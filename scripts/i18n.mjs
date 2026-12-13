@@ -7,7 +7,7 @@ export const locales = {
   en: { lang: 'en', prefix: '/', label: 'English', readme: 'README.md', og: 'og.png', ogLocale: 'en_US' },
   'zh-CN': { lang: 'zh-CN', prefix: '/zh/', label: '简体中文', readme: 'README.zh-CN.md', og: 'og.zh-CN.png', ogLocale: 'zh_CN' },
 };
-export const displayFields = ['name', 'tag', 'target', 'summary', 'listSummary', 'evidenceScope', 'status', 'limitation', 'license', 'licenseNote', 'secondaryLabel'];
+export const displayFields = ['name', 'tag', 'target', 'summary', 'listSummary', 'evidenceScope', 'status', 'limitation', 'license', 'licenseNote', 'secondaryLabel', 'withdrawalReason'];
 export const sourceHash = project => createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(project).sort(([a], [b]) => a.localeCompare(b, 'en'))))).digest('hex');
 export const localePath = (locale, page = '') => {
   assert(Object.hasOwn(locales, locale), `Unsupported locale: ${locale}`);
@@ -38,7 +38,7 @@ export function validateTranslations(projects, translations, locale = 'zh-CN') {
       assert(!/[<>\u0000-\u001f\u007f]/u.test(translated[key]), `${p.id}: markup/control character in ${key}`);
       assertPolicySafe(`${p.id}.${key} (${locale})`, translated[key]);
     }
-    if (locale === 'zh-CN') for (const key of ['tag', 'summary', 'listSummary', 'evidenceScope', 'status', 'limitation', 'licenseNote', 'secondaryLabel'].filter(k => fields.includes(k))) {
+    if (locale === 'zh-CN') for (const key of ['tag', 'summary', 'listSummary', 'evidenceScope', 'status', 'limitation', 'licenseNote', 'secondaryLabel', 'withdrawalReason'].filter(k => fields.includes(k))) {
       assert(/\p{Script=Han}/u.test(translated[key]), `${p.id}: ${key} must contain Chinese, not an English fallback`);
     }
     if (translated.listSummary) assert(translated.listSummary.length <= 160, `${p.id}: translated listSummary exceeds 160 characters`);

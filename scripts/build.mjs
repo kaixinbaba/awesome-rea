@@ -92,9 +92,11 @@ for (const locale of Object.keys(locales)) {
     const cls = detail ? 'project-cover detail-cover' : 'project-cover';
     return `<div class="${cls} ${p.tone}${image ? ' has-image' : ''}">${fallback}${image ? `<img class="cover-image" src="${image.src}" width="${image.width}" height="${image.height}" alt="${detail ? s('detail.heroAlt', { name: p.name }) : alt}" ${detail ? '' : 'loading="lazy" '}decoding="async">${credit}` : ''}</div>`;
   }
+  const historyLabel = p => s(p.withdrawalReason ? 'history.withdrawn' : 'history.label');
+  const historyNotice = p => p.withdrawalReason || t('history.notice', { date: p.sourceUnavailableOn });
   function historyMessage(p) {
-    return `<p class="history-notice">${s('history.notice', { date: p.sourceUnavailableOn })}</p>
-      <p class="history-date">${s('history.last')} <time datetime="${p.checked}">${p.checked}</time></p>`;
+    return `<p class="history-notice">${esc(historyNotice(p))}</p>
+      <p class="history-date">${s(p.withdrawalReason ? 'detail.checked' : 'history.last')} <time datetime="${p.checked}">${p.checked}</time></p>`;
   }
   function catalogGrid(records, category = false) {
     const current = records.filter(isListed);
@@ -108,7 +110,7 @@ for (const locale of Object.keys(locales)) {
     const detail = detailHref(p.id);
     if (!isListed(p)) {
       return `<article id="${p.id}" class="project-card" data-category="${p.category}" data-kind="${p.kind}" data-historical>
-        ${cover(p)}<p class="eyebrow">${s('history.label')}</p>
+        ${cover(p)}<p class="eyebrow">${historyLabel(p)}</p>
         <h3><a href="${detail}">${esc(p.name)}</a></h3>
         <p class="target">${esc(originalName(p.target))}</p>
         ${historyMessage(p)}
@@ -176,11 +178,15 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     const catTitle = t('seo.categoryTitle', { category: t(`category.${key}`) });
     const catDesc = t('seo.categoryDescription', { category: t(`category.${key}`) });
     const catUrl = `${origin}${categoryHref(key)}`;
+    const activeCount = items.filter(isListed).length;
+    const historyCount = items.length - activeCount;
+    const countText = [s('category.count', { count: activeCount })];
+    if (historyCount) countText.push(s('category.history', { count: historyCount }));
+    const catLastmod = items.map(modifiedOn).sort().at(-1) || checked;
     const catLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': catUrl, url: catUrl, name: catTitle, description: catDesc, inLanguage: lang, mainEntity: itemList(items) }).replaceAll('<', '\\u003c');
-    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${s('category.count', { count: items.length })} · ${s('common.review')} <time datetime="${checked}">${checked}</time></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<h2 class="sr-only">${s('directory.title')}</h2>${catalogGrid(items, true)}</main>` + footer(page);
+    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${countText.map(text => `<span>${text}</span>`).join(' ')} <span>${s('common.review')} <time datetime="${catLastmod}">${catLastmod}</time></span></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<h2 class="sr-only">${s('directory.title')}</h2>${catalogGrid(items, true)}</main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
-    const catLastmod = items.map(modifiedOn).sort().at(-1) || checked;
     noteSitemapPage(page, catLastmod);
     if (key === 'games') noteSitemapPage(page, guideDate);
   }
@@ -188,12 +194,15 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
   function projectDetail(p, subtitle) {
     const archived = !isListed(p);
     const image = cover(p, { detail: true });
-    const heading = `<p class="eyebrow">${archived ? s('history.label') : esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>`;
+    const heading = `<p class="eyebrow">${archived ? historyLabel(p) : esc(p.tag)}</p><h1>${esc(p.name)}<span class="h1-sub"><span class="sr-only">: </span>${esc(subtitle)}</span></h1>`;
     if (archived) {
       return `<header class="detail-header">${heading}
 <div class="history-panel">${historyMessage(p)}
 <p>${s('history.limits')}</p>
 <div class="detail-actions"><a class="text-link" href="${methodPath}#corrections">${s('history.correct')} →</a></div></div></header>
+${p.withdrawalReason ? `<section class="history-context"><h2>${s('history.report')}</h2>
+<p class="detail-summary">${esc(p.summary)}</p>
+${blurbs[p.id]?.[locale] ? `<p class="detail-blurb">${esc(blurbs[p.id][locale])}</p>` : ''}</section>` : ''}
 ${image}`;
     }
 
@@ -250,7 +259,7 @@ ${p.reviewFirst ? '' : `<p><span class="evidence-label">${s('detail.checked')}</
           { '@type': 'ListItem', position: 3, name: p.name, item: url },
         ] },
         { '@type': 'WebPage', '@id': url, url, name: title, inLanguage: lang, dateModified: modifiedOn(p),
-          description: archived ? t('history.notice', { date: p.sourceUnavailableOn }) : (p.reviewFirst ? p.summary : description),
+          description: archived ? historyNotice(p) : (p.reviewFirst ? p.summary : description),
           about: archived ? undefined : about },
       ],
     }).replaceAll('<', '\\u003c');

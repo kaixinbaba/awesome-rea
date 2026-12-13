@@ -16,7 +16,7 @@ export const kinds = {
 export const relationships = ['Independent reimplementation', 'Compatibility project', 'Upstream REA project', 'Author documents REA use', 'REA maintainer case study', 'REA tooling present', 'REA integration / packaging', 'REA learning resource'];
 export const repository = 'https://github.com/kaixinbaba/awesome-rea';
 // A failed availability check must not advance the last successful source review.
-export const isListed = p => !p.sourceUnavailableOn;
+export const isListed = p => !p.sourceUnavailableOn && !p.withdrawalReason;
 export const modifiedOn = p => p.sourceUnavailableOn ?? p.checked;
 
 // A new evidence date or revised platform list shouldn't promote a project
@@ -76,6 +76,11 @@ export function validateProjects(projects) {
     if (Object.hasOwn(p, 'relatedTarget')) {
       assert(p.relatedDate && typeof p.relatedTarget === 'string' && p.relatedTarget.trim() &&
         !/[\u0000-\u001f\u007f]/u.test(p.relatedTarget), `${p.id}: invalid related target`);
+    }
+    if (Object.hasOwn(p, 'withdrawalReason')) {
+      assert(typeof p.withdrawalReason === 'string' && p.withdrawalReason.trim() &&
+        !/[\u0000-\u001f\u007f]/u.test(p.withdrawalReason) && !p.sourceUnavailableOn,
+        `${p.id}: invalid or ambiguous withdrawal reason`);
     }
     if (Object.hasOwn(p, 'sourceUnavailableOn')) {
       const day = p.sourceUnavailableOn;
