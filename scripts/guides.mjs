@@ -23,12 +23,22 @@ const editionNames = [
 const records = Object.values(groups).flat();
 assert.equal(records.length, new Set(records).size, 'Duplicate guide record');
 
+// Readers use both the original titles and localized names in either language.
+const searchTerms = {
+  xenoblade: 'Xenoblade Chronicles recomp XC2 XCX editions comparison 异度神剑 异度之刃 重编译版本对照',
+  status: 'game recomp status recompilation progress playability playable 游戏重编译进度 可玩性 能玩到哪',
+};
+
 export function guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
   const catalog = new Map(projects.filter(isListed).map(p => [p.id, p]));
   for (const id of records) assert.equal(catalog.get(id)?.category, 'games', 'Review guide record: ' + id);
   const path = key => localePath(locale, guidePages[key]);
   const link = key => `<a href="${path(key)}">${s('guide.' + key + '.link')}</a>`;
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
+  const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
+    <strong>${s('guide.label')}</strong>
+    ${['status', 'xenoblade'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${s('guide.' + key + '.link')}</a>`).join('')}
+  </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {
       return `<p class="reading-note">${s('guide.community')} <a href="${detailHref('rea')}">${s('guide.rea')}</a></p>`;
@@ -89,5 +99,5 @@ export function guideRenderer({ locale, lang, projects, origin, home, methodPath
     </main>`;
     return { headData: { title, description, extraJsonLd }, body, lastmod };
   }
-  return { related, links, render };
+  return { related, links, render, directory };
 }

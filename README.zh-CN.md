@@ -6,7 +6,7 @@
 
 [中文网站](https://awesomerea.com/zh/) · [推荐项目](https://github.com/kaixinbaba/awesome-rea/issues/new?template=1-project.yml) · [贡献指南](CONTRIBUTING.zh-CN.md)
 
-独立维护的非官方目录。已核对来源，未独立测试所列软件。[网站](https://awesomerea.com/zh/#directory) 提供完整证据、许可与限制说明。
+Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea) 维护 **Awesome REA（awesomerea.com）**。这个独立目录[核对公开来源](https://awesomerea.com/zh/method/)，未独立测试所列软件。可查阅[游戏重编译进度](https://awesomerea.com/zh/guides/recomp-status/)和[异度神剑版本对照](https://awesomerea.com/zh/guides/xenoblade-chronicles-recomp/)。
 
 ## 项目目录
 

@@ -6,7 +6,7 @@ Open-source reverse-engineering projects, reimplementations and compatible alter
 
 [Website](https://awesomerea.com) · [Suggest a project](https://github.com/kaixinbaba/awesome-rea/issues/new?template=1-project.yml) · [Contributing](CONTRIBUTING.md)
 
-An independent, unofficial directory. Sources reviewed, software not independently tested. See the [website](https://awesomerea.com/#directory) for evidence, licenses and limitations.
+Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea). This independent directory [reviews public sources](https://awesomerea.com/method/) and has not independently tested the software. Compare [game recompilation milestones](https://awesomerea.com/guides/recomp-status/) or [Xenoblade Chronicles editions](https://awesomerea.com/guides/xenoblade-chronicles-recomp/).
 
 ## Directory
 

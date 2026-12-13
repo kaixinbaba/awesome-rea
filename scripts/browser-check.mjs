@@ -89,7 +89,7 @@ for(const locale of Object.keys(locales)) {
    assert.equal(visual.select.height,46);
    if(width>=768) assert(Math.abs(visual.search.top-visual.select.top)<=1,'Desktop toolbar alignment');
    if(width===1440) assert(visual.search.bottom<=950,`Search must fit in the first desktop screen: ${locale}/${name} ${JSON.stringify(visual)}`);
-   if(width===390) assert(visual.directory.top<(locale==='en'?1081:1041),'Mobile directory must start earlier');
+   if (width <= 390) assert(visual.search.bottom <= 568, 'Mobile search must be in view on arrival');
    if(width<=620) assert(visual.date.top>=visual.heading.bottom,'Mobile review date must not squeeze the heading');
    await page.keyboard.press(name === 'webkit' ? 'Alt+Tab' : 'Tab');
    assert.equal(await page.evaluate(()=>document.activeElement?.textContent),t('nav.skip'));
@@ -119,7 +119,29 @@ for(const locale of Object.keys(locales)) {
    }
    await page.locator('[data-filter="all"]').click();
    await page.locator('#kind-filter').selectOption('all');
+   for (const [query, guide] of [
+    ['Recomp status', 'status'], ['重编译进度', 'status'],
+    ['Ｘｅｎｏｂｌａｄｅ Chronicles', 'xenoblade'], ['异度神剑', 'xenoblade'],
+   ]) {
+    await page.locator('#search').fill(query);
+    const match = page.locator('#guide-links a:visible');
+    assert.equal(await match.count(), 1, query);
+    assert.equal(await match.getAttribute('href'), localePath(locale, guidePages[guide]));
+    assert((await page.locator('#result-count').textContent()).includes(t('directory.guideCount', {guides: 1})));
+    assert(!await page.locator('#empty-results').isVisible());
+   }
+   await page.locator('[data-filter="apps"]').click();
+   assert(!await page.locator('#guide-links').isVisible());
+   await page.locator('#reset-search').click();
+   assert.equal(await page.evaluate(() => document.activeElement.id), 'search');
+   const historical = translated.find(entry => entry.sourceUnavailableOn);
+   if (historical) {
+    await page.locator('#search').fill(historical.name);
+    assert(await page.locator('#source-history #' + historical.id).isVisible());
+    assert.equal(await page.locator('#guide-links a:visible').count(), 0);
+   }
    await page.locator('#search').fill('NOTION');
+   assert(!await page.locator('#source-history').isVisible());
    assert.equal(await page.locator('.project-card:visible').count(),1);
    assert(await page.locator('#notion').isVisible());
    if(locale==='zh-CN') {
@@ -154,6 +176,21 @@ for(const locale of Object.keys(locales)) {
    assert.equal(requests.filter(unexpectedThirdParty).length,0,'Unexpected third-party network requests');
    assert.equal((await context.cookies()).length,0);
    assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage)),[consentKey]);
+   if (width === 390) {
+    for (const entry of translated.filter(p => p.reviewFirst || p.sourceUnavailableOn)) {
+     await page.goto(base + localePath(locale, 'projects/' + entry.id + '/'));
+     await page.evaluate(() => document.fonts.ready);
+     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), entry.id + ' overflow');
+     if (entry.sourceUnavailableOn) {
+      assert(await page.locator('.history-panel').isVisible());
+      assert.equal(await page.locator('.detail-actions a').getAttribute('href'), localePath(locale,'method/') + '#corrections');
+     } else {
+      assert.equal(await page.locator('.review-reference a').getAttribute('href'), entry.evidence);
+      assert.equal(await page.locator('.review-lead time').textContent(), entry.checked);
+      assert.equal(await page.locator('.review-lead .detail-summary').textContent(), entry.summary);
+     }
+    }
+   }
    if(name==='chromium'&&width===1440){
     await context.grantPermissions(['clipboard-read','clipboard-write']);
     await page.locator('#copy-command').click();
@@ -200,6 +237,14 @@ for(const locale of Object.keys(locales)) {
   await p.goto(home);
   assert.equal(await p.locator('.project-card:visible').count(),total);
   assert.equal(await p.locator('.directory-tools:visible').count(),0);
+  assert.equal(await p.locator('.filters:visible').count(),0);
+  assert.equal(await p.locator('#guide-links a:visible').count(), Object.keys(guidePages).length);
+  await p.locator('.category-links summary').click();
+  assert.equal(await p.locator('.category-links a:visible').count(), purposes.length-1);
+  await p.locator(`.category-links a[href="${localePath(locale, 'categories/games/')}"]`).click();
+  await p.waitForURL(base+localePath(locale, 'categories/games/'));
+  assert.equal(await p.locator('h1').textContent(), t('category.games'));
+  await p.goto(home);
   assert.equal(await p.locator('.cover-image').count(),Object.keys(covers).length);
   await p.locator('#dx-ball .cover-image').scrollIntoViewIfNeeded();
   await p.waitForFunction(()=>document.querySelector('#dx-ball .cover-image').naturalWidth>0);

@@ -101,6 +101,12 @@ for (const locale of Object.keys(locales)) {
    const itemList = graph.find(n => n['@type'] === 'ItemList');
    assert.equal(website?.name, 'Awesome REA');
    assert.equal(website?.alternateName, 'awesome-rea');
+   assert.equal(website.url, origin + pagePath);
+   assert.equal(website.sameAs, 'https://github.com/kaixinbaba/awesome-rea');
+   assert(html.includes(esc(t('hero.eyebrow'))) && html.includes(`href="${website.sameAs}"`));
+   for (const path of [...Object.values(guidePages), ...populatedCategories(projects).map(([key]) => `categories/${key}/`)]) {
+    assert(html.includes(`href="${localePath(locale, path)}"`), `Missing homepage navigation: ${path}`);
+   }
    assert.equal(website?.inLanguage, lang);
    assert.equal(itemList?.inLanguage, lang);
    assert.equal(itemList?.numberOfItems, current.length);
@@ -139,7 +145,10 @@ for (const locale of Object.keys(locales)) {
    }
   }
   if (page === 'method/') {
-   assert.equal(JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@type'], 'AboutPage');
+   const about = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+   assert.equal(about['@type'], 'AboutPage');
+   assert.equal(about.isPartOf.url, origin + localePath(locale));
+   assert(html.includes(esc(t('method.history'))));
    for (const url of Object.values(issueLinks)) assert(html.includes(url));
    assert(html.includes(esc(t('method.lead'))));
   }
