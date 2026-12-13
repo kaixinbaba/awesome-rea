@@ -2936,7 +2936,9 @@
     "status": "Beta 1 is a prerelease. The team flags some game mechanics that can break above 30 fps.",
     "limitation": "The project lists Vulkan 1.3 on Windows and Linux. Linux on ARM and macOS on Apple Silicon are experimental. Intel Macs are unsupported. Any add-on content must come from your own copy.",
     "checked": "2026-12-13",
-    "withdrawalReason": "This project offers rewards normally tied to separately sold amiibo figures. The feature is off by default in Beta 1. We withdrew the listing under our policy on paid extras."
+    "withdrawalReason": "This project offers rewards normally tied to separately sold amiibo figures. The feature is off by default in Beta 1. We withdrew the listing under our policy on paid extras.",
+    "relatedDate": "2026-11-02",
+    "relatedTarget": "The Legend of Zelda: Breath of the Wild 1.9.0 (Switch) · static recomp · Windows / Linux"
   },
   {
     "id": "las-recomp",
