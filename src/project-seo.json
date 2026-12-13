@@ -1700,5 +1700,65 @@
       "description": "libgsf 可读写 OLE2 复合容器中的嵌套流。查看 GNOME 源码、LGPL 2.1 许可和容器支持边界。",
       "subtitle": "读写 OLE2 复合容器内的嵌套数据流"
     }
+  },
+  "libqxp": {
+    "en": {
+      "title": "libqxp: Legacy QuarkXPress Import Library",
+      "description": "Read about libqxp, an open-source importer for legacy QuarkXPress 3.1–4.1 layouts. See the supported range, license and original source.",
+      "subtitle": "Read QuarkXPress 3.1–4.1 layouts through librevenge"
+    },
+    "zh-CN": {
+      "title": "libqxp：旧版 QuarkXPress 文件导入库",
+      "description": "libqxp 是读取 QuarkXPress 3.1–4.1 版面文件的开源库。查看支持范围、许可与上游源码。",
+      "subtitle": "通过 librevenge 读取 QuarkXPress 3.1–4.1 版面"
+    }
+  },
+  "libpagemaker": {
+    "en": {
+      "title": "libpagemaker: PageMaker 6 and 7 Import Library",
+      "description": "Read about libpagemaker, an open-source importer for Windows and Mac PageMaker 6.x and 7 documents. See its scope, license and source.",
+      "subtitle": "Read PageMaker layouts from Windows and Mac"
+    },
+    "zh-CN": {
+      "title": "libpagemaker：PageMaker 6.x 与 7 文档导入库",
+      "description": "libpagemaker 读取 Windows 和 Mac 上的 PageMaker 6.x 与 7 文档。查看导入范围、许可和上游源码。",
+      "subtitle": "读取 Windows 和 Mac 上的旧版 PageMaker 版面"
+    }
+  },
+  "libzmf": {
+    "en": {
+      "title": "libzmf: Legacy Zoner Draw and Zebra Import Library",
+      "description": "Read about libzmf's legacy Zoner Draw, Zebra and supported BMI bitmap import paths. See the source, license and limits.",
+      "subtitle": "Inspect legacy Zoner Draw, Zebra and BMI import paths"
+    },
+    "zh-CN": {
+      "title": "libzmf：旧版 Zoner Draw 与 Zebra 图稿导入库",
+      "description": "libzmf 可导入旧版 Zoner Draw、Zebra 图稿以及特定 BMI 位图。查看源码、许可与导入限制。",
+      "subtitle": "读取旧版 Zoner Draw、Zebra 图稿与特定 BMI 位图"
+    }
+  },
+  "dexed": {
+    "en": {
+      "title": "Dexed: DX7-Style FM Synth and SysEx Voice Banks",
+      "description": "Dexed models the Yamaha DX7 and loads DX7 SysEx voice banks. See the open-source instrument, its compatibility scope and component licenses.",
+      "subtitle": "Load DX7 SysEx voice banks into a software FM instrument"
+    },
+    "zh-CN": {
+      "title": "Dexed：DX7 风格 FM 合成器与 SysEx 音色库",
+      "description": "Dexed 是以 Yamaha DX7 为参考的开源 FM 乐器，可加载 DX7 SysEx 音色库。查看兼容边界与组件许可。",
+      "subtitle": "在软件 FM 乐器里加载 DX7 SysEx 音色库"
+    }
+  },
+  "fluidsynth": {
+    "en": {
+      "title": "FluidSynth: SoundFont 2 MIDI Playback and Synthesis",
+      "description": "FluidSynth turns MIDI events and files into audio using SoundFont banks. See the open-source synthesis library, source and playback limits.",
+      "subtitle": "Play MIDI events and files using SoundFont 2 instrument banks"
+    },
+    "zh-CN": {
+      "title": "FluidSynth：SoundFont 2 MIDI 播放与合成",
+      "description": "FluidSynth 用 SoundFont 乐器库将 MIDI 事件和文件转成音频。查看开源合成库、源码和播放边界。",
+      "subtitle": "使用 SoundFont 2 乐器库播放 MIDI 事件与文件"
+    }
   }
 }
