@@ -1044,3 +1044,6 @@ libcdr, libetonyek, libdxfrw, libfsntfs, libgsf.
 
 Generated catalog illustrations (2026-12-13; gpt-image-2, not upstream screenshots):
 libqxp, libpagemaker, libzmf, dexed, fluidsynth.
+
+Generated catalog illustrations (2026-12-14; gpt-image-2, not upstream screenshots):
+libraw, exiv2, kepubify, mutagen, deark.

@@ -3258,5 +3258,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-13T03:04:07.145Z",
     "checked": "2026-12-13"
+  },
+  "libraw": {
+    "sourceType": "generated",
+    "src": "/covers/libraw-470d0bff53c7.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide editorial concept illustration for an open-source camera RAW decoding library. On a dark muted teal photo-archiving table an unbranded camera sensor tile splits into a richly defined Bayer mosaic and a small embedded preview of a mountain landscape. Mostly isometric, realistic anodised aluminium, crisp fine detail, restrained amber accents and a deep neutral background. Keep meaningful elements in the vertical middle 55% for a 16:9 crop. No typography, letters, numbers, real camera branding, logos, watermark, people, or simulated product UI.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-14T03:05:47.673Z",
+    "checked": "2026-12-14"
+  },
+  "exiv2": {
+    "sourceType": "generated",
+    "src": "/covers/exiv2-e29f6d3976e1.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide field-guide editorial illustration for interpreting camera image metadata. A generic printed landscape photo is framed above a row of translucent metadata tiles, each showing quiet abstract aperture, orientation and time motifs; a small magnifier reveals details in one tile. Cool blue-grey and green palette with subtle warm cream light, precision photographic desk style. Center all key elements vertically for a 16:9 crop. No legend, labels, digits, readable text, real camera brand, logo, watermark, people or product UI.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-14T03:05:47.673Z",
+    "checked": "2026-12-14"
+  },
+  "kepubify": {
+    "sourceType": "generated",
+    "src": "/covers/kepubify-c5f5718eabdc.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide editorial image for an EPUB-to-Kobo EPUB conversion library. Use a generic, entirely unbranded e-reader at right, a cream sheet with abstract grey line strokes at left, and a small path of separate discrete ink blocks suggesting markup being rearranged into the reader's clean paragraphs. Soft modern book studio, matte paper, blue-green and warm cream. All subjects must sit in the middle 55% vertically to survive a 16:9 crop. No readable text or numbers, no commercial covers, trademarks, watermark, people, or exact industrial design of existing hardware.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-14T03:05:47.673Z",
+    "checked": "2026-12-14"
+  },
+  "mutagen": {
+    "sourceType": "generated",
+    "src": "/covers/mutagen-669556613e3b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide editorial concept art for editing audio file metadata, not mixing audio. On a charcoal audio archive desk are a cutaway transparent audio container and three detachable neat metadata slips carrying abstract non-text glyphs; a subtle orange waveform is visible inside the container. Teal, slate and soft amber, premium natural materials, distinct large forms, central 16:9 crop-safe composition. No lettering or numbers, no logos, no album art, watermark, people, or simulated software interface.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-14T03:05:47.673Z",
+    "checked": "2026-12-14"
+  },
+  "deark": {
+    "sourceType": "generated",
+    "src": "/covers/deark-759383716697.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide editorial artwork for recovering pictures from legacy computer graphics file formats. Two small unbranded archival disks at left lead to a crisp retro pixel-art picture of a crescent over a lake at right, with the transformation suggested by a few orderly raster tiles between them. A tactile museum archive workbench, dark indigo base, pale blue and warm cream, no noisily decorative elements. Keep details in the middle 55% vertically for a 16:9 crop. No lettering, logos, watermark, people, branding, assets from games, or screenshot simulation.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-14T03:05:47.673Z",
+    "checked": "2026-12-14"
   }
 }

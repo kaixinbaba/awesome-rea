@@ -1778,5 +1778,65 @@
       "description": "FluidSynth 用 SoundFont 乐器库将 MIDI 事件和文件转成音频。查看开源合成库、源码和播放边界。",
       "subtitle": "使用 SoundFont 2 乐器库播放 MIDI 事件与文件"
     }
+  },
+  "libraw": {
+    "en": {
+      "title": "LibRaw: Camera RAW Decoding Library",
+      "description": "Read camera RAW sensor data, processing metadata and embedded previews with LibRaw. See its compatibility limits and dual-license terms.",
+      "subtitle": "Read RAW pixels and embedded previews across camera formats"
+    },
+    "zh-CN": {
+      "title": "LibRaw：相机 RAW 解码库",
+      "description": "LibRaw 可读取相机 RAW 的传感器数据、处理所需元数据和内嵌预览。查看相机兼容范围和双许可条款。",
+      "subtitle": "读取不同相机格式的 RAW 像素与内嵌预览"
+    }
+  },
+  "exiv2": {
+    "en": {
+      "title": "Exiv2: Exif and Camera MakerNote Metadata",
+      "description": "Exiv2 interprets supported camera MakerNotes alongside standard Exif metadata. See its open-source license and format limits.",
+      "subtitle": "Read standard Exif and known camera-specific metadata"
+    },
+    "zh-CN": {
+      "title": "Exiv2：Exif 与相机 MakerNote 元数据工具",
+      "description": "Exiv2 读取标准 Exif 和受支持的相机 MakerNote 字段。查看开源许可和厂商格式覆盖限制。",
+      "subtitle": "读取标准 Exif 与已知相机专有元数据"
+    }
+  },
+  "kepubify": {
+    "en": {
+      "title": "Kepubify: EPUB to Kobo EPUB Conversion",
+      "description": "Kepubify adapts unprotected EPUB books for the Kobo EPUB renderer. Read about its conversion scope, source and MIT license.",
+      "subtitle": "Adapt EPUB markup for Kobo EPUB sideloading"
+    },
+    "zh-CN": {
+      "title": "Kepubify：EPUB 转 Kobo EPUB 工具",
+      "description": "Kepubify 可将未受保护的 EPUB 转为供 Kobo 阅读器导入的格式。查看转换范围、源码及 MIT 许可。",
+      "subtitle": "转换 EPUB 标记，生成可手动导入的 Kobo EPUB"
+    }
+  },
+  "mutagen": {
+    "en": {
+      "title": "Mutagen: Python ASF and WMA Metadata Library",
+      "description": "Mutagen reads stream information and edits audio metadata in supported ASF and WMA files. See the Python library, source and license.",
+      "subtitle": "Read ASF stream information and edit supported audio tags"
+    },
+    "zh-CN": {
+      "title": "Mutagen：Python ASF 与 WMA 音频元数据库",
+      "description": "Mutagen 能读取受支持的 ASF 与 WMA 文件中的流信息和音频标签，并写入相应元数据。查看源码和许可。",
+      "subtitle": "读取 ASF 流信息并修改受支持的音频标签"
+    }
+  },
+  "deark": {
+    "en": {
+      "title": "Deark: Decode DEGAS and NEOchrome Bitmap Files",
+      "description": "Deark identifies and decodes supported legacy Atari images, including DEGAS and NEOchrome. Compare the modules, support limits and license.",
+      "subtitle": "Recover bitmap images from supported legacy Atari files"
+    },
+    "zh-CN": {
+      "title": "Deark：旧版 DEGAS 与 NEOchrome 位图解码",
+      "description": "Deark 可识别并解码受支持的 DEGAS、DEGAS Elite、NEOchrome 等旧版 Atari 位图。查看各模块边界及许可。",
+      "subtitle": "从受支持的旧版 Atari 文件恢复位图"
+    }
   }
 }

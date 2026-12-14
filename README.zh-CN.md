@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-348 个项目与资源 · 6 个分类
+353 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -343,6 +343,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libqxp](<https://git.libreoffice.org/libqxp/>) — 读取早期 QuarkXPress 版面文件的库及工具；导入 API 将解析后的内容交给 librevenge 绘图接口。
 - [libpagemaker](<https://git.libreoffice.org/libpagemaker/>) — 读取和转换旧版 PageMaker 文档的库及工具，用于提取版面内容，不用于编辑或保存原生 PageMaker 文件。
 - [libzmf](<https://git.libreoffice.org/libzmf/>) — 导入旧版图稿的库及工具。发行版解析器会将识别出的 Zoner Draw、Zebra 和 BMI 位图输入交给不同的处理器。
+- [LibRaw](<https://github.com/LibRaw/LibRaw>) — LibRaw 为照片工具提供统一接口，用于读取受支持的相机 RAW 文件中的传感器数据、处理所需元数据和内嵌预览。
+- [Exiv2](<https://github.com/Exiv2/exiv2>) — Exiv2 是图像元数据库及命令行工具；除了标准 Exif 标签，也能解读已识别的相机厂商 MakerNote 字段。
+- [Kepubify](<https://github.com/pgaskin/kepubify>) — Kepubify 把 EPUB 转为可手动导入的 Kobo EPUB，并为 Kobo 渲染器调整正文和封装标记。
+- [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen 是 Python 音频元数据库，可在 ASF 容器里读取流信息，并读取或写入受支持的元数据属性。
+- [Deark](<https://github.com/jsummers/deark>) — Deark 可识别和解码多种旧文件，其 Atari 图形模块能从受支持的 DEGAS 和 NEOchrome 文件中恢复图像。
 
 ### 音频、硬件与驱动
 
