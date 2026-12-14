@@ -4679,5 +4679,69 @@
     "licenseNote": "SoundFont 加载器和公开头文件明示 LGPL 2.1 或更高版本；外部 SoundFont 采样须另查权利。",
     "secondaryLabel": "FluidSynth v2.6.3 发行版",
     "license": "LGPL-2.1-or-later"
+  },
+  "libraw": {
+    "sourceHash": "92f109c66f2a1d465adb30abf8482f341911420872cf35999b17603803b7efd9",
+    "name": "LibRaw",
+    "tag": "相机 RAW 解码",
+    "target": "数码相机 RAW 像素数据、处理所需元数据和内嵌预览",
+    "summary": "LibRaw 为照片工具提供统一接口，用于读取受支持的相机 RAW 文件中的传感器数据、处理所需元数据和内嵌预览。",
+    "evidenceScope": "固定版本的 README 列出三类输出，并说明项目源自 dcraw；发行版源码中有 Canon CR3 解析器及相机支持列表。",
+    "status": "上游发布了 0.22.3 缺陷修复版，并提供源码包。",
+    "limitation": "选用版本前需核对相机支持列表；其基础转换不以高质量成片为目标，本站未实测相机文件。",
+    "licenseNote": "固定版本的 README 允许用户在 LGPL 2.1 与 CDDL 1.0 之间选择，并另列随附第三方代码的声明。",
+    "secondaryLabel": "LibRaw 0.22.3 源码发行版",
+    "license": "LGPL-2.1-only OR CDDL-1.0"
+  },
+  "exiv2": {
+    "sourceHash": "97dfec3001842fbb2a1244c4bb1429890c4c26e0d4c39f61644d2a6e1e64ac92",
+    "name": "Exiv2",
+    "tag": "Exif MakerNote 解读",
+    "target": "图像元数据和受支持的厂商专有 Exif MakerNote",
+    "summary": "Exiv2 是图像元数据库及命令行工具；除了标准 Exif 标签，也能解读已识别的相机厂商 MakerNote 字段。",
+    "evidenceScope": "固定版本的 MakerNote 文档解释了厂商布局的资料来源，包括逆向研究；同一发行版实现了 Canon 专用标签表。",
+    "status": "上游发布 0.28.9，提供源码及 Windows、macOS、Linux 构建件。",
+    "limitation": "MakerNote 覆盖取决于厂商、型号和具体标签；这里讨论的是元数据，不涉及 RAW 渲染，也不保证往返写入后完全保留。",
+    "licenseNote": "固定版本的许可声明及 Canon MakerNote 实现均标为 GPL 2.0 或更高版本；软件许可不决定用户照片的权利。",
+    "secondaryLabel": "Exiv2 0.28.9 发行版",
+    "license": "GPL-2.0-or-later"
+  },
+  "kepubify": {
+    "sourceHash": "08c872c87bca565d4ca40d1f3e524d94c942c3feb1f2ded35b660a77f7bdd3a6",
+    "name": "Kepubify",
+    "tag": "EPUB 转 Kobo EPUB",
+    "target": "未受保护的 EPUB 文件及 Kobo EPUB 阅读格式",
+    "summary": "Kepubify 把 EPUB 转为可手动导入的 Kobo EPUB，并为 Kobo 渲染器调整正文和封装标记。",
+    "evidenceScope": "固定版本的 Convert 实现记录了封面元数据、Kobo span 和 EPUB 包内链接规范化。",
+    "status": "上游发布 v5.1.0，提供 Linux、macOS 和 Windows 构建件。",
+    "limitation": "请使用你有权转换的 EPUB；此处仅涉及未受保护图书的格式转换，不提供获取图书或解锁受保护内容的方式。本站未实测设备渲染。",
+    "secondaryLabel": "Kepubify 5.1.0 发行版",
+    "license": "MIT"
+  },
+  "mutagen": {
+    "sourceHash": "16ed1653257349af97c888b942775146bd6317fe112ffc2a992a6b177299019f",
+    "name": "Mutagen",
+    "tag": "ASF 与 WMA 音频标签",
+    "target": "ASF 容器内 Windows Media Audio 的元数据及其他音频格式",
+    "summary": "Mutagen 是 Python 音频元数据库，可在 ASF 容器里读取流信息，并读取或写入受支持的元数据属性。",
+    "evidenceScope": "固定版本的 ASF 模块公开流信息并实现标签的读取与保存；发行版 README 列出其他支持的音频格式。",
+    "status": "上游发布 1.48.1 及源码包；固定版本的 README 要求 Python 3.10 或更新版本。",
+    "limitation": "ASF 模块处理标签和流信息，不做音频解码或转码。请使用你有权读取或修改的文件。",
+    "licenseNote": "固定版本的 README 和 ASF 源码头注明 GPL 2.0 或更高版本，COPYING 提供第 2 版正文。",
+    "secondaryLabel": "Mutagen 1.48.1 源码发行版",
+    "license": "GPL-2.0-or-later"
+  },
+  "deark": {
+    "sourceHash": "958e42521efa5f8ee0c28626ba1dba7be155a50a802152c03676b90579b991bd",
+    "name": "Deark",
+    "tag": "旧版位图解码",
+    "target": "DEGAS、DEGAS Elite、NEOchrome 等旧版图形格式",
+    "summary": "Deark 可识别和解码多种旧文件，其 Atari 图形模块能从受支持的 DEGAS 和 NEOchrome 文件中恢复图像。",
+    "evidenceScope": "固定版本的格式列表列出 DEGAS、DEGAS Elite、NEOchrome 模块，并将 NEOchrome Animation 标为实验性；README 说明模块与结果输出方式。",
+    "status": "上游在 v1.7.3 标签提供源码。",
+    "limitation": "不是原生编辑器，也不保证恢复损坏文件；NEOchrome Animation 支持单独标为实验性。",
+    "licenseNote": "Deark 的 COPYING 标明 MIT 风格条款；README 单独列出 foreign 目录内部分代码的许可声明。",
+    "secondaryLabel": "Deark v1.7.3 源码标签",
+    "license": "MIT-style"
   }
 }

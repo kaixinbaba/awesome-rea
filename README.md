@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-348 projects & resources · 6 categories
+353 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -343,6 +343,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libqxp](<https://git.libreoffice.org/libqxp/>) — A library and tools for reading legacy QuarkXPress layouts. The import API passes parsed content to a librevenge drawing interface.
 - [libpagemaker](<https://git.libreoffice.org/libpagemaker/>) — A library and tools for reading and converting legacy PageMaker documents. Use it to extract layout content, not to edit or save native PageMaker files.
 - [libzmf](<https://git.libreoffice.org/libzmf/>) — A library and tools for importing legacy drawing files. The release parser routes recognized Zoner Draw, Zebra and BMI bitmap inputs to separate handlers.
+- [LibRaw](<https://github.com/LibRaw/LibRaw>) — LibRaw gives photo tools one interface for reading sensor data, processing metadata and embedded previews across supported camera RAW formats.
+- [Exiv2](<https://github.com/Exiv2/exiv2>) — Exiv2 is an image-metadata library and command-line tool. Its MakerNote support interprets known camera-vendor fields alongside standard Exif tags.
+- [Kepubify](<https://github.com/pgaskin/kepubify>) — Kepubify converts an EPUB into a Kobo EPUB for sideloading. Its converter adapts the book's content and package markup for Kobo's renderer.
+- [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen is a Python library for audio metadata. In ASF containers it can read stream information and read or write supported metadata attributes.
+- [Deark](<https://github.com/jsummers/deark>) — Deark identifies and decodes many legacy files. Its Atari graphics modules can recover images from supported DEGAS and NEOchrome files.
 
 ### Audio, hardware & drivers
 
