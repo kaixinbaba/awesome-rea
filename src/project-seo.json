@@ -1838,5 +1838,29 @@
       "description": "Deark 可识别并解码受支持的 DEGAS、DEGAS Elite、NEOchrome 等旧版 Atari 位图。查看各模块边界及许可。",
       "subtitle": "从受支持的旧版 Atari 文件恢复位图"
     }
+  },
+  "infamous2-port": {
+    "en": {
+      "title": "inFAMOUS 2 PC Port: Native Static Recompilation",
+      "description": "inFAMOUS 2 PC Port rebuilds your own PS3 copy on Windows and Linux via static recompilation and Vulkan. No game files or firmware included.",
+      "subtitle": "Rebuild your own PS3 copy on Windows and Linux"
+    },
+    "zh-CN": {
+      "title": "inFAMOUS 2 PC Port：原生静态重编译",
+      "description": "inFAMOUS 2 PC Port 用静态重编译与 Vulkan 在 Windows 和 Linux 上重建自备 PS3 拷贝。发行不带游戏文件或固件。",
+      "subtitle": "用自备 PS3 拷贝在 Windows 与 Linux 本机构建"
+    }
+  },
+  "tenchuz-recomp": {
+    "en": {
+      "title": "Tenchu Z Recomp: Native Static Recompilation Port",
+      "description": "Tenchu Z Recomp is an unofficial native Windows and Linux port of Tenchu Z via static recompilation. Bring your own Xbox 360 disc; no game data included.",
+      "subtitle": "Compile the game module from your own disc on first start"
+    },
+    "zh-CN": {
+      "title": "Tenchu Z Recomp：原生静态重编译移植",
+      "description": "Tenchu Z Recomp 是用静态重编译实现的非官方 Windows 与 Linux 原生移植。需自备 Xbox 360 光盘，发行包不含游戏数据。",
+      "subtitle": "首次启动时从自备光盘编译游戏模块"
+    }
   }
 }

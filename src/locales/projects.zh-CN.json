@@ -4743,5 +4743,33 @@
     "licenseNote": "Deark 的 COPYING 标明 MIT 风格条款；README 单独列出 foreign 目录内部分代码的许可声明。",
     "secondaryLabel": "Deark v1.7.3 源码标签",
     "license": "MIT-style"
+  },
+  "infamous2-port": {
+    "sourceHash": "847e724a88af7e371f84aba88e6067e6e1b37a00caeae00feb44235148e61d83",
+    "name": "inFAMOUS 2 PC Port",
+    "tag": "静态重编译移植",
+    "target": "《声名狼藉2》（PS3）· 静态重编译 · Windows / Linux",
+    "summary": "inFAMOUS 2 PC Port 是用静态重编译实现的非官方 Windows 与 Linux 原生移植；Setup 会在本机把自备 PS3 游戏拷贝翻译成程序并交给 Vulkan 引擎运行；不重新分发游戏素材或固件。",
+    "evidenceScope": "固定版本的 README 说明基于 ps3recomp 的流程：Setup 在用户电脑上翻译游戏的 PPU、SPU 代码，并从索尼服务器下载官方游戏更新和 PS3 系统软件；仓库与发行包不含游戏素材或固件。",
+    "status": "活跃；v0.6.4 为 Windows 与 Linux 提供含 DLSS 与 FSR 支持的发行包；Setup 用自备 PS3 拷贝在本机构建游戏程序。",
+    "limitation": "仅支持 Windows 10/11 与 Linux；Setup.exe 未签名，可能触发系统警告。需自备 PS3 游戏拷贝，PSN 版本还需自备许可文件。本站未做完整通关实测；本项目与索尼或 Sucker Punch 无关。",
+    "licenseNote": "项目代码采用 MIT；ps3recomp 引擎与移植基底保留各自的 MIT 声明，随附函数库、DLSS/FSR 组件和字体另有许可。游戏素材权利归索尼，项目不重新分发游戏素材或固件。",
+    "secondaryLabel": "inFAMOUS 2 PC Port v0.6.4 发行版",
+    "listSummary": "用静态重编译实现的《声名狼藉2》非官方 Windows/Linux 原生移植；Setup 在本机从自备 PS3 拷贝构建。",
+    "license": "MIT"
+  },
+  "tenchuz-recomp": {
+    "sourceHash": "f76aeef862498f32c6f2587e98e52c5644f482cb3581075172ec1511a9871afc",
+    "name": "Tenchu Z Recomp",
+    "tag": "静态重编译移植",
+    "target": "《天诛 千乱》（Xbox 360）· 静态重编译 · Windows / Linux",
+    "summary": "Tenchu Z Recomp 是用静态重编译实现的非官方 Windows 与 Linux 移植。首次启动会从你自备的 Xbox 360 光盘编译游戏模块；发行包不含游戏代码或数据。",
+    "evidenceScope": "固定版本的 README 说明用 XenonRecomp 提前翻译 Xbox 360 可执行文件，首次启动从自备光盘编译游戏模块，在原生 D3D11/Vulkan 运行时上运行，不使用模拟器。",
+    "status": "活跃；v0.5.3 提供 Windows、Linux 与 Android 发行包；README 称桌面移植可启动并运行菜单、据点和任务。",
+    "limitation": "发行包不含游戏代码或数据；需自备欧美版光盘，首次启动在本机编译模块。实验性多人模式与 HDR（仅 Windows）未经本站独立测试。",
+    "licenseNote": "项目代码采用 GPL-3.0；游戏及其素材权利归原方，不在许可范围内；随附的 FFmpeg、DXVK-native、vkd3d-shader、SDL3 与固定工具链组件保留各自许可。",
+    "secondaryLabel": "Tenchu Z Recomp v0.5.3 发行版",
+    "listSummary": "用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。",
+    "license": "GPL-3.0"
   }
 }

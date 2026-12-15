@@ -1047,3 +1047,10 @@ libqxp, libpagemaker, libzmf, dexed, fluidsynth.
 
 Generated catalog illustrations (2026-12-14; gpt-image-2, not upstream screenshots):
 libraw, exiv2, kepubify, mutagen, deark.
+
+infamous2-port
+https://github.com/SamiEnazi/infamous2-port/blob/5d5757eb949045938029fd71abccb8d442e5fcaf/base/README.md
+https://raw.githubusercontent.com/SamiEnazi/infamous2-port/5d5757eb949045938029fd71abccb8d442e5fcaf/base/docs/screenshots/06-pier-gameplay.jpg
+
+Generated catalog illustrations (2026-12-15; original local vector editorial illustration, not an upstream screenshot):
+tenchuz-recomp.
