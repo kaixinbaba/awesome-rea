@@ -3308,5 +3308,23 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-14T03:05:47.673Z",
     "checked": "2026-12-14"
+  },
+  "infamous2-port": {
+    "src": "/covers/infamous2-port-32123677c73e.webp",
+    "width": 960,
+    "height": 540,
+    "source": "https://raw.githubusercontent.com/SamiEnazi/infamous2-port/5d5757eb949045938029fd71abccb8d442e5fcaf/base/docs/screenshots/06-pier-gameplay.jpg",
+    "readme": "https://github.com/SamiEnazi/infamous2-port/blob/5d5757eb949045938029fd71abccb8d442e5fcaf/base/README.md",
+    "checked": "2026-12-15"
+  },
+  "tenchuz-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/tenchuz-recomp-5bf3b1514691.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original vector editorial illustration for a Tenchu Z static recompilation catalog card: moonlit tiled Japanese castle rooftops, a lone unmarked shinobi silhouette, distant pagoda with warm lantern windows, indigo night and amber accents. No text, logos, game characters or assets.",
+    "model": "local-svg-editorial-v1",
+    "generatedAt": "2026-12-15T03:06:15.486Z",
+    "checked": "2026-12-15"
   }
 }

@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-353 projects & resources · 6 categories
+355 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -309,6 +309,8 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [SMT IV Recomp](<https://github.com/Invictus-potens/smt4-recomp>) — A native Windows recompilation that translates the 3DS game’s ARM code to C and builds on the user’s PC. Requires a legally obtained original copy.
 - [Sonic Riders Recomp](<https://github.com/teclilla18/sonic-riders-recomp>) — An unofficial static recompilation of the GameCube release. The desktop installer builds the game on the user’s own computer from a legally obtained original copy.
 - [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — An unofficial Windows and Linux port that builds the game code locally on first launch using a legally obtained original Xbox copy.
+- [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — Unofficial native Windows/Linux port of inFAMOUS 2 built by static recompilation; Setup builds from your own PS3 copy on your PC.
+- [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — Unofficial native Windows/Linux port of Tenchu Z via static recompilation; releases contain no game code, compiling it from your own disc.
 
 ### Desktop & productivity apps
 

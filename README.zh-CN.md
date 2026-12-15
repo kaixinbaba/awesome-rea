@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-353 个项目与资源 · 6 个分类
+355 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -309,6 +309,8 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [SMT IV Recomp](<https://github.com/Invictus-potens/smt4-recomp>) — 原生 Windows 重编译项目，将 3DS 游戏的 ARM 代码转换成 C 并在用户电脑上构建；需自备合法获得的原版游戏。
 - [Sonic Riders Recomp](<https://github.com/teclilla18/sonic-riders-recomp>) — GameCube 版的非官方静态重编译项目；桌面安装器在用户电脑上构建，需自备合法获得的原版游戏。
 - [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — 非官方 Windows 和 Linux 移植，首次运行时在本机编译游戏代码；需自备合法获得的 Xbox 原版游戏。
+- [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — 用静态重编译实现的《声名狼藉2》非官方 Windows/Linux 原生移植；Setup 在本机从自备 PS3 拷贝构建。
+- [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — 用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。
 
 ### 桌面与效率应用
 
