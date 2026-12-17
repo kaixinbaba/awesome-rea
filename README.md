@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-355 projects & resources · 6 categories
+360 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -128,6 +128,9 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libmsiecf](<https://github.com/libyal/libmsiecf>) — An alpha library and tools for inspecting the legacy Internet Explorer index.dat cache file format in authorized offline files.
 - [libfsntfs](<https://github.com/libyal/libfsntfs>) — An experimental library for inspecting NTFS 3.0 and 3.1 volumes with read-only access, including some compressed data.
 - [libgsf](<https://github.com/GNOME/libgsf>) — GNOME's structured-file I/O library includes separate readers and writers for streams inside OLE2 compound containers.
+- [libevt](<https://github.com/libyal/libevt>) — A library for reading legacy Windows EVT files offline. It exposes records and fields such as the event source name.
+- [libvhdi](<https://github.com/libyal/libvhdi>) — A library for reading VHD and VHDX images, including fixed-size, dynamically sized and differencing virtual disks.
+- [libscca](<https://github.com/libyal/libscca>) — A library for examining saved Windows Prefetch files offline. Its interface exposes fields such as executable names, recorded run times and run counts.
 
 ### Games & game engines
 
@@ -311,6 +314,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — An unofficial Windows and Linux port that builds the game code locally on first launch using a legally obtained original Xbox copy.
 - [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — Unofficial native Windows/Linux port of inFAMOUS 2 built by static recompilation; Setup builds from your own PS3 copy on your PC.
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — Unofficial native Windows/Linux port of Tenchu Z via static recompilation; releases contain no game code, compiling it from your own disc.
+- [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 is an independent open-source reimplementation of the Genie Engine, not a playable replacement. It ships no original assets; you need a legally obtained original game copy for them.
 
 ### Desktop & productivity apps
 
@@ -350,6 +354,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Kepubify](<https://github.com/pgaskin/kepubify>) — Kepubify converts an EPUB into a Kobo EPUB for sideloading. Its converter adapts the book's content and package markup for Kobo's renderer.
 - [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen is a Python library for audio metadata. In ASF containers it can read stream information and read or write supported metadata attributes.
 - [Deark](<https://github.com/jsummers/deark>) — Deark identifies and decodes many legacy files. Its Atari graphics modules can recover images from supported DEGAS and NEOchrome files.
+- [libstaroffice](<https://github.com/fosnola/libstaroffice>) — A librevenge-based import filter for old StarOffice files. Its SDC parser targets cell values, text, formulas, comments and formatting.
 
 ### Audio, hardware & drivers
 

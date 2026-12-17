@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-355 个项目与资源 · 6 个分类
+360 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -128,6 +128,9 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libmsiecf](<https://github.com/libyal/libmsiecf>) — 用于查看旧版 Internet Explorer index.dat 缓存文件格式的 Alpha 版库及工具，仅用于有权读取的离线文件。
 - [libfsntfs](<https://github.com/libyal/libfsntfs>) — 只读检查 NTFS 3.0 与 3.1 卷的实验性库，支持读取部分压缩数据。
 - [libgsf](<https://github.com/GNOME/libgsf>) — GNOME 的结构化文件读写库，为 OLE2 复合容器中的数据流提供独立的读写接口。
+- [libevt](<https://github.com/libyal/libevt>) — 用于离线读取旧版 Windows EVT 文件的库，可读取事件记录及事件来源名称等字段。
+- [libvhdi](<https://github.com/libyal/libvhdi>) — 用于读取 VHD 和 VHDX 镜像的库，涵盖固定大小、动态大小和差分虚拟硬盘。
+- [libscca](<https://github.com/libyal/libscca>) — 用于离线检查已保存的 Windows Prefetch 文件的库，可读取可执行文件名称、记录的运行时间和运行次数等字段。
 
 ### 游戏与游戏引擎
 
@@ -311,6 +314,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [The Suffering Recomp](<https://github.com/Anthonyp85/TheSuffering-Recomp>) — 非官方 Windows 和 Linux 移植，首次运行时在本机编译游戏代码；需自备合法获得的 Xbox 原版游戏。
 - [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — 用静态重编译实现的《声名狼藉2》非官方 Windows/Linux 原生移植；Setup 在本机从自备 PS3 拷贝构建。
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — 用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。
+- [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 是 Genie Engine 的独立开源重实现，并非可玩的替代品。项目不随附原游戏素材，需自备合法获得的原版游戏。
 
 ### 桌面与效率应用
 
@@ -350,6 +354,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Kepubify](<https://github.com/pgaskin/kepubify>) — Kepubify 把 EPUB 转为可手动导入的 Kobo EPUB，并为 Kobo 渲染器调整正文和封装标记。
 - [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen 是 Python 音频元数据库，可在 ASF 容器里读取流信息，并读取或写入受支持的元数据属性。
 - [Deark](<https://github.com/jsummers/deark>) — Deark 可识别和解码多种旧文件，其 Atari 图形模块能从受支持的 DEGAS 和 NEOchrome 文件中恢复图像。
+- [libstaroffice](<https://github.com/fosnola/libstaroffice>) — 基于 librevenge 的旧版 StarOffice 导入过滤器；SDC 解析器尝试读取单元格值、文本、公式、批注和格式。
 
 ### 音频、硬件与驱动
 

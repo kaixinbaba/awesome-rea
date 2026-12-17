@@ -3326,5 +3326,55 @@
     "model": "local-svg-editorial-v1",
     "generatedAt": "2026-12-15T03:06:15.486Z",
     "checked": "2026-12-15"
+  },
+  "libstaroffice": {
+    "sourceType": "generated",
+    "src": "/covers/libstaroffice-923814700f97.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Two overlapping antique blank document pages, one with a small unmarked cell grid and the other with abstract text strokes, on a warm apricot engineering desk. An inset geometric grid represents recovered spreadsheet cells, not a conversion workflow. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-17T03:05:59.228Z",
+    "checked": "2026-12-17"
+  },
+  "libevt": {
+    "sourceType": "generated",
+    "src": "/covers/libevt-880d1a8c1351.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Forensic archive of a legacy event log: narrow paper timeline with small colored event markers pulled from a slate-colored file box, a muted cyan desk, calm overhead lithograph composition. No personal data. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-17T03:05:59.228Z",
+    "checked": "2026-12-17"
+  },
+  "libvhdi": {
+    "sourceType": "generated",
+    "src": "/covers/libvhdi-61ca0af2e595.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Cutaway of an abstract virtual hard drive, floating concentric geometric platter, discrete colored blocks, and a smaller overlapping transparent layer illustrating a differencing image. Navy and ultramarine with pale amber highlights. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-17T03:05:59.228Z",
+    "checked": "2026-12-17"
+  },
+  "openage": {
+    "sourceType": "generated",
+    "src": "/covers/openage-bafe1a985745.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Work-in-progress engine simulation illustrated as a miniature isometric terrain grid with a stepped river, colored square placeholders, coordinate guide lines, and tiny geometric simulation debug markers. No characters, weapons, recognizable buildings, or recreation of any existing game artwork. Olive and muted clay palette. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-17T03:05:59.228Z",
+    "checked": "2026-12-17"
+  },
+  "libscca": {
+    "sourceType": "generated",
+    "src": "/covers/libscca-0b4699eca3ad.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Disk file analysis, shown as a violet archive folder with an abstract strip of timestamp bars and three file tabs revealing its metadata structure. No computer brand, app identity, or real timestamps. Lavender and coral monochrome accents. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-17T03:05:59.228Z",
+    "checked": "2026-12-17"
   }
 }

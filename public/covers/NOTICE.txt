@@ -1054,3 +1054,6 @@ https://raw.githubusercontent.com/SamiEnazi/infamous2-port/5d5757eb949045938029f
 
 Generated catalog illustrations (2026-12-15; original local vector editorial illustration, not an upstream screenshot):
 tenchuz-recomp.
+
+Generated catalog illustrations (2026-12-17; gpt-image-2, not upstream screenshots):
+libstaroffice, libevt, libvhdi, openage, libscca. No original game artwork or real log data.
