@@ -4771,5 +4771,67 @@
     "secondaryLabel": "Tenchu Z Recomp v0.5.3 发行版",
     "listSummary": "用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。",
     "license": "GPL-3.0"
+  },
+  "libstaroffice": {
+    "sourceHash": "a2a41f93a58d8ad6ce12dbe67824633ec3dec4e0d4ab713e1b29087c2538ec73",
+    "name": "libstaroffice",
+    "tag": "StarOffice 导入",
+    "target": "旧版 StarOffice 文件，包括 SDC 表格和 SDW 文档",
+    "summary": "基于 librevenge 的旧版 StarOffice 导入过滤器；SDC 解析器尝试读取单元格值、文本、公式、批注和格式。",
+    "evidenceScope": "固定版本 0.0.8 的 README 列出 SDC、SDW 的导入范围和限制；STOFFDocument 源码头部也记录了核心解析器的两种可选许可。",
+    "status": "上游提供 0.0.8 版源码包。",
+    "limitation": "SDC 解析器不尝试导入嵌入图表，SDW 解析器也尚不完整；未实测单个文件的导入还原度。",
+    "secondaryLabel": "libstaroffice 0.0.8 源码发行",
+    "licenseNote": "许可标识按核心解析器的源码声明填写，不适用于待导入的文档。",
+    "license": "MPL-2.0 OR LGPL-2.0-or-later"
+  },
+  "libevt": {
+    "sourceHash": "6a6e4666e6f5a5c606af989979e5372554049c72a412dc8bdf95f2ae2dd7036b",
+    "name": "libevt",
+    "tag": "EVT 日志解析",
+    "target": "旧版 Windows 事件日志 EVT 文件",
+    "summary": "用于离线读取旧版 Windows EVT 文件的库，可读取事件记录及事件来源名称等字段。",
+    "evidenceScope": "固定版本 README 明确指出该库支持 EVT，且处于 Alpha 阶段；公开头文件声明了读取记录及其来源名称的接口。",
+    "status": "Alpha；上游提供 20260705 版源码预发布。",
+    "limitation": "此处仅涵盖已保存的 EVT 文件，不涵盖 EVTX 或实时日志收集。只分析获准读取的日志；未实测记录恢复。",
+    "secondaryLabel": "libevt 20260705 Alpha 源码发行",
+    "license": "LGPL-3.0-or-later"
+  },
+  "libvhdi": {
+    "sourceHash": "c7b784f2c6309c855ed866040d7105499aa477b913fc4a730c75607e1c8526b3",
+    "name": "libvhdi",
+    "tag": "VHD 和 VHDX 读取",
+    "target": "VHD 与 VHDX 虚拟硬盘镜像",
+    "summary": "用于读取 VHD 和 VHDX 镜像的库，涵盖固定大小、动态大小和差分虚拟硬盘。",
+    "evidenceScope": "固定版本 README 列出两代格式和三种镜像类型；文件访问的实现会拒绝写入。",
+    "status": "Alpha；上游提供 20260901 版源码预发布。",
+    "limitation": "只用于获准访问的镜像。所核对版本为只读库，并非磁盘编辑器；未实测差分链。",
+    "secondaryLabel": "libvhdi 20260901 Alpha 源码发行",
+    "license": "LGPL-3.0-or-later"
+  },
+  "openage": {
+    "sourceHash": "bdd8ba2f90d5ef609e0d7a049e51ebfeb2205ca29fae3b609168a73ab49536ab",
+    "name": "openage",
+    "tag": "Genie Engine 重实现",
+    "target": "早期《帝国时代》系列采用的 Genie Engine",
+    "summary": "openage v0.6.0 是 Genie Engine 的独立开源重实现，并非可玩的替代品。项目不随附原游戏素材，需自备合法获得的原版游戏。",
+    "evidenceScope": "固定提交的 README 指明目标引擎、原版素材要求，并提醒目前的游戏玩法基本不可用。",
+    "status": "开发中；v0.6.0 发行说明记录了寻路与单位行为方面的进展，未附二进制包。",
+    "limitation": "目前并非可玩的替代品。上游不追求与原游戏二进制或联网兼容；使用原游戏素材需自备合法获得的原版。",
+    "secondaryLabel": "openage v0.6.0 发行说明",
+    "licenseNote": "主要引擎代码采用 GPL-3.0-or-later；上游另列采用其他许可的组件。原游戏素材不在该许可范围内。",
+    "license": "GPL-3.0-or-later"
+  },
+  "libscca": {
+    "sourceHash": "20e0c9affef1509c8f8f371907a13c9b530caf7b0562fe0ece096239661f4efc",
+    "name": "libscca",
+    "tag": "Prefetch 文件解析",
+    "target": "SCCA 格式的 Windows Prefetch 文件",
+    "summary": "用于离线检查已保存的 Windows Prefetch 文件的库，可读取可执行文件名称、记录的运行时间和运行次数等字段。",
+    "evidenceScope": "固定版本 README 标明 SCCA 格式与 Alpha 状态；公开头文件声明了读取可执行文件名称、最近运行时间及运行次数的接口。",
+    "status": "Alpha；上游提供 20260527 版源码预发布。",
+    "limitation": "只检查获准读取的文件。单条 Prefetch 记录不能证明是谁运行了程序；未实测具体文件的兼容性。",
+    "secondaryLabel": "libscca 20260527 Alpha 源码发行",
+    "license": "LGPL-3.0-or-later"
   }
 }

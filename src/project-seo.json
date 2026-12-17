@@ -1862,5 +1862,65 @@
       "description": "Tenchu Z Recomp 是用静态重编译实现的非官方 Windows 与 Linux 原生移植。需自备 Xbox 360 光盘，发行包不含游戏数据。",
       "subtitle": "首次启动时从自备光盘编译游戏模块"
     }
+  },
+  "libstaroffice": {
+    "en": {
+      "title": "libstaroffice: Legacy StarOffice File Import",
+      "description": "See what libstaroffice can read from legacy StarOffice SDC and SDW files, including spreadsheet content and known import limits.",
+      "subtitle": "Read legacy StarOffice files through librevenge"
+    },
+    "zh-CN": {
+      "title": "libstaroffice：旧版 StarOffice 文件导入",
+      "description": "查看 libstaroffice 可读取的旧版 StarOffice SDC 表格与 SDW 文档内容，以及嵌入图表等导入限制。",
+      "subtitle": "通过 librevenge 读取旧版 StarOffice 文件"
+    }
+  },
+  "libevt": {
+    "en": {
+      "title": "libevt: Read Legacy Windows EVT Logs",
+      "description": "libevt reads saved Windows EVT event records offline. It does not cover EVTX. See the alpha source and scope of its record reader.",
+      "subtitle": "Inspect saved Windows EVT event records offline"
+    },
+    "zh-CN": {
+      "title": "libevt：读取旧版 Windows EVT 日志",
+      "description": "libevt 可离线读取已保存的 Windows EVT 记录，不涵盖 EVTX；查看读取范围与 Alpha 源码发行。",
+      "subtitle": "离线检查已保存的 Windows EVT 事件记录"
+    }
+  },
+  "libvhdi": {
+    "en": {
+      "title": "libvhdi: Read VHD and VHDX Disk Images",
+      "description": "See the VHD and VHDX image types supported by libvhdi, its read-only scope and the upstream alpha source.",
+      "subtitle": "Read fixed, dynamic and differencing virtual disks"
+    },
+    "zh-CN": {
+      "title": "libvhdi：读取 VHD 和 VHDX 虚拟硬盘",
+      "description": "查看 libvhdi 支持的 VHD 与 VHDX 虚拟硬盘类型、只读限制，以及 Alpha 源码发行。",
+      "subtitle": "读取固定大小、动态大小和差分虚拟硬盘"
+    }
+  },
+  "openage": {
+    "en": {
+      "title": "openage: Genie Engine Reimplementation Status",
+      "description": "openage is an independent Genie Engine reimplementation, not yet a playable replacement. See its status and original game asset requirements.",
+      "subtitle": "An in-development engine, not a playable replacement"
+    },
+    "zh-CN": {
+      "title": "openage：Genie Engine 重实现进度",
+      "description": "openage 是 Genie Engine 的独立开源重实现，目前并非可玩的替代品；查看项目进度与合法自备原版素材的要求。",
+      "subtitle": "仍在开发的引擎，并非可玩的替代品"
+    }
+  },
+  "libscca": {
+    "en": {
+      "title": "libscca: Read Windows Prefetch (SCCA) Files",
+      "description": "Explore the executable names, run times and counts exposed by libscca for saved Windows Prefetch files. Includes alpha status and evidence limits.",
+      "subtitle": "Inspect recorded execution metadata in saved Prefetch files"
+    },
+    "zh-CN": {
+      "title": "libscca：读取 Windows Prefetch 文件",
+      "description": "查看 libscca 可读取的 Windows Prefetch 可执行文件名、运行时间与次数，以及 Alpha 状态和证据局限。",
+      "subtitle": "检查已保存的 Prefetch 运行元数据"
+    }
   }
 }
