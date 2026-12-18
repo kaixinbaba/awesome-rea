@@ -1922,5 +1922,65 @@
       "description": "查看 libscca 可读取的 Windows Prefetch 可执行文件名、运行时间与次数，以及 Alpha 状态和证据局限。",
       "subtitle": "检查已保存的 Prefetch 运行元数据"
     }
+  },
+  "unicorn-engine": {
+    "en": {
+      "title": "Unicorn Engine: Multi-Architecture CPU Emulator",
+      "description": "Unicorn Engine is a QEMU-based CPU emulator framework for Arm, x86, MIPS, RISC-V and more. See supported architectures and GPL-2.0 licensing.",
+      "subtitle": "Lightweight multi-architecture CPU emulation"
+    },
+    "zh-CN": {
+      "title": "Unicorn Engine：多架构 CPU 模拟框架",
+      "description": "Unicorn Engine 是基于 QEMU 的 CPU 模拟框架，支持 Arm、x86、MIPS、RISC-V 等架构；查看支持架构与 GPL-2.0 许可。",
+      "subtitle": "轻量级多架构 CPU 模拟"
+    }
+  },
+  "frida": {
+    "en": {
+      "title": "Frida: Dynamic Instrumentation Toolkit",
+      "description": "Frida is a dynamic instrumentation toolkit for developers and security researchers. See supported platforms, bindings and licence terms.",
+      "subtitle": "Dynamic instrumentation across desktop and mobile"
+    },
+    "zh-CN": {
+      "title": "Frida：动态插桩工具包",
+      "description": "Frida 是面向开发者与安全研究人员的动态插桩工具包；查看适用平台、语言绑定及许可条款。",
+      "subtitle": "跨桌面与移动平台的动态插桩"
+    }
+  },
+  "lief": {
+    "en": {
+      "title": "LIEF: Parse and Modify ELF, PE and MachO Files",
+      "description": "LIEF is a library to parse, modify and abstract ELF, PE and MachO formats, with C++, Python and Rust APIs. See supported formats and features.",
+      "subtitle": "Cross-platform executable format library"
+    },
+    "zh-CN": {
+      "title": "LIEF：解析与修改 ELF、PE、MachO 的库",
+      "description": "LIEF 可解析、修改和抽象 ELF、PE 与 MachO 等格式，提供 C++、Python、Rust API；查看支持的格式与许可范围。",
+      "subtitle": "跨平台可执行格式处理库"
+    }
+  },
+  "imhex": {
+    "en": {
+      "title": "ImHex: Hex Editor for Reverse Engineers",
+      "description": "ImHex is a hex editor with a C++-like pattern language, data inspector, diffing, hashing and an integrated disassembler. See features and GPL terms.",
+      "subtitle": "Hex editing with a pattern language and data inspector"
+    },
+    "zh-CN": {
+      "title": "ImHex：面向逆向工程师的十六进制编辑器",
+      "description": "ImHex 提供类 C++ 模式语言、数据检查器、差异比较、哈希与集成反汇编器；查看主要功能与许可说明。",
+      "subtitle": "带模式语言与数据检查器的十六进制编辑器"
+    }
+  },
+  "capstone": {
+    "en": {
+      "title": "Capstone: Multi-Architecture Disassembly Framework",
+      "description": "Capstone is a disassembly framework for ARM, AArch64, x86, MIPS, RISC-V and more, with instruction details, language bindings and BSD licensing.",
+      "subtitle": "Multi-architecture disassembly with instruction details"
+    },
+    "zh-CN": {
+      "title": "Capstone：多架构反汇编框架",
+      "description": "Capstone 是支持 ARM、AArch64、x86、MIPS、RISC-V 等多架构的反汇编框架，提供指令细节、多语言绑定与 BSD 许可。",
+      "subtitle": "提供指令细节的多架构反汇编框架"
+    }
   }
 }
