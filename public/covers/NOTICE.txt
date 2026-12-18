@@ -1057,3 +1057,6 @@ tenchuz-recomp.
 
 Generated catalog illustrations (2026-12-17; gpt-image-2, not upstream screenshots):
 libstaroffice, libevt, libvhdi, openage, libscca. No original game artwork or real log data.
+
+Generated catalog illustrations (2026-12-18; gpt-image-2, not upstream screenshots):
+unicorn-engine, frida, lief, imhex, capstone. No original game artwork or real log data.

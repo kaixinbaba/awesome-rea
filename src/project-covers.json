@@ -3376,5 +3376,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-17T03:05:59.228Z",
     "checked": "2026-12-17"
+  },
+  "unicorn-engine": {
+    "sourceType": "generated",
+    "src": "/covers/unicorn-engine-abcb3c7642c2.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Layered geometric CPU emulation: translucent nested instruction pipelines running through a calm precision machine, several colored register bands suggesting many architectures, muted mint and slate palette, clean editorial illustration. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-18T03:17:19.354Z",
+    "checked": "2026-12-18"
+  },
+  "frida": {
+    "sourceType": "generated",
+    "src": "/covers/frida-61b9e74fccdf.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Dynamic instrumentation concept: a fine probe thread gently weaving through stacked geometric process blocks on a clean workbench, small pulse markers echoing between layers, warm peach and charcoal palette, calm editorial illustration. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-18T03:17:19.354Z",
+    "checked": "2026-12-18"
+  },
+  "lief": {
+    "sourceType": "generated",
+    "src": "/covers/lief-0fdd9598523b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Executable format library concept: three abstract geometric file structures with distinct tab and header profiles being carefully unfolded and rearranged by calipers on a sand-colored drafting table, calm editorial illustration. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-18T03:17:19.354Z",
+    "checked": "2026-12-18"
+  },
+  "imhex": {
+    "sourceType": "generated",
+    "src": "/covers/imhex-da43f2d1c75b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Hex editing workbench in lavender tones: a long segmented ribbon of abstract bytes with highlighted patterned sections, a jewel-like inspection lens, and a small layered processing graph beside it, calm editorial illustration. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-18T03:17:19.354Z",
+    "checked": "2026-12-18"
+  },
+  "capstone": {
+    "sourceType": "generated",
+    "src": "/covers/capstone-a4582551e342.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Multi-architecture disassembly: small mechanical instruction tiles of differing shapes and notches sliding out of a central decoder into neat rows, mint and graphite palette, calm editorial illustration. Landscape 3:2, keep focal subjects inside central 16:9 crop. Crisp contemporary editorial illustration for an open-source software catalog, legible at thumbnail size. No readable text, numbers, logos, game characters, proprietary graphics, watermarks, badges or UI screenshots.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-18T03:17:19.354Z",
+    "checked": "2026-12-18"
   }
 }

@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-360 个项目与资源 · 6 个分类
+365 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -131,6 +131,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libevt](<https://github.com/libyal/libevt>) — 用于离线读取旧版 Windows EVT 文件的库，可读取事件记录及事件来源名称等字段。
 - [libvhdi](<https://github.com/libyal/libvhdi>) — 用于读取 VHD 和 VHDX 镜像的库，涵盖固定大小、动态大小和差分虚拟硬盘。
 - [libscca](<https://github.com/libyal/libscca>) — 用于离线检查已保存的 Windows Prefetch 文件的库，可读取可执行文件名称、记录的运行时间和运行次数等字段。
+- [Unicorn Engine](<https://github.com/unicorn-engine/unicorn>) — 基于 QEMU 的轻量级多架构 CPU 模拟框架，提供 C API、多种语言绑定与 JIT。
+- [Frida](<https://github.com/frida/frida>) — 面向开发者与逆向工程师的动态插桩工具包，提供预编译二进制、命令行工具和语言绑定。
+- [LIEF](<https://github.com/lief-project/LIEF>) — 跨平台解析、修改与抽象 ELF、PE 和 MachO 文件的库，提供 C++、Python 与 Rust API。
+- [ImHex](<https://github.com/WerWolv/ImHex>) — 面向逆向工程师的十六进制编辑器，含类 C++ 模式语言、数据检查器、差异比较、哈希与集成反汇编器。
+- [Capstone](<https://github.com/capstone-engine/capstone>) — 多平台、多架构反汇编框架，提供指令细节与语义，并带有多种语言的轻量绑定。
 
 ### 游戏与游戏引擎
 

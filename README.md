@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-360 projects & resources · 6 categories
+365 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -131,6 +131,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libevt](<https://github.com/libyal/libevt>) — A library for reading legacy Windows EVT files offline. It exposes records and fields such as the event source name.
 - [libvhdi](<https://github.com/libyal/libvhdi>) — A library for reading VHD and VHDX images, including fixed-size, dynamically sized and differencing virtual disks.
 - [libscca](<https://github.com/libyal/libscca>) — A library for examining saved Windows Prefetch files offline. Its interface exposes fields such as executable names, recorded run times and run counts.
+- [Unicorn Engine](<https://github.com/unicorn-engine/unicorn>) — Lightweight multi-architecture CPU emulator framework based on QEMU, with a C API, many language bindings and JIT.
+- [Frida](<https://github.com/frida/frida>) — Dynamic instrumentation toolkit for developers and reverse engineers, with prebuilt binaries, CLI tools and language bindings.
+- [LIEF](<https://github.com/lief-project/LIEF>) — Cross-platform library to parse, modify and abstract ELF, PE and MachO files, with C++, Python and Rust APIs.
+- [ImHex](<https://github.com/WerWolv/ImHex>) — Hex editor for reverse engineers with a C++-like pattern language, data inspector, diffing, hashing and an integrated disassembler.
+- [Capstone](<https://github.com/capstone-engine/capstone>) — Multi-platform, multi-architecture disassembly framework with instruction details, semantics and bindings for many languages.
 
 ### Games & game engines
 
