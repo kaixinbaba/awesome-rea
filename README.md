@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-365 projects & resources · 6 categories
+370 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -136,6 +136,8 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [LIEF](<https://github.com/lief-project/LIEF>) — Cross-platform library to parse, modify and abstract ELF, PE and MachO files, with C++, Python and Rust APIs.
 - [ImHex](<https://github.com/WerWolv/ImHex>) — Hex editor for reverse engineers with a C++-like pattern language, data inspector, diffing, hashing and an integrated disassembler.
 - [Capstone](<https://github.com/capstone-engine/capstone>) — Multi-platform, multi-architecture disassembly framework with instruction details, semantics and bindings for many languages.
+- [WOFF2 reference code](<https://github.com/google/woff2>) — A C++ reference implementation with tools to compress a font into WOFF2 and decode WOFF2 back to a font file.
+- [libzim](<https://github.com/openzim/libzim>) — The openZIM C++ reference library for reading and writing ZIM archives so other applications can open or create offline collections.
 
 ### Games & game engines
 
@@ -360,6 +362,9 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen is a Python library for audio metadata. In ASF containers it can read stream information and read or write supported metadata attributes.
 - [Deark](<https://github.com/jsummers/deark>) — Deark identifies and decodes many legacy files. Its Atari graphics modules can recover images from supported DEGAS and NEOchrome files.
 - [libstaroffice](<https://github.com/fosnola/libstaroffice>) — A librevenge-based import filter for old StarOffice files. Its SDC parser targets cell values, text, formulas, comments and formatting.
+- [libabw](<https://github.com/LibreOffice/libabw>) — A C++ library for importing AbiWord documents into applications that consume librevenge text callbacks.
+- [matio](<https://github.com/tbeu/matio>) — A C library that reads and writes binary MATLAB MAT files without relying on MATLAB's shared libraries.
+- [dbfread](<https://github.com/olemb/dbfread>) — A read-only Python library that streams DBF records by default and turns field values into Python types for data migration or batch processing.
 
 ### Audio, hardware & drivers
 

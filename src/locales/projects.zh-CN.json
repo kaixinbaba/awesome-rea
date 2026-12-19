@@ -4903,5 +4903,69 @@
     "license": "BSD-3-Clause",
     "licenseNote": "LICENSES/LICENSE.TXT 载有 BSD 3-Clause 条款；仓库的 LICENSES 目录另含独立的 LLVM 许可文件。被分析的二进制文件仍归其各自权利人。",
     "secondaryLabel": "Capstone 6.0.0-Alpha11 预览版"
+  },
+  "libabw": {
+    "sourceHash": "751982a9edabc66209f424d6506775a48f2db1bcb8792a1f1063e5d1c92253c5",
+    "name": "libabw",
+    "tag": "AbiWord 文档导入",
+    "target": "AbiWord 文档 · ABW",
+    "summary": "用于导入 AbiWord 文档的 C++ 库，通过 librevenge 文本回调把文档内容交给调用方。",
+    "evidenceScope": "固定版本的 AbiDocument 头文件明确以 AbiWord 为目标，声明了格式检测和基于 librevenge 文本接口的解析方法；Document Liberation 将它列为 AbiWord 导入库。",
+    "status": "LibreOffice 提供 0.1.4 版源码包。",
+    "limitation": "已核验的 API 用于导入，并非 AbiWord 编辑器或导出工具；未实测排版还原度。",
+    "license": "MPL-2.0",
+    "licenseNote": "许可标识依据固定版本的公开头文件与 COPYING.MPL；输入文档各有其权利归属。",
+    "secondaryLabel": "libabw 0.1.4 源码包"
+  },
+  "matio": {
+    "sourceHash": "c2890f8cf6302f4fb08a759f77a12a52442fc14b234b9daf98f8a59bcbbcedb4",
+    "name": "matio",
+    "tag": "MATLAB MAT 文件读写",
+    "target": "MATLAB 二进制 MAT 文件 · Level 5 与 7.3",
+    "summary": "用于读写 MATLAB 二进制 MAT 文件的 C 库，不依赖 MATLAB 的共享库。",
+    "evidenceScope": "固定版本 1.6.0 的 README 说明 MAT 文件读写范围，列出哪些格式变体需要 zlib 或 HDF5。",
+    "status": "上游发布了 v1.6.0 源码包和用户指南。",
+    "limitation": "压缩的 Level 5 文件需要 zlib 支持，7.3 文件需要 HDF5 支持；该库不运行 MATLAB 程序。",
+    "license": "BSD-2-Clause",
+    "licenseNote": "许可标识依据 matio 的 COPYING；依赖库和输入数据各有其适用条款。",
+    "secondaryLabel": "matio v1.6.0 源码发行"
+  },
+  "dbfread": {
+    "sourceHash": "741093f1ac4cb7bd937b25245d81a9da591935fd2838b8b2b00e4c022e916075",
+    "name": "dbfread",
+    "tag": "旧版 DBF 表读取",
+    "target": "DBF 表及 FPT/DBT 备注文件 · Visual FoxPro、dBase 等变体",
+    "summary": "面向数据迁移和批处理的只读 Python 库，默认逐条读取 DBF 记录，并把字段值转换为 Python 数据类型。",
+    "evidenceScope": "固定版本 2.0.7 的 README 说明如何遍历和流式读取 DBF 记录，并说明 FPT 与 DBT 备注文件中的文本及二进制数据读取范围。",
+    "status": "PyPI 列出的 2.0.7 源码包和 wheel 发布于 2016 年 11 月。",
+    "limitation": "上游 README 表明测试主要集中在 Visual FoxPro；不能据此认定兼容全部 DBF 方言或近期 Python 版本。",
+    "license": "MIT",
+    "secondaryLabel": "PyPI 上的 dbfread 2.0.7"
+  },
+  "woff2": {
+    "sourceHash": "1bffe86ac34c3528470c506bd27de4467bc704a434734f9ec61b3f9e384b8b05",
+    "name": "WOFF2 参考实现",
+    "tag": "WOFF2 字体格式转换",
+    "target": "TrueType（.ttf）与 WOFF2（.woff2）字体文件",
+    "summary": "C++ 参考实现，提供把字体压缩成 WOFF2、以及把 WOFF2 解码为字体文件的工具。",
+    "evidenceScope": "固定版本 v1.0.3 的 CMake 配置同时定义了两种工具，分别链接编码库和解码库；这里按此版本的构建配置填写，而非照抄 README 的旧表述。",
+    "status": "GitHub 的 v1.0.3 发行没有附带二进制文件，可查看对应标签的源码。",
+    "limitation": "这是格式转换工具，不是字体编辑器；只转换有权处理的字体，托管或再分发前另行核对字体条款。",
+    "license": "MIT",
+    "licenseNote": "仓库许可适用于软件，不适用于它处理的字体。",
+    "secondaryLabel": "WOFF2 v1.0.3 发行"
+  },
+  "libzim": {
+    "sourceHash": "d85e8463a56a5f625e9ff6baea1b8563b17e3f2ab5a248a0af06c5b7f18ba713",
+    "name": "libzim",
+    "tag": "ZIM 归档库",
+    "target": "ZIM 归档 · 离线内容集合",
+    "summary": "openZIM 的 C++ 参考库，可读写 ZIM 归档，让其他应用能打开或创建离线内容集合。",
+    "evidenceScope": "固定版本 9.8.2 的 README 明确说明 ZIM 格式和读写能力，并说明没有 Xapian 时构建结果会缺少哪些 API。",
+    "status": "上游已发布 9.8.2 版。",
+    "limitation": "这是库，不是独立阅读器。不带 Xapian 构建时没有搜索 API；归档内的内容另有权利归属。",
+    "license": "GPL-2.0-or-later",
+    "licenseNote": "核心 Archive 与 Creator 头文件明确允许采用 GPL 第 2 版或之后版本；ZIM 归档内的文章等内容不因此获得授权。",
+    "secondaryLabel": "libzim 9.8.2 发行"
   }
 }

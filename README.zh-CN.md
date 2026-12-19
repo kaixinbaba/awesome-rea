@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-365 个项目与资源 · 6 个分类
+370 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -136,6 +136,8 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [LIEF](<https://github.com/lief-project/LIEF>) — 跨平台解析、修改与抽象 ELF、PE 和 MachO 文件的库，提供 C++、Python 与 Rust API。
 - [ImHex](<https://github.com/WerWolv/ImHex>) — 面向逆向工程师的十六进制编辑器，含类 C++ 模式语言、数据检查器、差异比较、哈希与集成反汇编器。
 - [Capstone](<https://github.com/capstone-engine/capstone>) — 多平台、多架构反汇编框架，提供指令细节与语义，并带有多种语言的轻量绑定。
+- [WOFF2 参考实现](<https://github.com/google/woff2>) — C++ 参考实现，提供把字体压缩成 WOFF2、以及把 WOFF2 解码为字体文件的工具。
+- [libzim](<https://github.com/openzim/libzim>) — openZIM 的 C++ 参考库，可读写 ZIM 归档，让其他应用能打开或创建离线内容集合。
 
 ### 游戏与游戏引擎
 
@@ -360,6 +362,9 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Mutagen](<https://github.com/quodlibet/mutagen>) — Mutagen 是 Python 音频元数据库，可在 ASF 容器里读取流信息，并读取或写入受支持的元数据属性。
 - [Deark](<https://github.com/jsummers/deark>) — Deark 可识别和解码多种旧文件，其 Atari 图形模块能从受支持的 DEGAS 和 NEOchrome 文件中恢复图像。
 - [libstaroffice](<https://github.com/fosnola/libstaroffice>) — 基于 librevenge 的旧版 StarOffice 导入过滤器；SDC 解析器尝试读取单元格值、文本、公式、批注和格式。
+- [libabw](<https://github.com/LibreOffice/libabw>) — 用于导入 AbiWord 文档的 C++ 库，通过 librevenge 文本回调把文档内容交给调用方。
+- [matio](<https://github.com/tbeu/matio>) — 用于读写 MATLAB 二进制 MAT 文件的 C 库，不依赖 MATLAB 的共享库。
+- [dbfread](<https://github.com/olemb/dbfread>) — 面向数据迁移和批处理的只读 Python 库，默认逐条读取 DBF 记录，并把字段值转换为 Python 数据类型。
 
 ### 音频、硬件与驱动
 
