@@ -3426,5 +3426,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-18T03:17:19.354Z",
     "checked": "2026-12-18"
+  },
+  "libabw": {
+    "sourceType": "generated",
+    "src": "/covers/libabw-c02c0135b1d2.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original editorial illustration for a software catalog cover, wide landscape 3:2 and crop-safe for 16:9. Concept: a legacy word-processing document being imported, portrayed as a pale paper with short abstract line patterns, entering a compact glass reader and emerging as separate paragraph, list and table cards on the right. Warm cream, terracotta and plum, refined dimensional studio illustration, a clear single centered composition. No letters, numbers, real interfaces, software or company marks, characters, logos, or watermarks. All details fictional.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-19T03:05:55.209Z",
+    "checked": "2026-12-19"
+  },
+  "matio": {
+    "sourceType": "generated",
+    "src": "/covers/matio-a86c56391361.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original catalog cover illustration, landscape 3:2 with generous vertical margins for a centered 16:9 crop. Concept: numeric matrix files exchanged between scientific programs; a precise cyan three-dimensional grid of translucent cells becomes a compact dark glass data cassette, linked by two opposing abstract light traces. Deep ink blue, turquoise and subtle amber accents, sophisticated clean technical editorial style, clear shapes at thumbnail scale. No readable text or digits, real dataset, brand marks, software logos, screenshots, or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-19T03:05:55.209Z",
+    "checked": "2026-12-19"
+  },
+  "dbfread": {
+    "sourceType": "generated",
+    "src": "/covers/dbfread-1d8a9835a20f.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide crop-safe landscape editorial cover illustration. Concept: streaming records from a legacy database file, portrayed as a stack of warm brass-edged flat tabular sheets at left, with a few thin rows passing through a reader and emerging as individual small blue data cards. Moss green and warm sand, finely crafted physical objects on an uncluttered background. One centered composition, no rendered text or numerals, no people, actual records, company marks, badges, logos or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-19T03:05:55.209Z",
+    "checked": "2026-12-19"
+  },
+  "woff2": {
+    "sourceType": "generated",
+    "src": "/covers/woff2-144f09434d30.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 3:2 catalog artwork with all main shapes inside the center 16:9 area. Concept: a web-font compression and decompression pair, depicted as an abstract curved outline and control points on a dark violet glass plate becoming a stack of compact coral-colored tiles through a small symmetric press. No recognizable alphabet letter, no typography, company symbols, screenshot, real fonts, logo, badge or watermark. Premium studio-lit editorial illustration, graphically distinct broad shapes, purple and coral backdrop.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-19T03:05:55.209Z",
+    "checked": "2026-12-19"
+  },
+  "libzim": {
+    "sourceType": "generated",
+    "src": "/covers/libzim-612808353328.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original landscape 3:2 editorial illustration, center crop-safe for 16:9. Concept: an offline collection of articles packaged into one addressable archive. A compact teal archival box holds layered pale document cards, one gently drawn out above a neat index of pastel dividers, with small abstract image blocks instead of text. Muted teal, cream and rust in a warm studio setting. Single coherent composition, no recognizable articles, text, numbers, company marks, corporate color signatures, logos or watermarks.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-19T03:05:55.209Z",
+    "checked": "2026-12-19"
   }
 }

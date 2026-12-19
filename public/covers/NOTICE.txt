@@ -1060,3 +1060,6 @@ libstaroffice, libevt, libvhdi, openage, libscca. No original game artwork or re
 
 Generated catalog illustrations (2026-12-18; gpt-image-2, not upstream screenshots):
 unicorn-engine, frida, lief, imhex, capstone. No original game artwork or real log data.
+
+Generated catalog illustrations (2026-12-19; gpt-image-2, not upstream screenshots):
+libabw, matio, dbfread, woff2, libzim. Fictional documents, data, and font shapes only.

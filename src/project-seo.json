@@ -1982,5 +1982,65 @@
       "description": "Capstone 是支持 ARM、AArch64、x86、MIPS、RISC-V 等多架构的反汇编框架，提供指令细节、多语言绑定与 BSD 许可。",
       "subtitle": "提供指令细节的多架构反汇编框架"
     }
+  },
+  "libabw": {
+    "en": {
+      "title": "libabw: AbiWord ABW Document Import Library",
+      "description": "See how libabw imports AbiWord documents through librevenge text callbacks, with the 0.1.4 source archive and documented limits.",
+      "subtitle": "Import AbiWord documents into other applications"
+    },
+    "zh-CN": {
+      "title": "libabw：AbiWord ABW 文档导入库",
+      "description": "了解 libabw 如何通过 librevenge 文本回调导入 AbiWord 文档，以及 0.1.4 源码与适用范围。",
+      "subtitle": "把 AbiWord 文档导入其他应用"
+    }
+  },
+  "matio": {
+    "en": {
+      "title": "matio: MATLAB MAT File Reader and Writer",
+      "description": "Check what the matio C library reads and writes, including when compressed Level 5 MAT files need zlib and MATLAB 7.3 files need HDF5.",
+      "subtitle": "Exchange MAT data without MATLAB shared libraries"
+    },
+    "zh-CN": {
+      "title": "matio：MATLAB MAT 文件读写库",
+      "description": "了解 matio 的 MAT 文件读写范围，以及压缩 Level 5 文件需 zlib、7.3 文件需 HDF5 的条件。",
+      "subtitle": "无需 MATLAB 共享库即可交换 MAT 数据"
+    }
+  },
+  "dbfread": {
+    "en": {
+      "title": "dbfread: Stream DBF Tables in Python",
+      "description": "Explore dbfread for reading DBF records and FPT or DBT memo data, with Visual FoxPro coverage and limits for other DBF variants.",
+      "subtitle": "Read legacy tables without editing the original files"
+    },
+    "zh-CN": {
+      "title": "dbfread：用 Python 流式读取 DBF 表",
+      "description": "了解 dbfread 的 DBF 行与 FPT、DBT 备注读取能力，以及 Visual FoxPro 之外的兼容性限制。",
+      "subtitle": "读取旧版数据表，不修改原文件"
+    }
+  },
+  "woff2": {
+    "en": {
+      "title": "WOFF2 Reference Code: Web Font Conversion",
+      "description": "See which font conversion tools are built in the WOFF2 v1.0.3 source, and why the converter license does not cover your font files.",
+      "subtitle": "Encode and decode with the WOFF2 reference implementation"
+    },
+    "zh-CN": {
+      "title": "WOFF2 参考实现：网页字体格式转换",
+      "description": "查看 WOFF2 v1.0.3 源码中的字体压缩和解码工具，以及软件许可与字体许可的区别。",
+      "subtitle": "使用 WOFF2 参考实现编码与解码"
+    }
+  },
+  "libzim": {
+    "en": {
+      "title": "libzim: Read and Write ZIM Archives",
+      "description": "Explore the libzim C++ reference library for offline ZIM archives and learn when a build includes or omits the search API.",
+      "subtitle": "Add ZIM archive support to offline content apps"
+    },
+    "zh-CN": {
+      "title": "libzim：ZIM 离线归档读写库",
+      "description": "了解 libzim 如何为应用提供 ZIM 归档读写能力，以及没有 Xapian 时的搜索 API 限制。",
+      "subtitle": "为离线内容应用接入 ZIM 归档"
+    }
   }
 }
