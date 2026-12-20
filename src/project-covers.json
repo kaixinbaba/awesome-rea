@@ -3476,5 +3476,15 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-19T03:05:55.209Z",
     "checked": "2026-12-19"
+  },
+  "ff7recomp-android": {
+    "sourceType": "generated",
+    "src": "/covers/ff7recomp-android-20db0e1fae1f.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original editorial illustration for a technical software catalog, landscape 3:2 with all important elements in the middle 16:9. An unbranded generic dual-screen handheld in a clean dark violet studio, its two blank glass screens showing only softly lit abstract squares and a simple teal waveform. To one side a few floating rectangular tiles line up to form a chip-shaped pattern, a metaphor for code being built on-device. Subtle cyan and peach accents, crisp single composition, art directed and sophisticated. Entirely fictional. No text, letters, numbers, software UI, logos, marks, real branded device designs, official artwork, characters, weapons, swords, planets, or meteors. Not a game screenshot or actual hardware render.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-20T03:03:12.225Z",
+    "checked": "2026-12-20"
   }
 }

@@ -2042,5 +2042,17 @@
       "description": "了解 libzim 如何为应用提供 ZIM 归档读写能力，以及没有 Xapian 时的搜索 API 限制。",
       "subtitle": "为离线内容应用接入 ZIM 归档"
     }
+  },
+  "ff7recomp-android": {
+    "en": {
+      "title": "FF7Recomp for Android: Final Fantasy VII PC Port",
+      "description": "Check which Steam edition FF7Recomp needs, how the native ARM64 Android port builds on-device, and what the v2.0.59 APK includes.",
+      "subtitle": "An Android port that builds from your own Steam PC copy"
+    },
+    "zh-CN": {
+      "title": "FF7Recomp 安卓版：《最终幻想 VII》PC 移植",
+      "description": "核对 FF7Recomp 所需的 Steam 版本、ARM64 安卓设备上的本机构建方式，以及 v2.0.59 APK 的发行范围。",
+      "subtitle": "使用自备的 Steam 当前 PC 版在安卓设备上构建"
+    }
   }
 }

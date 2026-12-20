@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-370 projects & resources · 6 categories
+371 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -322,6 +322,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — Unofficial native Windows/Linux port of inFAMOUS 2 built by static recompilation; Setup builds from your own PS3 copy on your PC.
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — Unofficial native Windows/Linux port of Tenchu Z via static recompilation; releases contain no game code, compiling it from your own disc.
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 is an independent open-source reimplementation of the Genie Engine, not a playable replacement. It ships no original assets; you need a legally obtained original game copy for them.
+- [FF7Recomp for Android](<https://github.com/bhuiyah/ff7-recomp-android>) — Unofficial ARM64 Android port: the app builds from your own legally obtained copy of the current Steam PC edition, not the 2013 Edition or PS1 original.
 
 ### Desktop & productivity apps
 

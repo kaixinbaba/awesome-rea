@@ -4967,5 +4967,19 @@
     "license": "GPL-2.0-or-later",
     "licenseNote": "核心 Archive 与 Creator 头文件明确允许采用 GPL 第 2 版或之后版本；ZIM 归档内的文章等内容不因此获得授权。",
     "secondaryLabel": "libzim 9.8.2 发行"
+  },
+  "ff7recomp-android": {
+    "sourceHash": "6a43f09946c78ea0002d98c2b5339c831756aef76a4c3672b321d4ab30ffb456",
+    "name": "FF7Recomp 安卓版",
+    "tag": "安卓静态重编译",
+    "target": "《最终幻想 VII》Steam 当前 PC 版 · ARM64 安卓",
+    "listSummary": "非官方 ARM64 安卓移植，从你合法获得的 Steam 当前 PC 版在设备上构建，不支持 2013 版或 PS1 原版。",
+    "summary": "FF7Recomp 是《最终幻想 VII》PC 版的非官方 ARM64 安卓原生移植。它使用你合法获得的 Steam 当前 PC 版，在安卓设备上构建游戏；不是 PS1 移植，也不提供游戏本体。",
+    "evidenceScope": "固定到 v2.0.59 的 README 说明了适用的 PC 版本和设备上的构建方式，并注明仓库和公开 APK 均不包含原游戏代码或数据。",
+    "status": "上游已发布 v2.0.59 APK，作者报告在双屏 AYN Thor 上测试过，并说明由 AI 编写的应用代码尚未经有经验的开发者逐行审查。本站核对了包内文件清单，未安装或运行。",
+    "limitation": "不支持 Steam 2013 版；上游未测试 GOG 版兼容性。其他 ARM64 设备和驱动的表现可能不同。须自备合法获得的游戏文件。",
+    "license": "GPL-3.0",
+    "licenseNote": "项目代码使用 GPL-3.0；随包依赖各有许可声明，原游戏及其素材不在项目许可范围内。",
+    "secondaryLabel": "FF7Recomp v2.0.59 发行页"
   }
 }

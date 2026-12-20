@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-370 个项目与资源 · 6 个分类
+371 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -322,6 +322,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [inFAMOUS 2 PC Port](<https://github.com/SamiEnazi/infamous2-port>) — 用静态重编译实现的《声名狼藉2》非官方 Windows/Linux 原生移植；Setup 在本机从自备 PS3 拷贝构建。
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — 用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 是 Genie Engine 的独立开源重实现，并非可玩的替代品。项目不随附原游戏素材，需自备合法获得的原版游戏。
+- [FF7Recomp 安卓版](<https://github.com/bhuiyah/ff7-recomp-android>) — 非官方 ARM64 安卓移植，从你合法获得的 Steam 当前 PC 版在设备上构建，不支持 2013 版或 PS1 原版。
 
 ### 桌面与效率应用
 

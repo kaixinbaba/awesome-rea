@@ -8627,5 +8627,30 @@
     "licenseUrl": "https://github.com/openzim/libzim/blob/26ec526f74e8342a40da5ab14e364546988e0e1a/include/zim/archive.h#L6-L19",
     "secondary": "https://github.com/openzim/libzim/releases/tag/9.8.2",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "ff7recomp-android",
+    "name": "FF7Recomp for Android",
+    "initial": "FF",
+    "category": "games",
+    "kind": "reconstruction",
+    "tone": "lavender",
+    "relationship": "Independent reimplementation",
+    "tag": "Android static recompilation",
+    "target": "Final Fantasy VII (current Steam PC edition) · ARM64 Android",
+    "listSummary": "Unofficial ARM64 Android port: the app builds from your own legally obtained copy of the current Steam PC edition, not the 2013 Edition or PS1 original.",
+    "summary": "FF7Recomp is an unofficial native ARM64 Android port of the PC edition of Final Fantasy VII. It builds the game on the device from a legally obtained copy of the current Steam PC edition. It is not a PS1 port or a standalone copy of the game.",
+    "evidenceScope": "The pinned v2.0.59 README identifies the supported PC edition, describes the on-device build and states that the repository and public APK contain no original game code or data.",
+    "status": "Upstream published the v2.0.59 APK and reports testing on the dual-screen AYN Thor. The author notes that the AI-written app code has not had line-by-line review by an experienced human developer. We checked package file lists without installing or running the app.",
+    "limitation": "The Steam 2013 Edition is not supported. Upstream says GOG compatibility is untested. Other ARM64 devices and drivers may behave differently. Use your own legally obtained game files.",
+    "license": "GPL-3.0",
+    "licenseNote": "The project code is GPL-3.0. Bundled dependencies carry their own license notices; the original game and its assets are not covered by the project license.",
+    "secondaryLabel": "FF7Recomp v2.0.59 release",
+    "url": "https://github.com/bhuiyah/ff7-recomp-android",
+    "evidence": "https://github.com/bhuiyah/ff7-recomp-android/blob/c7d019f858e16201521759e7ba6b72a65855e896/README.md#L5-L157",
+    "licenseUrl": "https://github.com/bhuiyah/ff7-recomp-android/blob/c7d019f858e16201521759e7ba6b72a65855e896/LICENSE",
+    "secondary": "https://github.com/bhuiyah/ff7-recomp-android/releases/tag/v2.0.59",
+    "checked": "2026-12-20",
+    "reviewFirst": true
   }
 ]
