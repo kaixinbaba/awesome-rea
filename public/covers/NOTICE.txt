@@ -1063,3 +1063,6 @@ unicorn-engine, frida, lief, imhex, capstone. No original game artwork or real l
 
 Generated catalog illustrations (2026-12-19; gpt-image-2, not upstream screenshots):
 libabw, matio, dbfread, woff2, libzim. Fictional documents, data, and font shapes only.
+
+Generated catalog illustration (2026-12-20; gpt-image-2, not an upstream screenshot):
+ff7recomp-android. Fictional handheld and abstract graphics; no original game artwork.
