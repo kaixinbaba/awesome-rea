@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 456" width="920" height="456" role="img" aria-labelledby="title desc">
+  <title id="title">Green flags versus red flags seen in real repository reviews</title>
+  <desc id="desc">A side-by-side comparison of five trust signals versus five warning signs observed during Awesome REA catalog checks.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .panel-good { fill: #ffffff; stroke: #15803d; stroke-width: 1.5; }
+      .panel-bad { fill: #ffffff; stroke: #9f1239; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .col-head { font: 700 13.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+      .row-label { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .row-text { font: 500 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .sep { stroke: #e5ddd4; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="920" height="456" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="454.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">SIDE-BY-SIDE SIGNALS FROM OUR REVIEW QUEUE</text>
+  <text x="32" y="66" class="heading">What separates honest repos from hype</text>
+
+  <!-- Left column: Green flags -->
+  <g transform="translate(32,88)">
+    <rect width="414" height="332" rx="12" class="panel-good"/>
+    <rect width="414" height="42" rx="12" fill="#e4f0ea"/>
+    <rect y="30" width="414" height="12" fill="#e4f0ea"/>
+    <circle cx="24" cy="21" r="6" fill="#15803d"/>
+    <text x="39" y="26" class="col-head" fill="#15803d">Usually worth reading closer</text>
+
+    <text x="20" y="66" class="row-label">01 · VERSIONS</text>
+    <text x="20" y="85" class="row-text">Names exact game revision (e.g. v3.0.1 vs v2.0.1a).</text>
+    <line x1="20" y1="99" x2="394" y2="99" class="sep"/>
+
+    <text x="20" y="122" class="row-label">02 · KNOWN BUGS</text>
+    <text x="20" y="141" class="row-text">Lists crashes, stutter, untested headsets, or AI code notes.</text>
+    <line x1="20" y1="155" x2="394" y2="155" class="sep"/>
+
+    <text x="20" y="178" class="row-label">03 · RELEASE CONTENTS</text>
+    <text x="20" y="197" class="row-text">Ships source or a local builder that reads your own disc.</text>
+    <line x1="20" y1="211" x2="394" y2="211" class="sep"/>
+
+    <text x="20" y="234" class="row-label">04 · LICENSE TIMELINE</text>
+    <text x="20" y="253" class="row-text">LICENSE file exists inside the tagged release snapshot.</text>
+    <line x1="20" y1="267" x2="394" y2="267" class="sep"/>
+
+    <text x="20" y="290" class="row-label">05 · SETUP HYGIENE</text>
+    <text x="20" y="309" class="row-text">Clear build steps; warns if macOS/Windows builds are unsigned.</text>
+  </g>
+
+  <!-- Right column: Red flags -->
+  <g transform="translate(474,88)">
+    <rect width="414" height="332" rx="12" class="panel-bad"/>
+    <rect width="414" height="42" rx="12" fill="#fce7f3"/>
+    <rect y="30" width="414" height="12" fill="#fce7f3"/>
+    <circle cx="24" cy="21" r="6" fill="#9f1239"/>
+    <text x="39" y="26" class="col-head" fill="#9f1239">Reasons we routinely skip a repo</text>
+
+    <text x="20" y="66" class="row-label">01 · VERSIONS</text>
+    <text x="20" y="85" class="row-text">Says "100% playable" with no patch level or test date.</text>
+    <line x1="20" y1="99" x2="394" y2="99" class="sep"/>
+
+    <text x="20" y="122" class="row-label">02 · KNOWN BUGS</text>
+    <text x="20" y="141" class="row-text">Blank bug list, closed Issues, or hype with no repo proof.</text>
+    <line x1="20" y1="155" x2="394" y2="155" class="sep"/>
+
+    <text x="20" y="178" class="row-label">03 · RELEASE CONTENTS</text>
+    <text x="20" y="197" class="row-text">Bundles a compiled game .exe / .dll or streams game assets.</text>
+    <line x1="20" y1="211" x2="394" y2="211" class="sep"/>
+
+    <text x="20" y="234" class="row-label">04 · LICENSE TIMELINE</text>
+    <text x="20" y="253" class="row-text">No LICENSE at the release tag (added only later on main).</text>
+    <line x1="20" y1="267" x2="394" y2="267" class="sep"/>
+
+    <text x="20" y="290" class="row-label">05 · SETUP HYGIENE</text>
+    <text x="20" y="309" class="row-text">Tells users to turn off Defender or driver signature checks.</text>
+  </g>
+
+  <text x="32" y="440" class="kicker">PATTERNS OBSERVED ACROSS 174 DECISIONS (DEC 1–21, 2026) · NOT A SECURITY AUDIT</text>
+</svg>

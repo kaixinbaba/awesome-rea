@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">五步筛查 GitHub 游戏重编译仓库流程图</title>
+  <desc id="desc">按源码仓库、Release 包体、对应版本标签的许可证、带日期的可玩证据、正版数据与系统安全边界五步核查，输出通过、暂缓留意或直接跳过三档结论。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b35309"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9c9085"/>
+    </marker>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", Inter, sans-serif; fill: #6b6158; }
+      .num { font: 600 12px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .step-title { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .step-body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+      .tag { font: 700 11px "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .out-body { font: 400 12px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+
+  <rect width="920" height="430" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="428.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 编辑部仓库筛查流程</text>
+  <text x="32" y="67" class="heading">点开一个重编译仓库，先按这 5 步过筛</text>
+  <text x="32" y="90" class="sub">哪一步卡住就停在哪一步。首页星标多、宣传写得好，不能代替发布包和提交记录本身。</text>
+
+  <g transform="translate(32,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">01 · 看源码</text>
+    <text x="16" y="50" class="step-title">有真代码和提交历史吗</text>
+    <text x="16" y="72" class="step-body">只有 README 画饼、空仓库</text>
+    <text x="16" y="90" class="step-body">或匿名搬运镜像的，直接关掉。</text>
+  </g>
+
+  <line x1="292" y1="167" x2="326" y2="167" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(330,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">02 · 查发布包</text>
+    <text x="16" y="50" class="step-title">Release 里到底装了啥</text>
+    <text x="16" y="72" class="step-body">只收源码或本地构建启动器；</text>
+    <text x="16" y="90" class="step-body">直塞编好游戏 .exe 的，直接跳过。</text>
+  </g>
+
+  <line x1="590" y1="167" x2="624" y2="167" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(628,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">03 · 对版本许可</text>
+    <text x="16" y="50" class="step-title">看具体 tag 下的 LICENSE</text>
+    <text x="16" y="72" class="step-body">别只盯默认分支首页徽章，</text>
+    <text x="16" y="90" class="step-body">核对你用的那个标签有无授权。</text>
+  </g>
+
+  <path d="M 758 220 L 758 238 L 162 238 L 162 252" fill="none" stroke="#9c9085" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <g transform="translate(32,256)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">04 · 看实证日期</text>
+    <text x="16" y="50" class="step-title">分清启动、进图与通关</text>
+    <text x="16" y="72" class="step-body">看带日期的更新说明和 Issues，</text>
+    <text x="16" y="90" class="step-body">不轻信没出处的一句“全流程可玩”。</text>
+  </g>
+
+  <line x1="292" y1="309" x2="326" y2="309" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(330,256)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">05 · 查数据与安全</text>
+    <text x="16" y="50" class="step-title">自备正版，不关系统防护</text>
+    <text x="16" y="72" class="step-body">凡要求关杀毒、禁驱动签名，</text>
+    <text x="16" y="90" class="step-body">或自动拉取游戏素材的，谨慎远离。</text>
+  </g>
+
+  <line x1="590" y1="309" x2="624" y2="309" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(628,256)">
+    <rect width="260" height="32" rx="7" fill="#e4f0ea" stroke="#15803d" stroke-width="1"/>
+    <text x="12" y="21" class="tag" fill="#15803d">通过</text>
+    <text x="52" y="21" class="out-body">来源清楚、自备正版、限制写明</text>
+
+    <rect y="37" width="260" height="32" rx="7" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="12" y="58" class="tag" fill="#a16207">留心</text>
+    <text x="52" y="58" class="out-body">代码未经人工审阅或设备未测全</text>
+
+    <rect y="74" width="260" height="32" rx="7" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="12" y="95" class="tag" fill="#9f1239">跳过</text>
+    <text x="52" y="95" class="out-body">预编译游戏包、密钥或关安全防护</text>
+  </g>
+
+  <text x="32" y="400" class="kicker">数据来源：AWESOME REA 审核台账 · 2026-12-01 至 2026-12-21（新收 128 条，跳过或关闭 46 条）</text>
+</svg>

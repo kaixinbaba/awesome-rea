@@ -1,4 +1,4 @@
-import { guidePages, groups as guideGroups } from './guides.mjs';
+import { articleGuides, articleGuideSlugs, guidePages, groups as guideGroups } from './guides.mjs';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -124,6 +124,22 @@ for (const locale of Object.keys(locales)) {
    assert(html.includes(esc(t('hero.optional'))));
   }
   if (Object.values(guidePages).includes(page)) {
+   if (articleGuideSlugs.includes(page)) {
+    const [, article] = Object.entries(articleGuides).find(([, g]) => g.slug === page);
+    const data = article.locales[locale];
+    assert(html.includes(`<h1>${esc(data.h1)}</h1>`), `${file}: article h1`);
+    assert(data.title.length <= titleLimit, `${file}: article title exceeds ${titleLimit}`);
+    assert(data.description.length <= descriptionLimit, `${file}: article description exceeds ${descriptionLimit}`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    const tech = graph.find(n => n['@type'] === 'TechArticle');
+    assert.equal(tech?.url, origin + pagePath, `${file}: TechArticle url`);
+    assert.equal(tech?.inLanguage, lang, `${file}: TechArticle lang`);
+    for (const fig of Object.values(data.figures)) {
+     assert(html.includes(`src="${fig.src}"`), `${file}: missing diagram ${fig.src}`);
+     assert((await stat(`dist${fig.src}`)).isFile(), `Missing diagram asset: dist${fig.src}`);
+    }
+    for (const old of historical) assert(!html.includes(old.url), old.id + ': article must not link to a withdrawn project');
+   } else {
    const series = page === 'guides/xenoblade-chronicles-recomp/';
    const key = series ? 'xenoblade' : 'status';
    const ids = series ? guideGroups.xenoblade : Object.values(guideGroups).flat();
@@ -157,6 +173,7 @@ for (const locale of Object.keys(locales)) {
     assert.equal((html.match(/www\.nintendo\.com\/us\/store\/products\//g) || []).length, 4);
     assert.deepEqual(data.filter(p => p.category === 'games' && /Xenoblade Chronicles/i.test(p.target)).map(p => p.id).sort(),
      [...guideGroups.xenoblade].sort(), 'Recheck the title comparison when catalog coverage changes');
+   }
    }
   }
   if (page === 'method/') {

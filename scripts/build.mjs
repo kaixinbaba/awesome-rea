@@ -61,7 +61,7 @@ for (const locale of Object.keys(locales)) {
   const termsPath = localePath(locale, 'terms/');
   const detailHref = id => localePath(locale, projectPage(id));
   const categoryHref = key => localePath(locale, categoryPage(key));
-  const guides = guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
+  const guides = guideRenderer({ locale, lang, projects, covers, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
   const itemList = records => {
     const items = records.filter(isListed);
     return { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: origin + detailHref(p.id) })) };
@@ -232,7 +232,7 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     if (historyCount) countText.push(s('category.history', { count: historyCount }));
     const catLastmod = items.map(modifiedOn).sort().at(-1) || checked;
     const catLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': catUrl, url: catUrl, name: catTitle, description: catDesc, inLanguage: lang, mainEntity: itemList(items) }).replaceAll('<', '\\u003c');
-    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${countText.map(text => `<span>${text}</span>`).join(' ')} <span>${s('common.review')} <time datetime="${catLastmod}">${catLastmod}</time></span></p>${key === 'games' ? guides.links(['xenoblade', 'status']) : ''}<h2 class="sr-only">${s('directory.title')}</h2>${catalogGrid(items, true)}</main>` + footer(page);
+    const html = head(page, { title: catTitle, description: catDesc, extraJsonLd: `<script type="application/ld+json">${catLd}</script>` }) + nav(page) + `<main id="main" class="category-page wrap"><a class="text-link" href="${home}#directory">← ${s('category.back')}</a><p class="eyebrow">${s('directory.eyebrow')}</p><h1>${s(`category.${key}`)}</h1><p class="category-lead">${s('category.lead')}</p><p class="review-date">${countText.map(text => `<span>${text}</span>`).join(' ')} <span>${s('common.review')} <time datetime="${catLastmod}">${catLastmod}</time></span></p>${key === 'games' ? guides.links(['xenoblade', 'status', 'vet']) : ''}<h2 class="sr-only">${s('directory.title')}</h2>${catalogGrid(items, true)}</main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
     noteSitemapPage(page, catLastmod);

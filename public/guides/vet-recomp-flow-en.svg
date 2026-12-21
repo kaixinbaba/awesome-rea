@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Five-step screening workflow for game recompilation repositories</title>
+  <desc id="desc">A step-by-step chart checking source code, release files, tag-level license, dated playability evidence, and safety or data boundaries, leading to three outcomes: skip, read with caution, or shortlist.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b35309"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9c9085"/>
+    </marker>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .num { font: 600 12px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .step-title { font: 700 14.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .step-body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .tag { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .out-title { font: 700 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+      .out-body { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+
+  <rect width="920" height="430" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="428.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="kicker">AWESOME REA · EDITORIAL SCREENING FLOW</text>
+  <text x="32" y="66" class="heading">Five checks before you trust a recomp repo</text>
+  <text x="32" y="88" class="sub">Stop at the first hard failure. A popular README or clean badge never overrides the actual release tag.</text>
+
+  <!-- Row 1: Steps 01, 02, 03 -->
+  <g transform="translate(32,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">01 · SOURCE</text>
+    <text x="16" y="49" class="step-title">Real code &amp; commit history</text>
+    <text x="16" y="70" class="step-body">Skip README-only teasers, blank</text>
+    <text x="16" y="87" class="step-body">forks, or anonymous mirrors.</text>
+  </g>
+
+  <line x1="292" y1="167" x2="326" y2="167" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(330,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">02 · RELEASES</text>
+    <text x="16" y="49" class="step-title">Inspect what ships inside</text>
+    <text x="16" y="70" class="step-body">Source or local builder only. Bail if</text>
+    <text x="16" y="87" class="step-body">a ZIP bundles a compiled game .exe.</text>
+  </g>
+
+  <line x1="590" y1="167" x2="624" y2="167" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(628,114)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">03 · LICENSE AT TAG</text>
+    <text x="16" y="49" class="step-title">Check the exact release tag</text>
+    <text x="16" y="70" class="step-body">Read LICENSE on the tag you plan</text>
+    <text x="16" y="87" class="step-body">to use, not just the main branch.</text>
+  </g>
+
+  <!-- Connector Row 1 to Row 2 -->
+  <path d="M 758 220 L 758 238 L 162 238 L 162 252" fill="none" stroke="#9c9085" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Row 2: Steps 04, 05 + Quick Outcomes Legend -->
+  <g transform="translate(32,256)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">04 · EVIDENCE</text>
+    <text x="16" y="49" class="step-title">Dated milestones &amp; bugs</text>
+    <text x="16" y="70" class="step-body">Separate booting, menus, chapter</text>
+    <text x="16" y="87" class="step-body">slices, and full runs. Read Issues.</text>
+  </g>
+
+  <line x1="292" y1="309" x2="326" y2="309" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(330,256)">
+    <rect width="260" height="106" rx="10" class="card"/>
+    <rect x="0" y="0" width="260" height="4" rx="2" fill="#b35309"/>
+    <text x="16" y="26" class="num">05 · SAFETY &amp; DATA</text>
+    <text x="16" y="49" class="step-title">Own copy &amp; OS hygiene</text>
+    <text x="16" y="70" class="step-body">Avoid repos disabling antivirus,</text>
+    <text x="16" y="87" class="step-body">driver signing, or fetching assets.</text>
+  </g>
+
+  <!-- Outcome stack on right -->
+  <line x1="590" y1="309" x2="624" y2="309" stroke="#b35309" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(628,256)">
+    <rect width="260" height="32" rx="7" fill="#e4f0ea" stroke="#15803d" stroke-width="1"/>
+    <text x="11" y="20" class="tag" fill="#15803d">PASS</text>
+    <text x="50" y="20" class="out-body" style="font-size:11px">Source, own copy, honest notes</text>
+
+    <rect y="37" width="260" height="32" rx="7" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="11" y="57" class="tag" fill="#a16207">HOLD</text>
+    <text x="50" y="57" class="out-body" style="font-size:11px">Unreviewed code or untested build</text>
+
+    <rect y="74" width="260" height="32" rx="7" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="11" y="94" class="tag" fill="#9f1239">SKIP</text>
+    <text x="50" y="94" class="out-body" style="font-size:11px">Game .exe, keys, or AV turned off</text>
+  </g>
+
+  <!-- Footer caption inside SVG -->
+  <text x="32" y="400" class="kicker">SOURCE: AWESOME REA REVIEW LOG · 2026-12-01 TO 2026-12-21 (128 LISTED, 46 SKIPPED OR CLOSED)</text>
+</svg>

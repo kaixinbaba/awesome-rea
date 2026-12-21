@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 456" width="920" height="456" role="img" aria-labelledby="title desc">
+  <title id="title">审核队列中常见的靠谱信号与踩坑信号对照图</title>
+  <desc id="desc">左右对照 Awesome REA 在 2026 年 12 月真实审核中遇到的 5 组典型正面信号与跳过红旗。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .panel-good { fill: #ffffff; stroke: #15803d; stroke-width: 1.5; }
+      .panel-bad { fill: #ffffff; stroke: #9f1239; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .col-head { font: 700 14px "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .row-label { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .row-text { font: 500 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .sep { stroke: #e5ddd4; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="920" height="456" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="454.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">真实审核队列的对照观察</text>
+  <text x="32" y="67" class="heading">靠谱仓库和画饼仓库，差在这 5 个细节</text>
+
+  <g transform="translate(32,88)">
+    <rect width="414" height="332" rx="12" class="panel-good"/>
+    <rect width="414" height="42" rx="12" fill="#e4f0ea"/>
+    <rect y="30" width="414" height="12" fill="#e4f0ea"/>
+    <circle cx="24" cy="21" r="6" fill="#15803d"/>
+    <text x="39" y="26" class="col-head" fill="#15803d">通常值得继续细看</text>
+
+    <text x="20" y="66" class="row-label">01 · 游戏版本</text>
+    <text x="20" y="86" class="row-text">点名具体补丁号与区版（如美欧 3.0.1 / 日版 3.0.0）</text>
+    <line x1="20" y1="99" x2="394" y2="99" class="sep"/>
+
+    <text x="20" y="122" class="row-label">02 · 已知毛病</text>
+    <text x="20" y="142" class="row-text">直说掉帧、闪烁、未测机型，甚至坦白 AI 代码未经逐行审</text>
+    <line x1="20" y1="155" x2="394" y2="155" class="sep"/>
+
+    <text x="20" y="178" class="row-label">03 · 发布包内容</text>
+    <text x="20" y="198" class="row-text">只放源码或本地构建启动器，数据靠用户自备正版拷贝</text>
+    <line x1="20" y1="211" x2="394" y2="211" class="sep"/>
+
+    <text x="20" y="234" class="row-label">04 · 许可时间线</text>
+    <text x="20" y="254" class="row-text">下载的那个 release tag 里本来就带完整的 LICENSE</text>
+    <line x1="20" y1="267" x2="394" y2="267" class="sep"/>
+
+    <text x="20" y="290" class="row-label">05 · 安装安全</text>
+    <text x="20" y="310" class="row-text">构建步骤清楚，会提前提醒 macOS 或桌面包未做签名</text>
+  </g>
+
+  <g transform="translate(474,88)">
+    <rect width="414" height="332" rx="12" class="panel-bad"/>
+    <rect width="414" height="42" rx="12" fill="#fce7f3"/>
+    <rect y="30" width="414" height="12" fill="#fce7f3"/>
+    <circle cx="24" cy="21" r="6" fill="#9f1239"/>
+    <text x="39" y="26" class="col-head" fill="#9f1239">我们日常直接跳过的红旗</text>
+
+    <text x="20" y="66" class="row-label">01 · 游戏版本</text>
+    <text x="20" y="86" class="row-text">张口就是“100% 完美通关”，却不写补丁号和实测日期</text>
+    <line x1="20" y1="99" x2="394" y2="99" class="sep"/>
+
+    <text x="20" y="122" class="row-label">02 · 已知毛病</text>
+    <text x="20" y="142" class="row-text">只放高燃演示视频，问题列表空白或干脆关掉 Issues</text>
+    <line x1="20" y1="155" x2="394" y2="155" class="sep"/>
+
+    <text x="20" y="178" class="row-label">03 · 发布包内容</text>
+    <text x="20" y="198" class="row-text">压包直接塞编好的游戏 .exe / .dll，或在线串流原版素材</text>
+    <line x1="20" y1="211" x2="394" y2="211" class="sep"/>
+
+    <text x="20" y="234" class="row-label">04 · 许可时间线</text>
+    <text x="20" y="254" class="row-text">旧发行 tag 没有 LICENSE，MIT 是事后才补到默认分支</text>
+    <line x1="20" y1="267" x2="394" y2="267" class="sep"/>
+
+    <text x="20" y="290" class="row-label">05 · 安装安全</text>
+    <text x="20" y="310" class="row-text">照着 README 走得先关 Windows 防护或禁用驱动签名校验</text>
+  </g>
+
+  <text x="32" y="440" class="kicker">归纳自 2026-12-01 至 2026-12-21 的 174 条审核记录（不构成安全审计）</text>
+</svg>
