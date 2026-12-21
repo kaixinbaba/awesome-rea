@@ -1066,3 +1066,6 @@ libabw, matio, dbfread, woff2, libzim. Fictional documents, data, and font shape
 
 Generated catalog illustration (2026-12-20; gpt-image-2, not an upstream screenshot):
 ff7recomp-android. Fictional handheld and abstract graphics; no original game artwork.
+
+Generated catalog illustrations (2026-12-21; gpt-image-2, not upstream screenshots):
+liblcf, libsidplayfp, game-music-emu, xlrd, ufbx. Fictional tiles, generic audio and data imagery, and original geometric models; no original game artwork.
