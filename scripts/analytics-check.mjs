@@ -34,6 +34,7 @@ const mockClarity=`(() => {
  window.clarity=function(...args){calls.push(args);};window.clarity.v='mock';
  document.cookie='_clck=fixture; Path=/; Domain=awesomerea.com; Secure; SameSite=Lax';
 })();`;
+const guideAssets=['/guides/vet-recomp-flow-en.svg','/guides/vet-recomp-flow-zh.svg','/guides/vet-recomp-signals-en.svg','/guides/vet-recomp-signals-zh.svg'];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];
 async function fixture(browser,{origin='https://awesomerea.com',seed,signal,storageBlocked=false,blocked=false,gate,javascript=true,width=390}={}){
@@ -48,7 +49,7 @@ async function fixture(browser,{origin='https://awesomerea.com',seed,signal,stor
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.origin===origin){
-   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...fonts];
+   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...guideAssets,...fonts];
    const file=allowed.includes(path)?(path.endsWith('/')?path+'index.html':path):(path.startsWith('/zh/')?'/zh/404.html':'/404.html');
    const type=file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/html';
    await route.fulfill({status:allowed.includes(path)?200:404,headers:{...headers,'Content-Type':type},body:await readFile('dist'+file)});

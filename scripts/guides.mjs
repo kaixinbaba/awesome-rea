@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import { localePath } from './i18n.mjs';
 import { isListed } from './catalog.mjs';
+import { vetRecompGuide } from '../src/guides/how-to-vet-a-recomp-repo.mjs';
 
-// Curated reading lists. Keep project metadata and evidence in the catalog.
+// Curated reading lists and long-form illustrated editorial articles.
+export const articleGuides = {
+  vet: vetRecompGuide,
+};
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
   status: 'guides/recomp-status/',
+  vet: vetRecompGuide.slug,
 };
-export const guideDate = '2026-12-13';
+export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
+export const guideDate = '2026-12-21';
 export const groups = {
   xenoblade: ['xc2-recomp', 'xcx-recomp'],
   zelda: ['totk-recomp', 'las-recomp', 'zelda-wwhd-recomp'],
@@ -27,25 +33,35 @@ assert.equal(records.length, new Set(records).size, 'Duplicate guide record');
 const searchTerms = {
   xenoblade: 'Xenoblade Chronicles recomp XC2 XCX editions comparison 异度神剑 异度之刃 重编译版本对照',
   status: 'game recomp status recompilation progress playability playable 游戏重编译进度 可玩性 能玩到哪',
+  vet: vetRecompGuide.searchTerms,
 };
 
-export function guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
+export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
   const catalog = new Map(projects.filter(isListed).map(p => [p.id, p]));
   const withdrawn = projects.find(p => p.id === 'savage-wind-recomp' && !isListed(p));
   for (const id of records) assert.equal(catalog.get(id)?.category, 'games', 'Review guide record: ' + id);
+  for (const article of Object.values(articleGuides)) {
+    for (const id of article.featuredProjects) assert(catalog.has(id), 'Article references unlisted project: ' + id);
+  }
   const path = key => localePath(locale, guidePages[key]);
-  const link = key => `<a href="${path(key)}">${s('guide.' + key + '.link')}</a>`;
+  const guideLabel = key => articleGuides[key] ? esc(articleGuides[key].locales[locale].link) : s('guide.' + key + '.link');
+  const link = key => `<a href="${path(key)}">${guideLabel(key)}</a>`;
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${s('guide.' + key + '.link')}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {
       return `<p class="reading-note">${s('guide.community')} <a href="${detailHref('rea')}">${s('guide.rea')}</a></p>`;
     }
-    if (!records.includes(id)) return '';
-    return links(groups.xenoblade.includes(id) ? ['xenoblade', 'status'] : ['status']);
+    const keys = [];
+    if (groups.xenoblade.includes(id)) keys.push('xenoblade');
+    if (records.includes(id)) keys.push('status');
+    for (const [key, article] of Object.entries(articleGuides)) {
+      if (article.featuredProjects.includes(id)) keys.push(key);
+    }
+    return keys.length ? links(keys) : '';
   }
   function editions() {
     return `<section class="edition-list" aria-labelledby="edition-heading">
@@ -67,11 +83,80 @@ export function guideRenderer({ locale, lang, projects, origin, home, methodPath
       <div class="record-sources">${ext(p.evidence, t('guide.evidence'))}<a href="${detailHref(id)}">${s('guide.limits')} →</a></div>
     </article>`;
   }
+  function articleCard(item) {
+    const p = catalog.get(item.id);
+    const img = covers[item.id];
+    const generated = img && img.kind === 'generated';
+    const alt = generated ? s('card.coverAltGenerated', { name: p.name }) : s('card.coverAlt', { name: p.name });
+    const thumb = img ? `<div class="guide-card-media"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="${alt}" loading="lazy" decoding="async"></div>` : '';
+    return `<article class="guide-card" id="example-${p.id}">
+      ${thumb}
+      <div class="guide-card-body">
+        <div class="record-top"><h3><a href="${detailHref(p.id)}">${esc(p.name)}</a></h3></div>
+        <p class="guide-card-meta">${esc(p.license)} · ${s('guide.dated')} <time datetime="${p.checked}">${p.checked}</time></p>
+        <p>${esc(item.note)}</p>
+        <div class="record-sources">${ext(p.evidence, t('guide.evidence'))}<a href="${detailHref(p.id)}">${s('guide.limits')} →</a></div>
+      </div>
+    </article>`;
+  }
+  function renderArticle(key) {
+    const article = articleGuides[key];
+    const data = article.locales[locale];
+    const url = origin + path(key);
+    const lastmod = article.dateModified;
+    const firstFigure = Object.values(data.figures)[0];
+    const graph = [
+      { '@type': 'BreadcrumbList', itemListElement: [
+        ['Awesome REA', home], [t('category.games'), categoryHref('games')], [data.link, path(key)],
+      ].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + href })) },
+      {
+        '@type': 'TechArticle', '@id': url + '#article', url, headline: data.h1, description: data.description,
+        inLanguage: lang, datePublished: article.datePublished, dateModified: lastmod,
+        mainEntityOfPage: url,
+        author: { '@type': 'Person', name: article.author, url: 'https://github.com/kaixinbaba' },
+        publisher: { '@type': 'Organization', name: 'Awesome REA', url: origin + home },
+        image: firstFigure ? [origin + firstFigure.src] : undefined,
+      },
+    ];
+    const extraJsonLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>`;
+    const renderFigure = figKey => {
+      const fig = data.figures[figKey];
+      return `<figure class="guide-figure"><img src="${fig.src}" width="${fig.width}" height="${fig.height}" alt="${esc(fig.alt)}" loading="lazy" decoding="async"><figcaption>${esc(fig.caption)}</figcaption></figure>`;
+    };
+    const renderTable = table => `<div class="table-scroll"><table class="guide-table"><thead><tr>${table.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td data-label="${esc(table.headers[i])}">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const body = `<main id="main" class="guide-page guide-article wrap">
+    <nav class="detail-nav" aria-label="${s('guide.breadcrumb')}"><a class="text-link" href="${home}">Awesome REA</a><span aria-hidden="true">/</span><a class="text-link" href="${categoryHref('games')}">${s('category.games')}</a></nav>
+    <article>
+      <header class="guide-intro">
+        <p class="eyebrow">${esc(data.eyebrow)} · ${esc(data.readTime)}</p>
+        <h1>${esc(data.h1)}</h1>
+        <p>${esc(data.lead)}</p>
+        <p class="guide-meta"><span>${esc(data.authorLabel)}: <a href="https://github.com/kaixinbaba" target="_blank" rel="noopener noreferrer">${esc(article.author)}</a></span><span>${esc(data.updatedLabel)}: <time datetime="${lastmod}">${lastmod}</time></span></p>
+      </header>
+      <aside class="guide-scope"><strong>${esc(data.scopeStrong)}</strong> ${esc(data.scopeText)} <a href="${methodPath}">${s('nav.method')}</a></aside>
+      <nav class="guide-toc" aria-label="${esc(data.tocLabel)}"><strong>${esc(data.tocLabel)}</strong><ol>${data.sections.map(sec => `<li><a href="#${sec.id}">${esc(sec.heading)}</a></li>`).join('')}</ol></nav>
+      ${data.sections.map(sec => `<section class="article-section" id="${sec.id}" aria-labelledby="h-${sec.id}">
+        <h2 id="h-${sec.id}">${esc(sec.heading)}</h2>
+        ${sec.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+        ${sec.cards ? `<div class="guide-card-grid">${sec.cards.map(articleCard).join('')}</div>` : ''}
+        ${sec.afterParagraphs ? sec.afterParagraphs.map(p => `<p>${esc(p)}</p>`).join('') : ''}
+        ${sec.table ? renderTable(sec.table) : ''}
+        ${sec.figure ? renderFigure(sec.figure) : ''}
+      </section>`).join('')}
+      <section class="guide-question" aria-labelledby="related-reading-heading">
+        <h2 id="related-reading-heading">${esc(data.relatedHeading)}</h2>
+        <nav class="reading-links" aria-label="${esc(data.relatedHeading)}">${data.relatedLinks.map(l => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}</nav>
+      </section>
+    </article>
+    </main>`;
+    return { headData: { title: data.title, description: data.description, extraJsonLd }, body, lastmod };
+  }
   function render(key) {
+    if (articleGuides[key]) return renderArticle(key);
     const isSeries = key === 'xenoblade';
     const sections = isSeries ? ['xenoblade'] : Object.keys(groups);
     const ids = sections.flatMap(k => groups[k]);
-    const lastmod = [guideDate, ...ids.map(id => catalog.get(id).checked)].sort().at(-1);
+    const lastmod = ['2026-12-13', ...ids.map(id => catalog.get(id).checked)].sort().at(-1);
     const url = origin + path(key);
     const title = t('guide.' + key + '.title');
     const description = t('guide.' + key + '.description');
@@ -97,7 +182,7 @@ export function guideRenderer({ locale, lang, projects, origin, home, methodPath
       </section>`).join('')}
     ${!isSeries && withdrawn ? `<p id="${withdrawn.id}" class="reading-note">${s('guide.archived', {name: withdrawn.name})} <a href="${detailHref(withdrawn.id)}">${s('history.record')}</a></p>` : ''}
     <section class="guide-question"><h2>${s('guide.' + key + '.question')}</h2><p>${s('guide.' + key + '.answer')}</p></section>
-    ${links([isSeries ? 'status' : 'xenoblade'])}
+    ${links([isSeries ? 'status' : 'xenoblade', 'vet'])}
     </main>`;
     return { headData: { title, description, extraJsonLd }, body, lastmod };
   }

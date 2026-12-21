@@ -218,6 +218,10 @@ for(const locale of Object.keys(locales)) {
     await page.goto(base + localePath(locale, guide), {waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
+    if (guide.includes('how-to-vet')) {
+     await page.locator('main img').evaluateAll(imgs => imgs.forEach(img => { img.loading = 'eager'; }));
+     await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(img => img.complete && img.naturalWidth > 0));
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), guide + ' overflow');
     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
