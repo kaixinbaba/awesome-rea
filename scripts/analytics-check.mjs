@@ -10,6 +10,7 @@ const projects=await loadProjects();
 const projectCount=projects.length;
 const coverPaths=Object.values(await loadCovers(projects)).map(cover=>cover.src);
 const guidePaths=Object.values(guidePages).flatMap(page=>['/'+page, '/zh/'+page]);
+const trustPaths=['about/','contact/','privacy/','terms/'].flatMap(page=>['/'+page, '/zh/'+page]);
 const fonts=(await readdir('dist/fonts')).filter(name=>name.endsWith('.woff2')).map(name=>'/fonts/'+name);
 const projectPath=`/projects/${projects[0].id}/`, categoryPath=`/categories/${projects[0].category}/`;
 const ID='G-KFLGGK81K8', KEY='awesomerea.analytics-consent.v1', DAY=86400000;
@@ -47,7 +48,7 @@ async function fixture(browser,{origin='https://awesomerea.com',seed,signal,stor
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.origin===origin){
-   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...fonts];
+   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...fonts];
    const file=allowed.includes(path)?(path.endsWith('/')?path+'index.html':path):(path.startsWith('/zh/')?'/zh/404.html':'/404.html');
    const type=file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/html';
    await route.fulfill({status:allowed.includes(path)?200:404,headers:{...headers,'Content-Type':type},body:await readFile('dist'+file)});
@@ -175,7 +176,7 @@ for(const [engine,launcher]of [['chromium',chromium],['webkit',webkit]]){
    results.push({engine,case:'guide referrer '+guide,mockPageviews:1});
    await f.context.close();
   }
-  for(const [path,expected]of [[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],...guidePaths.map(p=>[p,p]),['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']]){
+  for(const [path,expected]of [[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],...trustPaths.map(p=>[p,p]),...guidePaths.map(p=>[p,p]),['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']]){
    const f=await fixture(browser,{seed:choice('accepted')});
    await f.page.goto(f.origin+path+'?q=private#frag',{waitUntil:'networkidle'});
    assert.equal(f.traffic.collect.length,1,path);assert.equal(f.traffic.collect[0].page_location,f.origin+expected,path);

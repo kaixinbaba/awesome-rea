@@ -205,6 +205,15 @@ for(const locale of Object.keys(locales)) {
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const methodA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
    assert.equal(methodA11y.violations.length,0,JSON.stringify(methodA11y.violations.map(v=>v.id)));
+   for (const trust of ['about/', 'contact/', 'privacy/', 'terms/']) {
+    await page.goto(base + localePath(locale, trust), {waitUntil:'load'});
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('h1').count(), 1, trust);
+    assert.equal(await page.locator('meta[name="robots"][content="noindex"]').count(), 0, trust);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), trust + ' overflow');
+    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + trust + ' accessibility');
+   }
    for (const guide of Object.values(guidePages)) {
     await page.goto(base + localePath(locale, guide), {waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);

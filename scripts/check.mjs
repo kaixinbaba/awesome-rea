@@ -29,6 +29,16 @@ for (const [id, revision] of Object.entries(guideRevisions)) {
 }
 for (const line of headers.split('\n')) assert(line.length <= 2000, `_headers line exceeds Cloudflare Pages 2,000-character limit (${line.length}): ${line.slice(0, 40)}`);
 assert(/^  Content-Security-Policy: /m.test(headers), 'Missing enforced CSP');
+const cspLine = headers.match(/^  Content-Security-Policy: (.+)$/m)[1];
+const scriptSrc = cspLine.match(/script-src ([^;]+)/)?.[1] || '';
+assert(!scriptSrc.includes('unsafe-'), 'script-src must not allow unsafe-*');
+for (const host of ['https://pagead2.googlesyndication.com', 'https://googleads.g.doubleclick.net', 'https://fundingchoicesmessages.google.com', 'https://*.adtrafficquality.google']) {
+ assert(cspLine.includes(host), `Missing AdSense/CMP CSP host: ${host}`);
+}
+const adsTxt = await readFile('dist/ads.txt', 'utf8');
+assert(adsTxt.includes('google.com, pub-4802329815278145, DIRECT, f08c47fec0942fa0'), 'Invalid dist/ads.txt');
+const trustPages = ['about/', 'contact/', 'privacy/', 'terms/'];
+const allowedMailto = 'mailto:support@awesomerea.com';
 const esc = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const historical = data.filter(p => !isListed(p));
 function checkHistory(html, p, t) {
@@ -41,13 +51,14 @@ function checkHistory(html, p, t) {
 for (const locale of Object.keys(locales)) {
  const { lang, projects, og, t } = await loadLocale(locale, data);
  const current = projects.filter(isListed);
- for (const page of ['', 'method/', '404.html', ...Object.values(guidePages)]) {
+ for (const page of ['', 'method/', ...trustPages, '404.html', ...Object.values(guidePages)]) {
   const pagePath = localePath(locale, page);
   const file = `dist${pagePath}${pagePath.endsWith('/') ? 'index.html' : ''}`;
   const html = await readFile(file, 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes('name="description"'));
+  assert(html.includes('<meta name="google-adsense-account" content="ca-pub-4802329815278145">'), `${file}: missing AdSense account meta`);
   assert(html.includes(`rel="canonical" href="${origin}${pagePath}"`));
   assert(html.includes(`property="og:url" content="${origin}${pagePath}"`));
   assert(html.includes(`property="og:image" content="${origin}/${og}"`));
@@ -156,7 +167,19 @@ for (const locale of Object.keys(locales)) {
    for (const url of Object.values(issueLinks)) assert(html.includes(url));
    assert(html.includes(esc(t('method.lead'))));
   }
-  assert(!html.includes('mailto:'));
+  if (trustPages.includes(page)) {
+   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+   const expectedType = page === 'about/' ? 'AboutPage' : page === 'contact/' ? 'ContactPage' : 'WebPage';
+   assert.equal(ld['@type'], expectedType, `${file}: unexpected JSON-LD type`);
+   assert.equal(ld.isPartOf.url, origin + localePath(locale));
+   if (page === 'privacy/') {
+    assert(html.includes('https://adssettings.google.com/') && html.includes('https://www.aboutads.info/choices/'));
+    assert(!/\bno ads\b|无广告/i.test(html), `${file}: outdated no-ads wording`);
+   }
+   if (page === 'contact/' || page === 'terms/') assert(html.includes(`href="${allowedMailto}"`), `${file}: missing support email`);
+  }
+  const mailtoMatches = html.match(/mailto:[^"'\s<>]+/g) || [];
+  assert(mailtoMatches.every(href => href === allowedMailto), `${file}: unexpected mailto link: ${mailtoMatches.join(', ')}`);
  }
  assert((await stat(`dist/${og}`)).size > 0);
 }
@@ -176,6 +199,7 @@ for (const locale of Object.keys(locales)) {
   const html = await readFile(file, 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
+  assert.equal(html.includes('content="noindex"'), !isListed(p), `${file}: historical pages must be noindex`);
   if (!isListed(p)) {
    checkHistory(html, p, t);
    assert(html.includes(esc(t('history.correct'))));
@@ -217,6 +241,7 @@ for (const locale of Object.keys(locales)) {
   const html = await readFile(file, 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
+  assert.equal(html.includes('content="noindex"'), false, `${file}: category pages must stay indexable`);
   if (key === 'games') for (const guide of Object.values(guidePages)) assert(html.includes(`href="${localePath(locale, guide)}"`));
   assert.equal((html.match(/class="project-card"/g) || []).length, projects.filter(p => p.category === key).length);
   const list = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).mainEntity;
@@ -229,11 +254,17 @@ for (const locale of Object.keys(locales)) {
   for (const old of previous) checkHistory(html, old, t);
  }
 }
-for (const [id, byLocale] of Object.entries(JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8')))) for (const [locale, text] of Object.entries(byLocale)) assertPolicySafe(`${id} blurb (${locale})`, text);
+const loadedBlurbs = JSON.parse(await readFile('src/project-detail-blurbs.json', 'utf8'));
+for (const [id, byLocale] of Object.entries(loadedBlurbs)) {
+ const project = data.find(p => p.id === id);
+ assert(project, `${id}: blurb references unknown project`);
+ assert(!byLocale.en?.includes(project.summary.trim().slice(0, 30)), `${id}: English blurb duplicates summary`);
+ for (const [locale, text] of Object.entries(byLocale)) assertPolicySafe(`${id} blurb (${locale})`, text);
+}
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 assert(!sitemap.includes('404'));
 const expectedLocs = Object.keys(locales).flatMap(locale => {
- const pages = ['', 'method/', ...Object.values(guidePages), ...populatedCategories(data).map(([key]) => `categories/${key}/`), ...data.map(p => `projects/${p.id}/`)];
+ const pages = ['', 'method/', ...trustPages, ...Object.values(guidePages), ...populatedCategories(data).map(([key]) => `categories/${key}/`), ...data.filter(isListed).map(p => `projects/${p.id}/`)];
  return pages.map(page => `${origin}${localePath(locale, page)}`);
 });
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), expectedLocs);
