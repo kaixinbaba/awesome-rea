@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 426" width="920" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">非 Windows 平台游戏移植与重编译对照矩阵</title>
+  <desc id="desc">整理 OpenYAMM、KartPad、GT3 Revisited、Wind Waker HD Recomp、Recompia 与缩小帽 3DS 在安卓、iOS、macOS、Linux/Deck 和 3DS/VR 上的支持情况。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .panel { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .th { font: 700 11px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #6b6158; }
+      .name { font: 700 13.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .meta { font: 400 11.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .ok { fill: #e4f0ea; stroke: #15803d; stroke-width: 1; }
+      .okt { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #15803d; }
+      .warn { fill: #fef3e2; stroke: #b35309; stroke-width: 1; }
+      .warnt { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #b35309; }
+      .no { font: 400 12px "IBM Plex Mono", monospace; fill: #a89f96; }
+    </style>
+  </defs>
+  <rect width="920" height="426" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="424.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 非 WINDOWS 平台支持矩阵（2026-12-21）</text>
+  <text x="32" y="67" class="heading">离开 Windows 后，哪些收录项目真能跑？</text>
+  <text x="32" y="90" class="sub">平台信息均取自各上游仓库 README。所有项目仍需自备合法获得的游戏拷贝，不含任何游戏资产。</text>
+
+  <rect x="32" y="108" width="856" height="278" rx="10" class="panel"/>
+  <line x1="32" y1="144" x2="888" y2="144" stroke="#e5ddd4" stroke-width="1"/>
+  <text x="50" y="131" class="th">项目</text>
+  <text x="330" y="131" text-anchor="middle" class="th">安卓</text>
+  <text x="456" y="131" text-anchor="middle" class="th">iOS</text>
+  <text x="572" y="131" text-anchor="middle" class="th">macOS</text>
+  <text x="700" y="131" text-anchor="middle" class="th">Linux / Deck</text>
+  <text x="824" y="131" text-anchor="middle" class="th">3DS / VR</text>
+
+  <line x1="48" y1="184" x2="872" y2="184" stroke="#f1ece5" stroke-width="1"/>
+  <text x="50" y="164" class="name">OpenYAMM (v3.28)</text>
+  <text x="50" y="178" class="meta">魔法门 VI–VIII</text>
+  <rect x="288" y="152" width="84" height="24" rx="5" class="ok"/><text x="330" y="168" text-anchor="middle" class="okt">APK</text>
+  <rect x="414" y="152" width="84" height="24" rx="5" class="warn"/><text x="456" y="168" text-anchor="middle" class="warnt">自行编译</text>
+  <rect x="530" y="152" width="84" height="24" rx="5" class="warn"/><text x="572" y="168" text-anchor="middle" class="warnt">自行编译</text>
+  <rect x="658" y="152" width="84" height="24" rx="5" class="ok"/><text x="700" y="168" text-anchor="middle" class="okt">TAR.GZ</text>
+  <text x="824" y="169" text-anchor="middle" class="no">-</text>
+
+  <line x1="48" y1="224" x2="872" y2="224" stroke="#f1ece5" stroke-width="1"/>
+  <text x="50" y="204" class="name">KartPad (v0.8.15)</text>
+  <text x="50" y="218" class="meta">马里奥赛车 Wii · 欧版 RMCP01</text>
+  <rect x="288" y="192" width="84" height="24" rx="5" class="ok"/><text x="330" y="208" text-anchor="middle" class="okt">APK</text>
+  <rect x="414" y="192" width="84" height="24" rx="5" class="warn"/><text x="456" y="208" text-anchor="middle" class="warnt">PadMint</text>
+  <rect x="530" y="192" width="84" height="24" rx="5" class="warn"/><text x="572" y="208" text-anchor="middle" class="warnt">M 芯片</text>
+  <text x="700" y="209" text-anchor="middle" class="no">-</text>
+  <text x="824" y="209" text-anchor="middle" class="no">-</text>
+
+  <line x1="48" y1="264" x2="872" y2="264" stroke="#f1ece5" stroke-width="1"/>
+  <text x="50" y="244" class="name">GT3 Revisited (v0.9.7)</text>
+  <text x="50" y="258" class="meta">GT 赛车 3 A-Spec</text>
+  <rect x="288" y="232" width="84" height="24" rx="5" class="ok"/><text x="330" y="248" text-anchor="middle" class="okt">支持</text>
+  <rect x="414" y="232" width="84" height="24" rx="5" class="ok"/><text x="456" y="248" text-anchor="middle" class="okt">支持</text>
+  <rect x="530" y="232" width="84" height="24" rx="5" class="ok"/><text x="572" y="248" text-anchor="middle" class="okt">支持</text>
+  <rect x="658" y="232" width="84" height="24" rx="5" class="ok"/><text x="700" y="248" text-anchor="middle" class="okt">支持</text>
+  <rect x="782" y="232" width="84" height="24" rx="5" class="ok"/><text x="824" y="248" text-anchor="middle" class="okt">Quest 3</text>
+
+  <line x1="48" y1="304" x2="872" y2="304" stroke="#f1ece5" stroke-width="1"/>
+  <text x="50" y="284" class="name">Wind Waker HD Recomp</text>
+  <text x="50" y="298" class="meta">Wii U 美/欧版 · 本地构建</text>
+  <rect x="288" y="272" width="84" height="24" rx="5" class="ok"/><text x="330" y="288" text-anchor="middle" class="okt">Vulkan</text>
+  <text x="456" y="289" text-anchor="middle" class="no">-</text>
+  <rect x="530" y="272" width="84" height="24" rx="5" class="ok"/><text x="572" y="288" text-anchor="middle" class="okt">M 芯片</text>
+  <rect x="658" y="272" width="84" height="24" rx="5" class="ok"/><text x="700" y="288" text-anchor="middle" class="okt">Vulkan</text>
+  <text x="824" y="289" text-anchor="middle" class="no">-</text>
+
+  <line x1="48" y1="344" x2="872" y2="344" stroke="#f1ece5" stroke-width="1"/>
+  <text x="50" y="324" class="name">Recompia (v0.25.10)</text>
+  <text x="50" y="338" class="meta">主力版本 3.0.0</text>
+  <rect x="288" y="312" width="84" height="24" rx="5" class="ok"/><text x="330" y="328" text-anchor="middle" class="okt">APK 11+</text>
+  <text x="456" y="329" text-anchor="middle" class="no">-</text>
+  <rect x="530" y="312" width="84" height="24" rx="5" class="warn"/><text x="572" y="328" text-anchor="middle" class="warnt">已列明</text>
+  <rect x="658" y="312" width="84" height="24" rx="5" class="ok"/><text x="700" y="328" text-anchor="middle" class="okt">AppImage</text>
+  <text x="824" y="329" text-anchor="middle" class="no">-</text>
+
+  <text x="50" y="364" class="name">缩小帽 3DS (v2.2)</text>
+  <text x="50" y="378" class="meta">GBA 美/欧版 · 双屏原生</text>
+  <text x="330" y="369" text-anchor="middle" class="no">-</text>
+  <text x="456" y="369" text-anchor="middle" class="no">-</text>
+  <text x="572" y="369" text-anchor="middle" class="no">-</text>
+  <text x="700" y="369" text-anchor="middle" class="no">-</text>
+  <rect x="782" y="352" width="84" height="24" rx="5" class="ok"/><text x="824" y="368" text-anchor="middle" class="okt">CIA/3DSX</text>
+
+  <text x="32" y="408" class="kicker">绿底 = 现成包或已记载支持 · 琥珀底 = 需自行编译、侧载或限 Apple Silicon · 短横线 = 上游未列明</text>
+</svg>

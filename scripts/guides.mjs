@@ -6,6 +6,11 @@ import { routesGuide } from '../src/guides/recomp-vs-decomp-vs-reimplementation.
 import { desktopReaGuide } from '../src/guides/rea-desktop-app-alternatives.mjs';
 import { classicPortsGuide } from '../src/guides/classic-game-ports-pc-browser.mjs';
 import { toolchainGuide } from '../src/guides/open-source-re-toolchain-map.mjs';
+import { recompiaFaqGuide } from '../src/guides/recompia-faq-setup-steam-deck.mjs';
+import { gtGuide } from '../src/guides/gran-turismo-3-4-pc-decomp-status.mjs';
+import { gtaGuide } from '../src/guides/open-source-gta-engines-compared.mjs';
+import { fh1Guide } from '../src/guides/forza-horizon-1-pc-guide.mjs';
+import { handheldPortsGuide } from '../src/guides/android-steam-deck-game-ports-guide.mjs';
 import { existingGuideExtras } from '../src/guides/existing-guide-extras.mjs';
 
 // Curated reading lists and long-form illustrated editorial articles.
@@ -15,6 +20,11 @@ export const articleGuides = {
   desktop: desktopReaGuide,
   ports: classicPortsGuide,
   toolchain: toolchainGuide,
+  recompia: recompiaFaqGuide,
+  gt: gtGuide,
+  gta: gtaGuide,
+  fh1: fh1Guide,
+  handheld: handheldPortsGuide,
 };
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
@@ -24,6 +34,11 @@ export const guidePages = {
   desktop: desktopReaGuide.slug,
   ports: classicPortsGuide.slug,
   toolchain: toolchainGuide.slug,
+  recompia: recompiaFaqGuide.slug,
+  gt: gtGuide.slug,
+  gta: gtaGuide.slug,
+  fh1: fh1Guide.slug,
+  handheld: handheldPortsGuide.slug,
 };
 export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
 export const guideDate = '2026-12-21';
@@ -51,6 +66,11 @@ const searchTerms = {
   desktop: desktopReaGuide.searchTerms,
   ports: classicPortsGuide.searchTerms,
   toolchain: toolchainGuide.searchTerms,
+  recompia: recompiaFaqGuide.searchTerms,
+  gt: gtGuide.searchTerms,
+  gta: gtaGuide.searchTerms,
+  fh1: fh1Guide.searchTerms,
+  handheld: handheldPortsGuide.searchTerms,
 };
 
 export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
@@ -66,7 +86,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {

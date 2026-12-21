@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 396" width="920" height="396" role="img" aria-labelledby="title desc">
+  <title id="title">Recompia v0.25.10 常见问题速查卡</title>
+  <desc id="desc">四格速查图，涵盖安全与隐私、支持版本与存档迁移、Steam Deck 与安卓表现，以及 Mod 与联机现状。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .tag { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .ctitle { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+  <rect width="920" height="396" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="394.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · RECOMPIA V0.25.10 快照（2026-12-21）</text>
+  <text x="32" y="67" class="heading">搜 Recompia 最常问的 4 件事，一屏看清</text>
+  <text x="32" y="90" class="sub">依据 Dittobyte/Recompia 仓库 guide.md、PRIVACY.md 与 SECURITY.md 整理；需自备合法获得的拷贝。</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · 安全与隐私</text>
+    <text x="22" y="52" class="ctitle">无账号、无遥测上报</text>
+    <text x="22" y="75" class="body">GPL-3.0 开源；存档留本地，仅启动器检查更新会联网。</text>
+    <text x="22" y="95" class="body">Windows SmartScreen 可能弹未签名提示；下载只认准</text>
+    <text x="22" y="114" class="body">官方 GitHub 仓库 Dittobyte/Recompia。</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">02 · 版本与存档</text>
+    <text x="22" y="52" class="ctitle">主力已切至 3.0.0</text>
+    <text x="22" y="75" class="body">2.0.1a 仅保留有限支持并计划停更。可一键导入 Eden</text>
+    <text x="22" y="95" class="body">或 Ryujinx 存档，导入前自动备份。首次编译约 7 分钟，</text>
+    <text x="22" y="114" class="body">着色器构建需 1–2 小时，支持中途暂停。</text>
+  </g>
+
+  <g transform="translate(32,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">03 · Steam Deck 与安卓</text>
+    <text x="22" y="52" class="ctitle">原生 AppImage 与手机 APK</text>
+    <text x="22" y="75" class="body">SteamOS 上玩家实测 Deck 约 26–53 fps，16:10 铺满</text>
+    <text x="22" y="95" class="body">无黑边。安卓版需 arm64、Android 11+ 与 Vulkan 1.3，</text>
+    <text x="22" y="114" class="body">直接在手机本地构建，不需电脑中转。</text>
+  </g>
+
+  <g transform="translate(470,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#a16207"/>
+    <text x="22" y="28" class="tag" fill="#a16207">04 · Mod 与联机</text>
+    <text x="22" y="52" class="ctitle">romfs 目录挂载与 Link Play</text>
+    <text x="22" y="75" class="body">桌面端选到含 LD_C0_R.BIN 的那一层（不支持改着色</text>
+    <text x="22" y="95" class="body">器文件）。Link Play 已在 0.25.6 恢复支持 3.0.0；</text>
+    <text x="22" y="114" class="body">但独立的 World Server Co-op 仍处于关闭状态。</text>
+  </g>
+</svg>

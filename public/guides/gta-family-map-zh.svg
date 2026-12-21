@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 356" width="920" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">GTA 开源引擎与重编译项目对照图</title>
+  <desc id="desc">按游戏版本区分 OpenRW（GTA 3）、San Andreas Unity（圣安地列斯）与 GTA VCS Recomp（罪恶都市物语 PS2 美版）。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .row { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .pill { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .title { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+      .note { fill: #fef3e2; stroke: #b35309; stroke-width: 1; }
+      .notetxt { font: 500 12px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="356" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="354.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · GTA 开源项目对照</text>
+  <text x="32" y="67" class="heading">三款不同的 GTA，三条完全不同的技术路线</text>
+  <text x="32" y="90" class="sub">没有哪一个能通吃三部曲。先看清作品名字、目标平台和你手上的正版拷贝。</text>
+
+  <g transform="translate(32,108)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#15803d"/>
+    <text x="22" y="25" class="pill" fill="#15803d">GTA III（2001 PC）· 重实现</text>
+    <text x="22" y="47" class="title">OpenRW</text>
+    <text x="265" y="36" class="body">GPL-3.0-or-later · C++ · Win/Linux/macOS/BSD</text>
+    <text x="615" y="36" class="body">最近推送：2025-06 · 任务未全通</text>
+  </g>
+
+  <g transform="translate(32,178)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#b35309"/>
+    <text x="22" y="25" class="pill" fill="#b35309">圣安地列斯（PC）· UNITY 重写</text>
+    <text x="22" y="47" class="title">San Andreas Unity</text>
+    <text x="265" y="36" class="body">MIT · Unity 2020.3+ · 含安卓与多人联机</text>
+    <text x="615" y="36" class="body">最近推送：2023-06 · 明确不做完整还原</text>
+  </g>
+
+  <g transform="translate(32,248)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="25" class="pill" fill="#5b5bd6">罪恶都市物语（PS2 美版）· 重编译</text>
+    <text x="22" y="47" class="title">GTA VCS Recomp (v0.3.0)</text>
+    <text x="265" y="36" class="body">GPL-3.0 · 静态重编译 · Win(D3D11)/Linux(Vulkan)</text>
+    <text x="615" y="36" class="body">仅限 SLUS-21590 · 首编 20–60 分钟</text>
+  </g>
+
+  <rect x="32" y="318" width="856" height="24" rx="6" class="note"/>
+  <text x="46" y="334" class="notetxt">别看错标题：罪恶都市物语（VCS）不是罪恶都市（VC）。本站目前暂未收录独立的 Vice City 重编译条目。</text>
+</svg>
