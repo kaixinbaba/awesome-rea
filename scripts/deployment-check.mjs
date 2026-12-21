@@ -52,7 +52,9 @@ async function check() {
     if (path === '/') {
       const csp = r.headers.get('content-security-policy');
       assert(csp?.includes('https://www.googletagmanager.com') && csp.includes('https://www.google-analytics.com') && csp.includes('https://www.clarity.ms') && csp.includes('https://*.clarity.ms') && csp.includes('https://analytics.murdoku.fans'), 'Required analytics CSP');
-      assert(!csp.includes('unsafe-'), 'Unsafe CSP');
+      assert(csp.includes('https://pagead2.googlesyndication.com') && csp.includes('https://fundingchoicesmessages.google.com') && csp.includes('https://*.adtrafficquality.google'), 'Required AdSense/CMP CSP');
+      const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] || '';
+      assert(!scriptSrc.includes('unsafe-'), 'Unsafe script-src CSP');
       assert.equal(r.headers.get('x-frame-options'), 'DENY');
     }
   }

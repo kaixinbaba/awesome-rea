@@ -35,6 +35,8 @@ const umamiSnippet = `(function(){if(location.origin!=="https://awesomerea.com")
 // Only executable inline scripts need CSP hashes; JSON-LD data blocks are not executed and are not subject to script-src.
 // Keep the CSP line under Cloudflare Pages' 2,000-character _headers limit, or Pages silently drops it.
 const hashes = [umamiSnippet].map(snippet => createHash('sha256').update(snippet).digest('base64'));
+const adsenseClient = 'ca-pub-4802329815278145';
+const contactEmail = 'support@awesomerea.com';
 const projectPage = id => `projects/${id}/`;
 const categoryPage = key => `categories/${key}/`;
 await rm('dist' , { recursive: true, force: true });
@@ -53,6 +55,10 @@ for (const locale of Object.keys(locales)) {
   const groups = populatedCategories(projects);
   const home = localePath(locale);
   const methodPath = localePath(locale, 'method/');
+  const aboutPath = localePath(locale, 'about/');
+  const contactPath = localePath(locale, 'contact/');
+  const privacyPath = localePath(locale, 'privacy/');
+  const termsPath = localePath(locale, 'terms/');
   const detailHref = id => localePath(locale, projectPage(id));
   const categoryHref = key => localePath(locale, categoryPage(key));
   const guides = guideRenderer({ locale, lang, projects, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
@@ -73,14 +79,14 @@ for (const locale of Object.keys(locales)) {
     const alternates = Object.entries(locales).map(([code, l]) => `<link rel="alternate" hreflang="${l.lang}" href="${origin}${localePath(code, page)}">`).join('');
     const titleText = esc(title);
     const descText = esc(description);
-    return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titleText}</title><meta name="description" content="${descText}"><meta name="theme-color" content="#faf6f1">${noindex ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="${origin}${path}">${alternates}<link rel="alternate" hreflang="x-default" href="${origin}${localePath('en', page)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Awesome REA"><meta property="og:title" content="${titleText}"><meta property="og:description" content="${descText}"><meta property="og:url" content="${origin}${path}"><meta property="og:locale" content="${ogLocale}">${Object.values(locales).filter(l => l.lang !== lang).map(l => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join('')}<meta property="og:image" content="${origin}/${og}"><meta property="og:image:alt" content="${s('seo.homeDescription')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${assetUrl('styles.css')}"><script src="${assetUrl('locale.js')}" defer></script><script src="${assetUrl('analytics.js')}" defer></script><script type="text/javascript">${umamiSnippet}</script>${includeApp ? `<script type="application/ld+json">${jsonLd}</script><script src="${assetUrl('app.js')}" defer></script>` : ''}${extraJsonLd}</head><body><a class="skip" href="#main">${s('nav.skip')}</a>`;
+    return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${titleText}</title><meta name="description" content="${descText}"><meta name="theme-color" content="#faf6f1"><meta name="google-adsense-account" content="${adsenseClient}">${noindex ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="${origin}${path}">${alternates}<link rel="alternate" hreflang="x-default" href="${origin}${localePath('en', page)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Awesome REA"><meta property="og:title" content="${titleText}"><meta property="og:description" content="${descText}"><meta property="og:url" content="${origin}${path}"><meta property="og:locale" content="${ogLocale}">${Object.values(locales).filter(l => l.lang !== lang).map(l => `<meta property="og:locale:alternate" content="${l.ogLocale}">`).join('')}<meta property="og:image" content="${origin}/${og}"><meta property="og:image:alt" content="${s('seo.homeDescription')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${assetUrl('styles.css')}"><script src="${assetUrl('locale.js')}" defer></script><script src="${assetUrl('analytics.js')}" defer></script><script type="text/javascript">${umamiSnippet}</script>${includeApp ? `<script type="application/ld+json">${jsonLd}</script><script src="${assetUrl('app.js')}" defer></script>` : ''}${extraJsonLd}</head><body><a class="skip" href="#main">${s('nav.skip')}</a>`;
   }
   function nav(page) {
     return `<header class="header wrap"><a class="brand" href="${home}" aria-label="${s('nav.home')}">${brandIcon}<span>awesome<span class="brand-light">rea</span><span class="brand-dot">.</span></span></a><nav aria-label="${s('nav.label')}"><a href="${home}#directory">${s('nav.directory')}</a><a href="${home}#get-started">${s('nav.start')}</a><a href="${methodPath}">${s('nav.method')}</a>${ext(repository, t('nav.contribute'), 'nav-github')}<div class="language-switch" role="group" aria-label="${s('nav.language')}">${Object.entries(locales).map(([code, l]) => `<a data-language="${code}" lang="${l.lang}" hreflang="${l.lang}" href="${localePath(code, page)}"${code === locale ? ' aria-current="page"' : ''}>${esc(l.label)}</a>`).join('<span aria-hidden="true"> / </span>')}</div></nav></header>`;
   }
   // Indexable pages expose their public path for GA4; 404 pages omit it and stay mapped to the localized 404.
-  const consent = page => `<section id="analytics-consent" class="analytics-consent wrap" aria-labelledby="analytics-consent-title"${page === null ? '' : ` data-path="${localePath(locale, page)}"`} hidden><div><strong id="analytics-consent-title">${s('analytics.title')}</strong><p>${s('analytics.text')} <a href="${methodPath}#privacy">${s('analytics.privacy')}</a></p><p id="analytics-status" role="status" data-signal="${s('analytics.signal')}" data-preview="${s('analytics.preview')}"></p></div><div class="analytics-actions"><button type="button" id="analytics-reject">${s('analytics.reject')}</button><button type="button" id="analytics-accept">${s('analytics.accept')}</button></div></section>`;
-  const footer = page => consent(page) + `<footer class="footer wrap"><div><a class="brand" href="${home}">${brandIcon}<span>awesomerea<span class="brand-dot">.</span></span></a><p>${s('footer.independent')}</p><a class="fazier-badge" href="https://fazier.com/launches/awesomerea.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" /></a></div><div class="footer-links"><a href="${methodPath}">${s('footer.method')}</a><a href="${methodPath}#privacy">${s('footer.privacy')}</a><a href="${issueLinks.suggest}">${s('footer.suggest')} ↗</a><a href="${issueLinks.correction}">${s('footer.correct')} ↗</a>${ext(repository, t('footer.github'))}${ext('https://github.com/kaixinbaba', t('footer.curator'))}<span>${s('common.review')}: ${checked}</span><button type="button" id="analytics-settings" data-allowed="${s('analytics.allowed')}" data-off="${s('analytics.off')}" hidden>${s('analytics.settings')}</button></div></footer></body></html>`;
+  const consent = page => `<section id="analytics-consent" class="analytics-consent wrap" aria-labelledby="analytics-consent-title"${page === null ? '' : ` data-path="${localePath(locale, page)}"`} hidden><div><strong id="analytics-consent-title">${s('analytics.title')}</strong><p>${s('analytics.text')} <a href="${privacyPath}">${s('analytics.privacy')}</a></p><p id="analytics-status" role="status" data-signal="${s('analytics.signal')}" data-preview="${s('analytics.preview')}"></p></div><div class="analytics-actions"><button type="button" id="analytics-reject">${s('analytics.reject')}</button><button type="button" id="analytics-accept">${s('analytics.accept')}</button></div></section>`;
+  const footer = page => consent(page) + `<footer class="footer wrap"><div><a class="brand" href="${home}">${brandIcon}<span>awesomerea<span class="brand-dot">.</span></span></a><p>${s('footer.independent')}</p><a class="fazier-badge" href="https://fazier.com/launches/awesomerea.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" /></a></div><div class="footer-links"><a href="${aboutPath}">${s('footer.about')}</a><a href="${contactPath}">${s('footer.contact')}</a><a href="${privacyPath}">${s('footer.privacy')}</a><a href="${termsPath}">${s('footer.terms')}</a><a href="${methodPath}">${s('footer.method')}</a><a href="mailto:${contactEmail}">${contactEmail}</a><a href="${issueLinks.suggest}">${s('footer.suggest')} ↗</a><a href="${issueLinks.correction}">${s('footer.correct')} ↗</a>${ext(repository, t('footer.github'))}${ext('https://github.com/kaixinbaba', t('footer.curator'))}<span>${s('common.review')}: ${checked}</span><button type="button" id="analytics-settings" data-allowed="${s('analytics.allowed')}" data-off="${s('analytics.off')}" hidden>${s('analytics.settings')}</button></div></footer></body></html>`;
   function cover(p, { detail = false } = {}) {
     const image = covers[p.id];
     const generated = image && isGeneratedCover(image);
@@ -154,8 +160,44 @@ ${section('method.checkedTitle', ['method.checked1', 'method.checked2', 'method.
 ${section('method.taxonomyTitle', ['method.taxonomy1', 'method.taxonomy2', 'method.taxonomy3'], '', `<p>${ext(repository + '/blob/main/src/projects.json', t('method.catalogLink'))}</p>`)}
 ${section('method.inclusionTitle', ['method.inclusion1', 'method.inclusion2', 'method.inclusion3'], 'inclusion')}
 ${section('method.rightsTitle', ['method.rights1', 'method.rights2', 'method.rights3'])}
-${section('method.correctionsTitle', ['method.corrections1', 'method.corrections2'], 'corrections', `<p><a href="${issueLinks.suggest}">${s('footer.suggest')}</a> · <a href="${issueLinks.correction}">${s('footer.correct')}</a> · <a href="${issueLinks.bug}">${s('method.bugLink')}</a></p><p>${ext(repository + '/blob/main/' + (locale === 'en' ? 'CONTRIBUTING.md' : 'CONTRIBUTING.zh-CN.md'), t('method.guideLink'))} · ${ext('https://github.com/kaixinbaba', t('method.maintainerLink'))}</p>`)}
-${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.privacy3'], 'privacy')}<p class="review-date">${s('method.reviewed')} ${checked}</p></main>` + footer('method/');
+${section('method.correctionsTitle', ['method.corrections1', 'method.corrections2'], 'corrections', `<p><a href="mailto:${contactEmail}">${contactEmail}</a> · <a href="${contactPath}">${s('footer.contact')}</a> · <a href="${issueLinks.suggest}">${s('footer.suggest')}</a> · <a href="${issueLinks.correction}">${s('footer.correct')}</a> · <a href="${issueLinks.bug}">${s('method.bugLink')}</a></p><p>${ext(repository + '/blob/main/' + (locale === 'en' ? 'CONTRIBUTING.md' : 'CONTRIBUTING.zh-CN.md'), t('method.guideLink'))} · ${ext('https://github.com/kaixinbaba', t('method.maintainerLink'))}</p>`)}
+${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.privacy3'], 'privacy', `<p><a href="${privacyPath}">${s('footer.privacy')} →</a> · <a href="${termsPath}">${s('footer.terms')} →</a></p>`)}<p class="review-date">${s('method.reviewed')} ${checked}</p></main>` + footer('method/');
+  const emailLink = `<p><a href="mailto:${contactEmail}">${contactEmail}</a></p>`;
+  const trustPageLd = (type, page, titleKey, descKey) => `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': type, url: origin + localePath(locale, page), inLanguage: lang,
+    name: t(titleKey), description: t(descKey), isPartOf: websiteLd,
+  }).replaceAll('<', '\\u003c')}</script>`;
+  const policyMain = (prefix, content, page, type, titleKey, descKey) =>
+    head(page, { title: t(titleKey), description: t(descKey), extraJsonLd: trustPageLd(type, page, titleKey, descKey) }) +
+    nav(page) +
+    `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s(`${prefix}.eyebrow`)}</p><h1>${s(`${prefix}.title`)}</h1><p class="method-lead">${s(`${prefix}.lead`)}</p>${content}<p class="review-date">${s('privacy.updated')} ${checked}</p></main>` +
+    footer(page);
+  const aboutHtml = policyMain('about',
+    section('about.whoTitle', ['about.who1', 'about.who2'], '', `<p>${ext(repository, 'kaixinbaba/awesome-rea')} · ${ext('https://github.com/kaixinbaba', t('footer.curator'))}</p>`) +
+    section('about.missionTitle', ['about.mission1', 'about.mission2', 'about.mission3'], '', `<p><a href="${methodPath}">${s('footer.method')} →</a></p>`) +
+    section('about.contactTitle', ['about.contact1'], '', `<p><a href="mailto:${contactEmail}">${contactEmail}</a> · <a href="${contactPath}">${s('footer.contact')} →</a></p>`),
+    'about/', 'AboutPage', 'seo.aboutTitle', 'seo.aboutDescription');
+  const contactHtml = policyMain('contact',
+    section('contact.emailTitle', ['contact.email1', 'contact.email2'], '', emailLink) +
+    section('contact.githubTitle', ['contact.github1'], '', `<p><a href="${issueLinks.suggest}">${s('footer.suggest')} ↗</a> · <a href="${issueLinks.correction}">${s('footer.correct')} ↗</a> · <a href="${issueLinks.bug}">${s('method.bugLink')} ↗</a></p>`) +
+    section('contact.noticeTitle', ['contact.notice1']),
+    'contact/', 'ContactPage', 'seo.contactTitle', 'seo.contactDescription');
+  const privacyHtml = policyMain('privacy',
+    section('privacy.overviewTitle', ['privacy.overview1']) +
+    section('privacy.adsTitle', ['privacy.ads1', 'privacy.ads2', 'privacy.ads3'], 'advertising', `<p>${ext('https://adssettings.google.com/', t('privacy.adsLinkGoogle'))} · ${ext('https://www.aboutads.info/choices/', t('privacy.adsLinkAbout'))} · ${ext('https://policies.google.com/technologies/partner-sites', t('privacy.adsLinkPolicies'))}</p>`) +
+    section('privacy.cmpTitle', ['privacy.cmp1']) +
+    section('privacy.analyticsTitle', ['privacy.analytics1', 'privacy.analytics2', 'privacy.analytics3']) +
+    section('privacy.thirdPartyTitle', ['privacy.thirdParty1', 'privacy.thirdParty2']) +
+    section('privacy.contactTitle', ['privacy.contact1'], '', `<p><a href="mailto:${contactEmail}">${contactEmail}</a> · <a href="${contactPath}">${s('footer.contact')}</a> · <a href="${termsPath}">${s('footer.terms')}</a></p>`),
+    'privacy/', 'WebPage', 'seo.privacyTitle', 'seo.privacyDescription');
+  const termsHtml = policyMain('terms',
+    section('terms.useTitle', ['terms.use1', 'terms.use2']) +
+    section('terms.rightsTitle', ['terms.rights1', 'terms.rights2']) +
+    section('terms.conductTitle', ['terms.conduct1']) +
+    section('terms.takedownTitle', ['terms.takedown1'], 'takedown', emailLink) +
+    section('terms.warrantyTitle', ['terms.warranty1']) +
+    section('terms.changesTitle', ['terms.changes1'], '', `<p><a href="${contactPath}">${s('footer.contact')} →</a> · <a href="${privacyPath}">${s('footer.privacy')} →</a></p>`),
+    'terms/', 'WebPage', 'seo.termsTitle', 'seo.termsDescription');
   const notFound = head('404.html', { title: t('seo.notFoundTitle'), description: t('seo.notFoundDescription'), noindex: true }) + nav('404.html') + `<main id="main" class="not-found wrap"><p class="eyebrow">${s('notFound.eyebrow')}</p><h1>${s('notFound.title1')}<br>${s('notFound.title2')}</h1><p>${s('notFound.text')}</p><a class="button primary" href="${home}">${s('method.back')} →</a></main>` + footer(null);
   await mkdir(`dist${methodPath}`, { recursive: true });
   await writeFile(`dist${home}index.html`, index);
@@ -163,6 +205,12 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
   await writeFile(`dist${home}404.html`, notFound);
   noteSitemapPage('', checked);
   noteSitemapPage('method/', checked);
+  for (const [page, content] of [['about/', aboutHtml], ['contact/', contactHtml], ['privacy/', privacyHtml], ['terms/', termsHtml]]) {
+    const dir = `dist${localePath(locale, page)}`;
+    await mkdir(dir, { recursive: true });
+    await writeFile(`${dir}index.html`, content);
+    noteSitemapPage(page, checked);
+  }
 
   for (const [key, page] of Object.entries(guidePages)) {
     const { headData, body, lastmod } = guides.render(key);
@@ -267,6 +315,7 @@ ${p.reviewFirst ? '' : `<p><span class="evidence-label">${s('detail.checked')}</
     const html = head(page, {
       title,
       description,
+      noindex: archived,
       extraJsonLd: `<script type="application/ld+json">${projectLd}</script>`,
     }) + nav(page) + `<main id="main" class="project-detail wrap">
 <nav class="detail-nav" aria-label="breadcrumb"><a class="text-link" href="${home}#directory">← ${s('detail.backHome')}</a><a class="text-link" href="${categoryHref(p.category)}">${s('detail.backCategory', { category: t(`category.${p.category}`) })}</a></nav>
@@ -275,8 +324,10 @@ ${projectDetail(p, subtitle)}
 </main>` + footer(page);
     await mkdir(`dist${localePath(locale, page)}`, { recursive: true });
     await writeFile(`dist${localePath(locale, page)}index.html`, html);
-    noteSitemapPage(page, modifiedOn(p));
-    if (guides.related(p.id)) noteSitemapPage(page, guideDate);
+    if (!archived) {
+      noteSitemapPage(page, modifiedOn(p));
+      if (guides.related(p.id)) noteSitemapPage(page, guideDate);
+    }
   }
 }
 
@@ -284,6 +335,6 @@ await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/
 const uniquePages = [...pageLastmod.keys()];
 const sitemapItems = Object.keys(locales).flatMap(locale => uniquePages.map(page => `<url><loc>${origin}${localePath(locale, page)}</loc><lastmod>${pageLastmod.get(page)}</lastmod>${Object.entries(locales).map(([code, l]) => `<xhtml:link rel="alternate" hreflang="${l.lang}" href="${origin}${localePath(code, page)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${localePath('en', page)}"/></url>`));
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${sitemapItems.join('')}</urlset>`);
-await writeFile('dist/_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans ${hashes.map(hash => `'sha256-${hash}'`).join(' ')}; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com https://c.bing.com https://c.clarity.ms https://fazier.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n`);
+await writeFile('dist/_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google ${hashes.map(hash => `'sha256-${hash}'`).join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com https://c.bing.com https://c.clarity.ms https://fazier.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googleusercontent.com https://*.adtrafficquality.google; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://analytics.murdoku.fans https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n`);
 const pageCount = sitemapItems.length;
 console.log(`Built ${Object.keys(locales).length} locales, ${pageCount} indexable HTML routes + localized 404s, ${source.length} entries, ${Object.keys(covers).length} covers → dist/ (${origin}); sitemap urls=${sitemapItems.length}`);
