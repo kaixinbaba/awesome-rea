@@ -34,7 +34,16 @@ const mockClarity=`(() => {
  window.clarity=function(...args){calls.push(args);};window.clarity.v='mock';
  document.cookie='_clck=fixture; Path=/; Domain=awesomerea.com; Secure; SameSite=Lax';
 })();`;
-const guideAssets=['/guides/vet-recomp-flow-en.svg','/guides/vet-recomp-flow-zh.svg','/guides/vet-recomp-signals-en.svg','/guides/vet-recomp-signals-zh.svg'];
+const guideAssets=[
+  '/guides/vet-recomp-flow-en.svg','/guides/vet-recomp-flow-zh.svg',
+  '/guides/vet-recomp-signals-en.svg','/guides/vet-recomp-signals-zh.svg',
+  '/guides/routes-matrix-en.svg','/guides/routes-matrix-zh.svg',
+  '/guides/desktop-gaps-en.svg','/guides/desktop-gaps-zh.svg',
+  '/guides/platforms-stack-en.svg','/guides/platforms-stack-zh.svg',
+  '/guides/toolchain-layers-en.svg','/guides/toolchain-layers-zh.svg',
+  '/guides/recomp-ruler-en.svg','/guides/recomp-ruler-zh.svg',
+  '/guides/xenoblade-map-en.svg','/guides/xenoblade-map-zh.svg',
+];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];
 async function fixture(browser,{origin='https://awesomerea.com',seed,signal,storageBlocked=false,blocked=false,gate,javascript=true,width=390}={}){

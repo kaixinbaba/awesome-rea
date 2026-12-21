@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">经典游戏移植在不同平台上的真实卡点</title>
+  <desc id="desc">对比 Windows、Linux/Steam Deck、macOS/移动端和浏览器 WebAssembly/WebGPU 在经典游戏重实现中的支持程度与常见门槛。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .plat { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .tag { font: 700 10.5px "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #4a423c; }
+    </style>
+  </defs>
+  <rect width="920" height="390" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="388.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 平台差异对照</text>
+  <text x="32" y="67" class="heading">同一款老游戏，换个平台卡点完全不同</text>
+  <text x="32" y="90" class="sub">所有示例均要求自备正版光盘或 PC 安装包；浏览器移植也不是免装即玩的免费游戏站。</text>
+
+  <g transform="translate(32,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#15803d"/>
+    <text x="16" y="32" class="plat">Windows x64</text>
+    <text x="16" y="51" class="tag" fill="#15803d">主力首发平台</text>
+    <text x="16" y="80" class="body">绝大多数启动器和重编译</text>
+    <text x="16" y="99" class="body">项目都优先在这里跑通。</text>
+    <text x="16" y="132" class="body">留意：AVX2 / Vulkan 1.3</text>
+    <text x="16" y="151" class="body">门槛、NVIDIA 卡顿，以及</text>
+    <text x="16" y="170" class="body">区版要求（如仅美版 ISO）。</text>
+  </g>
+
+  <g transform="translate(249,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#b35309"/>
+    <text x="16" y="32" class="plat">Linux / Deck</text>
+    <text x="16" y="51" class="tag" fill="#b35309">项目差异大</text>
+    <text x="16" y="80" class="body">用 SDL3 和 Vulkan 的</text>
+    <text x="16" y="99" class="body">项目适配往往比较顺。</text>
+    <text x="16" y="132" class="body">留意：掌机帧率偏低、部分</text>
+    <text x="16" y="151" class="body">AMD 驱动挂起，及 Linux</text>
+    <text x="16" y="170" class="body">下 Chrome 默认关 WebGPU。</text>
+  </g>
+
+  <g transform="translate(466,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#a16207"/>
+    <text x="16" y="32" class="plat">macOS / 移动端</text>
+    <text x="16" y="51" class="tag" fill="#a16207">挑项目看支持</text>
+    <text x="16" y="80" class="body">Apple 芯片在部分引擎</text>
+    <text x="16" y="99" class="body">项目上体验不错。</text>
+    <text x="16" y="132" class="body">留意：包体常未签名、仅限</text>
+    <text x="16" y="151" class="body">实验性源码编译，安卓端</text>
+    <text x="16" y="170" class="body">不同芯片驱动表现差异大。</text>
+  </g>
+
+  <g transform="translate(683,114)">
+    <rect width="205" height="224" rx="10" class="card"/>
+    <rect width="205" height="5" rx="2.5" fill="#5b5bd6"/>
+    <text x="16" y="32" class="plat">浏览器（Wasm）</text>
+    <text x="16" y="51" class="tag" fill="#5b5bd6">早期技术验证</text>
+    <text x="16" y="80" class="body">像 ps2-web-recomp 目前</text>
+    <text x="16" y="99" class="body">仅跑通 2 款验证作品，依赖</text>
+    <text x="16" y="118" class="body">WebGPU 渲染。</text>
+    <text x="16" y="151" class="body">留意：未实现系统调用会</text>
+    <text x="16" y="170" class="body">直接卡住，且不内置游戏。</text>
+  </g>
+
+  <text x="32" y="366" class="kicker">这不是“点开即玩的免费网页游戏”：所有数据都需用户从合法拥有的拷贝本地提供</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 404" width="920" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">四款开源桌面创意软件重实现的能力边界</title>
+  <desc id="desc">汇总 LightCraft、CADCraft、EffectCraft、PhotoCraft 的阶段、许可证和 README 明确标注的缺口。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .name { font: 700 15.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #4a423c; }
+      .pill { font: 700 10.5px "PingFang SC", "Microsoft YaHei", sans-serif; }
+    </style>
+  </defs>
+  <rect width="920" height="404" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="402.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 桌面软件替代实况</text>
+  <text x="32" y="67" class="heading">四款 Rust 重实现，现在各自卡在哪</text>
+  <text x="32" y="90" class="sub">四款都还顶不上商业主力软件。以下缺口来自 2026-10-12 核对的各自固定 README。</text>
+
+  <g transform="translate(32,112)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">LightCraft</text>
+    <text x="18" y="48" class="label">对标：Lightroom 工作流 · Rust</text>
+    <rect x="330" y="16" width="72" height="22" rx="11" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="345" y="31" class="pill" fill="#a16207">ALPHA</text>
+    <text x="18" y="76" class="body">主要缺口：相机色彩校准与部分压缩 RAW 不全，</text>
+    <text x="18" y="95" class="body">部分文件会退回内嵌 JPEG 预览；HDR 显示、</text>
+    <text x="18" y="114" class="body">视频与多个经典模块暂未补齐。</text>
+  </g>
+
+  <g transform="translate(468,112)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">CADCraft</text>
+    <text x="18" y="48" class="label">对标：AutoCAD 工作流 · Rust</text>
+    <rect x="308" y="16" width="94" height="22" rx="11" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="320" y="31" class="pill" fill="#9f1239">PRE-ALPHA</text>
+    <text x="18" y="76" class="body">主要缺口：精确制图、块编辑和打印样式未完成；</text>
+    <text x="18" y="95" class="body">保存时会丢弃未建模图元，导出的 DWG 也没在</text>
+    <text x="18" y="114" class="body">AutoCAD 里核验过。务必用副本试。</text>
+  </g>
+
+  <g transform="translate(32,254)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">EffectCraft</text>
+    <text x="18" y="48" class="label">对标：After Effects 工作流 · Rust</text>
+    <rect x="330" y="16" width="72" height="22" rx="11" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="345" y="31" class="pill" fill="#a16207">ALPHA</text>
+    <text x="18" y="76" class="body">主要缺口：不支持导入 AEP/AEPX，也不支持</text>
+    <text x="18" y="95" class="body">AE 插件。渲染结果等价性未获证实，作者自己</text>
+    <text x="18" y="114" class="body">也不建议拿它顶替客户交付项目。</text>
+  </g>
+
+  <g transform="translate(468,254)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">PhotoCraft</text>
+    <text x="18" y="48" class="label">对标：Photoshop 工作流 · Rust</text>
+    <rect x="296" y="16" width="106" height="22" rx="11" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="309" y="31" class="pill" fill="#9f1239">早期 ALPHA</text>
+    <text x="18" y="76" class="body">主要缺口：作者明说还不能替代日常专业修图。</text>
+    <text x="18" y="95" class="body">AI 功能、画笔工具、排版深度与第三方插件</text>
+    <text x="18" y="114" class="body">兼容性都还在补。</text>
+  </g>
+</svg>

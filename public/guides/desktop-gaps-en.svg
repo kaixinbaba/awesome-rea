@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 404" width="920" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">What four open-source creative-app reimplementations can and cannot do</title>
+  <desc id="desc">Matrix summarizing maturity stage, license, key documented gaps, and replacement readiness for LightCraft, CADCraft, EffectCraft, and PhotoCraft.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .name { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423c; }
+      .pill { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="920" height="404" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="402.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · DESKTOP APP REALITY CHECK</text>
+  <text x="32" y="66" class="heading">Four Rust reimplementations: where each stands</text>
+  <text x="32" y="88" class="sub">None of these is a drop-in replacement for paid client work yet. Checked from pinned READMEs on 2026-10-12.</text>
+
+  <!-- 2x2 grid -->
+  <g transform="translate(32,112)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">LightCraft</text>
+    <text x="18" y="48" class="label">TARGET: LIGHTROOM WORKFLOWS · RUST</text>
+    <rect x="330" y="16" width="72" height="22" rx="11" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="348" y="31" class="pill" fill="#a16207">ALPHA</text>
+    <text x="18" y="75" class="body">Gaps: incomplete camera color calibration and</text>
+    <text x="18" y="93" class="body">compressed RAW support; some files fall back</text>
+    <text x="18" y="111" class="body">to JPEG previews. HDR display &amp; video missing.</text>
+  </g>
+
+  <g transform="translate(468,112)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">CADCraft</text>
+    <text x="18" y="48" class="label">TARGET: AUTOCAD WORKFLOWS · RUST</text>
+    <rect x="314" y="16" width="88" height="22" rx="11" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="326" y="31" class="pill" fill="#9f1239">PRE-ALPHA</text>
+    <text x="18" y="75" class="body">Gaps: precision drafting, block editing, and plot</text>
+    <text x="18" y="93" class="body">styles incomplete. Saving drops unmodeled</text>
+    <text x="18" y="111" class="body">entities; DWG output untested in AutoCAD.</text>
+  </g>
+
+  <g transform="translate(32,254)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">EffectCraft</text>
+    <text x="18" y="48" class="label">TARGET: AFTER EFFECTS WORKFLOWS · RUST</text>
+    <rect x="330" y="16" width="72" height="22" rx="11" fill="#fef3e2" stroke="#a16207" stroke-width="1"/>
+    <text x="348" y="31" class="pill" fill="#a16207">ALPHA</text>
+    <text x="18" y="75" class="body">Gaps: AEP/AEPX import and After Effects</text>
+    <text x="18" y="93" class="body">plug-ins unsupported. Render parity unproven;</text>
+    <text x="18" y="111" class="body">not recommended for paid client projects.</text>
+  </g>
+
+  <g transform="translate(468,254)">
+    <rect width="420" height="126" rx="10" class="card"/>
+    <text x="18" y="30" class="name">PhotoCraft</text>
+    <text x="18" y="48" class="label">TARGET: PHOTOSHOP WORKFLOWS · RUST</text>
+    <rect x="302" y="16" width="100" height="22" rx="11" fill="#fce7f3" stroke="#9f1239" stroke-width="1"/>
+    <text x="313" y="31" class="pill" fill="#9f1239">EARLY ALPHA</text>
+    <text x="18" y="75" class="body">Gaps: author states it cannot replace daily</text>
+    <text x="18" y="93" class="body">Photoshop work yet. AI tools, typography depth,</text>
+    <text x="18" y="111" class="body">and plug-in compatibility remain incomplete.</text>
+  </g>
+</svg>

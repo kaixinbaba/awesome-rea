@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 332" width="920" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">游戏重编译进度 4 档标尺</title>
+  <desc id="desc">区分能进菜单、能进入实机、能玩部分章节和作者报告可通关四档常见进度。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .num { font: 700 11px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .title { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+      .ex { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="332" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="330.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 进度判断标尺</text>
+  <text x="32" y="67" class="heading">同样一句“可玩”，其实差着 4 个台阶</text>
+  <text x="32" y="90" class="sub">别把第 1 档当成第 4 档。看进度时顺手把游戏版本号和核对日期一起对上。</text>
+
+  <rect x="32" y="114" width="210" height="10" rx="5" fill="#e5ddd4"/>
+  <rect x="248" y="114" width="210" height="10" rx="5" fill="#f3d6a4"/>
+  <rect x="464" y="114" width="210" height="10" rx="5" fill="#f0b67f"/>
+  <rect x="680" y="114" width="208" height="10" rx="5" fill="#86efac"/>
+
+  <g transform="translate(32,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="27" class="num" fill="#6b6158">第 1 档 · 能启动</text>
+    <text x="16" y="51" class="title">标题画面与菜单</text>
+    <text x="16" y="77" class="body">程序能拉起，能看见菜单</text>
+    <text x="16" y="96" class="body">或开场声音，未进实机。</text>
+    <text x="16" y="129" class="ex">早期验证阶段</text>
+  </g>
+
+  <g transform="translate(249,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="27" class="num" fill="#a16207">第 2 档 · 进实机</text>
+    <text x="16" y="51" class="title">开场战斗或单场</text>
+    <text x="16" y="77" class="body">能进新手战或跑一圈赛，</text>
+    <text x="16" y="96" class="body">贴图错误与闪退仍常见。</text>
+    <text x="16" y="129" class="ex">XC2 · XCX · MKW</text>
+  </g>
+
+  <g transform="translate(466,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="27" class="num" fill="#b35309">第 3 档 · 部分章节</text>
+    <text x="16" y="51" class="title">前几章能正常玩</text>
+    <text x="16" y="77" class="body">序章和早期关卡可玩，</text>
+    <text x="16" y="96" class="body">中后期章节仍在测试中。</text>
+    <text x="16" y="129" class="ex">B2recomp · TOTK</text>
+  </g>
+
+  <g transform="translate(683,138)">
+    <rect width="205" height="148" rx="10" class="card"/>
+    <text x="16" y="27" class="num" fill="#15803d">第 4 档 · 报告通关</text>
+    <text x="16" y="51" class="title">从头到尾打通</text>
+    <text x="16" y="77" class="body">作者记录已完成全流程，</text>
+    <text x="16" y="96" class="body">边缘场景仍可能有小问题。</text>
+    <text x="16" y="129" class="ex">WWHD · GT3 Revisited</text>
+  </g>
+
+  <text x="32" y="311" class="kicker">以上里程碑均来自项目作者自述 · 本站未做实机通关测试</text>
+</svg>

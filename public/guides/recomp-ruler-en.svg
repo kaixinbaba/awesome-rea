@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 332" width="920" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">Four-stage ruler for reading game recompilation status</title>
+  <desc id="desc">Scale separating builds/boots, enters gameplay, partial chapters, and author-reported full playthrough.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .num { font: 700 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .title { font: 700 14.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .ex { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="332" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="330.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · PROGRESS RULER</text>
+  <text x="32" y="66" class="heading">Four very different meanings of “playable”</text>
+  <text x="32" y="88" class="sub">Never assume Stage 1 implies Stage 4. Always read the dated README next to the exact game version.</text>
+
+  <!-- Progress track -->
+  <rect x="32" y="114" width="210" height="10" rx="5" fill="#e5ddd4"/>
+  <rect x="248" y="114" width="210" height="10" rx="5" fill="#f3d6a4"/>
+  <rect x="464" y="114" width="210" height="10" rx="5" fill="#f0b67f"/>
+  <rect x="680" y="114" width="208" height="10" rx="5" fill="#86efac"/>
+
+  <g transform="translate(32,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="26" class="num" fill="#6b6158">STAGE 1 · BOOTS</text>
+    <text x="16" y="49" class="title">Menus &amp; intro</text>
+    <text x="16" y="74" class="body">Launcher runs, title screen</text>
+    <text x="16" y="92" class="body">renders, maybe audio plays.</text>
+    <text x="16" y="128" class="ex">Early proof of concept</text>
+  </g>
+
+  <g transform="translate(249,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="26" class="num" fill="#a16207">STAGE 2 · IN-GAME</text>
+    <text x="16" y="49" class="title">Enters gameplay</text>
+    <text x="16" y="74" class="body">Opening battle or test race</text>
+    <text x="16" y="92" class="body">works; crashes stay common.</text>
+    <text x="16" y="128" class="ex">XC2 · XCX · MKW</text>
+  </g>
+
+  <g transform="translate(466,138)">
+    <rect width="204" height="148" rx="10" class="card"/>
+    <text x="16" y="26" class="num" fill="#b35309">STAGE 3 · CHAPTERS</text>
+    <text x="16" y="49" class="title">Partial campaign</text>
+    <text x="16" y="74" class="body">Prologue or early chapters</text>
+    <text x="16" y="92" class="body">run; late game still untested.</text>
+    <text x="16" y="128" class="ex">B2recomp · TOTK</text>
+  </g>
+
+  <g transform="translate(683,138)">
+    <rect width="205" height="148" rx="10" class="card"/>
+    <text x="16" y="26" class="num" fill="#15803d">STAGE 4 · REPORTED END</text>
+    <text x="16" y="49" class="title">Start to finish</text>
+    <text x="16" y="74" class="body">Author reports a full run;</text>
+    <text x="16" y="92" class="body">edge-case bugs still exist.</text>
+    <text x="16" y="128" class="ex">WWHD · GT3 Revisited</text>
+  </g>
+
+  <text x="32" y="311" class="kicker">ALL MILESTONES ABOVE ARE AUTHOR-REPORTED · AWESOME REA DOES NOT PLAYTEST LISTINGS</text>
+</svg>

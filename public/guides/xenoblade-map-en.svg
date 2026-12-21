@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Xenoblade Chronicles editions and current directory coverage</title>
+  <desc id="desc">Four-card map distinguishing Definitive Edition, X Definitive Edition, Xenoblade Chronicles 2, and Xenoblade Chronicles 3, showing which two have catalog entries.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .card-in { fill: #ffffff; stroke: #15803d; stroke-width: 1.5; }
+      .card-out { fill: #f4efe8; stroke: #d7cec3; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .title { font: 700 14px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+  <rect width="920" height="340" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="338.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · EDITION MAP</text>
+  <text x="32" y="66" class="heading">Four different games — do not mix up their repos</text>
+  <text x="32" y="88" class="sub">Evidence for XC2 never proves what runs in XCX. “Not listed” means no catalog record here, not that none can exist.</text>
+
+  <g transform="translate(32,114)">
+    <rect width="204" height="172" rx="10" class="card-out"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">NOT LISTED HERE</text>
+    <text x="16" y="54" class="title">Xenoblade Chronicles:</text>
+    <text x="16" y="72" class="title">Definitive Edition</text>
+    <text x="16" y="102" class="body">Original 1st game remake.</text>
+    <text x="16" y="122" class="body">No matching entry in</text>
+    <text x="16" y="140" class="body">this directory yet.</text>
+  </g>
+
+  <g transform="translate(249,114)">
+    <rect width="204" height="172" rx="10" class="card-in"/>
+    <rect width="204" height="32" rx="10" fill="#e4f0ea"/><rect y="20" width="204" height="12" fill="#e4f0ea"/>
+    <text x="16" y="21" class="tag" fill="#15803d">LISTED · XCX RECOMP</text>
+    <text x="16" y="54" class="title">Xenoblade Chronicles X:</text>
+    <text x="16" y="72" class="title">Definitive Edition</text>
+    <text x="16" y="102" class="body">Windows static recomp.</text>
+    <text x="16" y="122" class="body">New Game &amp; intro play;</text>
+    <text x="16" y="140" class="body">full run unconfirmed.</text>
+  </g>
+
+  <g transform="translate(466,114)">
+    <rect width="204" height="172" rx="10" class="card-in"/>
+    <rect width="204" height="32" rx="10" fill="#e4f0ea"/><rect y="20" width="204" height="12" fill="#e4f0ea"/>
+    <text x="16" y="21" class="tag" fill="#15803d">LISTED · XC2 RECOMP</text>
+    <text x="16" y="54" class="title">Xenoblade Chronicles 2</text>
+    <text x="16" y="72" class="title">(Switch, 2017)</text>
+    <text x="16" y="102" class="body">3.0.1 NA/EU or 3.0.0 JP.</text>
+    <text x="16" y="122" class="body">Reaches Goldmouth;</text>
+    <text x="16" y="140" class="body">cloud texture flicker.</text>
+  </g>
+
+  <g transform="translate(683,114)">
+    <rect width="205" height="172" rx="10" class="card-out"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">NOT LISTED HERE</text>
+    <text x="16" y="54" class="title">Xenoblade Chronicles 3</text>
+    <text x="16" y="72" class="title">(Switch, 2022)</text>
+    <text x="16" y="102" class="body">Separate mainline title.</text>
+    <text x="16" y="122" class="body">No matching entry in</text>
+    <text x="16" y="140" class="body">this directory yet.</text>
+  </g>
+
+  <text x="32" y="316" class="kicker">CHECKED DATES: XCX (2026-11-10) · XC2 (2026-12-13) · OWN LEGALLY OBTAINED COPY REQUIRED</text>
+</svg>

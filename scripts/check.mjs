@@ -146,6 +146,10 @@ for (const locale of Object.keys(locales)) {
    assert.equal(ids.length, series ? 2 : 8);
    assert(html.includes(`<h1>${esc(t(`guide.${key}.h1`))}</h1>`));
    assert(html.includes(esc(t(`guide.${key}.lead`))));
+   for (const svg of [series ? `/guides/xenoblade-map-${locale === 'en' ? 'en' : 'zh'}.svg` : `/guides/recomp-ruler-${locale === 'en' ? 'en' : 'zh'}.svg`]) {
+    assert(html.includes(`src="${svg}"`), `${file}: missing diagram ${svg}`);
+    assert((await stat(`dist${svg}`)).isFile(), `Missing diagram asset: dist${svg}`);
+   }
    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
    const collection = graph.find(n => n['@type'] === 'CollectionPage');
    assert.equal(collection.url, origin + pagePath);
@@ -259,7 +263,9 @@ for (const locale of Object.keys(locales)) {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
   assert.equal(html.includes('content="noindex"'), false, `${file}: category pages must stay indexable`);
-  if (key === 'games') for (const guide of Object.values(guidePages)) assert(html.includes(`href="${localePath(locale, guide)}"`));
+  if (key === 'games') for (const k of ['xenoblade', 'status', 'vet', 'routes', 'ports']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
+  if (key === 'apps') assert(html.includes(`href="${localePath(locale, guidePages.desktop)}"`));
+  if (key === 'dev-tools') assert(html.includes(`href="${localePath(locale, guidePages.toolchain)}"`));
   assert.equal((html.match(/class="project-card"/g) || []).length, projects.filter(p => p.category === key).length);
   const list = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]).mainEntity;
   const current = projects.filter(p => p.category === key && isListed(p));
