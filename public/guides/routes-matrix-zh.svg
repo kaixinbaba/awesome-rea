@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">老游戏与老软件重获新生的 4 条技术路线对照</title>
+  <desc id="desc">对比静态重编译、反编译、独立引擎重实现与兼容层/解释器的原理、产物特征、正版数据需求与典型开源项目。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .col { font: 600 11px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .route { font: 700 14.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .small { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+      .badge { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; }
+    </style>
+  </defs>
+  <rect width="920" height="448" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="446.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 技术路线速查</text>
+  <text x="32" y="67" class="heading">让老游戏跑上新设备，其实是 4 条不同的路</text>
+  <text x="32" y="90" class="sub">新闻标题总爱混着叫，但你拿到的代码可读性、推进速度和常见毛病差得很远。</text>
+
+  <text x="52" y="122" class="col">技术路线</text>
+  <text x="274" y="122" class="col">核心做法</text>
+  <text x="530" y="122" class="col">结果与短板</text>
+  <text x="720" y="122" class="col">原版要求 / 站内例子</text>
+
+  <g transform="translate(32,134)">
+    <rect width="856" height="66" rx="10" class="card"/>
+    <rect width="6" height="66" rx="3" fill="#b35309"/>
+    <text x="20" y="28" class="route">静态重编译</text>
+    <text x="20" y="48" class="badge" fill="#b35309">指令提前翻译</text>
+    <text x="242" y="29" class="small">把原机指令预先翻成 C/C++，</text>
+    <text x="242" y="47" class="small">再配合薄运行时重新编译。</text>
+    <text x="498" y="29" class="small">跑得快、起势猛；但逻辑</text>
+    <text x="498" y="47" class="small">代码仍难直接读懂和魔改。</text>
+    <text x="688" y="29" class="small">需自备正版光盘/本体</text>
+    <text x="688" y="47" class="badge" fill="#2d2d2d">XC2 Recomp · Recompia</text>
+  </g>
+
+  <g transform="translate(32,210)">
+    <rect width="856" height="66" rx="10" class="card"/>
+    <rect width="6" height="66" rx="3" fill="#5b5bd6"/>
+    <text x="20" y="28" class="route">反编译（多为对齐）</text>
+    <text x="20" y="48" class="badge" fill="#5b5bd6">人工还原源码</text>
+    <text x="242" y="29" class="small">逐个函数人工还原成可读的</text>
+    <text x="242" y="47" class="small">C/C++，常需匹配原版字节。</text>
+    <text x="498" y="29" class="small">源码干净、方便做 Mod；</text>
+    <text x="498" y="47" class="small">代价是耗时最长。</text>
+    <text x="688" y="29" class="small">需自备正版卡带/镜像</text>
+    <text x="688" y="47" class="badge" fill="#2d2d2d">SM64DS · Downhill</text>
+  </g>
+
+  <g transform="translate(32,286)">
+    <rect width="856" height="66" rx="10" class="card"/>
+    <rect width="6" height="66" rx="3" fill="#15803d"/>
+    <text x="20" y="28" class="route">独立引擎重实现</text>
+    <text x="20" y="48" class="badge" fill="#15803d">从头另写引擎</text>
+    <text x="242" y="29" class="small">按文件格式和行为重写新引擎，</text>
+    <text x="242" y="47" class="small">直接读取玩家自己的旧数据。</text>
+    <text x="498" y="29" class="small">跨平台最省心（可上 VR/手机）；</text>
+    <text x="498" y="47" class="small">手感与特效常靠近似还原。</text>
+    <text x="688" y="29" class="small">需自备正版素材文件</text>
+    <text x="688" y="47" class="badge" fill="#2d2d2d">GT3 Revisited · OpenRCT2</text>
+  </g>
+
+  <g transform="translate(32,362)">
+    <rect width="856" height="66" rx="10" class="card"/>
+    <rect width="6" height="66" rx="3" fill="#a16207"/>
+    <text x="20" y="28" class="route">兼容层 / 运行时</text>
+    <text x="20" y="48" class="badge" fill="#a16207">替换旧运行环境</text>
+    <text x="242" y="29" class="small">重写旧运行时（如 Flash 或</text>
+    <text x="242" y="47" class="small">指令集），直接托管老程序。</text>
+    <text x="498" y="29" class="small">覆盖面最广、不用逐作折腾；</text>
+    <text x="498" y="47" class="small">性能开销相对高一些。</text>
+    <text x="688" y="29" class="small">需自备合法内容/SWF</text>
+    <text x="688" y="47" class="badge" fill="#2d2d2d">Ruffle · Unicorn</text>
+  </g>
+</svg>

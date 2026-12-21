@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">Where classic PC and console ports stall on modern platforms</title>
+  <desc id="desc">Platform matrix showing common bottlenecks across Windows, Linux or Steam Deck, macOS, and WebAssembly with WebGPU for classic game ports.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .plat { font: 700 14.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423c; }
+    </style>
+  </defs>
+  <rect width="920" height="390" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="388.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · PLATFORM REALITY CHECK</text>
+  <text x="32" y="66" class="heading">Same game, very different hurdles per platform</text>
+  <text x="32" y="88" class="sub">All examples assume your own legal disc or PC install. Browser ports still require local compilation and assets.</text>
+
+  <g transform="translate(32,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#15803d"/>
+    <text x="16" y="32" class="plat">Windows x64</text>
+    <text x="16" y="50" class="tag" fill="#15803d">PRIMARY TARGET</text>
+    <text x="16" y="78" class="body">Most recomp launchers</text>
+    <text x="16" y="96" class="body">ship here first.</text>
+    <text x="16" y="128" class="body">Watch for: AVX2 / Vulkan</text>
+    <text x="16" y="146" class="body">1.3 GPU checks, NVIDIA</text>
+    <text x="16" y="164" class="body">stutter, and exact disc</text>
+    <text x="16" y="182" class="body">region (e.g. USA ISO).</text>
+  </g>
+
+  <g transform="translate(249,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#b35309"/>
+    <text x="16" y="32" class="plat">Linux / Deck</text>
+    <text x="16" y="50" class="tag" fill="#b35309">MIXED MATURITY</text>
+    <text x="16" y="78" class="body">Good on projects built</text>
+    <text x="16" y="96" class="body">around SDL3 &amp; Vulkan.</text>
+    <text x="16" y="128" class="body">Watch for: lower Deck</text>
+    <text x="16" y="146" class="body">frame rates, AMD driver</text>
+    <text x="16" y="164" class="body">hangs, or WebGPU off</text>
+    <text x="16" y="182" class="body">by default in Chrome.</text>
+  </g>
+
+  <g transform="translate(466,114)">
+    <rect width="204" height="224" rx="10" class="card"/>
+    <rect width="204" height="5" rx="2.5" fill="#a16207"/>
+    <text x="16" y="32" class="plat">macOS / Mobile</text>
+    <text x="16" y="50" class="tag" fill="#a16207">SELECTIVE SUPPORT</text>
+    <text x="16" y="78" class="body">Apple Silicon works on</text>
+    <text x="16" y="96" class="body">engines like GT3 / LAS.</text>
+    <text x="16" y="128" class="body">Watch for: unsigned</text>
+    <text x="16" y="146" class="body">builds, experimental</text>
+    <text x="16" y="164" class="body">source-only ports, and</text>
+    <text x="16" y="182" class="body">untested Android GPUs.</text>
+  </g>
+
+  <g transform="translate(683,114)">
+    <rect width="205" height="224" rx="10" class="card"/>
+    <rect width="205" height="5" rx="2.5" fill="#5b5bd6"/>
+    <text x="16" y="32" class="plat">Browser (Wasm)</text>
+    <text x="16" y="50" class="tag" fill="#5b5bd6">EARLY EXPERIMENT</text>
+    <text x="16" y="78" class="body">Proofs of concept like</text>
+    <text x="16" y="96" class="body">ps2-web-recomp run 1–2</text>
+    <text x="16" y="114" class="body">tested titles via WebGPU.</text>
+    <text x="16" y="146" class="body">Watch for: unimplemented</text>
+    <text x="16" y="164" class="body">syscalls and no bundled</text>
+    <text x="16" y="182" class="body">one-click game files.</text>
+  </g>
+
+  <text x="32" y="366" class="kicker">NOT “FREE BROWSER GAMES”: USERS SUPPLY LEGALLY OBTAINED DISCS OR UNPROTECTED RETAIL FILES</text>
+</svg>

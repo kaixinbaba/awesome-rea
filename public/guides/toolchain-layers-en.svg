@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 436" width="920" height="436" role="img" aria-labelledby="title desc">
+  <title id="title">Four layers of open-source reverse-engineering tools</title>
+  <desc id="desc">Layered map grouping listed Awesome REA tools into file and format inspection, disassembly and emulation, runtime observation and deobfuscation, and coding-agent MCP integration.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .layer { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .lnum { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .ltitle { font: 700 14px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .lbody { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .chip { fill: #f4efe8; stroke: #e5ddd4; stroke-width: 1; }
+      .chiptxt { font: 600 11.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="436" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="434.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPEN-SOURCE TOOLCHAIN MAP</text>
+  <text x="32" y="66" class="heading">Pick the right layer before opening a disassembler</text>
+  <text x="32" y="88" class="sub">Start with the lowest-friction tool for authorized files you own. Every name below is an active catalog entry.</text>
+
+  <!-- Layer 4 (top): Agent / MCP -->
+  <g transform="translate(32,110)">
+    <rect width="856" height="68" rx="10" class="layer"/>
+    <rect width="6" height="68" rx="3" fill="#5b5bd6"/>
+    <text x="20" y="25" class="lnum" fill="#5b5bd6">LAYER 04 · AGENT &amp; MCP</text>
+    <text x="20" y="47" class="ltitle">Connect coding agents</text>
+    <text x="235" y="40" class="lbody">Automate triage &amp; docs over CLI/MCP</text>
+    <rect x="492" y="20" width="90" height="28" rx="6" class="chip"/><text x="537" y="38" text-anchor="middle" class="chiptxt">REA</text>
+    <rect x="592" y="20" width="92" height="28" rx="6" class="chip"/><text x="638" y="38" text-anchor="middle" class="chiptxt">Kuna</text>
+    <rect x="694" y="20" width="140" height="28" rx="6" class="chip"/><text x="764" y="38" text-anchor="middle" class="chiptxt">rea-jev / rea-lab</text>
+  </g>
+
+  <!-- Layer 3: Dynamic & traffic -->
+  <g transform="translate(32,188)">
+    <rect width="856" height="68" rx="10" class="layer"/>
+    <rect width="6" height="68" rx="3" fill="#b35309"/>
+    <text x="20" y="25" class="lnum" fill="#b35309">LAYER 03 · RUNTIME &amp; WEB</text>
+    <text x="20" y="47" class="ltitle">Observe live behavior</text>
+    <text x="235" y="40" class="lbody">Trace hooks, HTTP traffic, or obfuscated JS</text>
+    <rect x="492" y="20" width="90" height="28" rx="6" class="chip"/><text x="537" y="38" text-anchor="middle" class="chiptxt">Frida</text>
+    <rect x="592" y="20" width="118" height="28" rx="6" class="chip"/><text x="651" y="38" text-anchor="middle" class="chiptxt">go-mitmproxy</text>
+    <rect x="720" y="20" width="114" height="28" rx="6" class="chip"/><text x="777" y="38" text-anchor="middle" class="chiptxt">JS Deobf</text>
+  </g>
+
+  <!-- Layer 2: Static analysis & emulation -->
+  <g transform="translate(32,266)">
+    <rect width="856" height="68" rx="10" class="layer"/>
+    <rect width="6" height="68" rx="3" fill="#a16207"/>
+    <text x="20" y="25" class="lnum" fill="#a16207">LAYER 02 · STATIC &amp; CPU</text>
+    <text x="20" y="47" class="ltitle">Disassemble &amp; emulate</text>
+    <text x="235" y="40" class="lbody">Decode instructions or run isolated snippets</text>
+    <rect x="492" y="20" width="84" height="28" rx="6" class="chip"/><text x="534" y="38" text-anchor="middle" class="chiptxt">Capstone</text>
+    <rect x="586" y="20" width="82" height="28" rx="6" class="chip"/><text x="627" y="38" text-anchor="middle" class="chiptxt">Unicorn</text>
+    <rect x="678" y="20" width="156" height="28" rx="6" class="chip"/><text x="756" y="38" text-anchor="middle" class="chiptxt">iaito / r2ghidra</text>
+  </g>
+
+  <!-- Layer 1 (bottom): Files & formats -->
+  <g transform="translate(32,344)">
+    <rect width="856" height="68" rx="10" class="layer"/>
+    <rect width="6" height="68" rx="3" fill="#15803d"/>
+    <text x="20" y="25" class="lnum" fill="#15803d">LAYER 01 · FILES &amp; FORMATS</text>
+    <text x="20" y="47" class="ltitle">Inspect bytes &amp; schemas</text>
+    <text x="235" y="40" class="lbody">Parse PE/ELF/Mach-O, assets, or old docs</text>
+    <rect x="492" y="20" width="74" height="28" rx="6" class="chip"/><text x="529" y="38" text-anchor="middle" class="chiptxt">ImHex</text>
+    <rect x="576" y="20" width="66" height="28" rx="6" class="chip"/><text x="609" y="38" text-anchor="middle" class="chiptxt">LIEF</text>
+    <rect x="652" y="20" width="182" height="28" rx="6" class="chip"/><text x="743" y="38" text-anchor="middle" class="chiptxt">liblcf · ufbx · xlrd</text>
+  </g>
+</svg>

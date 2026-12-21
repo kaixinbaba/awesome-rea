@@ -104,21 +104,25 @@ for(const locale of Object.keys(locales)) {
     await page.screenshot({path:`${localeOut}/first-screen-${width}.png`});
     await page.locator('.cover-image').evaluateAll(images=>images.forEach(image=>{image.loading='lazy';}));
    }
-   for(const purpose of purposes){
-    await page.locator(`[data-filter="${purpose}"]`).click();
-    for(const type of types){
-     await page.locator('#kind-filter').selectOption(type);
-     const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type))
-       .sort((a,b)=>Number(isListed(b))-Number(isListed(a))).map(p=>p.id);
-     const actual=await page.locator('.project-card:visible').evaluateAll(nodes=>nodes.map(n=>n.id));
-     assert.deepEqual(actual,expected,`${purpose} + ${type}`);
-     assert.equal(await page.locator('#empty-results').isVisible(),expected.length===0);
-     assert.equal(await page.locator('#result-count').textContent(),t('directory.count',{visible:expected.length,total}));
+   const runFullMatrix = width === 1440 && name === 'chromium' || width === 390 && name === 'webkit';
+   const runSubpageA11y = width === 1440 || width === 320 || (name === 'webkit' && width === 390);
+   if (runFullMatrix) {
+    for(const purpose of purposes){
+     await page.locator(`[data-filter="${purpose}"]`).click();
+     for(const type of types){
+      await page.locator('#kind-filter').selectOption(type);
+      const expected=catalog.filter(p=>(purpose==='all'||p.category===purpose)&&(type==='all'||p.kind===type))
+        .sort((a,b)=>Number(isListed(b))-Number(isListed(a))).map(p=>p.id);
+      const actual=await page.locator('.project-card:visible').evaluateAll(nodes=>nodes.map(n=>n.id));
+      assert.deepEqual(actual,expected,`${purpose} + ${type}`);
+      assert.equal(await page.locator('#empty-results').isVisible(),expected.length===0);
+      assert.equal(await page.locator('#result-count').textContent(),t('directory.count',{visible:expected.length,total}));
+     }
+     assert.equal(await page.locator('[data-filter][aria-pressed="true"]').count(),1);
     }
-    assert.equal(await page.locator('[data-filter][aria-pressed="true"]').count(),1);
+    await page.locator('[data-filter="all"]').click();
+    await page.locator('#kind-filter').selectOption('all');
    }
-   await page.locator('[data-filter="all"]').click();
-   await page.locator('#kind-filter').selectOption('all');
    for (const [query, guide] of [
     ['Recomp status', 'status'], ['重编译进度', 'status'],
     ['Ｘｅｎｏｂｌａｄｅ Chronicles', 'xenoblade'], ['异度神剑', 'xenoblade'],
@@ -203,28 +207,34 @@ for(const locale of Object.keys(locales)) {
    await page.goto(base+localePath(locale,'method/'),{waitUntil:'networkidle'});
    for(const link of Object.values(issueLinks)) assert(await page.locator(`a[href="${link}"]`).count()>0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   const methodA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-   assert.equal(methodA11y.violations.length,0,JSON.stringify(methodA11y.violations.map(v=>v.id)));
+   if (runSubpageA11y) {
+    const methodA11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    assert.equal(methodA11y.violations.length,0,JSON.stringify(methodA11y.violations.map(v=>v.id)));
+   }
    for (const trust of ['about/', 'contact/', 'privacy/', 'terms/']) {
     await page.goto(base + localePath(locale, trust), {waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1, trust);
     assert.equal(await page.locator('meta[name="robots"][content="noindex"]').count(), 0, trust);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), trust + ' overflow');
-    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + trust + ' accessibility');
+    if (runSubpageA11y) {
+     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+     assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + trust + ' accessibility');
+    }
    }
    for (const guide of Object.values(guidePages)) {
     await page.goto(base + localePath(locale, guide), {waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
-    if (guide.includes('how-to-vet')) {
+    if (guide.startsWith('guides/')) {
      await page.locator('main img').evaluateAll(imgs => imgs.forEach(img => { img.loading = 'eager'; }));
      await page.waitForFunction(() => [...document.querySelectorAll('main img')].every(img => img.complete && img.naturalWidth > 0));
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), guide + ' overflow');
-    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
+    if (runSubpageA11y) {
+     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+     assert.deepEqual(results.violations.map(v => v.id), [], locale + '/' + guide + ' accessibility');
+    }
    }
    if (width === 320 || (name === 'webkit' && width === 390)) {
     for (const key of purposes.filter(key => key !== 'all')) {

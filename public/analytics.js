@@ -14,7 +14,7 @@
   const production = location.origin === 'https://awesomerea.com';
   // Build output marks each public page with its path; anything else, including 404 pages, reports the localized 404.
   // Preserve only the two published guide slugs in same-origin referrers.
-  const publicPath = /^\/(zh\/)?((method|about|contact|privacy|terms|projects\/[a-z][a-z0-9-]*|categories\/[a-z-]+|guides\/(recomp-status|xenoblade-chronicles-recomp|how-to-vet-a-recomp-repo))\/)?$/;
+  const publicPath = /^\/(zh\/)?((method|about|contact|privacy|terms|projects\/[a-z][a-z0-9-]*|categories\/[a-z-]+|guides\/(recomp-status|xenoblade-chronicles-recomp|how-to-vet-a-recomp-repo|recomp-vs-decomp-vs-reimplementation|rea-desktop-app-alternatives|classic-game-ports-pc-browser|open-source-re-toolchain-map))\/)?$/;
   const path = panel.dataset.path && panel.dataset.path === location.pathname ? location.pathname : (location.pathname.startsWith('/zh/') ? '/zh/404.html' : '/404.html');
   const pageLocation = location.origin + path;
   const adsDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
