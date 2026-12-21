@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 376" width="920" height="376" role="img" aria-labelledby="title desc">
+  <title id="title">GT3 Revisited 与 gt4-decomp、GT4 Native 对比图</title>
+  <desc id="desc">三栏对比 GT3 Revisited 可玩多平台重实现、gt4-decomp 匹配反编译以及尚不可玩的 GT4 Native 实验。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card-ok { fill: #ffffff; stroke: #15803d; stroke-width: 1.5; }
+      .card-dev { fill: #ffffff; stroke: #a16207; stroke-width: 1.5; }
+      .card-exp { fill: #f4efe8; stroke: #d7cec3; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .tag { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .ctitle { font: 700 16px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .rowk { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #6b6158; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="376" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="374.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · GT3 与 GT4 开源项目现状</text>
+  <text x="32" y="67" class="heading">并没有“GT4 Revisited”，别把三个项目搞混</text>
+  <text x="32" y="90" class="sub">不少人搜 GT4 Revisited 点进了 gt4-decomp。下面这张图把三者能干什么一次摊开。</text>
+
+  <g transform="translate(32,112)">
+    <rect width="274" height="218" rx="10" class="card-ok"/>
+    <rect width="274" height="32" rx="10" fill="#e4f0ea"/><rect y="20" width="274" height="12" fill="#e4f0ea"/>
+    <text x="16" y="21" class="tag" fill="#15803d">可玩移植 · MIT · V0.9.7</text>
+    <text x="16" y="56" class="ctitle">GT3 Revisited</text>
+    <text x="16" y="80" class="rowk">技术路线</text>
+    <text x="16" y="99" class="body">C++ 引擎重实现</text>
+    <text x="16" y="123" class="rowk">支持平台</text>
+    <text x="16" y="142" class="body">Win / macOS / Linux / 安卓 /</text>
+    <text x="16" y="160" class="body">iOS / Quest 3（实测）/ PC VR</text>
+    <text x="16" y="182" class="rowk">Mod 与联机</text>
+    <text x="16" y="196" class="body">贴图包、赛事编辑器、16 人大厅</text>
+  </g>
+
+  <g transform="translate(323,112)">
+    <rect width="274" height="218" rx="10" class="card-dev"/>
+    <rect width="274" height="32" rx="10" fill="#fef3e2"/><rect y="20" width="274" height="12" fill="#fef3e2"/>
+    <text x="16" y="21" class="tag" fill="#a16207">匹配反编译 · MIT · PS2</text>
+    <text x="16" y="56" class="ctitle">gt4-decomp</text>
+    <text x="16" y="80" class="rowk">技术路线</text>
+    <text x="16" y="99" class="body">CORE.GT4 字节级匹配反编译</text>
+    <text x="16" y="123" class="rowk">进度（2026 年 12 月）</text>
+    <text x="16" y="142" class="body">30,606 / 30,876 函数匹配（99.1%）</text>
+    <text x="16" y="160" class="body">97.2% 代码字节 · 87.4% 已清理</text>
+    <text x="16" y="182" class="rowk">PC 上能直接玩吗？</text>
+    <text x="16" y="196" class="body">不能，只复现原版 PS2 可执行文件</text>
+  </g>
+
+  <g transform="translate(614,112)">
+    <rect width="274" height="218" rx="10" class="card-exp"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">实验仓库 · 暂不可玩</text>
+    <text x="16" y="56" class="ctitle">GT4 Native</text>
+    <text x="16" y="80" class="rowk">与上者关系</text>
+    <text x="16" y="99" class="body">同一作者另建的 PC 移植实验仓</text>
+    <text x="16" y="127" class="rowk">当前真实状态</text>
+    <text x="16" y="146" class="body">gt4-decomp 的 README 明确写</text>
+    <text x="16" y="164" class="body">明“not playable”（不可玩）。</text>
+    <text x="16" y="188" class="body">本站目录暂未收录该项目。</text>
+  </g>
+
+  <text x="32" y="356" class="kicker">以上项目均不包含任何游戏数据，需自备合法获得的 PS2 原盘镜像</text>
+</svg>

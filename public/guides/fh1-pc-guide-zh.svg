@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 396" width="920" height="396" role="img" aria-labelledby="title desc">
+  <title id="title">Forza Horizon 1: ReImagined v0.5.0 核心要点速查</title>
+  <desc id="desc">四格总结地平线 1 PC 重编译的平台与帧率、Title Update 4 与 DLC、Forza Live 联机现状以及官方签名与已知问题。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .tag { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .ctitle { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+  <rect width="920" height="396" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="394.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · FH1 REIMAGINED V0.5.0（2026-12-21）</text>
+  <text x="32" y="67" class="heading">极限竞速：地平线 1 PC 移植，能跑什么与卡在哪</text>
+  <text x="32" y="90" class="sub">依据 FH1-ReImagined 仓库 README 整理（GPL-3.0-or-later）。官方 Xbox 360 服务器已于 2023-08-22 关闭。</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · 平台与实测帧率</text>
+    <text x="22" y="52" class="ctitle">支持 Win / Linux；Deck 仍偏慢</text>
+    <text x="22" y="75" class="body">运行约需 4 GB 空闲内存与 15 GB 磁盘。高配台式机</text>
+    <text x="22" y="95" class="body">自由漫游约 59.9 fps（7800X3D + RX 9060 XT）；</text>
+    <text x="22" y="114" class="body">Deck 约 15–20 fps；macOS 仅限实验性源码构建。</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">02 · Title Update 4 与 DLC</text>
+    <text x="22" y="52" class="ctitle">TU4 解锁拉力赛，且隔离房间</text>
+    <text x="22" y="75" class="body">可选载入你自备拷贝的 TU4 与全部 23 个 DLC 包。</text>
+    <text x="22" y="95" class="body">但 TU4 玩家与原版玩家不能同房联机，且在 TU4 下</text>
+    <text x="22" y="114" class="body">保存过的存档无法退回原版读取。</text>
+  </g>
+
+  <g transform="translate(32,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">03 · 联机（Forza Live）</text>
+    <text x="22" y="52" class="ctitle">公服直连或自建服务器</text>
+    <text x="22" y="75" class="body">最多 8 人漫游、Rivals 排行、车友会与照片墙，</text>
+    <text x="22" y="95" class="body">无需注册账号。注意：游戏内没有拍卖行界面，</text>
+    <text x="22" y="114" class="body">虽然服务端支持存储拍卖数据，但客户端打不开。</text>
+  </g>
+
+  <g transform="translate(470,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#a16207"/>
+    <text x="22" y="28" class="tag" fill="#a16207">04 · 签名与已知问题</text>
+    <text x="22" y="52" class="ctitle">启动器签名，游戏本体本地编译</text>
+    <text x="22" y="75" class="body">Win 启动器通过 SignPath 免费代码签名，本地生成</text>
+    <text x="22" y="95" class="body">的 forza.exe 不带签名。已知毛病包括 N 卡卡顿、</text>
+    <text x="22" y="114" class="body">D3D12 绿色反射异常与偶发竞速闪退。</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 376" width="920" height="376" role="img" aria-labelledby="title desc">
+  <title id="title">GT3 Revisited versus gt4-decomp and GT4 Native</title>
+  <desc id="desc">Three-column comparison clarifying that GT3 Revisited is a playable multi-platform engine reimplementation while gt4-decomp is a matching PS2 C++ decompilation and GT4 Native is an unplayable experiment.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card-ok { fill: #ffffff; stroke: #15803d; stroke-width: 1.5; }
+      .card-dev { fill: #ffffff; stroke: #a16207; stroke-width: 1.5; }
+      .card-exp { fill: #f4efe8; stroke: #d7cec3; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .rowk { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="376" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="374.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · GRAN TURISMO OPEN-SOURCE STATUS</text>
+  <text x="32" y="66" class="heading">There is no “GT4 Revisited” — three very different projects</text>
+  <text x="32" y="88" class="sub">People searching GT4 Revisited keep landing on gt4-decomp. Here is what each repository actually delivers.</text>
+
+  <g transform="translate(32,112)">
+    <rect width="274" height="218" rx="10" class="card-ok"/>
+    <rect width="274" height="32" rx="10" fill="#e4f0ea"/><rect y="20" width="274" height="12" fill="#e4f0ea"/>
+    <text x="16" y="21" class="tag" fill="#15803d">PLAYABLE PORT · MIT · V0.9.7</text>
+    <text x="16" y="56" class="ctitle">GT3 Revisited</text>
+    <text x="16" y="80" class="rowk">METHOD</text>
+    <text x="16" y="97" class="body">C++ engine reimplementation</text>
+    <text x="16" y="122" class="rowk">PLATFORMS</text>
+    <text x="16" y="139" class="body">Win, macOS, Linux, Android,</text>
+    <text x="16" y="156" class="body">iOS, Meta Quest 3, PC VR</text>
+    <text x="16" y="180" class="rowk">MODS &amp; ONLINE</text>
+    <text x="16" y="195" class="body">Textures, events, 16-player lobbies</text>
+  </g>
+
+  <g transform="translate(323,112)">
+    <rect width="274" height="218" rx="10" class="card-dev"/>
+    <rect width="274" height="32" rx="10" fill="#fef3e2"/><rect y="20" width="274" height="12" fill="#fef3e2"/>
+    <text x="16" y="21" class="tag" fill="#a16207">DECOMPILATION · MIT · PS2</text>
+    <text x="16" y="56" class="ctitle">gt4-decomp</text>
+    <text x="16" y="80" class="rowk">METHOD</text>
+    <text x="16" y="97" class="body">Matching C++ decomp (CORE.GT4)</text>
+    <text x="16" y="122" class="rowk">PROGRESS (DEC 2026)</text>
+    <text x="16" y="139" class="body">30,606 / 30,876 functions (99.1%)</text>
+    <text x="16" y="156" class="body">97.2% code bytes · 87.4% clean</text>
+    <text x="16" y="180" class="rowk">PLAYABLE ON PC?</text>
+    <text x="16" y="195" class="body">No — rebuilds PS2 binary only</text>
+  </g>
+
+  <g transform="translate(614,112)">
+    <rect width="274" height="218" rx="10" class="card-exp"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">EXPERIMENT · NOT PLAYABLE</text>
+    <text x="16" y="56" class="ctitle">GT4 Native</text>
+    <text x="16" y="80" class="rowk">RELATION</text>
+    <text x="16" y="97" class="body">Separate companion repo from</text>
+    <text x="16" y="114" class="body">the gt4-decomp author</text>
+    <text x="16" y="142" class="rowk">CURRENT REALITY</text>
+    <text x="16" y="159" class="body">Marked “not playable” in</text>
+    <text x="16" y="176" class="body">gt4-decomp’s own README.</text>
+    <text x="16" y="195" class="body">Not listed in Awesome REA yet.</text>
+  </g>
+
+  <text x="32" y="356" class="kicker">ALL PROJECTS REQUIRE YOUR OWN LEGALLY OBTAINED PS2 DISC IMAGE · NO GAME DATA INCLUDED</text>
+</svg>

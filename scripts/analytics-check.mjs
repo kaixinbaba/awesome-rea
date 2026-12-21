@@ -43,6 +43,11 @@ const guideAssets=[
   '/guides/toolchain-layers-en.svg','/guides/toolchain-layers-zh.svg',
   '/guides/recomp-ruler-en.svg','/guides/recomp-ruler-zh.svg',
   '/guides/xenoblade-map-en.svg','/guides/xenoblade-map-zh.svg',
+  '/guides/recompia-checklist-en.svg','/guides/recompia-checklist-zh.svg',
+  '/guides/gt-comparison-en.svg','/guides/gt-comparison-zh.svg',
+  '/guides/gta-family-map-en.svg','/guides/gta-family-map-zh.svg',
+  '/guides/fh1-pc-guide-en.svg','/guides/fh1-pc-guide-zh.svg',
+  '/guides/handheld-ports-matrix-en.svg','/guides/handheld-ports-matrix-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];

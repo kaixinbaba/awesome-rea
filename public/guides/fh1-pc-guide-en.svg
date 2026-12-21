@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 396" width="920" height="396" role="img" aria-labelledby="title desc">
+  <title id="title">Forza Horizon 1: ReImagined v0.5.0 quick facts</title>
+  <desc id="desc">Four-panel overview of platforms and frame rates, Title Update 4 and DLC compatibility, Forza Live online servers, and official SignPath-signed launcher downloads.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+    </style>
+  </defs>
+  <rect width="920" height="396" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="394.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · FH1 REIMAGINED V0.5.0 (2026-12-21)</text>
+  <text x="32" y="66" class="heading">Forza Horizon 1 on PC: what works and what still hurts</text>
+  <text x="32" y="88" class="sub">From FH1-ReImagined README (GPL-3.0-or-later). Official Xbox 360 servers closed August 22, 2023.</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · PLATFORMS &amp; SPEED</text>
+    <text x="22" y="51" class="ctitle">Win / Linux official; Deck slow</text>
+    <text x="22" y="74" class="body">Requires ~4 GB free RAM &amp; 15 GB disk. Team test:</text>
+    <text x="22" y="93" class="body">59.9 fps free roam (7800X3D + RX 9060 XT) vs</text>
+    <text x="22" y="111" class="body">~15-20 fps on Steam Deck. macOS: source-only.</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">02 · TITLE UPDATE 4 &amp; DLC</text>
+    <text x="22" y="51" class="ctitle">TU4 unlocks Rally &amp; splits rooms</text>
+    <text x="22" y="74" class="body">Supports optional TU4 and all 23 DLC packages</text>
+    <text x="22" y="93" class="body">from your own copy. TU4 and base-game players</text>
+    <text x="22" y="111" class="body">cannot share rooms or downgrade TU4 saves.</text>
+  </g>
+
+  <g transform="translate(32,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">03 · ONLINE (FORZA LIVE)</text>
+    <text x="22" y="51" class="ctitle">Public relay or self-hosted</text>
+    <text x="22" y="74" class="body">Up to 8 players free roam, Rivals, leaderboards,</text>
+    <text x="22" y="93" class="body">clubs, and photo sharing. No account required.</text>
+    <text x="22" y="111" class="body">Auction House has no in-game screens to open.</text>
+  </g>
+
+  <g transform="translate(470,248)">
+    <rect width="418" height="122" rx="10" class="card"/>
+    <rect width="6" height="122" rx="3" fill="#a16207"/>
+    <text x="22" y="28" class="tag" fill="#a16207">04 · SIGNING &amp; KNOWN BUGS</text>
+    <text x="22" y="51" class="ctitle">Signed launcher, local compile</text>
+    <text x="22" y="74" class="body">Windows launcher is signed via SignPath; your</text>
+    <text x="22" y="93" class="body">local forza.exe is unsigned. Open issues remain:</text>
+    <text x="22" y="111" class="body">NVIDIA stutter, green reflections on D3D12.</text>
+  </g>
+</svg>

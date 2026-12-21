@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 356" width="920" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">Open-source GTA engine and recomp projects compared</title>
+  <desc id="desc">Matrix separating OpenRW for GTA III, San Andreas Unity for GTA San Andreas, and GTA VCS Recomp for Vice City Stories PS2.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .row { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .pill { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+      .title { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .note { fill: #fef3e2; stroke: #b35309; stroke-width: 1; }
+      .notetxt { font: 500 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+    </style>
+  </defs>
+  <rect width="920" height="356" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="354.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · GTA OPEN-SOURCE DIRECTORY MAP</text>
+  <text x="32" y="66" class="heading">Three different GTA games, three different technical routes</text>
+  <text x="32" y="88" class="sub">None of these is a drop-in GTA trilogy replacement. Match the game title and your original copy first.</text>
+
+  <g transform="translate(32,108)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#15803d"/>
+    <text x="22" y="25" class="pill" fill="#15803d">GTA III (2001 PC) · REIMPL</text>
+    <text x="22" y="46" class="title">OpenRW</text>
+    <text x="265" y="35" class="body">GPL-3.0-or-later · C++ · Win, Linux, macOS, BSD</text>
+    <text x="590" y="35" class="body">Last push: Jun 2025 · Partial missions</text>
+  </g>
+
+  <g transform="translate(32,178)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#b35309"/>
+    <text x="22" y="25" class="pill" fill="#b35309">GTA: SAN ANDREAS (PC) · UNITY</text>
+    <text x="22" y="46" class="title">San Andreas Unity</text>
+    <text x="265" y="35" class="body">MIT · Unity 2020.3+ · Win, Linux, macOS, Android</text>
+    <text x="590" y="35" class="body">Multiplayer focus · Incomplete by design</text>
+  </g>
+
+  <g transform="translate(32,248)">
+    <rect width="856" height="60" rx="10" class="row"/>
+    <rect width="6" height="60" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="25" class="pill" fill="#5b5bd6">VICE CITY STORIES (PS2 USA) · RECOMP</text>
+    <text x="22" y="46" class="title">GTA VCS Recomp (v0.3.0)</text>
+    <text x="265" y="35" class="body">GPL-3.0 · Static recomp · Win (D3D11) / Linux (Vulkan)</text>
+    <text x="590" y="35" class="body">SLUS-21590 only · 20-60 min first build</text>
+  </g>
+
+  <rect x="32" y="318" width="856" height="24" rx="6" class="note"/>
+  <text x="46" y="334" class="notetxt">Watch the title: Vice City Stories (VCS) is not Vice City (VC). No standalone Vice City recomp is currently listed in Awesome REA.</text>
+</svg>
