@@ -4981,5 +4981,70 @@
     "license": "GPL-3.0",
     "licenseNote": "项目代码使用 GPL-3.0；随包依赖各有许可声明，原游戏及其素材不在项目许可范围内。",
     "secondaryLabel": "FF7Recomp v2.0.59 发行页"
+  },
+  "liblcf": {
+    "sourceHash": "23f85bab4f6086b174ff1be933390da27819ea5c86e414cdef580b4fa28fd73c",
+    "name": "liblcf",
+    "tag": "RPG Maker 数据读写库",
+    "target": "RPG Maker 2000/2003 数据 · LCF 与 XML",
+    "summary": "用于读写 RPG Maker 2000/2003 项目数据的 C++ 库；附带 LCF2XML，可在 LMU 地图、LDB 数据库等格式与 XML 之间双向转换。",
+    "evidenceScope": "固定版本的 README 写明了 RPG Maker 2000/2003、LCF 与 XML 的双向读写，以及 LCF2XML 支持的文件类型。",
+    "status": "EasyRPG 已发布 0.8.1。该库与 EasyRPG Player 是不同组件。",
+    "limitation": "这是数据读写库，不是游戏播放器；请使用有权处理的项目数据，涉及商业游戏时需自备合法获得的拷贝。",
+    "license": "MIT",
+    "licenseNote": "库的许可见 COPYING；该许可不适用于游戏文件。",
+    "secondaryLabel": "liblcf 0.8.1 发行"
+  },
+  "libsidplayfp": {
+    "sourceHash": "6d8f2a353b4f1ff44541da6006edad8b394a1295997c4653aa10c69d23c7d87c",
+    "name": "libsidplayfp",
+    "tag": "Commodore 64 音乐播放",
+    "target": "Commodore 64 SID 音乐文件",
+    "summary": "在按时钟周期工作的 Commodore 64 模拟环境中模拟 SID 声音芯片，让音频应用能播放 SID 音乐。",
+    "evidenceScope": "固定版本 v3.2.0 的 README 说明 SID 和 C64 的模拟范围、高质量后端的可选依赖，以及 PSID 中一种不受支持的 MUS 情形。",
+    "status": "v3.2.0 源码发行说明新增了对 SID 第 5 版的支持。",
+    "limitation": "按 README 说明，高质量 SID 模拟需要 libresidfp；不支持嵌在 PSID 文件里的 MUS 数据。只使用有权处理的音轨和系统数据。",
+    "license": "GPL-2.0-or-later",
+    "licenseNote": "README 与播放器公开头文件允许该库采用 GPL 第 2 版或之后版本；随附的第三方组件可能另有许可。",
+    "secondaryLabel": "libsidplayfp v3.2.0 源码发行"
+  },
+  "game-music-emu": {
+    "sourceHash": "610b8208988fbe4d5a65aeb71ef39d8a5c84ce23cd619b0224a650ef58d0129f",
+    "name": "Game_Music_Emu",
+    "tag": "经典游戏音乐播放",
+    "target": "经典游戏音乐格式 · NSF/NSFE、SPC 等",
+    "summary": "通过模拟相应音频硬件，使用统一的 C API 播放经典音乐文件。支持的格式包括 NSF/NSFE 和 SPC。",
+    "evidenceScope": "固定版本 0.6.6 的 readme 列出支持格式、通用 C 接口和可调输出采样率；公开的 gme.h 通过 gme_play 提供音频采样输出。",
+    "status": "上游提供 0.6.6 源码发行包。",
+    "limitation": "它播放音乐文件，不运行游戏。格式范围取决于构建时纳入哪些模拟器，请使用合法获得的音频输入。",
+    "license": "LGPL-2.1-or-later（核心）",
+    "licenseNote": "固定版本的 gme.cpp 允许核心采用 LGPL 2.1 或之后版本；上游说明选用 MAME YM2612 而非默认 Nuked 后端时适用 GPL-2.0-or-later。音乐另有权利归属。",
+    "secondaryLabel": "Game_Music_Emu 0.6.6 源码发行"
+  },
+  "xlrd": {
+    "sourceHash": "bf76b951af674cb3538d2ba214180e3b66e1500f2fc2994dd62d3745edc57381",
+    "name": "xlrd",
+    "tag": "旧版 Excel 工作簿读取",
+    "target": "旧版 Excel 工作簿 · XLS",
+    "summary": "无需打开 Excel 即可读取旧版 .xls 工作簿数据与格式信息的 Python 库。",
+    "evidenceScope": "固定版本 2.0.2 的 README 写明支持 .xls，并区分已保存的公式计算结果和公式本身。",
+    "status": "PyPI 提供 2.0.2 的 wheel 和源码发行包。",
+    "limitation": "不读 .xlsx 或密码保护的工作簿；只读取已保存的公式结果，不重算公式，也不处理宏、图表等嵌入内容。",
+    "license": "BSD-3-Clause（主要代码）；BSD-4-Clause 风格（早期代码）",
+    "licenseNote": "标签版本的 LICENSE 分别列出主要代码与早期代码的许可，后者保留广告和致谢条款。",
+    "secondaryLabel": "PyPI 上的 xlrd 2.0.2"
+  },
+  "ufbx": {
+    "sourceHash": "ba1f491a11cce28e05468ed13247e57cd1e5c659b5768b14e844ec517ed59b90",
+    "name": "ufbx",
+    "tag": "可嵌入的 FBX 场景导入库",
+    "target": "二进制与 ASCII FBX 场景 · 网格、材质与动画",
+    "summary": "用单个 C 实现文件把 FBX 场景解析成应用可访问的数据，支持二进制和 ASCII FBX，并提供场景求值工具。",
+    "evidenceScope": "固定版本的 README 提供加载示例，列出从第 3000 版开始的二进制和 ASCII FBX，以及网格、材质和动画求值能力。",
+    "status": "上游已公开 v0.25.0 源码标签。",
+    "limitation": "库用于加载而非写入 FBX。README 把与官方 SDK 功能对等列为目标，不代表所有模型的导入结果都一致。",
+    "license": "MIT OR Unlicense",
+    "licenseNote": "固定版本的 LICENSE 允许任选一套软件许可；模型和其他素材可能另有条款。",
+    "secondaryLabel": "ufbx v0.25.0 源码标签"
   }
 }

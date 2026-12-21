@@ -2054,5 +2054,65 @@
       "description": "核对 FF7Recomp 所需的 Steam 版本、ARM64 安卓设备上的本机构建方式，以及 v2.0.59 APK 的发行范围。",
       "subtitle": "使用自备的 Steam 当前 PC 版在安卓设备上构建"
     }
+  },
+  "liblcf": {
+    "en": {
+      "title": "liblcf: Read RPG Maker 2000/2003 LCF Files",
+      "description": "Read and write RPG Maker 2000/2003 project data with liblcf. See which maps and databases LCF2XML can convert and what the library does not run.",
+      "subtitle": "Read and convert RPG Maker project data"
+    },
+    "zh-CN": {
+      "title": "liblcf：RPG Maker 2000/2003 LCF 读写库",
+      "description": "查看 liblcf 支持的 RPG Maker 项目数据，以及 LCF2XML 如何在地图、数据库等数据与 XML 之间转换。",
+      "subtitle": "读取与转换 RPG Maker 项目数据"
+    }
+  },
+  "libsidplayfp": {
+    "en": {
+      "title": "libsidplayfp: Commodore 64 SID Music Library",
+      "description": "See how libsidplayfp plays Commodore 64 SID music, when it needs libresidfp and which MUS-in-PSID files it cannot play.",
+      "subtitle": "Add SID music playback to an audio application"
+    },
+    "zh-CN": {
+      "title": "libsidplayfp：Commodore 64 SID 音乐播放库",
+      "description": "查看 libsidplayfp 的 SID 音乐播放范围、libresidfp 依赖，以及不支持的 PSID 内嵌 MUS 情形。",
+      "subtitle": "为音频应用接入 SID 音乐播放"
+    }
+  },
+  "game-music-emu": {
+    "en": {
+      "title": "Game_Music_Emu: NSF, SPC and VGM Playback Library",
+      "description": "Use a shared C API to play classic music formats such as NSF, SPC and VGM. Check the 0.6.6 release and the different YM2612 backend license terms.",
+      "subtitle": "Play classic game audio through a shared C API"
+    },
+    "zh-CN": {
+      "title": "Game_Music_Emu：NSF、SPC、VGM 音乐播放库",
+      "description": "了解统一 C API 支持的经典游戏音乐格式、0.6.6 源码发行及 YM2612 后端的许可区别。",
+      "subtitle": "通过统一 C API 播放经典游戏音乐"
+    }
+  },
+  "xlrd": {
+    "en": {
+      "title": "xlrd: Read Legacy Excel XLS Files in Python",
+      "description": "Read old .xls cell values and formatting with xlrd. Check the 2.0.2 package and its limits for .xlsx, formulas and embedded content.",
+      "subtitle": "Read legacy Excel workbooks without opening Excel"
+    },
+    "zh-CN": {
+      "title": "xlrd：用 Python 读取旧版 Excel XLS 文件",
+      "description": "查看 xlrd 支持的旧版 XLS 数据与格式，以及对 XLSX、公式计算和嵌入内容的限制。",
+      "subtitle": "不打开 Excel，也能读取旧版工作簿"
+    }
+  },
+  "ufbx": {
+    "en": {
+      "title": "ufbx: C Loader for Binary and ASCII FBX Scenes",
+      "description": "Inspect FBX meshes, materials and animation with the embeddable ufbx loader. See the v0.25.0 source tag and what is outside its import scope.",
+      "subtitle": "Load FBX scene data into C and C++ applications"
+    },
+    "zh-CN": {
+      "title": "ufbx：二进制与 ASCII FBX 场景导入库",
+      "description": "查看 ufbx 如何导入 FBX 网格、材质和动画，以及 v0.25.0 源码和加载范围。",
+      "subtitle": "把 FBX 场景加载到 C 与 C++ 应用"
+    }
   }
 }

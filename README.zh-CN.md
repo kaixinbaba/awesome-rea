@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-371 个项目与资源 · 6 个分类
+376 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -323,6 +323,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — 用静态重编译实现的《天诛 千乱》非官方 Windows/Linux 原生移植；发行包不含游戏代码，需自备光盘编译。
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 是 Genie Engine 的独立开源重实现，并非可玩的替代品。项目不随附原游戏素材，需自备合法获得的原版游戏。
 - [FF7Recomp 安卓版](<https://github.com/bhuiyah/ff7-recomp-android>) — 非官方 ARM64 安卓移植，从你合法获得的 Steam 当前 PC 版在设备上构建，不支持 2013 版或 PS1 原版。
+- [liblcf](<https://github.com/EasyRPG/liblcf>) — 用于读写 RPG Maker 2000/2003 项目数据的 C++ 库；附带 LCF2XML，可在 LMU 地图、LDB 数据库等格式与 XML 之间双向转换。
 
 ### 桌面与效率应用
 
@@ -366,6 +367,10 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libabw](<https://github.com/LibreOffice/libabw>) — 用于导入 AbiWord 文档的 C++ 库，通过 librevenge 文本回调把文档内容交给调用方。
 - [matio](<https://github.com/tbeu/matio>) — 用于读写 MATLAB 二进制 MAT 文件的 C 库，不依赖 MATLAB 的共享库。
 - [dbfread](<https://github.com/olemb/dbfread>) — 面向数据迁移和批处理的只读 Python 库，默认逐条读取 DBF 记录，并把字段值转换为 Python 数据类型。
+- [libsidplayfp](<https://github.com/libsidplayfp/libsidplayfp>) — 在按时钟周期工作的 Commodore 64 模拟环境中模拟 SID 声音芯片，让音频应用能播放 SID 音乐。
+- [Game\_Music\_Emu](<https://github.com/libgme/game-music-emu>) — 通过模拟相应音频硬件，使用统一的 C API 播放经典音乐文件。支持的格式包括 NSF/NSFE 和 SPC。
+- [xlrd](<https://github.com/python-excel/xlrd>) — 无需打开 Excel 即可读取旧版 .xls 工作簿数据与格式信息的 Python 库。
+- [ufbx](<https://github.com/ufbx/ufbx>) — 用单个 C 实现文件把 FBX 场景解析成应用可访问的数据，支持二进制和 ASCII FBX，并提供场景求值工具。
 
 ### 音频、硬件与驱动
 

@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-371 projects & resources · 6 categories
+376 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -323,6 +323,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Tenchu Z Recomp](<https://github.com/8bitninja64/TenchuZ-PC>) — Unofficial native Windows/Linux port of Tenchu Z via static recompilation; releases contain no game code, compiling it from your own disc.
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 is an independent open-source reimplementation of the Genie Engine, not a playable replacement. It ships no original assets; you need a legally obtained original game copy for them.
 - [FF7Recomp for Android](<https://github.com/bhuiyah/ff7-recomp-android>) — Unofficial ARM64 Android port: the app builds from your own legally obtained copy of the current Steam PC edition, not the 2013 Edition or PS1 original.
+- [liblcf](<https://github.com/EasyRPG/liblcf>) — A C++ library for reading and writing RPG Maker 2000/2003 project data. Its LCF2XML tool converts formats such as LMU maps and LDB databases to XML and back.
 
 ### Desktop & productivity apps
 
@@ -366,6 +367,10 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libabw](<https://github.com/LibreOffice/libabw>) — A C++ library for importing AbiWord documents into applications that consume librevenge text callbacks.
 - [matio](<https://github.com/tbeu/matio>) — A C library that reads and writes binary MATLAB MAT files without relying on MATLAB's shared libraries.
 - [dbfread](<https://github.com/olemb/dbfread>) — A read-only Python library that streams DBF records by default and turns field values into Python types for data migration or batch processing.
+- [libsidplayfp](<https://github.com/libsidplayfp/libsidplayfp>) — A music playback library that emulates the SID sound chip in a cycle-based Commodore 64 environment so audio applications can play SID tunes.
+- [Game\_Music\_Emu](<https://github.com/libgme/game-music-emu>) — An audio library that emulates the sound hardware needed to play classic music formats through a shared C API. Supported formats include NSF/NSFE and SPC.
+- [xlrd](<https://github.com/python-excel/xlrd>) — A Python library for reading data and formatting information from legacy Excel .xls workbooks without opening Excel.
+- [ufbx](<https://github.com/ufbx/ufbx>) — A single-source-file C loader that turns FBX scenes into data an application can inspect. It covers binary and ASCII FBX and includes scene-evaluation utilities.
 
 ### Audio, hardware & drivers
 

@@ -3486,5 +3486,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-20T03:03:12.225Z",
     "checked": "2026-12-20"
+  },
+  "liblcf": {
+    "sourceType": "generated",
+    "src": "/covers/liblcf-ed20131e7fb2.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: an exploded miniature old-school role-playing map made of unbranded original abstract pixel tiles on the left, paired with a clean structured document tree of colored nodes on the right, as a metaphor for reading and writing RPG map and database files; no characters. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-21T03:04:29.809Z",
+    "checked": "2026-12-21"
+  },
+  "libsidplayfp": {
+    "sourceType": "generated",
+    "src": "/covers/libsidplayfp-4563dce3b75c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a fictional vintage sound chip on a midnight-blue circuit board with three distinct bright synthesizer traces morphing into a single waveform; a few simple physical oscillograph accents, no keyboard brand or chip markings. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-21T03:04:29.809Z",
+    "checked": "2026-12-21"
+  },
+  "game-music-emu": {
+    "sourceType": "generated",
+    "src": "/covers/game-music-emu-26d125a99c35.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a collection of four abstract vintage sound-file cards on a dark studio workbench, merging into paired stereo waveforms in an amber-and-magenta smoked glass screen; focus on audio conversion, not on game play, no consoles or characters. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-21T03:04:29.809Z",
+    "checked": "2026-12-21"
+  },
+  "xlrd": {
+    "sourceType": "generated",
+    "src": "/covers/xlrd-163641dfb9c7.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a stack of retro spreadsheet pages with a clearly recognizable abstract cell grid, one thin amber selector outlining a data column as cells lift into an organized violet row of data blocks; no text or numbers. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-21T03:04:29.809Z",
+    "checked": "2026-12-21"
+  },
+  "ufbx": {
+    "sourceType": "generated",
+    "src": "/covers/ufbx-2b1e6346fab0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a generic low-poly torus-knot mesh in turquoise material next to its clearly visible wireframe with camera axis and geometric light rig, as a calm illustration of 3D scene import from a file; no people or characters. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-21T03:04:29.809Z",
+    "checked": "2026-12-21"
   }
 }
