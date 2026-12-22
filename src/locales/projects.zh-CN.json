@@ -5046,5 +5046,70 @@
     "license": "MIT OR Unlicense",
     "licenseNote": "固定版本的 LICENSE 允许任选一套软件许可；模型和其他素材可能另有条款。",
     "secondaryLabel": "ufbx v0.25.0 源码标签"
+  },
+  "adplug": {
+    "sourceHash": "086ebf43e269a2a2c3b30d9114349210e7cdd093e09ed72a299fcb886a5ed25c",
+    "name": "AdPlug",
+    "tag": "AdLib OPL2/OPL3 音乐播放",
+    "target": "AdLib（OPL2/OPL3）音乐格式 · HSC、IMF、CMF 等",
+    "summary": "跨平台且不依赖硬件的 C++ 音频库，可在模拟器或真实硬件上播放 AdLib（OPL2/OPL3）声音数据。已在 MS-DOS、Linux 与 macOS 上实测，并为 Windows 提供 Visual Studio 2015 工程。",
+    "evidenceScope": "固定在 adplug-2.4 的 README 说明了 OPL2/OPL3 播放范围、平台支持、libbinio 依赖与 WoodyOPL 许可说明；src/adplug.cpp 注册了 HSC、IMF、A2M、CMF 等回放器。",
+    "status": "GitHub 已发布 adplug-2.4（2025-04-06）源码包，master 分支继续演进至 2.4.1-beta。",
+    "limitation": "依赖 libbinio 1.4 或更新版本。仅播放音乐文件而不运行游戏，请只使用有权处理的音频数据。上游的 mame 分支提供可选补丁，换用新版 MAME fmopl（采用限制商业再分发的 MAME 许可），不同于默认随附的 WoodyOPL 核心。",
+    "license": "LGPL-2.1-or-later",
+    "licenseNote": "src/adplug.h 与随附的 WoodyOPL 模拟器均采用 LGPL-2.1-or-later；上游 README 注明 mame 分支的可选补丁会换用新版 MAME fmopl，其许可限制商业再分发。音频文件权利独立归属。",
+    "secondaryLabel": "adplug-2.4 源码发行"
+  },
+  "olefile": {
+    "sourceHash": "33377fa1aaa4454e08bc7ee46913f7df65e493db1a533b4c17abde64656d9617",
+    "name": "olefile",
+    "tag": "Python OLE2 复合文档解析库",
+    "target": "Microsoft OLE2 / CFBF · Office 97-2003、Outlook、StickyNotes",
+    "summary": "无外部依赖的纯 Python 包，用于解析、读取与写入 Microsoft OLE2（复合文件二进制格式）文件，包括早期 Office 文档与 Outlook 邮件。",
+    "evidenceScope": "固定在 v0.47 的 README 说明了支持的 OLE2 容器类型、流与属性读取能力及纯 Python 可移植性；PyPI 已提供 0.47 wheel 安装包。",
+    "status": "GitHub（2023-12-04）与 PyPI（2023-12-01）均已发布 v0.47，源码头声明兼容 Python 2.7 与 3.5+。",
+    "limitation": "仅解析和读写 OLE2 容器流及属性元数据，不渲染文档排版，也不执行内嵌脚本。请仅用于有权检查的文件。",
+    "license": "BSD-2-Clause 与 PIL",
+    "licenseNote": "LICENSE.txt 声明 olefile 采用 2 条款 BSD 许可，衍生自 PIL OleFileIO 的代码保留 PIL 软件许可。文档内容权利独立归属。",
+    "secondaryLabel": "olefile v0.47 发行"
+  },
+  "tnef": {
+    "sourceHash": "c569406476aa5d76f6a3e57ab9a9d6a6eee4b3ffb378e8c2a50b14c2ebafdcca",
+    "name": "tnef",
+    "tag": "Microsoft TNEF 附件解包工具",
+    "target": "MIME application/ms-tnef（winmail.dat）附件",
+    "summary": "用于解包 Microsoft TNEF（winmail.dat）MIME 邮件附件的命令行工具，无需打开 Outlook 即可提取其中封装的文件。",
+    "evidenceScope": "固定在 1.5.0 的 README 说明了 application/ms-tnef 解包范围及非 Unicode 注意事项；NEWS 记录了 1.5.0 中的安全修复（含 CVE-2026-137726 至 CVE-2026-137728）与非 ASCII 文件名转义。",
+    "status": "1.5.0 源码包已于 2026-11-27 发布，包含多项安全修复和文件名安全改进。",
+    "limitation": "尽管 1.5.0 加入了非 ASCII 文件名转义，上游 README 仍提示对非 Unicode 文件名或数据的处理不够完善；主要在 GNU/Linux 与 Cygwin 上测试。",
+    "license": "GPL-2.0-or-later",
+    "licenseNote": "COPYING 提供 GPL-2.0 文本，src/tnef.c 允许使用第 2 版或任意更新版本；解包得到的邮件附件权利独立归属。",
+    "secondaryLabel": "tnef 1.5.0 源码发行"
+  },
+  "goblin": {
+    "sourceHash": "f2ce98a83184427c35ca77d74ec259aa026e4b9e1ed0b2cd97db5b0af812426a",
+    "name": "goblin",
+    "tag": "跨平台 Rust 二进制格式解析库",
+    "target": "ELF、Mach-O、PE、TE 与 Unix/BSD 归档 · Rust",
+    "summary": "跨平台的 Rust 二进制解析库，支持解析 ELF32/64 与 Mach-O 32/64（零拷贝）、PE32/64、TE 与 Unix/BSD 归档，并提供可选的 no_std 与非本机字节序模式。",
+    "evidenceScope": "固定在 v0.10.6 的 README 与 Cargo.toml 写明了支持格式、包括 no_std 在内的 feature 开关、Rust 1.85.0（2024 edition）要求与 MIT 许可。",
+    "status": "GitHub 标签至 v0.10.6（2026-05-25），但 crates.io 已撤回 0.10.6；Cargo 依赖请使用 0.10.7（2026-05-28，MIT）。",
+    "limitation": "尚处 1.0 之前，CHANGELOG 注明 1.0 前不严格遵循语义化版本。GitHub 标签止于 v0.10.6，但 crates.io 已撤回 0.10.6，Cargo 依赖请选用 0.10.7。仅负责解析二进制结构，不执行或反汇编程序。",
+    "license": "MIT",
+    "licenseNote": "LICENSE 与 Cargo.toml 均授予 MIT 许可；被解析的二进制文件保持各自权利。",
+    "secondaryLabel": "goblin v0.10.6 Cargo.toml 清单"
+  },
+  "qbdi": {
+    "sourceHash": "1b0820288388c4eeb85dcbb8daa673ef4735fd2399e835f117afb98dc7044aa1",
+    "name": "QBDI",
+    "tag": "LLVM 动态二进制插桩框架",
+    "target": "x86、x86-64、ARM 与 AArch64 插桩 · C/C++ / Python / Frida",
+    "summary": "QuarkslaB 动态二进制插桩框架（QBDI）基于 LLVM 构建，模块化提供 C/C++、Python（PyQBDI）与 Frida/JS 绑定，覆盖常见桌面与移动平台。",
+    "evidenceScope": "固定在 v0.12.1 的 README.rst 列出支持的 CPU/系统组合、QBDIPreload、Frida 集成及明确的运行时限制；PyPI 提供 PyQBDI 0.12.1。",
+    "status": "v0.12.1（2026-01-07）提供 Android、iOS、macOS 与 Windows 预编译包，PyPI 同步发布 PyQBDI 0.12.1。",
+    "limitation": "上游注明暂不处理信号、多线程（新建线程）与 C++ 异常，且 AArch64 iOS 支持标注为不稳定并需越狱设备。仅限用于获授权的调试与分析场景。",
+    "license": "Apache-2.0",
+    "licenseNote": "LICENSE.txt 声明 QBDI 源码采用 Apache-2.0；静态打包产物还链接了 LLVM、spdlog、fmtlib、Catch2、pybind11 与 sha256 实现等第三方组件，各自适用原有许可。",
+    "secondaryLabel": "QBDI v0.12.1 发行"
   }
 }

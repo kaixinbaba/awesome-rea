@@ -2114,5 +2114,65 @@
       "description": "查看 ufbx 如何导入 FBX 网格、材质和动画，以及 v0.25.0 源码和加载范围。",
       "subtitle": "把 FBX 场景加载到 C 与 C++ 应用"
     }
+  },
+  "adplug": {
+    "en": {
+      "title": "AdPlug: AdLib OPL2/OPL3 Sound Player Library",
+      "description": "Play classic AdLib OPL2/OPL3 music formats through a hardware-independent C++ library. Check adplug-2.4, libbinio and WoodyOPL license notes.",
+      "subtitle": "Play OPL2/OPL3 audio without AdLib hardware"
+    },
+    "zh-CN": {
+      "title": "AdPlug：AdLib OPL2/OPL3 音频播放库",
+      "description": "查看 AdPlug 如何在不依赖硬件芯片的情况下播放 OPL2/OPL3 音乐格式，以及 libbinio 依赖与 WoodyOPL 许可说明。",
+      "subtitle": "无需 AdLib 硬件播放 OPL2/OPL3 音频"
+    }
+  },
+  "olefile": {
+    "en": {
+      "title": "olefile: Python OLE2 Compound File Parser",
+      "description": "Parse, read and write Microsoft OLE2 files in pure Python without dependencies. Review v0.47 scope, formats and BSD/PIL license terms.",
+      "subtitle": "Read and write OLE2 containers in pure Python"
+    },
+    "zh-CN": {
+      "title": "olefile：纯 Python OLE2 复合文档解析库",
+      "description": "查看 olefile 如何无依赖读写 Office 97-2003、Outlook 邮件等 OLE2 复合文档，以及 v0.47 范围与 BSD/PIL 许可。",
+      "subtitle": "纯 Python 读写 OLE2 复合文档容器"
+    }
+  },
+  "tnef": {
+    "en": {
+      "title": "tnef: Unpack Microsoft winmail.dat Attachments",
+      "description": "Extract application/ms-tnef email attachments outside Outlook. Review release 1.5.0 security fixes and non-Unicode filename caveats.",
+      "subtitle": "Extract winmail.dat attachments without Outlook"
+    },
+    "zh-CN": {
+      "title": "tnef：Microsoft winmail.dat 邮件附件解包工具",
+      "description": "了解 tnef 如何在非 Outlook 环境解包 application/ms-tnef 附件，以及 1.5.0 安全修复与非 Unicode 文件名限制。",
+      "subtitle": "无需 Outlook 解包 winmail.dat 附件"
+    }
+  },
+  "goblin": {
+    "en": {
+      "title": "goblin: Cross-Platform Rust Binary Parser Crate",
+      "description": "Parse ELF, Mach-O, PE, TE and Unix/BSD archives in Rust with no_std support. Note 0.10.6 is yanked on crates.io; use 0.10.7 (MIT).",
+      "subtitle": "Parse ELF, Mach-O, PE and archives in Rust"
+    },
+    "zh-CN": {
+      "title": "goblin：跨平台 Rust 二进制格式解析库",
+      "description": "查看 goblin 对 ELF、Mach-O、PE、TE 与 Unix/BSD 归档的解析能力与 no_std 支持；crates.io 已撤回 0.10.6，请用 0.10.7。",
+      "subtitle": "用 Rust 解析 ELF、Mach-O、PE 与归档"
+    }
+  },
+  "qbdi": {
+    "en": {
+      "title": "QBDI: LLVM Dynamic Binary Instrumentation",
+      "description": "Instrument x86, x86-64, ARM and AArch64 code with C/C++, Python and Frida bindings. Review v0.12.1 limits on threads, signals and iOS.",
+      "subtitle": "Modular LLVM-based binary instrumentation"
+    },
+    "zh-CN": {
+      "title": "QBDI：基于 LLVM 的动态二进制插桩框架",
+      "description": "了解 QBDI 的跨平台架构覆盖、C/C++/Python/Frida 绑定、v0.12.1 线程与信号限制及 Apache-2.0 许可说明。",
+      "subtitle": "模块化 LLVM 动态二进制插桩"
+    }
   }
 }
