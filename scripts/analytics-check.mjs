@@ -48,6 +48,8 @@ const guideAssets=[
   '/guides/gta-family-map-en.svg','/guides/gta-family-map-zh.svg',
   '/guides/fh1-pc-guide-en.svg','/guides/fh1-pc-guide-zh.svg',
   '/guides/handheld-ports-matrix-en.svg','/guides/handheld-ports-matrix-zh.svg',
+  '/guides/meitouclient-overview-en.svg','/guides/meitouclient-overview-zh.svg',
+  '/guides/nvrs-comparison-en.svg','/guides/nvrs-comparison-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];

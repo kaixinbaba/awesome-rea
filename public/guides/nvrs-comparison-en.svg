@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 462" width="920" height="462" role="img" aria-labelledby="title desc">
+  <title id="title">nv-rs v1.1 versus NVForever v0.10.1 comparison</title>
+  <desc id="desc">Side-by-side comparison of nv-rs and NVForever across license, engine approach, maintainer activity, platform releases, script extenders, and telemetry or OS warnings.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .rule { stroke: #efe9e1; stroke-width: 1; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .ctitle { font: 700 17px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .badge { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.04em; fill: #6b6158; }
+      .val { font: 400 12.2px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #3b3530; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="462" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="460.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · FALLOUT: NEW VEGAS RUST ENGINES (2026-12-22)</text>
+  <text x="32" y="66" class="heading">nv-rs vs NVForever: two Rust routes compared</text>
+  <text x="32" y="88" class="sub">Both require your own legal Fallout: New Vegas files and skip arbitrary NVSE .dll plugins.</text>
+
+  <!-- Left Card: nv-rs -->
+  <g transform="translate(32,110)">
+    <rect width="418" height="314" rx="10" class="card"/>
+    <rect width="418" height="6" rx="3" fill="#b35309"/>
+    <text x="22" y="34" class="ctitle">nv-rs (v1.1)</text>
+    <rect x="266" y="18" width="130" height="22" rx="11" fill="#fdf1e6" stroke="#f0cca8"/>
+    <text x="331" y="33" text-anchor="middle" class="badge" fill="#b35309">TRANSLATED EXE</text>
+
+    <line x1="22" y1="52" x2="396" y2="52" class="rule"/>
+    <text x="22" y="72" class="label">LICENSE</text>
+    <text x="22" y="89" class="val">GPL-3.0-or-later (pre-2026-10-16 MIT/Apache)</text>
+
+    <line x1="22" y1="101" x2="396" y2="101" class="rule"/>
+    <text x="22" y="121" class="label">ENGINE APPROACH</text>
+    <text x="22" y="138" class="val">47,770 exe funcs to Rust; 11,009 native on main</text>
+
+    <line x1="22" y1="150" x2="396" y2="150" class="rule"/>
+    <text x="22" y="170" class="label">MAINTAINER STATUS</text>
+    <text x="22" y="187" class="val">Stepped back Dec 4 (HANDOVER.md); push Dec 12</text>
+
+    <line x1="22" y1="199" x2="396" y2="199" class="rule"/>
+    <text x="22" y="219" class="label">RELEASE BUILDS</text>
+    <text x="22" y="236" class="val">Win x64, Linux x86-64, macOS arm64 (v1.1)</text>
+
+    <line x1="22" y1="248" x2="396" y2="248" class="rule"/>
+    <text x="22" y="268" class="label">EXTENDERS &amp; PRIVACY</text>
+    <text x="22" y="285" class="val">xNVSE, JIP LN, UIO, JG built in. Opt-in Sentry;</text>
+    <text x="22" y="302" class="val">keeps Smart App Control on (no disable advice).</text>
+  </g>
+
+  <!-- Right Card: NVForever -->
+  <g transform="translate(470,110)">
+    <rect width="418" height="314" rx="10" class="card"/>
+    <rect width="418" height="6" rx="3" fill="#15803d"/>
+    <text x="22" y="34" class="ctitle">NVForever (v0.10.1)</text>
+    <rect x="276" y="18" width="120" height="22" rx="11" fill="#eaf5ee" stroke="#b9dec4"/>
+    <text x="336" y="33" text-anchor="middle" class="badge" fill="#15803d">CLEAN-ROOM</text>
+
+    <line x1="22" y1="52" x2="396" y2="52" class="rule"/>
+    <text x="22" y="72" class="label">LICENSE</text>
+    <text x="22" y="89" class="val">GPL-3.0-or-later (no Bethesda/Gamebryo code)</text>
+
+    <line x1="22" y1="101" x2="396" y2="101" class="rule"/>
+    <text x="22" y="121" class="label">ENGINE APPROACH</text>
+    <text x="22" y="138" class="val">OpenMW-style clean-room engine in Rust / Bevy</text>
+
+    <line x1="22" y1="150" x2="396" y2="150" class="rule"/>
+    <text x="22" y="170" class="label">MAINTAINER STATUS</text>
+    <text x="22" y="187" class="val">Active daily commits; v0.10.1 Dec 20 (471 stars)</text>
+
+    <line x1="22" y1="199" x2="396" y2="199" class="rule"/>
+    <text x="22" y="219" class="label">RELEASE BUILDS</text>
+    <text x="22" y="236" class="val">Win &amp; Linux (+SHA256SUMS); Mac from source</text>
+
+    <line x1="22" y1="248" x2="396" y2="248" class="rule"/>
+    <text x="22" y="268" class="label">EXTENDERS &amp; PRIVACY</text>
+    <text x="22" y="285" class="val">xNVSE, JIP LN, JG built in; opt-in reports (off).</text>
+    <text x="22" y="302" class="val">Unsigned Win build; compare SHA256SUMS first.</text>
+  </g>
+
+  <text x="32" y="445" class="foot">Checked 2026-12-22: slaterain/nv-rs (f03e427) &amp; LootJunkieAzza/NVForever (v0.10.1). Neither playtested.</text>
+</svg>

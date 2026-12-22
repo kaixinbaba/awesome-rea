@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 462" width="920" height="462" role="img" aria-labelledby="title desc">
+  <title id="title">nv-rs v1.1 与 NVForever v0.10.1 路线对照</title>
+  <desc id="desc">左右对照 nv-rs 与 NVForever 在开源协议、引擎路线、维护活跃度、发布平台、脚本扩展与隐私安全上的差异。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .rule { stroke: #efe9e1; stroke-width: 1; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .ctitle { font: 700 17px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .badge { font: 700 10px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .label { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #6b6158; }
+      .val { font: 400 12.2px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b3530; }
+      .foot { font: 400 11px "PingFang SC", "IBM Plex Mono", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="462" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="460.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 辐射：新维加斯 Rust 引擎对照（2026-12-22）</text>
+  <text x="32" y="67" class="heading">nv-rs 与 NVForever：两条 Rust 路线怎么选</text>
+  <text x="32" y="90" class="sub">两者都需自备正版《辐射：新维加斯》文件，且均不直接加载第三方 NVSE .dll 插件。</text>
+
+  <!-- Left Card: nv-rs -->
+  <g transform="translate(32,110)">
+    <rect width="418" height="314" rx="10" class="card"/>
+    <rect width="418" height="6" rx="3" fill="#b35309"/>
+    <text x="22" y="34" class="ctitle">nv-rs（v1.1）</text>
+    <rect x="276" y="18" width="120" height="22" rx="11" fill="#fdf1e6" stroke="#f0cca8"/>
+    <text x="336" y="33" text-anchor="middle" class="badge" fill="#b35309">原程序转译路线</text>
+
+    <line x1="22" y1="52" x2="396" y2="52" class="rule"/>
+    <text x="22" y="72" class="label">开源协议</text>
+    <text x="22" y="89" class="val">GPL-3.0-or-later（10/16 前贡献留 MIT/Apache）</text>
+
+    <line x1="22" y1="101" x2="396" y2="101" class="rule"/>
+    <text x="22" y="121" class="label">实现思路</text>
+    <text x="22" y="138" class="val">47,770 个函数全转译；主分支 11,009 个已重写</text>
+
+    <line x1="22" y1="150" x2="396" y2="150" class="rule"/>
+    <text x="22" y="170" class="label">维护状态</text>
+    <text x="22" y="187" class="val">作者 12/04 退居二线发布交接书；末次提交 12/12</text>
+
+    <line x1="22" y1="199" x2="396" y2="199" class="rule"/>
+    <text x="22" y="219" class="label">发布平台</text>
+    <text x="22" y="236" class="val">Win x64 / Linux x64 / macOS arm64 预编译包</text>
+
+    <line x1="22" y1="248" x2="396" y2="248" class="rule"/>
+    <text x="22" y="268" class="label">扩展与隐私</text>
+    <text x="22" y="285" class="val">内置 xNVSE/JIP/UIO/JG；Sentry 上报默认关闭。</text>
+    <text x="22" y="302" class="val">不要求关闭 Windows 11 智能应用控制。</text>
+  </g>
+
+  <!-- Right Card: NVForever -->
+  <g transform="translate(470,110)">
+    <rect width="418" height="314" rx="10" class="card"/>
+    <rect width="418" height="6" rx="3" fill="#15803d"/>
+    <text x="22" y="34" class="ctitle">NVForever（v0.10.1）</text>
+    <rect x="276" y="18" width="120" height="22" rx="11" fill="#eaf5ee" stroke="#b9dec4"/>
+    <text x="336" y="33" text-anchor="middle" class="badge" fill="#15803d">净室重实现路线</text>
+
+    <line x1="22" y1="52" x2="396" y2="52" class="rule"/>
+    <text x="22" y="72" class="label">开源协议</text>
+    <text x="22" y="89" class="val">GPL-3.0-or-later（不含原厂或 Gamebryo 代码）</text>
+
+    <line x1="22" y1="101" x2="396" y2="101" class="rule"/>
+    <text x="22" y="121" class="label">实现思路</text>
+    <text x="22" y="138" class="val">参考 OpenMW 思路，基于 Rust / Bevy 重写</text>
+
+    <line x1="22" y1="150" x2="396" y2="150" class="rule"/>
+    <text x="22" y="170" class="label">维护状态</text>
+    <text x="22" y="187" class="val">日更活跃；v0.10.1 发于 12/20（471 星）</text>
+
+    <line x1="22" y1="199" x2="396" y2="199" class="rule"/>
+    <text x="22" y="219" class="label">发布平台</text>
+    <text x="22" y="236" class="val">Win/Linux 包（附 SHA256）；Mac 需源码编译</text>
+
+    <line x1="22" y1="248" x2="396" y2="248" class="rule"/>
+    <text x="22" y="268" class="label">扩展与隐私</text>
+    <text x="22" y="285" class="val">内置 xNVSE/JIP/JG；可选上报（默认关闭）。</text>
+    <text x="22" y="302" class="val">Windows 包未签名，运行前先比对 SHA256SUMS。</text>
+  </g>
+
+  <text x="32" y="445" class="foot">核对日期 2026-12-22：slaterain/nv-rs（f03e427）与 LootJunkieAzza/NVForever（v0.10.1）；本站未实测游玩。</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 422" width="920" height="422" role="img" aria-labelledby="title desc">
+  <title id="title">MeitouClient v0.44.0 snapshot for Kenshi players</title>
+  <desc id="desc">Four-panel overview covering MeitouClient's C#/.NET 11 reimplementation (built from interoperability facts) and license, launcher v1.30.0 platform builds, mod and multiplayer protocol 89 rules, and unsigned binary warnings.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.2px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="422" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="420.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · MEITOUCLIENT V0.44.0 SNAPSHOT (2026-12-22)</text>
+  <text x="32" y="66" class="heading">MeitouClient for Kenshi: what to check first</text>
+  <text x="32" y="88" class="sub">Based on VlcekM/MeitouClient v0.44.0 and launcher-v1.30.0. Bring your own legal copy of Kenshi.</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · ENGINE &amp; LICENSE</text>
+    <text x="22" y="51" class="ctitle">C# / .NET 11, not a decomp dump</text>
+    <text x="22" y="74" class="body">Reimplements Kenshi from interoperability facts.</text>
+    <text x="22" y="93" class="body">GPL-3.0-or-later plus a section 7 exception for</text>
+    <text x="22" y="112" class="body">optional NVIDIA DLSS libs. Ships zero game assets.</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">02 · LAUNCHER &amp; OS BUILDS</text>
+    <text x="22" y="51" class="ctitle">Standard .NET 11 vs Legacy .NET 10</text>
+    <text x="22" y="74" class="body">launcher-v1.30.0 ships Win Setup, Linux AppImage,</text>
+    <text x="22" y="93" class="body">and macOS pkgs. macOS 14+ uses Metal natively;</text>
+    <text x="22" y="112" class="body">macOS 13 Ventura requires the Legacy launcher.</text>
+  </g>
+
+  <g transform="translate(32,256)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">03 · MODS &amp; MULTIPLAYER</text>
+    <text x="22" y="51" class="ctitle">FCS mods work; DLL plugins skipped</text>
+    <text x="22" y="74" class="body">Reads mods.cfg and RE_Kenshi.json rebinds/sound.</text>
+    <text x="22" y="93" class="body">RE_Kenshi DLLs are ignored unless ported to C#.</text>
+    <text x="22" y="112" class="body">v0.44.0 uses multiplayer protocol 89 + Docker.</text>
+  </g>
+
+  <g transform="translate(470,256)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#b91c1c"/>
+    <text x="22" y="28" class="tag" fill="#b91c1c">04 · SIGNING &amp; GAPS</text>
+    <text x="22" y="51" class="ctitle">Unsigned apps trigger OS warnings</text>
+    <text x="22" y="74" class="body">No Authenticode or Apple notarization. Check</text>
+    <text x="22" y="93" class="body">SHA256SUMS; do not disable Smart App Control</text>
+    <text x="22" y="112" class="body">blindly. Level editor and some UI parity stay WIP.</text>
+  </g>
+
+  <text x="32" y="405" class="foot">Sources checked 2026-12-22: github.com/VlcekM/MeitouClient (commit 4434109). No playtest claimed.</text>
+</svg>

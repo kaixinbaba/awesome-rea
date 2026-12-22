@@ -11,6 +11,8 @@ import { gtGuide } from '../src/guides/gran-turismo-3-4-pc-decomp-status.mjs';
 import { gtaGuide } from '../src/guides/open-source-gta-engines-compared.mjs';
 import { fh1Guide } from '../src/guides/forza-horizon-1-pc-guide.mjs';
 import { handheldPortsGuide } from '../src/guides/android-steam-deck-game-ports-guide.mjs';
+import { meitouClientGuide } from '../src/guides/meitouclient-kenshi-guide.mjs';
+import { nvRsGuide } from '../src/guides/nv-rs-fallout-new-vegas-guide.mjs';
 import { existingGuideExtras } from '../src/guides/existing-guide-extras.mjs';
 
 // Curated reading lists and long-form illustrated editorial articles.
@@ -25,6 +27,8 @@ export const articleGuides = {
   gta: gtaGuide,
   fh1: fh1Guide,
   handheld: handheldPortsGuide,
+  meitouclient: meitouClientGuide,
+  nvrs: nvRsGuide,
 };
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
@@ -39,6 +43,8 @@ export const guidePages = {
   gta: gtaGuide.slug,
   fh1: fh1Guide.slug,
   handheld: handheldPortsGuide.slug,
+  meitouclient: meitouClientGuide.slug,
+  nvrs: nvRsGuide.slug,
 };
 export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
 export const guideDate = '2026-12-21';
@@ -71,6 +77,8 @@ const searchTerms = {
   gta: gtaGuide.searchTerms,
   fh1: fh1Guide.searchTerms,
   handheld: handheldPortsGuide.searchTerms,
+  meitouclient: meitouClientGuide.searchTerms,
+  nvrs: nvRsGuide.searchTerms,
 };
 
 export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
@@ -86,7 +94,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {
