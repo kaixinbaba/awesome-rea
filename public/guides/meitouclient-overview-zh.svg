@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 422" width="920" height="422" role="img" aria-labelledby="title desc">
+  <title id="title">MeitouClient v0.44.0 速查卡</title>
+  <desc id="desc">四格速查图，概括 MeitouClient 的 C#/.NET 11 引擎与协议、launcher-v1.30.0 各平台版本、Mod 与联机协议 89，以及未签名弹窗与已知缺口。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.05em; fill: #6b6158; }
+      .heading { font: 700 22px "Songti SC", "PingFang SC", "Microsoft YaHei", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .tag { font: 700 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; }
+      .ctitle { font: 700 15px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.2px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "PingFang SC", "IBM Plex Mono", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="422" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="420.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · MEITOUCLIENT V0.44.0 快照（2026-12-22）</text>
+  <text x="32" y="67" class="heading">搜 Kenshi 的 MeitouClient，先看清这 4 件事</text>
+  <text x="32" y="90" class="sub">基于 VlcekM/MeitouClient v0.44.0 与 launcher-v1.30.0 一手文档；需自备正版 Kenshi。</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · 架构与协议</text>
+    <text x="22" y="52" class="ctitle">C# / .NET 11 重实现，非反编译源码包</text>
+    <text x="22" y="75" class="body">基于互操作事实重写，不分发反编译代码或原游戏资源。</text>
+    <text x="22" y="95" class="body">采用 GPL-3.0-or-later，并附第 7 条例外条款用于</text>
+    <text x="22" y="114" class="body">可选链接 NVIDIA DLSS 动态库。</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">02 · 启动器与系统要求</text>
+    <text x="22" y="52" class="ctitle">标准版 .NET 11，老 Mac 走 Legacy 版</text>
+    <text x="22" y="75" class="body">launcher-v1.30.0 提供 Win/Linux/macOS 包。</text>
+    <text x="22" y="95" class="body">macOS 14+ 默认直走 Metal（无需 Homebrew）；</text>
+    <text x="22" y="114" class="body">macOS 13 Ventura 需改用 .NET 10 旧版启动器。</text>
+  </g>
+
+  <g transform="translate(32,256)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">03 · Mod 与联机协议</text>
+    <text x="22" y="52" class="ctitle">FCS 模组可用，RE_Kenshi DLL 不加载</text>
+    <text x="22" y="75" class="body">沿用 mods.cfg，支持 RE_Kenshi.json 绑定与音效。</text>
+    <text x="22" y="95" class="body">DLL 插件需内置替代或改写为 C# 代码模组。</text>
+    <text x="22" y="114" class="body">v0.44.0 联机协议升至 89，客户端与服端需同步更新。</text>
+  </g>
+
+  <g transform="translate(470,256)">
+    <rect width="418" height="128" rx="10" class="card"/>
+    <rect width="6" height="128" rx="3" fill="#b91c1c"/>
+    <text x="22" y="28" class="tag" fill="#b91c1c">04 · 签名警告与未完项</text>
+    <text x="22" y="52" class="ctitle">未做商业签名，勿盲目关系统防护</text>
+    <text x="22" y="75" class="body">Win/Mac 均未签名或公证，核对 SHA256SUMS 校验。</text>
+    <text x="22" y="95" class="body">Win 11 智能应用控制可能拦截 DLL，不建议硬关。</text>
+    <text x="22" y="114" class="body">Linux 实测环境偏窄；部分界面与逻辑仍在补齐。</text>
+  </g>
+
+  <text x="32" y="405" class="foot">核对日期 2026-12-22：github.com/VlcekM/MeitouClient（commit 4434109），本站未做实机游玩测试。</text>
+</svg>
