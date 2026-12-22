@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-376 projects & resources · 6 categories
+381 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -138,6 +138,8 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Capstone](<https://github.com/capstone-engine/capstone>) — Multi-platform, multi-architecture disassembly framework with instruction details, semantics and bindings for many languages.
 - [WOFF2 reference code](<https://github.com/google/woff2>) — A C++ reference implementation with tools to compress a font into WOFF2 and decode WOFF2 back to a font file.
 - [libzim](<https://github.com/openzim/libzim>) — The openZIM C++ reference library for reading and writing ZIM archives so other applications can open or create offline collections.
+- [goblin](<https://github.com/m4b/goblin>) — A cross-platform Rust crate for parsing ELF32/64 and Mach-O 32/64 (zero-copy), PE32/64, TE and Unix/BSD archive formats, with optional no\_std and foreign-endian support.
+- [QBDI](<https://github.com/QBDI/QBDI>) — QuarkslaB Dynamic Binary Instrumentation (QBDI) is a modular, LLVM-based DBI framework offering C/C++, Python (PyQBDI) and Frida/JS bindings across desktop and mobile platforms.
 
 ### Games & game engines
 
@@ -371,6 +373,9 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Game\_Music\_Emu](<https://github.com/libgme/game-music-emu>) — An audio library that emulates the sound hardware needed to play classic music formats through a shared C API. Supported formats include NSF/NSFE and SPC.
 - [xlrd](<https://github.com/python-excel/xlrd>) — A Python library for reading data and formatting information from legacy Excel .xls workbooks without opening Excel.
 - [ufbx](<https://github.com/ufbx/ufbx>) — A single-source-file C loader that turns FBX scenes into data an application can inspect. It covers binary and ASCII FBX and includes scene-evaluation utilities.
+- [AdPlug](<https://github.com/adplug/adplug>) — A hardware-independent C++ library for playing AdLib (OPL2/OPL3) sound data on top of an emulator or real hardware. Tested on MS-DOS, Linux and macOS, with a Visual Studio 2015 solution for Windows.
+- [olefile](<https://github.com/decalage2/olefile>) — A pure-Python package with no external dependencies for parsing, reading and writing Microsoft OLE2 (Compound File Binary Format) files, including legacy Office documents and Outlook messages.
+- [tnef](<https://github.com/verdammelt/tnef>) — A command-line utility for unpacking attachments encapsulated in Microsoft's TNEF (winmail.dat) MIME format so mail recipients do not need Outlook to extract them.
 
 ### Audio, hardware & drivers
 

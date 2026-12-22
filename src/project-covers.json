@@ -3536,5 +3536,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-21T03:04:29.809Z",
     "checked": "2026-12-21"
+  },
+  "adplug": {
+    "sourceType": "generated",
+    "src": "/covers/adplug-c245a3e94b8c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: an abstract vintage FM synthesis sound chip mounted on a warm walnut-and-graphite audio board, sending two glowing amber-and-teal dual-operator sine waves through a clean glass prism into stacked harmonic wavebars; no real board brand, logos or chip markings. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-22T03:08:57.880Z",
+    "checked": "2026-12-22"
+  },
+  "olefile": {
+    "sourceType": "generated",
+    "src": "/covers/olefile-f41e7dd7f9f3.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a translucent slate storage cube cut open in cross-section to reveal nested amber folders, colored stream ribbons and neatly indexed metadata blocks flowing upward into an orderly tree of geometric nodes, evoking structured compound document parsing. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-22T03:08:57.880Z",
+    "checked": "2026-12-22"
+  },
+  "tnef": {
+    "sourceType": "generated",
+    "src": "/covers/tnef-bff5bbc9ffad.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a sealed indigo-and-white geometric email envelope capsule unfolding cleanly on a light drafting desk to release three tidy separate attachment sheets—a lavender document tile, a mint image frame and a coral archive cylinder—symbolizing safe attachment unpacking. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-22T03:08:57.880Z",
+    "checked": "2026-12-22"
+  },
+  "goblin": {
+    "sourceType": "generated",
+    "src": "/covers/goblin-98ab01c252ec.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: three distinct interlocking metallic binary-format slabs in teal, cobalt and copper floating above a precision inspection grid, cleanly sliced horizontally to reveal color-coded header bands, section plates and symbol-table pins with a magnifying prism gliding over them. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-22T03:08:57.880Z",
+    "checked": "2026-12-22"
+  },
+  "qbdi": {
+    "sourceType": "generated",
+    "src": "/covers/qbdi-232dbba0bd62.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Create a polished landscape editorial concept illustration for a software compatibility catalog card: a luminous dark-navy pipeline of instruction blocks passing through a transparent crystalline instrumentation ring, where thin coral and cyan sensor probes gently tap individual nodes and trace live timing curves onto an adjacent floating glass scope; calm engineering mood, no weapons or security cliches. Center all key elements in a central 16:9 crop with generous margins. Precise contemporary isometric technical rendering, readable at thumbnail size, no written text, letters, numbers, brand marks, badges, UI screenshot, watermarks, licensed artwork or recognizable product silhouettes. A single cohesive scene, no borders.",
+    "model": "gpt-image-2",
+    "generatedAt": "2026-12-22T03:08:57.880Z",
+    "checked": "2026-12-22"
   }
 }

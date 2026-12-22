@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-376 个项目与资源 · 6 个分类
+381 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -138,6 +138,8 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Capstone](<https://github.com/capstone-engine/capstone>) — 多平台、多架构反汇编框架，提供指令细节与语义，并带有多种语言的轻量绑定。
 - [WOFF2 参考实现](<https://github.com/google/woff2>) — C++ 参考实现，提供把字体压缩成 WOFF2、以及把 WOFF2 解码为字体文件的工具。
 - [libzim](<https://github.com/openzim/libzim>) — openZIM 的 C++ 参考库，可读写 ZIM 归档，让其他应用能打开或创建离线内容集合。
+- [goblin](<https://github.com/m4b/goblin>) — 跨平台的 Rust 二进制解析库，支持解析 ELF32/64 与 Mach-O 32/64（零拷贝）、PE32/64、TE 与 Unix/BSD 归档，并提供可选的 no\_std 与非本机字节序模式。
+- [QBDI](<https://github.com/QBDI/QBDI>) — QuarkslaB 动态二进制插桩框架（QBDI）基于 LLVM 构建，模块化提供 C/C++、Python（PyQBDI）与 Frida/JS 绑定，覆盖常见桌面与移动平台。
 
 ### 游戏与游戏引擎
 
@@ -371,6 +373,9 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Game\_Music\_Emu](<https://github.com/libgme/game-music-emu>) — 通过模拟相应音频硬件，使用统一的 C API 播放经典音乐文件。支持的格式包括 NSF/NSFE 和 SPC。
 - [xlrd](<https://github.com/python-excel/xlrd>) — 无需打开 Excel 即可读取旧版 .xls 工作簿数据与格式信息的 Python 库。
 - [ufbx](<https://github.com/ufbx/ufbx>) — 用单个 C 实现文件把 FBX 场景解析成应用可访问的数据，支持二进制和 ASCII FBX，并提供场景求值工具。
+- [AdPlug](<https://github.com/adplug/adplug>) — 跨平台且不依赖硬件的 C++ 音频库，可在模拟器或真实硬件上播放 AdLib（OPL2/OPL3）声音数据。已在 MS-DOS、Linux 与 macOS 上实测，并为 Windows 提供 Visual Studio 2015 工程。
+- [olefile](<https://github.com/decalage2/olefile>) — 无外部依赖的纯 Python 包，用于解析、读取与写入 Microsoft OLE2（复合文件二进制格式）文件，包括早期 Office 文档与 Outlook 邮件。
+- [tnef](<https://github.com/verdammelt/tnef>) — 用于解包 Microsoft TNEF（winmail.dat）MIME 邮件附件的命令行工具，无需打开 Outlook 即可提取其中封装的文件。
 
 ### 音频、硬件与驱动
 
