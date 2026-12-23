@@ -2174,5 +2174,65 @@
       "description": "了解 QBDI 的跨平台架构覆盖、C/C++/Python/Frida 绑定、v0.12.1 线程与信号限制及 Apache-2.0 许可说明。",
       "subtitle": "模块化 LLVM 动态二进制插桩"
     }
+  },
+  "jadx": {
+    "en": {
+      "title": "jadx: Dex and APK to Java Decompiler (CLI & GUI)",
+      "description": "Decompile Android APK, dex, aar and aab files to Java with jadx and jadx-gui. Review v1.5.7 JDK security update, inputs and limits (Apache-2.0).",
+      "subtitle": "CLI and GUI Dalvik bytecode to Java decompiler"
+    },
+    "zh-CN": {
+      "title": "jadx：Dex 与 APK 转 Java 反编译器",
+      "description": "使用 jadx 与 jadx-gui 反编译 Android APK、dex、aar 和 aab 并解码资源。查看 v1.5.7 安全更新、Java 要求与已知限制。",
+      "subtitle": "命令行与图形界面 Dalvik 字节码反编译器"
+    }
+  },
+  "ilspy": {
+    "en": {
+      "title": "ILSpy: Cross-Platform .NET Decompiler & Assembly Browser",
+      "description": "Inspect and decompile .NET assemblies to C# on Windows, Linux and macOS with ILSpy and ilspycmd. Review v11.3 security warnings and MIT terms.",
+      "subtitle": "Avalonia .NET assembly browser and C# decompiler"
+    },
+    "zh-CN": {
+      "title": "ILSpy：跨平台 .NET 反编译器与程序集浏览器",
+      "description": "了解 ILSpy 与 ilspycmd 在 Windows、Linux 和 macOS 上的 C# 反编译能力，以及 v11.3 安全警告、SDK 要求与 MIT 许可。",
+      "subtitle": "跨平台 Avalonia .NET 程序集浏览与反编译"
+    }
+  },
+  "zydis": {
+    "en": {
+      "title": "Zydis: Lightweight x86/x86-64 Disassembler & Encoder",
+      "description": "Decode, format and encode x86/x86-64 instructions in C11 with zero heap allocation or libc dependency. Check v4.1.1 Meson build and MIT terms.",
+      "subtitle": "No-malloc C11 x86/x86-64 instruction engine"
+    },
+    "zh-CN": {
+      "title": "Zydis：轻量 x86/x86-64 反汇编与编码库",
+      "description": "了解 Zydis 的无 malloc、无 libc 依赖 C11 指令解码与编码能力，以及 v4.1.1 Meson 构建支持、zycore-c 子模块与 MIT 许可。",
+      "subtitle": "零动态分配的 x86/x86-64 指令引擎"
+    }
+  },
+  "die-engine": {
+    "en": {
+      "title": "DIE-engine: Detect It Easy GUI & Console Engine",
+      "description": "Explore DIE-engine 4.0.0, the cross-platform Qt engine behind Detect It Easy. Review 28 release assets, die-update rules and PEiD option (MIT).",
+      "subtitle": "Cross-platform engine for Detect It Easy"
+    },
+    "zh-CN": {
+      "title": "DIE-engine：Detect It Easy 图形与命令行引擎",
+      "description": "查看 DIE-engine 4.0.0 的 28 个跨平台发行包、die-update 特征库更新机制、默认关闭的可选 PEiD 引擎与 MIT 许可。",
+      "subtitle": "Detect It Easy 跨平台 Qt 引擎源码"
+    }
+  },
+  "gimli": {
+    "en": {
+      "title": "gimli: Zero-Copy Rust DWARF Debugging Format Library",
+      "description": "Read and write DWARF 2–5 debug info lazily in Rust with zero-copy, no_std support. Check gimli 0.34.1, MSRV 1.88 and MIT/Apache-2.0 terms.",
+      "subtitle": "Zero-copy DWARF 2–5 reader and writer in Rust"
+    },
+    "zh-CN": {
+      "title": "gimli：零拷贝 Rust DWARF 调试格式库",
+      "description": "了解 gimli 如何在 Rust 中零拷贝、惰性读写 DWARF 2–5 并支持 no_std，以及 0.34.1 更新、MSRV 1.88 与 MIT/Apache-2.0 双许可。",
+      "subtitle": "支持 no_std 的 Rust DWARF 读写库"
+    }
   }
 }

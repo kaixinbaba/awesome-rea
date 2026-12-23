@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-381 个项目与资源 · 6 个分类
+386 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -140,6 +140,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libzim](<https://github.com/openzim/libzim>) — openZIM 的 C++ 参考库，可读写 ZIM 归档，让其他应用能打开或创建离线内容集合。
 - [goblin](<https://github.com/m4b/goblin>) — 跨平台的 Rust 二进制解析库，支持解析 ELF32/64 与 Mach-O 32/64（零拷贝）、PE32/64、TE 与 Unix/BSD 归档，并提供可选的 no\_std 与非本机字节序模式。
 - [QBDI](<https://github.com/QBDI/QBDI>) — QuarkslaB 动态二进制插桩框架（QBDI）基于 LLVM 构建，模块化提供 C/C++、Python（PyQBDI）与 Frida/JS 绑定，覆盖常见桌面与移动平台。
+- [jadx](<https://github.com/skylot/jadx>) — 命令行与图形界面 Dex/APK 转 Java 反编译器，含资源解码、反混淆、smali 调试与插件支持（Apache-2.0）。
+- [ILSpy](<https://github.com/icsharpcode/ILSpy>) — 跨平台 .NET 程序集浏览与 C# 反编译器，含 Avalonia 桌面端、ilspycmd 与 NuGet 库（MIT）。
+- [Zydis](<https://github.com/zyantific/zydis>) — 零动态分配、无 libc 依赖的 C11 x86/x86-64 反汇编、格式化与指令编码库（MIT）。
+- [DIE-engine](<https://github.com/horsicq/DIE-engine>) — Detect It Easy 的 GUI 与控制台引擎源码，支持校验式特征库更新（MIT）。
+- [gimli](<https://github.com/gimli-rs/gimli>) — 支持 no\_std 的零拷贝惰性 Rust DWARF 2–5 调试信息读写库（MIT 或 Apache-2.0）。
 
 ### 游戏与游戏引擎
 
