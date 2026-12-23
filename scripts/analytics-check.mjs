@@ -205,6 +205,36 @@ for(const [engine,launcher]of [['chromium',chromium],['webkit',webkit]]){
    const f=await fixture(browser,{javascript:false});await f.page.goto(f.origin+'/');assert.equal(await f.page.locator('.project-card:visible').count(),projectCount);
    assert.equal(await f.page.locator('#analytics-consent').isVisible(),false);assert.equal(f.traffic.tags,0);results.push({engine,case:'no-JS',mockPageviews:0});await f.context.close();
   }
+  for(const [name,options,expectedCount] of [
+   ['umami-outbound-allowed',{},1],
+   ['umami-outbound-DNT',{signal:'DNT'},0],
+   ['umami-outbound-GPC',{signal:'GPC'},0],
+   ['umami-outbound-preview',{origin:'https://preview.awesomerea.pages.dev'},0],
+   ['umami-outbound-local',{origin:'http://127.0.0.1:4387'},0],
+  ]){
+   const f=await fixture(browser,options);
+   await f.page.goto(f.origin+projectPath+'?q=private#frag',{waitUntil:'networkidle'});
+   await f.page.evaluate(()=>{
+    window.umamiCalls=[];
+    window.umami={track:(...args)=>window.umamiCalls.push(args)};
+    document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+   });
+   await f.page.locator('footer a[href^="mailto:"]').click();
+   await f.page.locator('.detail-nav a').first().click();
+   await f.page.locator('.detail-actions a[target="_blank"]').click();
+   const calls=await f.page.evaluate(()=>window.umamiCalls);
+   assert.equal(calls.length,expectedCount,name);
+   if(expectedCount){
+    assert.equal(calls[0][0],'outbound_click');
+    assert.equal(calls[0][1].page,projectPath);
+    assert.equal(calls[0][1].area,'detail_visit');
+    assert.ok(calls[0][1].host && !calls[0][1].host.includes('/'),name);
+   }
+   assert.equal(f.traffic.collect.length,0,`${name}: GA4 must stay silent without consent`);
+   assert.deepEqual(f.traffic.unexpected,[]);
+   results.push({engine,case:name,umamiEvents:calls.length,mockPageviews:0});
+   await f.context.close();
+  }
  }finally{await browser.close();}
 }
 await writeFile(`${out}/verification.json`,JSON.stringify({mockOnly:true,realGoogleRequests:0,contexts:results},null,2));

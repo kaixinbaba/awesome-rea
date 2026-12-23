@@ -89,7 +89,7 @@ const searchTerms = {
   redalert2: redAlert2RecompGuide.searchTerms,
 };
 
-export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext }) {
+export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, organizationLd, t, s, esc, ext }) {
   const catalog = new Map(projects.filter(isListed).map(p => [p.id, p]));
   const withdrawn = projects.find(p => p.id === 'savage-wind-recomp' && !isListed(p));
   for (const id of records) assert.equal(catalog.get(id)?.category, 'games', 'Review guide record: ' + id);
@@ -168,7 +168,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
         inLanguage: lang, datePublished: article.datePublished, dateModified: lastmod,
         mainEntityOfPage: url,
         author: { '@type': 'Person', name: article.author, url: 'https://github.com/kaixinbaba' },
-        publisher: { '@type': 'Organization', name: 'Awesome REA', url: origin + home },
+        publisher: organizationLd || { '@type': 'Organization', name: 'Awesome REA', url: origin + home },
         image: firstFigure ? [origin + firstFigure.src] : undefined,
       },
     ];

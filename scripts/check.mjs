@@ -108,11 +108,17 @@ for (const locale of Object.keys(locales)) {
    const graph = structured['@graph'];
    assert(Array.isArray(graph), 'homepage JSON-LD must use @graph');
    const website = graph.find(n => n['@type'] === 'WebSite');
+   const org = graph.find(n => n['@type'] === 'Organization');
    const itemList = graph.find(n => n['@type'] === 'ItemList');
    assert.equal(website?.name, 'Awesome REA');
    assert.equal(website?.alternateName, 'awesome-rea');
    assert.equal(website.url, origin + pagePath);
    assert.equal(website.sameAs, 'https://github.com/kaixinbaba/awesome-rea');
+   assert.equal(org?.['@id'], `${origin}/#organization`);
+   assert.equal(org?.name, 'Awesome REA');
+   assert.equal(org?.url, `${origin}/`);
+   assert.deepEqual(org?.sameAs, ['https://github.com/kaixinbaba/awesome-rea', `${origin}/`]);
+   assert.equal(org?.founder?.url, 'https://github.com/kaixinbaba');
    assert(html.includes(esc(t('hero.eyebrow'))) && html.includes(`href="${website.sameAs}"`));
    for (const path of [...Object.values(guidePages), ...populatedCategories(projects).map(([key]) => `categories/${key}/`)]) {
     assert(html.includes(`href="${localePath(locale, path)}"`), `Missing homepage navigation: ${path}`);
@@ -134,6 +140,8 @@ for (const locale of Object.keys(locales)) {
     const tech = graph.find(n => n['@type'] === 'TechArticle');
     assert.equal(tech?.url, origin + pagePath, `${file}: TechArticle url`);
     assert.equal(tech?.inLanguage, lang, `${file}: TechArticle lang`);
+    assert.equal(tech?.publisher?.['@id'], `${origin}/#organization`, `${file}: TechArticle publisher @id`);
+    assert.deepEqual(tech?.publisher?.sameAs, ['https://github.com/kaixinbaba/awesome-rea', `${origin}/`], `${file}: TechArticle publisher sameAs`);
     for (const fig of Object.values(data.figures)) {
      assert(html.includes(`src="${fig.src}"`), `${file}: missing diagram ${fig.src}`);
      assert((await stat(`dist${fig.src}`)).isFile(), `Missing diagram asset: dist${fig.src}`);
@@ -184,7 +192,10 @@ for (const locale of Object.keys(locales)) {
    const about = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
    assert.equal(about['@type'], 'AboutPage');
    assert.equal(about.isPartOf.url, origin + localePath(locale));
+   assert.equal(about.mainEntity?.['@id'], `${origin}/#organization`);
+   assert.deepEqual(about.mainEntity?.sameAs, ['https://github.com/kaixinbaba/awesome-rea', `${origin}/`]);
    assert(html.includes(esc(t('method.history'))));
+   for (const name of ['awesomerea.org', 'awesome-rea.com', 'reacher-z/Awesome-REA']) assert(html.includes(name), `${file}: missing disambiguation for ${name}`);
    for (const url of Object.values(issueLinks)) assert(html.includes(url));
    assert(html.includes(esc(t('method.lead'))));
   }
@@ -193,6 +204,11 @@ for (const locale of Object.keys(locales)) {
    const expectedType = page === 'about/' ? 'AboutPage' : page === 'contact/' ? 'ContactPage' : 'WebPage';
    assert.equal(ld['@type'], expectedType, `${file}: unexpected JSON-LD type`);
    assert.equal(ld.isPartOf.url, origin + localePath(locale));
+   if (page === 'about/') {
+    assert.equal(ld.mainEntity?.['@id'], `${origin}/#organization`);
+    assert.deepEqual(ld.mainEntity?.sameAs, ['https://github.com/kaixinbaba/awesome-rea', `${origin}/`]);
+    for (const name of ['awesomerea.org', 'awesome-rea.com', 'reacher-z/Awesome-REA']) assert(html.includes(name), `${file}: missing disambiguation for ${name}`);
+   }
    if (page === 'privacy/') {
     assert(html.includes('https://adssettings.google.com/') && html.includes('https://www.aboutads.info/choices/'));
     assert(!/\bno ads\b|无广告/i.test(html), `${file}: outdated no-ads wording`);

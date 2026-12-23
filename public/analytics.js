@@ -129,9 +129,27 @@
     else if (saved && Date.now() - saved.at >= AGE) saved = null;
     apply(); render();
   }
+  function linkArea(anchor) {
+    if (anchor.closest('.detail-actions')) return 'detail_visit';
+    if (anchor.closest('.guide-card, .milestone')) return 'guide_source';
+    if (anchor.closest('.project-card, .detail-panel, .review-reference')) return 'catalog_source';
+    if (anchor.closest('header')) return 'header';
+    if (anchor.closest('footer')) return 'footer';
+    return 'content';
+  }
+  function trackOutbound(event) {
+    if (!production || signal() || typeof window.umami?.track !== 'function') return;
+    const anchor = event.target?.closest?.('a[href]');
+    if (!anchor) return;
+    let url;
+    try { url = new URL(anchor.href, location.href); } catch { return; }
+    if (!['https:', 'http:'].includes(url.protocol) || url.origin === location.origin) return;
+    try { window.umami.track('outbound_click', { host: url.hostname, page: path, area: linkArea(anchor) }); } catch { /* Analytics never blocks navigation. */ }
+  }
   accept.addEventListener('click', () => choose('accepted'));
   reject.addEventListener('click', () => choose('rejected'));
   settings.addEventListener('click', () => { render(true); reject.focus({ preventScroll: true }); });
+  document.addEventListener('click', trackOutbound);
   window.addEventListener('storage', event => {
     if (event.key === KEY || event.key === null) { pageOnly = false; refresh(); }
   });
