@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">redalert2-recomp、OpenRA 与 Ares/Phobos 路线及本地构建流程</title>
+  <desc id="desc">上方对比 redalert2-recomp v0.1.4 静态重编译、OpenRA 独立开源引擎和 Ares/Phobos DLL 模组三条路线，下方展示从 game.exe 1.006 与 gamemd.exe 1.001 在本机重编译出原生 Win/Linux/macOS 程序的流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", "PingFang SC", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #574e47; }
+      .step { font: 700 12.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 11.2px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "PingFang SC", "IBM Plex Mono", ui-monospace, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="448" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="446.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · RED ALERT 2 ROUTES &amp; BUILD FLOW (2026-12-23)</text>
+  <text x="32" y="66" class="heading">redalert2-recomp、OpenRA 与 Ares / Phobos 区别</text>
+  <text x="32" y="88" class="sub">按目标选路线：原版 RA2/YR 二进制重编译、OpenRA 独立引擎（另有 RA2 模组），或 DLL 注入模组。</text>
+
+  <!-- 3 comparison columns -->
+  <g transform="translate(32,108)">
+    <rect width="276" height="172" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">静态重编译（MIT）</text>
+    <text x="18" y="51" class="ctitle">redalert2-recomp v0.1.4</text>
+    <text x="18" y="75" class="body">本地提升 game.exe 1.006 与</text>
+    <text x="18" y="93" class="body">gamemd.exe 1.001，保留原版规则。</text>
+    <text x="18" y="114" class="body">支持 4K 修复、2x/3x UI、HD 体素。</text>
+    <text x="18" y="135" class="body">Win 全功能；Linux/Mac 缺现代操作</text>
+    <text x="18" y="153" class="body">与战斗信息。目前仅支持局域网联机。</text>
+  </g>
+
+  <g transform="translate(322,108)">
+    <rect width="276" height="172" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">独立引擎重写（GPL-3.0+）</text>
+    <text x="18" y="51" class="ctitle">OpenRA（release-20250330）</text>
+    <text x="18" y="75" class="body">用 C# / SDL / OpenGL 从零重写的</text>
+    <text x="18" y="93" class="body">现代即时战略引擎。</text>
+    <text x="18" y="114" class="body">本体含红警 1、泰伯利亚黎明与沙丘 2000。</text>
+    <text x="18" y="135" class="body">另有社区模组 OpenRA/ra2，</text>
+    <text x="18" y="153" class="body">均不运行红警 2 原版可执行文件。</text>
+  </g>
+
+  <g transform="translate(612,108)">
+    <rect width="276" height="172" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b91c1c"/>
+    <text x="18" y="28" class="tag" fill="#b91c1c">DLL 注入模组</text>
+    <text x="18" y="51" class="ctitle">Ares / Phobos + Syringe</text>
+    <text x="18" y="75" class="body">直接在内存中修补原版 x86</text>
+    <text x="18" y="93" class="body">gamemd.exe 机器码。</text>
+    <text x="18" y="114" class="body">与静态重编译不兼容（无原版地址</text>
+    <text x="18" y="135" class="body">与注入钩子）。仅纯 INI/MIX 模组</text>
+    <text x="18" y="153" class="body">可放进 mods/ 目录运行。</text>
+  </g>
+
+  <!-- Local build pipeline strip -->
+  <g transform="translate(32,300)">
+    <rect width="856" height="106" rx="10" class="flow"/>
+    <text x="20" y="24" class="tag" fill="#574e47">REDALERT2-RECOMP 本地构建流程（仓库不含任何 EA 游戏文件或衍生 C 代码）</text>
+
+    <g transform="translate(20,38)">
+      <rect width="250" height="54" rx="8" class="card"/>
+      <text x="14" y="22" class="step">1. 自备正版目录（约 1.9 GB）</text>
+      <text x="14" y="40" class="stepSub">Steam / EA：game.exe + gamemd.exe</text>
+    </g>
+
+    <path d="M 277 65 L 293 65" stroke="#b35309" stroke-width="2" fill="none"/>
+    <polygon points="293,60 300,65 293,70" fill="#b35309"/>
+
+    <g transform="translate(303,38)">
+      <rect width="250" height="54" rx="8" class="card"/>
+      <text x="14" y="22" class="step">2. 本地 pcrecomp 提升（0 报错）</text>
+      <text x="14" y="40" class="stepSub">YR：24,954 函数 · RA2：23,201 函数</text>
+    </g>
+
+    <path d="M 560 65 L 576 65" stroke="#b35309" stroke-width="2" fill="none"/>
+    <polygon points="576,60 583,65 576,70" fill="#b35309"/>
+
+    <g transform="translate(586,38)">
+      <rect width="250" height="54" rx="8" class="card"/>
+      <text x="14" y="22" class="step">3. 原生编译（30–60 分，~6 GB）</text>
+      <text x="14" y="40" class="stepSub">Win D3D11 · Linux/Mac win32hle</text>
+    </g>
+  </g>
+
+  <text x="32" y="431" class="foot">核对于 2026-12-23：sp00nznet/redalert2-recomp（v0.1.4, c973ad7）与 OpenRA（release-20250330）。</text>
+</svg>

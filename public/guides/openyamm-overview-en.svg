@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 432" width="920" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">OpenYAMM v3.29 overview: worlds, builds, saves, and rights</title>
+  <desc id="desc">Four-panel overview of OpenYAMM v3.29 covering the 1.5 to v3.29 release timeline and six worlds, platform packages and Apple limits, SaveVersion 239 compatibility with MAW and Xeen, and the GPL-3.0 code versus 12.4 GB content-pack rights boundary.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.2px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="432" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="430.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENYAMM V3.29 SNAPSHOT (2026-12-23)</text>
+  <text x="32" y="66" class="heading">OpenYAMM for Might &amp; Magic: four facts first</text>
+  <text x="32" y="88" class="sub">Based on pjasicek/openyamm v3.29 (2026-12-22). Catalog card was last checked at tag 1.5 (2026-10-17).</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · VERSIONS &amp; SIX WORLDS</text>
+    <text x="22" y="51" class="ctitle">1.5 → v2.0 → v3.0 → v3.29</text>
+    <text x="22" y="74" class="body">1.5: MM6–8 only. v2.0 (Nov 12): added MM9.</text>
+    <text x="22" y="93" class="body">v3.0 (Nov 22): Xeen alpha (82 maps) + co-op.</text>
+    <text x="22" y="112" class="body">v3.29 (Dec 22): includes Hesper, 6-hero parties, mods.</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">02 · PLATFORMS &amp; PACKAGES</text>
+    <text x="22" y="51" class="ctitle">Win, Linux, Android, macOS; iOS source</text>
+    <text x="22" y="74" class="body">Releases attach thin packages + .sha256 files.</text>
+    <text x="22" y="93" class="body">macOS arm64 DMG (14+): ad hoc signed, no Retina.</text>
+    <text x="22" y="112" class="body">Android fixes 3.27 upgrade. iOS: Xcode build only.</text>
+  </g>
+
+  <g transform="translate(32,262)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">03 · SAVES, MAW &amp; XEEN</text>
+    <text x="22" y="51" class="ctitle">SaveVersion 239: no vanilla saves</text>
+    <text x="22" y="74" class="body">Custom format; cannot load MM6–8 or MMMerge saves.</text>
+    <text x="22" y="93" class="body">Map layout hashes keep outdoor saves when expanded.</text>
+    <text x="22" y="112" class="body">MAW ruleset is built in; Xeen text is English only.</text>
+  </g>
+
+  <g transform="translate(470,262)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#b91c1c"/>
+    <text x="22" y="28" class="tag" fill="#b91c1c">04 · LICENSE &amp; CONTENT PACKS</text>
+    <text x="22" y="51" class="ctitle">GPL code vs ~12.4 GB asset download</text>
+    <text x="22" y="74" class="body">Source code is GPL-3.0-or-later; COPYRIGHT says</text>
+    <text x="22" y="93" class="body">MM assets are NOT covered by that license. First</text>
+    <text x="22" y="112" class="body">start fetches ~12.4 GB (7.1 GB Android). Verify rights.</text>
+  </g>
+
+  <text x="32" y="415" class="foot">Sources checked 2026-12-23: github.com/pjasicek/openyamm (commit cc85205). No playtest claimed.</text>
+</svg>

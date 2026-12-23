@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 432" width="920" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">OpenYAMM v3.29 速查：世界、平台、存档与版权边界</title>
+  <desc id="desc">四格速查图，概括 OpenYAMM 从 1.5 到 v3.29 的六个世界、各平台安装包与苹果端限制、SaveVersion 239 存档不互通与 MAW/Xeen 说明，以及 GPL 代码与约 12.4 GB 内容包版权边界。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "IBM Plex Mono", "PingFang SC", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12.2px "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "PingFang SC", "IBM Plex Mono", ui-monospace, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="432" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="430.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENYAMM V3.29 (2026-12-23)</text>
+  <text x="32" y="66" class="heading">OpenYAMM（魔法门重实现）：四个关键事实</text>
+  <text x="32" y="88" class="sub">依据 pjasicek/openyamm v3.29（2026-12-22）；旧收录卡停在 1.5（2026-10-17）。</text>
+
+  <g transform="translate(32,110)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#15803d"/>
+    <text x="22" y="28" class="tag" fill="#15803d">01 · 版本演进与六个世界</text>
+    <text x="22" y="51" class="ctitle">1.5 → v2.0 → v3.0 → v3.29</text>
+    <text x="22" y="74" class="body">1.5：仅 MM6–8。v2.0（11-12）：加入 MM9。</text>
+    <text x="22" y="93" class="body">v3.0（11-22）：Xeen alpha（82 图）与合作联机。</text>
+    <text x="22" y="112" class="body">v3.29（12-22）：含 Hesper、6 人队与 Mod 格式 2。</text>
+  </g>
+
+  <g transform="translate(470,110)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#5b5bd6"/>
+    <text x="22" y="28" class="tag" fill="#5b5bd6">02 · 平台安装包与限制</text>
+    <text x="22" y="51" class="ctitle">Win / Linux / 安卓 / Mac；iOS 仅源码</text>
+    <text x="22" y="74" class="body">发行页附轻量包与 .sha256 校验文件。</text>
+    <text x="22" y="93" class="body">macOS 仅 Apple Silicon（14+），未公证、无 Retina。</text>
+    <text x="22" y="112" class="body">安卓修复 3.27 升级故障；iOS 需自行 Xcode 编译。</text>
+  </g>
+
+  <g transform="translate(32,262)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#b35309"/>
+    <text x="22" y="28" class="tag" fill="#b35309">03 · 存档、MAW 与 Xeen</text>
+    <text x="22" y="51" class="ctitle">SaveVersion 239：不兼容原版存档</text>
+    <text x="22" y="74" class="body">自定义格式，不能读取 MM6–8 或 MMMerge 旧存档。</text>
+    <text x="22" y="93" class="body">带地图布局哈希，室外仅增建筑时可保留旧进度。</text>
+    <text x="22" y="112" class="body">MAW 为内置规则集；Xeen 文本目前仅英文。</text>
+  </g>
+
+  <g transform="translate(470,262)">
+    <rect width="418" height="132" rx="10" class="card"/>
+    <rect width="6" height="132" rx="3" fill="#b91c1c"/>
+    <text x="22" y="28" class="tag" fill="#b91c1c">04 · 许可与 12.4 GB 内容包边界</text>
+    <text x="22" y="51" class="ctitle">GPL 仅覆盖代码，不含原版游戏素材</text>
+    <text x="22" y="74" class="body">源码为 GPL-3.0-or-later；COPYRIGHT 明确</text>
+    <text x="22" y="93" class="body">原版素材与高清版不含在内。首启自动下载约</text>
+    <text x="22" y="112" class="body">12.4 GB（安卓 7.1 GB），请确认正版与版权。</text>
+  </g>
+
+  <text x="32" y="415" class="foot">核对于 2026-12-23：github.com/pjasicek/openyamm（commit cc85205）。未做实机游玩测试。</text>
+</svg>
