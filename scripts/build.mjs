@@ -61,7 +61,13 @@ for (const locale of Object.keys(locales)) {
   const termsPath = localePath(locale, 'terms/');
   const detailHref = id => localePath(locale, projectPage(id));
   const categoryHref = key => localePath(locale, categoryPage(key));
-  const guides = guideRenderer({ locale, lang, projects, covers, origin, home, methodPath, detailHref, categoryHref, t, s, esc, ext });
+  const organizationLd = {
+    '@type': 'Organization', '@id': `${origin}/#organization`,
+    name: 'Awesome REA', alternateName: ['awesomerea', 'awesomerea.com', 'awesome-rea'],
+    url: `${origin}/`, sameAs: [repository, `${origin}/`],
+    founder: { '@type': 'Person', name: 'Jeff Xun', url: 'https://github.com/kaixinbaba' },
+  };
+  const guides = guideRenderer({ locale, lang, projects, covers, origin, home, methodPath, detailHref, categoryHref, organizationLd, t, s, esc, ext });
   const itemList = records => {
     const items = records.filter(isListed);
     return { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: origin + detailHref(p.id) })) };
@@ -72,7 +78,7 @@ for (const locale of Object.keys(locales)) {
     name: 'Awesome REA', alternateName: 'awesome-rea', sameAs: repository,
     publisher: { '@type': 'Person', name: 'Jeff Xun', url: 'https://github.com/kaixinbaba' },
   };
-  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [websiteLd, itemListLd] }).replaceAll('<', '\\u003c');
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [websiteLd, organizationLd, itemListLd] }).replaceAll('<', '\\u003c');
 
   function head(page, { title, description, noindex = false, includeApp = false, extraJsonLd = '' } = {}) {
     const path = localePath(locale, page);
@@ -151,7 +157,7 @@ ${catalogGrid(projects)}
   const section = (title, keys, id = '', links = '') => `<section${id ? ` id="${id}"` : ''}><h2>${s(title)}</h2>${paragraphs(...keys)}${links}</section>`;
   const methodLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'AboutPage', url: origin + methodPath, inLanguage: lang,
-    name: t('seo.methodTitle'), description: t('seo.methodDescription'), isPartOf: websiteLd,
+    name: t('seo.methodTitle'), description: t('seo.methodDescription'), isPartOf: websiteLd, mainEntity: organizationLd,
   }).replaceAll('<', '\\u003c');
   const method = head('method/', { title: t('seo.methodTitle'), description: t('seo.methodDescription'),
     extraJsonLd: `<script type="application/ld+json">${methodLd}</script>` }) + nav('method/') + `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s('method.eyebrow')}</p><h1>${s('method.title1')}<br>${s('method.title2')}</h1><p class="method-lead">${s('method.lead')}</p><p>${ext(repository, 'kaixinbaba/awesome-rea', 'text-link')}</p>
@@ -163,12 +169,12 @@ ${section('method.rightsTitle', ['method.rights1', 'method.rights2', 'method.rig
 ${section('method.correctionsTitle', ['method.corrections1', 'method.corrections2'], 'corrections', `<p><a href="mailto:${contactEmail}">${contactEmail}</a> · <a href="${contactPath}">${s('footer.contact')}</a> · <a href="${issueLinks.suggest}">${s('footer.suggest')}</a> · <a href="${issueLinks.correction}">${s('footer.correct')}</a> · <a href="${issueLinks.bug}">${s('method.bugLink')}</a></p><p>${ext(repository + '/blob/main/' + (locale === 'en' ? 'CONTRIBUTING.md' : 'CONTRIBUTING.zh-CN.md'), t('method.guideLink'))} · ${ext('https://github.com/kaixinbaba', t('method.maintainerLink'))}</p>`)}
 ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.privacy3'], 'privacy', `<p><a href="${privacyPath}">${s('footer.privacy')} →</a> · <a href="${termsPath}">${s('footer.terms')} →</a></p>`)}<p class="review-date">${s('method.reviewed')} ${checked}</p></main>` + footer('method/');
   const emailLink = `<p><a href="mailto:${contactEmail}">${contactEmail}</a></p>`;
-  const trustPageLd = (type, page, titleKey, descKey) => `<script type="application/ld+json">${JSON.stringify({
+  const trustPageLd = (type, page, titleKey, descKey, mainEntity) => `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': type, url: origin + localePath(locale, page), inLanguage: lang,
-    name: t(titleKey), description: t(descKey), isPartOf: websiteLd,
+    name: t(titleKey), description: t(descKey), isPartOf: websiteLd, ...(mainEntity ? { mainEntity } : {}),
   }).replaceAll('<', '\\u003c')}</script>`;
-  const policyMain = (prefix, content, page, type, titleKey, descKey) =>
-    head(page, { title: t(titleKey), description: t(descKey), extraJsonLd: trustPageLd(type, page, titleKey, descKey) }) +
+  const policyMain = (prefix, content, page, type, titleKey, descKey, mainEntity) =>
+    head(page, { title: t(titleKey), description: t(descKey), extraJsonLd: trustPageLd(type, page, titleKey, descKey, mainEntity) }) +
     nav(page) +
     `<main id="main" class="method wrap"><a class="text-link" href="${home}">← ${s('method.back')}</a><p class="eyebrow">${s(`${prefix}.eyebrow`)}</p><h1>${s(`${prefix}.title`)}</h1><p class="method-lead">${s(`${prefix}.lead`)}</p>${content}<p class="review-date">${s('privacy.updated')} ${checked}</p></main>` +
     footer(page);
@@ -176,7 +182,7 @@ ${section('method.privacyTitle', ['method.privacy1', 'method.privacy2', 'method.
     section('about.whoTitle', ['about.who1', 'about.who2'], '', `<p>${ext(repository, 'kaixinbaba/awesome-rea')} · ${ext('https://github.com/kaixinbaba', t('footer.curator'))}</p>`) +
     section('about.missionTitle', ['about.mission1', 'about.mission2', 'about.mission3'], '', `<p><a href="${methodPath}">${s('footer.method')} →</a></p>`) +
     section('about.contactTitle', ['about.contact1'], '', `<p><a href="mailto:${contactEmail}">${contactEmail}</a> · <a href="${contactPath}">${s('footer.contact')} →</a></p>`),
-    'about/', 'AboutPage', 'seo.aboutTitle', 'seo.aboutDescription');
+    'about/', 'AboutPage', 'seo.aboutTitle', 'seo.aboutDescription', organizationLd);
   const contactHtml = policyMain('contact',
     section('contact.emailTitle', ['contact.email1', 'contact.email2'], '', emailLink) +
     section('contact.githubTitle', ['contact.github1'], '', `<p><a href="${issueLinks.suggest}">${s('footer.suggest')} ↗</a> · <a href="${issueLinks.correction}">${s('footer.correct')} ↗</a> · <a href="${issueLinks.bug}">${s('method.bugLink')} ↗</a></p>`) +
