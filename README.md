@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-386 projects & resources · 6 categories
+391 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -331,6 +331,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 is an independent open-source reimplementation of the Genie Engine, not a playable replacement. It ships no original assets; you need a legally obtained original game copy for them.
 - [FF7Recomp for Android](<https://github.com/bhuiyah/ff7-recomp-android>) — Unofficial ARM64 Android port: the app builds from your own legally obtained copy of the current Steam PC edition, not the 2013 Edition or PS1 original.
 - [liblcf](<https://github.com/EasyRPG/liblcf>) — A C++ library for reading and writing RPG Maker 2000/2003 project data. Its LCF2XML tool converts formats such as LMU maps and LDB databases to XML and back.
+- [Daytona USA Arcade Recomp](<https://github.com/alphanu1/daytona-arcade-recomp>) — Builds separate native versions of two Daytona USA arcade revisions from your own legal copy. GPU rendering and wheel feedback are experimental.
+- [Mush8](<https://github.com/c22dev/mush8>) — Runs Mario Kart 8 Deluxe through an ARM64 compatibility layer for Apple devices. Bring your own legal copy. Nintendo online play is unavailable.
+- [Persona 4 Decompilation](<https://github.com/Raikaru/Persona4-Decompilation>) — Reconstructs the US PS2 build of Persona 4 in C. Some functions still use assembly from the original. A legal copy and compiler tools are required.
+- [ra-port](<https://github.com/dk8827/ra-port>) — SDL2 port of the 1996 Red Alert source for macOS and Linux, with mobile debug builds. Requires your own legal data. No network multiplayer.
+- [Battle for Bikini Bottom Decompilation](<https://github.com/bfbbdecomp/bfbb>) — Reconstructs the GQPE78 GameCube executable for Battle for Bikini Bottom. You need your own legally obtained original for comparison.
 
 ### Desktop & productivity apps
 

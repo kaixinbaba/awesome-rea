@@ -1075,3 +1075,6 @@ adplug, olefile, tnef, goblin, qbdi. Fictional audio chips, compound document bl
 
 Generated catalog illustrations (2026-12-23; nano-banana, not upstream screenshots):
 jadx, ilspy, zydis, die-engine, gimli. Fictional package layers, prism metadata trees, decoder bridges, optical scanner arches and cutaway strata plates; no copyrighted artwork, mascots or logos.
+
+Generated catalog illustrations (2026-12-23, Codex Images, built-in image_gen):
+daytona-arcade-recomp, mush8, persona4-decomp, ra-port, bfbb-decomp. Original editorial illustrations, not game screenshots. Prompts and image metadata are recorded in src/project-covers.json.

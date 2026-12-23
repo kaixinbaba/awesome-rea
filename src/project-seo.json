@@ -2234,5 +2234,65 @@
       "description": "了解 gimli 如何在 Rust 中零拷贝、惰性读写 DWARF 2–5 并支持 no_std，以及 0.34.1 更新、MSRV 1.88 与 MIT/Apache-2.0 双许可。",
       "subtitle": "支持 no_std 的 Rust DWARF 读写库"
     }
+  },
+  "daytona-arcade-recomp": {
+    "en": {
+      "title": "Daytona USA Arcade Recomp for PC, Mac and Linux",
+      "description": "Check which Model 2 arcade versions work with Daytona USA Arcade Recomp, why each needs a separate build and which wheel features are experimental.",
+      "subtitle": "Two arcade revisions, two separate builds"
+    },
+    "zh-CN": {
+      "title": "Daytona USA 街机重编译支持哪两版？电脑与方向盘限制",
+      "description": "核对 Daytona USA 支持的两套 Model 2 街机数据，了解不同桌面系统上的测试进展，以及硬件渲染和方向盘力反馈的限制。",
+      "subtitle": "两套街机版本需要分别构建"
+    }
+  },
+  "mush8": {
+    "en": {
+      "title": "Mush8 for Mario Kart 8 Deluxe on Mac and iOS",
+      "description": "Mush8 needs an Apple Silicon Mac even for iOS. Check Mario Kart 8 Deluxe update support, local multiplayer and online limitations.",
+      "subtitle": "Why the iPhone build also needs a Mac"
+    },
+    "zh-CN": {
+      "title": "Mush8 适配马力欧卡丁车 8 豪华版，Mac 与 iOS 有何区别",
+      "description": "Mush8 的 iOS 版为何也要用 Mac 构建？查看《马力欧卡丁车 8 豪华版》适配的更新版本、局域网联机条件与网络限制。",
+      "subtitle": "为什么 iPhone 版也要用 Mac 构建"
+    }
+  },
+  "persona4-decomp": {
+    "en": {
+      "title": "Persona 4 PS2 Decompilation Progress Explained",
+      "description": "Understand Persona 4 PS2 decompilation progress, what the Atlus function count covers and why a matching build can still depend on assembly.",
+      "subtitle": "What a byte match tells you about recovered C"
+    },
+    "zh-CN": {
+      "title": "女神异闻录 4 PS2 美版反编译进度怎么看",
+      "description": "看懂 PS2 美版《女神异闻录 4》的反编译进度，区分 Atlus 函数匹配与整个程序的还原程度，了解仍需原版汇编的原因。",
+      "subtitle": "字节匹配后，还有多少代码没还原"
+    }
+  },
+  "ra-port": {
+    "en": {
+      "title": "ra-port for Red Alert 1996 on Mac, Linux and Mobile",
+      "description": "See what ra-port supports for the original Red Alert on Mac and Linux, why mobile builds are debug-only and which modes still lack networking.",
+      "subtitle": "Original Red Alert campaigns and local skirmishes"
+    },
+    "zh-CN": {
+      "title": "ra-port 初代红色警戒移植，Mac、Linux 与手机能玩什么",
+      "description": "查看初代《红色警戒》在 Mac、Linux 的战役和遭遇战支持，区分手机调试构建、原版数据需求与联机限制。",
+      "subtitle": "初代战役和本地遭遇战的支持范围"
+    }
+  },
+  "bfbb-decomp": {
+    "en": {
+      "title": "Battle for Bikini Bottom GameCube Decompilation",
+      "description": "Check the GQPE78 target for the SpongeBob GameCube decompilation and see how code similarity and matching functions describe different kinds of progress.",
+      "subtitle": "Reading the GQPE78 matching results"
+    },
+    "zh-CN": {
+      "title": "海绵宝宝比奇堡之战 GameCube 美版反编译进度怎么看",
+      "description": "核对《海绵宝宝：比奇堡之战》GameCube 美版 GQPE78，了解代码相似度和匹配函数数量各自代表什么。",
+      "subtitle": "读懂 GQPE78 主程序的匹配结果"
+    }
   }
 }

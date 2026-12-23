@@ -86,5 +86,25 @@
   "savage-wind-recomp": {
     "en": "The earlier Alpha 4 report reviewed on November 2, 2026 covered the opening area and the first Divine Beast. The project’s README at revision 2e40abc5497f is the source of the later Beta 1 report.",
     "zh-CN": "2026 年 11 月 2 日核对的 Alpha 4 记录仅涉及初始区域和首个神兽。后续 Beta 1 的说法来自项目 README，核验版本为 2e40abc5497f。"
+  },
+  "daytona-arcade-recomp": {
+    "en": "The cabinet divided the work between chips. The project translates the i960 and TGP programs to C++ and recreates the fixed-function graphics hardware separately. That split matters at the wheel. The launcher offers a software renderer for comparison when the experimental GPU path draws a corner differently.",
+    "zh-CN": "街机里的主处理器和几何处理器分工不同。项目把 i960、TGP 的程序转成 C++，另写代码处理画面。如果过弯时发现路边景物不对，可以在启动器里换回软件渲染，对照还在试验的 GPU 路径。"
+  },
+  "mush8": {
+    "en": "A shared ARM64 instruction set only solves part of the port. Mush8 supplies the system services the game expects and maps graphics to Metal. The Mac loads the adapted code at launch. On iOS the build links it into the app in advance, so an iPhone alone cannot make the build.",
+    "zh-CN": "同样使用 ARM64，为什么还需要兼容层？游戏要调用主机的存档、手柄和图形服务，Mush8 接手这些工作，把画面交给 Metal。Mac 版可以在启动时加载代码，iOS 版要提前把代码链接进应用，单靠一部手机做不了这一步。"
+  },
+  "persona4-decomp": {
+    "en": "Look at the denominator before quoting a progress badge. The headline count tracks Atlus functions. The whole-program view also counts Sony SDK and middleware code. A build can match the original byte for byte while some functions still come from assembly, so the team tracks how much C links without those fallbacks.",
+    "zh-CN": "进度页顶端的数字只统计 Atlus 自己的函数，切到整个程序才会算进索尼开发套件和中间件。即使生成的程序逐字节吻合，也可能有函数沿用原版汇编。要看还原得多彻底，得再看有多少 C 文件能脱离这些汇编独立链接。"
+  },
+  "ra-port": {
+    "en": "For a solo skirmish, the project lists native builds on Apple Silicon Macs and Ubuntu. SDL2 handles the platform layer. The repository contains source and tools only, so players supply maps and movies. The mobile build tools copy these local assets into the test app.",
+    "zh-CN": "想在 Mac 上打一局遭遇战，可以先看苹果芯片版的构建说明。仓库只有源码和工具，地图、过场动画都得由玩家自己提供。手机上的测试应用之所以能读到这些素材，是因为开发工具打包时把本机数据复制了进去。"
+  },
+  "bfbb-decomp": {
+    "en": "The progress badges answer different questions. One shows how closely the generated code resembles the reference. Another counts matching functions. Contributors can open one object in objdiff, edit the source and watch just that comparison refresh after the rebuild.",
+    "zh-CN": "首页的几个进度标记要分开看。代码相似度说明生成结果离原版还有多远，函数计数则看有多少个函数已经匹配。贡献者可以在 objdiff 里选中一个目标文件，再改源码，重新构建后就能看到这一处的差异。"
   }
 }

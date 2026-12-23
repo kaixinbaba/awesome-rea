@@ -3636,5 +3636,55 @@
     "model": "nano-banana",
     "generatedAt": "2026-12-23T03:09:41.000Z",
     "checked": "2026-12-23"
+  },
+  "daytona-arcade-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/daytona-arcade-recomp-be0bec75cf7a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A vermilion and ivory unbranded 1990s stock racing car, totally blank bodywork, sweeps past on a steeply banked asphalt speedway at late afternoon. Low three-quarter rear angle. Its rear fender transitions into precise turquoise triangular mesh lines that join the physical geometry of the corner. Two high stadium lamps and dark coastal hills recede into a pale gold sky. Dark navy shadows, saturated red, warm concrete. Suggest rebuilding a racing arcade board in software. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:14:50.939Z",
+    "checked": "2026-12-23"
+  },
+  "mush8": {
+    "sourceType": "generated",
+    "src": "/covers/mush8-afc95832386e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. Bird’s-eye view of a tiny elegant pistachio green electric go-kart, empty bucket seat, compact exposed wheels, no driver, waiting at a vivid coral and cream kerb. The S bend of a lavender track splits into two painted lanes, one leading around the subtle metallic silhouette of a laptop and the other curving around a phone, both distant and blank, to suggest different paths for desktop and mobile builds. Clean flattened editorial silkscreen, cheerful sporting colors, no cartoon props or recognizable mascots. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:14:50.939Z",
+    "checked": "2026-12-23"
+  },
+  "persona4-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/persona4-decomp-cb713cf04a3c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. In a rainy rural Japanese town at dusk the entire focus is one vintage charcoal CRT television with a convex glass screen on a desk at an open window. The screen contains an abstract series of offset amber scan lines converging into two identical traces. Telephone poles step back into mist, with a sunflower yellow street light reflected in a puddle. Deep indigo silhouettes, bold golden yellow and touches of warm white, cinematic detective atmosphere. Restrained composition without portraits, emblems or signs. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:14:50.939Z",
+    "checked": "2026-12-23"
+  },
+  "ra-port": {
+    "sourceType": "generated",
+    "src": "/covers/ra-port-55d8f3a48c71.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A small olive field radio on a vintage folding field table with a bright red telephone receiver lying off the hook. Its coiled cable leads across a teal topographic contour map to a few unmarked wooden strategy pieces. The background shows a distant radar dish and angular pines at orange dawn in a northern valley. Dramatic original cut-paper composition looking down at an angle, bold dark green and brick red. Suggest local command in a real-time strategy game. No flags, insignia, labels, numbers, map names, people or weapons. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:14:50.939Z",
+    "checked": "2026-12-23"
+  },
+  "bfbb-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/bfbb-decomp-54c61803f349.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. Underwater, an antique brass diving helmet with a large circular glass window lies half sunken on sand. Its left half is rendered in solid gold panels, its right half becomes a perfectly registered cyan wireframe of the same object, a visual metaphor for comparing a recompiled object to a reference. Shafts of turquoise light from above, pink sea fans framing the lower corners, a few bright bubbles. Simple navy and aquamarine composition with coral accents, atmospheric and precise. No faces in the helmet. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:14:50.939Z",
+    "checked": "2026-12-23"
   }
 }
