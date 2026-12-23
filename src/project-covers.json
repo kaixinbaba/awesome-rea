@@ -3586,5 +3586,55 @@
     "model": "gpt-image-2",
     "generatedAt": "2026-12-22T03:08:57.880Z",
     "checked": "2026-12-22"
+  },
+  "jadx": {
+    "sourceType": "generated",
+    "src": "/covers/jadx-302c09f97a27.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): a stylized matte translucent jade-and-glass hexagonal software package block opening cleanly into neatly stacked pale teal and seafoam structured layer plates, linked by delicate dark-slate vector arrows to a minimalist optical prism magnifying lens and clean blank rounded card silhouettes suggesting bytecode analysis and decompilation. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no code characters, no UI labels, no Android mascot, no logos, no trademarks, no watermarks.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-23T03:09:41.000Z",
+    "checked": "2026-12-23"
+  },
+  "ilspy": {
+    "sourceType": "generated",
+    "src": "/covers/ilspy-c3b49d29d186.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft lavender-tinted studio background (#f3f1fb): layered frosted violet and muted indigo translucent prism cubes representing compiled metadata cascading cleanly into unfolded pale white and soft slate structured hierarchy ribbons and linked geometric nodes beside a sleek brushed-metal and glass magnifying lens. Crisp diffused studio daylight, gentle soft shadows, calm balanced minimalist editorial style, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no code characters, no symbols, no brand logos, no trademarks, no watermarks.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-23T03:09:41.000Z",
+    "checked": "2026-12-23"
+  },
+  "zydis": {
+    "sourceType": "generated",
+    "src": "/covers/zydis-6162c104c8da.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm warm sand-tinted studio background (#f8f4ec): a sleek horizontal stream of matte charcoal and brushed brass rectangular micro-tiles gliding through a precision minimalist optical decoder bridge and splitting cleanly into balanced geometric operand blocks in warm amber, slate blue, and cream, representing lightweight instruction decoding and encoding. Crisp soft studio daylight, subtle architectural shadows, refined minimalist editorial style, 16:9 widescreen composition. Strictly no text, no hex digits, no letters, no numbers, no logos, no trademarks, no watermarks.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-23T03:09:41.000Z",
+    "checked": "2026-12-23"
+  },
+  "die-engine": {
+    "sourceType": "generated",
+    "src": "/covers/die-engine-fb89a0e7554e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft peach-tinted studio background (#fcf3ee): an abstract brushed-metal and ceramic binary slab passing beneath a clean multi-band optical scanner arch casting soft coral and amber inspection beams onto layered translucent strata, revealing structured horizontal signature bands beside a neat stack of translucent glass filter plates. Soft diffused studio daylight, crisp subtle shadows, clean minimalist editorial style, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no dinosaur mascots, no logos, no trademarks, no watermarks.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-23T03:09:41.000Z",
+    "checked": "2026-12-23"
+  },
+  "gimli": {
+    "sourceType": "generated",
+    "src": "/covers/gimli-0d1ebb507355.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft sage-mint studio background (#eff6f2): stacked dark-slate and frosted seafoam strata slices resembling layered cross-section map plates, with a slender luminous teal index needle tracing from the outer plate edge straight into a branching minimal tree of geometric nodes inside an open cutaway block, suggesting lazy zero-copy debugging symbol inspection. Crisp diffused studio daylight, gentle shadows, calm balanced minimalist editorial style, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no watermarks.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-23T03:09:41.000Z",
+    "checked": "2026-12-23"
   }
 }

@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-381 projects & resources · 6 categories
+386 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -140,6 +140,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libzim](<https://github.com/openzim/libzim>) — The openZIM C++ reference library for reading and writing ZIM archives so other applications can open or create offline collections.
 - [goblin](<https://github.com/m4b/goblin>) — A cross-platform Rust crate for parsing ELF32/64 and Mach-O 32/64 (zero-copy), PE32/64, TE and Unix/BSD archive formats, with optional no\_std and foreign-endian support.
 - [QBDI](<https://github.com/QBDI/QBDI>) — QuarkslaB Dynamic Binary Instrumentation (QBDI) is a modular, LLVM-based DBI framework offering C/C++, Python (PyQBDI) and Frida/JS bindings across desktop and mobile platforms.
+- [jadx](<https://github.com/skylot/jadx>) — CLI and GUI Dex/APK to Java decompiler with resource decoding, deobfuscation, smali debugging and plugins (Apache-2.0).
+- [ILSpy](<https://github.com/icsharpcode/ILSpy>) — Cross-platform .NET assembly browser and C# decompiler with Avalonia GUI, ilspycmd CLI and NuGet libraries (MIT).
+- [Zydis](<https://github.com/zyantific/zydis>) — No-malloc C11 x86/x86-64 disassembler, formatter and encoder library with no libc dependency (MIT).
+- [DIE-engine](<https://github.com/horsicq/DIE-engine>) — GUI and console engine sources for Detect It Easy with staged signature database updates (MIT).
+- [gimli](<https://github.com/gimli-rs/gimli>) — Zero-copy, lazy Rust library for reading and writing DWARF 2–5 debugging data with no\_std support (MIT/Apache-2.0).
 
 ### Games & game engines
 

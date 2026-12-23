@@ -1072,3 +1072,6 @@ liblcf, libsidplayfp, game-music-emu, xlrd, ufbx. Fictional tiles, generic audio
 
 Generated catalog illustrations (2026-12-22; gpt-image-2, not upstream screenshots):
 adplug, olefile, tnef, goblin, qbdi. Fictional audio chips, compound document blocks, email attachment shapes, binary slabs and instrumentation probes; no copyrighted artwork or logos.
+
+Generated catalog illustrations (2026-12-23; nano-banana, not upstream screenshots):
+jadx, ilspy, zydis, die-engine, gimli. Fictional package layers, prism metadata trees, decoder bridges, optical scanner arches and cutaway strata plates; no copyrighted artwork, mascots or logos.
