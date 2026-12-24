@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-386 个项目与资源 · 6 个分类
+391 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -331,6 +331,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [openage](<https://github.com/SFTtech/openage>) — openage v0.6.0 是 Genie Engine 的独立开源重实现，并非可玩的替代品。项目不随附原游戏素材，需自备合法获得的原版游戏。
 - [FF7Recomp 安卓版](<https://github.com/bhuiyah/ff7-recomp-android>) — 非官方 ARM64 安卓移植，从你合法获得的 Steam 当前 PC 版在设备上构建，不支持 2013 版或 PS1 原版。
 - [liblcf](<https://github.com/EasyRPG/liblcf>) — 用于读写 RPG Maker 2000/2003 项目数据的 C++ 库；附带 LCF2XML，可在 LMU 地图、LDB 数据库等格式与 XML 之间双向转换。
+- [Daytona USA Arcade Recomp](<https://github.com/alphanu1/daytona-arcade-recomp>) — 用自备的合法原版分别构建两种 Daytona USA 街机版本，硬件渲染与方向盘力反馈仍在试验。
+- [Mush8](<https://github.com/c22dev/mush8>) — Mush8 通过 ARM64 兼容层让《马力欧卡丁车 8 豪华版》在 Mac 和 iOS 上运行。需自备合法原版，不支持任天堂官方联网。
+- [Persona 4 Decompilation](<https://github.com/Raikaru/Persona4-Decompilation>) — 用 C 还原 PS2 美版《女神异闻录 4》，未完成的函数仍依赖原版汇编。需自备合法原版与编译工具。
+- [ra-port](<https://github.com/dk8827/ra-port>) — 初代《红色警戒》的 SDL2 源码移植，支持 Mac、Linux，移动端限调试构建。需自备合法原版素材，暂不支持联机。
+- [Battle for Bikini Bottom Decompilation](<https://github.com/bfbbdecomp/bfbb>) — 以自备的合法 GameCube 美版为基准，还原《海绵宝宝：比奇堡之战》的 GQPE78 主程序。
 
 ### 桌面与效率应用
 
