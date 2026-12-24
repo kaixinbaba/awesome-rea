@@ -52,6 +52,8 @@ const guideAssets=[
   '/guides/nvrs-comparison-en.svg','/guides/nvrs-comparison-zh.svg',
   '/guides/openyamm-overview-en.svg','/guides/openyamm-overview-zh.svg',
   '/guides/ra2-routes-en.svg','/guides/ra2-routes-zh.svg',
+  '/guides/minish-cap-3ds-overview-en.svg','/guides/minish-cap-3ds-overview-zh.svg',
+  '/guides/wwhd-recomp-map-en.svg','/guides/wwhd-recomp-map-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">The Minish Cap 3DS v2.2 overview: lineage, screens, ROMs, and checks</title>
+  <desc id="desc">Four-panel diagram of EstebanPdN/zelda-tmc-3ds v2.2 showing the four-repo chain from zeldaret/tmc to zelda-tmc-3ds, dual-screen roles with New versus Old 3DS performance profiles, European versus USA ROM rules and three native EU backports, and SD card setup plus troubleshooting shortcuts.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .step { font: 700 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 10.8px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="448" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="446.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · THE MINISH CAP 3DS V2.2 (2026-12-24)</text>
+  <text x="32" y="66" class="heading">The Minish Cap 3DS: lineage, hardware, and ROM rules</text>
+  <text x="32" y="88" class="sub">Based on EstebanPdN/zelda-tmc-3ds v2.2 (2026-10-18, GPL-3.0-or-later). Bring your own clean GBA ROM.</text>
+
+  <!-- Lineage strip -->
+  <g transform="translate(32,106)">
+    <rect width="856" height="100" rx="10" class="flow"/>
+    <text x="20" y="23" class="tag" fill="#574e47">01 · FOUR-REPO LINEAGE (NOT COMPETING FORKS)</text>
+
+    <g transform="translate(20,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">zeldaret/tmc</text>
+      <text x="12" y="38" class="stepSub">Decomp (no OSI license)</text>
+    </g>
+    <path d="M 212 61 L 224 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="224,56 231,61 224,66" fill="#15803d"/>
+
+    <g transform="translate(234,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">999sian/tmc</text>
+      <text x="12" y="38" class="stepSub">Project Picori engine</text>
+    </g>
+    <path d="M 426 61 L 438 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="438,56 445,61 438,66" fill="#15803d"/>
+
+    <g transform="translate(448,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">samyost1/tmc-android</text>
+      <text x="12" y="38" class="stepSub">Dual-screen Android base</text>
+    </g>
+    <path d="M 640 61 L 652 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="652,56 659,61 652,66" fill="#15803d"/>
+
+    <g transform="translate(662,36)">
+      <rect width="174" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">zelda-tmc-3ds v2.2</text>
+      <text x="12" y="38" class="stepSub">Native 3DS · GPL-3.0+</text>
+    </g>
+  </g>
+
+  <!-- Bottom 3 cards -->
+  <g transform="translate(32,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">02 · SCREENS &amp; HARDWARE</text>
+    <text x="18" y="51" class="ctitle">New vs Old 3DS profiles</text>
+    <text x="18" y="75" class="body">Top 400×240: Wide/Original/Stretch,</text>
+    <text x="18" y="93" class="body">Blur / Bilinear / Pixel Perfect.</text>
+    <text x="18" y="113" class="body">Bottom 320×240: live map &amp; touch.</text>
+    <text x="18" y="135" class="body">New 3DS: 804 MHz, L2, 2x–5x turbo.</text>
+    <text x="18" y="153" class="body">Old 3DS: adaptive skip (~60 Hz).</text>
+  </g>
+
+  <g transform="translate(322,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">03 · ROM &amp; EU BACKPORTS</text>
+    <text x="18" y="51" class="ctitle">Use a clean European ROM</text>
+    <text x="18" y="75" class="body">EU (cff199...6fb7): primary test</text>
+    <text x="18" y="93" class="body">target; includes English text.</text>
+    <text x="18" y="113" class="body">USA (b4bd50...7130): less tested.</text>
+    <text x="18" y="135" class="body">No IPS patch: Eenie, 600R bomb bag</text>
+    <text x="18" y="153" class="body">&amp; roof Ocarina fixed in native C.</text>
+  </g>
+
+  <g transform="translate(612,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">04 · SETUP &amp; DIAGNOSTICS</text>
+    <text x="18" y="51" class="ctitle">v2.2 checks &amp; shortcuts</text>
+    <text x="18" y="75" class="body">Ignore stale v1.3-E3 doc name;</text>
+    <text x="18" y="93" class="body">grab tmc-3ds-v2.2.cia or .3dsx.</text>
+    <text x="18" y="113" class="body">SD: /3ds/The Minish Cap 3DS/</text>
+    <text x="18" y="135" class="body">No audio? Luma3DS DSP firmware.</text>
+    <text x="18" y="153" class="body">L+R+A dumps state · Wi-Fi updater.</text>
+  </g>
+
+  <text x="32" y="431" class="foot">Checked 2026-12-24: github.com/EstebanPdN/zelda-tmc-3ds (v2.2, commit 3ef0209). No playtest claimed.</text>
+</svg>

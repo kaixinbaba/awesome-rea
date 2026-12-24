@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 464" width="920" height="464" role="img" aria-labelledby="title desc">
+  <title id="title">Wind Waker HD Recomp v0.6.2 vs Decomp build vs Cemu</title>
+  <desc id="desc">Top row compares standard static recompilation in ZeldaWWHDRecomp v0.6.2, the opt-in USA-only C++ decomp build (22,705 verified functions), and the Cemu emulator. Bottom strip lists USA, Europe, and Japan v0 Title IDs plus macOS, Windows, Linux, and Android setup notes.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .step { font: 700 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 10.8px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="464" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="462.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · WIND WAKER HD RECOMP V0.6.2 (2026-12-24)</text>
+  <text x="32" y="66" class="heading">Recompiled vs Decomp build vs Cemu emulator</text>
+  <text x="32" y="88" class="sub">Zero game code or keys shipped. Every build compiles locally from your own Wii U v0 dump (~2 min desktop).</text>
+
+  <!-- 3 comparison columns -->
+  <g transform="translate(32,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">DEFAULT · STATIC RECOMP</text>
+    <text x="18" y="51" class="ctitle">Standard build (recommended)</text>
+    <text x="18" y="75" class="body">PowerPC → C → native (~4 ms/frame</text>
+    <text x="18" y="93" class="body">main thread on Apple M3).</text>
+    <text x="18" y="114" class="body">Direct GX2 on Metal / Vulkan.</text>
+    <text x="18" y="135" class="body">30 fps or 60/120/240 interpolated.</text>
+    <text x="18" y="154" class="body">Supports USA, EU, and JP v0.</text>
+  </g>
+
+  <g transform="translate(322,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">OPT-IN · DECOMP BUILD</text>
+    <text x="18" y="51" class="ctitle">ZeldaWWHDDecomp/wwhd</text>
+    <text x="18" y="75" class="body">22,705 verified C++ funcs (862</text>
+    <text x="18" y="93" class="body">units, CC0-1.0) + recompiled libs.</text>
+    <text x="18" y="114" class="body">True 60 / 90 / 120 fps game logic.</text>
+    <text x="18" y="135" class="body">Much slower build (+40–80 min Mac).</text>
+    <text x="18" y="154" class="body">USA v0 only (00050000-10143500).</text>
+  </g>
+
+  <g transform="translate(612,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">REFERENCE · EMULATOR</text>
+    <text x="18" y="51" class="ctitle">Cemu (MPL-2.0)</text>
+    <text x="18" y="75" class="body">Runtime PowerPC JIT/interpreter;</text>
+    <text x="18" y="93" class="body">runs thousands of Wii U titles.</text>
+    <text x="18" y="114" class="body">Parses GX2 PM4 command packets.</text>
+    <text x="18" y="135" class="body">Supplies vendored Latte shader</text>
+    <text x="18" y="154" class="body">decompiler &amp; AddrLib to the port.</text>
+  </g>
+
+  <!-- Platform & Title ID strip -->
+  <g transform="translate(32,304)">
+    <rect width="856" height="118" rx="10" class="flow"/>
+    <text x="20" y="24" class="tag" fill="#574e47">V0 TITLE IDS &amp; PLATFORM INSTALLERS (USA 00050000-10143500 · EU 10143600 · JP 10143400)</text>
+
+    <g transform="translate(20,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">macOS arm64</text>
+      <text x="12" y="40" class="stepSub">macOS 14+ · Metal default</text>
+      <text x="12" y="55" class="stepSub">Keep folder intact; unsigned</text>
+    </g>
+
+    <g transform="translate(227,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Windows x64 / ARM64</text>
+      <text x="12" y="40" class="stepSub">Vulkan 1.3 · 190 MB llvm-mingw</text>
+      <text x="12" y="55" class="stepSub">v0.6.2 fixes [ ] folder paths</text>
+    </g>
+
+    <g transform="translate(434,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Linux / Steam Deck</text>
+      <text x="12" y="40" class="stepSub">Zip (55 MB zig) or AppImage</text>
+      <text x="12" y="55" class="stepSub">glibc 2.35+ · ~/.local/share</text>
+    </g>
+
+    <g transform="translate(641,38)">
+      <rect width="195" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Android arm64 APK</text>
+      <text x="12" y="40" class="stepSub">Android 13+ · builds on phone</text>
+      <text x="12" y="55" class="stepSub">S25 Ultra ~59 fps (upstream)</text>
+    </g>
+  </g>
+
+  <text x="32" y="447" class="foot">Checked 2026-12-24: ZeldaWWHDRecomp v0.6.2 (0ba6a4b) &amp; docs/android.md. No playtest claimed.</text>
+</svg>
