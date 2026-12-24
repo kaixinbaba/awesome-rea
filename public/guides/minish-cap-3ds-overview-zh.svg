@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">《缩小帽》3DS v2.2 速查图：四仓关系、屏幕与机型档位、ROM 与排障</title>
+  <desc id="desc">展示 EstebanPdN/zelda-tmc-3ds v2.2 的四层仓库谱系、上下屏分工与新老 3DS 档位对比、欧版与美版 ROM 规则及三项原生欧版修复，以及 SD 卡路径、DSP 音频、L+R+A 诊断与在线更新要点。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; letter-spacing: 0.04em; }
+      .ctitle { font: 700 14.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 11.8px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .step { font: 700 12px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 11px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="448" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="446.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 缩小帽 3DS V2.2 速查（2026-12-24）</text>
+  <text x="32" y="66" class="heading">《缩小帽》3DS 双屏版：谱系、机型与欧版 ROM 规则</text>
+  <text x="32" y="88" class="sub">依据 EstebanPdN/zelda-tmc-3ds v2.2（2026-10-18，GPL-3.0-or-later）；需自备合法洁净 GBA ROM。</text>
+
+  <!-- Lineage strip -->
+  <g transform="translate(32,106)">
+    <rect width="856" height="100" rx="10" class="flow"/>
+    <text x="20" y="23" class="tag" fill="#574e47">01 · 四层仓库上下游（不是互不兼容的分支）</text>
+
+    <g transform="translate(20,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">zeldaret/tmc</text>
+      <text x="12" y="38" class="stepSub">底层反编译（无 OSI 协议）</text>
+    </g>
+    <path d="M 212 61 L 224 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="224,56 231,61 224,66" fill="#15803d"/>
+
+    <g transform="translate(234,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">999sian/tmc</text>
+      <text x="12" y="38" class="stepSub">Project Picori 原生引擎</text>
+    </g>
+    <path d="M 426 61 L 438 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="438,56 445,61 438,66" fill="#15803d"/>
+
+    <g transform="translate(448,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">samyost1/tmc-android</text>
+      <text x="12" y="38" class="stepSub">双屏安卓代码底座</text>
+    </g>
+    <path d="M 640 61 L 652 61" stroke="#15803d" stroke-width="2" fill="none"/>
+    <polygon points="652,56 659,61 652,66" fill="#15803d"/>
+
+    <g transform="translate(662,36)">
+      <rect width="174" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">zelda-tmc-3ds v2.2</text>
+      <text x="12" y="38" class="stepSub">原生 3DS · GPL-3.0+</text>
+    </g>
+  </g>
+
+  <!-- Bottom 3 cards -->
+  <g transform="translate(32,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">02 · 上下屏与机型档位</text>
+    <text x="18" y="51" class="ctitle">New 与 Old 3DS 策略</text>
+    <text x="18" y="76" class="body">上屏 400×240：比例与滤镜独立，</text>
+    <text x="18" y="95" class="body">默认 Bilinear + Stretch。</text>
+    <text x="18" y="115" class="body">下屏 320×240：实时地图与触控。</text>
+    <text x="18" y="136" class="body">New 3DS：804 MHz / 2x–5x 加速。</text>
+    <text x="18" y="155" class="body">Old 3DS：跳帧，尽量接近 60 Hz。</text>
+  </g>
+
+  <g transform="translate(322,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">03 · ROM 选型与原生修复</text>
+    <text x="18" y="51" class="ctitle">优先洁净欧版 ROM</text>
+    <text x="18" y="76" class="body">欧版（cff199...6fb7）：主测试</text>
+    <text x="18" y="95" class="body">目标，自带多语言（含英文）。</text>
+    <text x="18" y="115" class="body">美版（b4bd50...7130）：测试较少。</text>
+    <text x="18" y="136" class="body">无需打补丁：内置 C 版欧版 3 项</text>
+    <text x="18" y="155" class="body">修复（融合/炸弹袋/高塔陶笛）。</text>
+  </g>
+
+  <g transform="translate(612,226)">
+    <rect width="276" height="178" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">04 · 安装路径与排障</text>
+    <text x="18" y="51" class="ctitle">v2.2 文件与常用快捷键</text>
+    <text x="18" y="76" class="body">别信子文档 v1.3-E3 旧名，</text>
+    <text x="18" y="95" class="body">直接下 tmc-3ds-v2.2.cia/.3dsx。</text>
+    <text x="18" y="115" class="body">路径：/3ds/The Minish Cap 3DS/</text>
+    <text x="18" y="136" class="body">无声查 Luma3DS DSP 固件设置。</text>
+    <text x="18" y="155" class="body">L+R+A 存诊断 · Wi-Fi 机内更新。</text>
+  </g>
+
+  <text x="32" y="431" class="foot">核对于 2026-12-24：github.com/EstebanPdN/zelda-tmc-3ds（v2.2，commit 3ef0209）。未做实机测试。</text>
+</svg>

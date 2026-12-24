@@ -15,6 +15,8 @@ import { meitouClientGuide } from '../src/guides/meitouclient-kenshi-guide.mjs';
 import { nvRsGuide } from '../src/guides/nv-rs-fallout-new-vegas-guide.mjs';
 import { openYammGuide } from '../src/guides/openyamm-guide.mjs';
 import { redAlert2RecompGuide } from '../src/guides/redalert2-recomp-guide.mjs';
+import { minishCap3dsGuide } from '../src/guides/minish-cap-3ds-guide.mjs';
+import { zeldaWwhdRecompGuide } from '../src/guides/zelda-wwhd-recomp-guide.mjs';
 import { existingGuideExtras } from '../src/guides/existing-guide-extras.mjs';
 
 // Curated reading lists and long-form illustrated editorial articles.
@@ -33,6 +35,8 @@ export const articleGuides = {
   nvrs: nvRsGuide,
   openyamm: openYammGuide,
   redalert2: redAlert2RecompGuide,
+  minishcap: minishCap3dsGuide,
+  wwhd: zeldaWwhdRecompGuide,
 };
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
@@ -51,6 +55,8 @@ export const guidePages = {
   nvrs: nvRsGuide.slug,
   openyamm: openYammGuide.slug,
   redalert2: redAlert2RecompGuide.slug,
+  minishcap: minishCap3dsGuide.slug,
+  wwhd: zeldaWwhdRecompGuide.slug,
 };
 export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
 export const guideDate = '2026-12-21';
@@ -87,6 +93,8 @@ const searchTerms = {
   nvrs: nvRsGuide.searchTerms,
   openyamm: openYammGuide.searchTerms,
   redalert2: redAlert2RecompGuide.searchTerms,
+  minishcap: minishCap3dsGuide.searchTerms,
+  wwhd: zeldaWwhdRecompGuide.searchTerms,
 };
 
 export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, organizationLd, t, s, esc, ext }) {
@@ -102,7 +110,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {

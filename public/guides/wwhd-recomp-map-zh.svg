@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 464" width="920" height="464" role="img" aria-labelledby="title desc">
+  <title id="title">《风之杖 HD》重编译 v0.6.2、Decomp 版与 Cemu 对照图</title>
+  <desc id="desc">上方对比 ZeldaWWHDRecomp v0.6.2 默认静态重编译、仅限美版 v0 的可选 C++ Decomp 构建（22,705 函数）以及 Cemu 模拟器；下方列出美/欧/日 v0 Title ID 及 macOS、Windows、Linux/Steam Deck 和安卓四端安装要点。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; letter-spacing: 0.04em; }
+      .ctitle { font: 700 14.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 11.8px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .step { font: 700 12px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 10.8px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="464" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="462.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 风之杖 HD 重编译 V0.6.2（2026-12-24）</text>
+  <text x="32" y="66" class="heading">默认重编译、Decomp 构建与 Cemu 模拟器怎么选</text>
+  <text x="32" y="88" class="sub">发行包不含游戏代码与密钥；全部基于自备合法 Wii U v0 拷贝本机编译（桌面约 2 分钟）。</text>
+
+  <!-- 3 comparison columns -->
+  <g transform="translate(32,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">默认推荐 · 静态重编译</text>
+    <text x="18" y="51" class="ctitle">普通重编译版（v0.6.2）</text>
+    <text x="18" y="76" class="body">PowerPC 提前转 C，编译原生码</text>
+    <text x="18" y="95" class="body">M3 主线程每帧约 4 ms。</text>
+    <text x="18" y="115" class="body">GX2 直落 Metal / Vulkan。</text>
+    <text x="18" y="136" class="body">30 fps 或插值 60/120/240。</text>
+    <text x="18" y="155" class="body">支持美版、欧版、日版 v0。</text>
+  </g>
+
+  <g transform="translate(322,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">可选 · DECOMP 反编译版</text>
+    <text x="18" y="51" class="ctitle">ZeldaWWHDDecomp/wwhd</text>
+    <text x="18" y="76" class="body">22,705 个 C++ 函数（CC0-1.0）</text>
+    <text x="18" y="95" class="body">其余未覆盖库仍本机重编译。</text>
+    <text x="18" y="115" class="body">支持真 60/90/120 fps 逻辑。</text>
+    <text x="18" y="136" class="body">编译很慢（Mac 多 40–80 分钟）。</text>
+    <text x="18" y="155" class="body">仅限美版 v0（10143500）。</text>
+  </g>
+
+  <g transform="translate(612,108)">
+    <rect width="276" height="176" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">参照 · 通用模拟器</text>
+    <text x="18" y="51" class="ctitle">Cemu（MPL-2.0）</text>
+    <text x="18" y="76" class="body">运行时 JIT/解释执行 PowerPC，</text>
+    <text x="18" y="95" class="body">面向数千款 Wii U 游戏。</text>
+    <text x="18" y="115" class="body">模拟解析 GX2 PM4 命令包。</text>
+    <text x="18" y="136" class="body">本移植版复用了其着色器反编译</text>
+    <text x="18" y="155" class="body">和 AddrLib 纹理处理代码。</text>
+  </g>
+
+  <!-- Platform & Title ID strip -->
+  <g transform="translate(32,304)">
+    <rect width="856" height="118" rx="10" class="flow"/>
+    <text x="20" y="24" class="tag" fill="#574e47">V0 编号与四端安装包（美 00050000-10143500 · 欧 10143600 · 日 10143400）</text>
+
+    <g transform="translate(20,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">macOS arm64</text>
+      <text x="12" y="40" class="stepSub">macOS 14+ · 默认 Metal</text>
+      <text x="12" y="55" class="stepSub">未签名，连文件夹一起移</text>
+    </g>
+
+    <g transform="translate(227,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Windows x64 / ARM64</text>
+      <text x="12" y="40" class="stepSub">Vulkan 1.3 · 190 MB 工具链</text>
+      <text x="12" y="55" class="stepSub">v0.6.2 修复 [ ] 目录报错</text>
+    </g>
+
+    <g transform="translate(434,38)">
+      <rect width="194" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Linux / Steam Deck</text>
+      <text x="12" y="40" class="stepSub">zip（55 MB zig）/ AppImage</text>
+      <text x="12" y="55" class="stepSub">glibc 2.35+ · 便携 .home</text>
+    </g>
+
+    <g transform="translate(641,38)">
+      <rect width="195" height="66" rx="8" class="card"/>
+      <text x="12" y="22" class="step">Android arm64 APK</text>
+      <text x="12" y="40" class="stepSub">Android 13+ · 手机现场编</text>
+      <text x="12" y="55" class="stepSub">S25 Ultra 约 59 fps（上游）</text>
+    </g>
+  </g>
+
+  <text x="32" y="447" class="foot">核对于 2026-12-24：ZeldaWWHDRecomp v0.6.2（0ba6a4b）与 docs/android.md。未做实机测试。</text>
+</svg>
