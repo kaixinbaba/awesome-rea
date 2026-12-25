@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-391 projects & resources · 6 categories
+396 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -336,6 +336,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Persona 4 Decompilation](<https://github.com/Raikaru/Persona4-Decompilation>) — Reconstructs the US PS2 build of Persona 4 in C. Some functions still use assembly from the original. A legal copy and compiler tools are required.
 - [ra-port](<https://github.com/dk8827/ra-port>) — SDL2 port of the 1996 Red Alert source for macOS and Linux, with mobile debug builds. Requires your own legal data. No network multiplayer.
 - [Battle for Bikini Bottom Decompilation](<https://github.com/bfbbdecomp/bfbb>) — Reconstructs the GQPE78 GameCube executable for Battle for Bikini Bottom. You need your own legally obtained original for comparison.
+- [Recompiled Halo Reach](<https://github.com/Dyotson/RecompiledHaloReach>) — The author reached the opening mission on Linux. The Windows build has only been tried under Proton. Bring your own legal Xbox 360 copy.
+- [mh3u-port](<https://github.com/glinesbdev/mh3u-port>) — The developer reports offline quests in this Windows and Linux port. You need the US Wii U game and v32 update. No online play.
+- [Star Fox Adventures Decompilation](<https://github.com/zcanann/SFA-Decomp>) — Compare rebuilt C++ with five GameCube builds. Each comparison needs a legal copy of the corresponding disc, down to the revision.
+- [The Wrath of Cortex PS2 Decompilation](<https://github.com/denzi-gh/crashwoc-decomp-ps2>) — This project compares hand-written C with one PS2 release of The Wrath of Cortex. It requires your own legal PAL v1.03 disc.
+- [Four Swords Adventures Decompilation](<https://github.com/999sian/fsa-decomp>) — One source tree covers three GameCube regions. Navi Trackers on the Japanese disc has its own progress report. Bring your own legal copy.
 
 ### Desktop & productivity apps
 

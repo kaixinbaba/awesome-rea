@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-391 个项目与资源 · 6 个分类
+396 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -336,6 +336,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Persona 4 Decompilation](<https://github.com/Raikaru/Persona4-Decompilation>) — 用 C 还原 PS2 美版《女神异闻录 4》，未完成的函数仍依赖原版汇编。需自备合法原版与编译工具。
 - [ra-port](<https://github.com/dk8827/ra-port>) — 初代《红色警戒》的 SDL2 源码移植，支持 Mac、Linux，移动端限调试构建。需自备合法原版素材，暂不支持联机。
 - [Battle for Bikini Bottom Decompilation](<https://github.com/bfbbdecomp/bfbb>) — 以自备的合法 GameCube 美版为基准，还原《海绵宝宝：比奇堡之战》的 GQPE78 主程序。
+- [Recompiled Halo Reach](<https://github.com/Dyotson/RecompiledHaloReach>) — 作者在 Linux 上进入了首个任务，Windows 版只在 Proton 下试过。需自备合法的 Xbox 360 原版。
+- [mh3u-port](<https://github.com/glinesbdev/mh3u-port>) — 需自备合法的美版 Wii U 本体和 v32 更新。项目面向 Windows 和 Linux，作者报告已能执行本地任务。部分特效未完成，不支持联机。
+- [Star Fox Adventures Decompilation](<https://github.com/zcanann/SFA-Decomp>) — 项目针对 5 个 GameCube 版本比对 C++ 编译结果。需自备合法原盘，除了地区还要核对修订号。
+- [The Wrath of Cortex PS2 Decompilation](<https://github.com/denzi-gh/crashwoc-decomp-ps2>) — 用手写 C 代码还原《古惑狼》系列的这款 PS2 游戏，目标限定在 PAL v1.03，需自备合法原盘。
+- [Four Swords Adventures Decompilation](<https://github.com/999sian/fsa-decomp>) — 三个地区版本共用一套源码，日版附带的 Navi Trackers 单独计算进度。需自备合法原盘。
 
 ### 桌面与效率应用
 
