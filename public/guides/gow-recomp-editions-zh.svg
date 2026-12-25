@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">《战神》重编译四路对照图：PS2 初代、战神 2 网页版、PSP 双作与 PS3 合集</title>
+  <desc id="desc">四栏对照区分 KIexster/god-of-war-recomp（PS2 美版 SCUS-97399）、snuri00/ps2-web-recomp（网页 WebGPU 战神 2）、DrummingBird1/gow-psp-recomp v1.7.0（PSP 奥林匹斯之链与斯巴达之魂），以及本站未收录的 PS3 战神合集。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; letter-spacing: 0.04em; }
+      .ctitle { font: 700 14.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #6b6158; }
+      .body { font: 400 11.7px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 战神重编译版本对照（2026-12-25）</text>
+  <text x="32" y="66" class="heading">搜 “God of War recomp”，其实指向四个不同目标</text>
+  <text x="32" y="88" class="sub">下列已收录项目均不附带任何游戏文件，须自备合法获取的原版光盘镜像。</text>
+
+  <!-- Col 1: PS2 GoW 1 -->
+  <g transform="translate(32,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#b35309"/>
+    <text x="16" y="28" class="tag" fill="#b35309">01 · PS2 初代（2005）</text>
+    <text x="16" y="51" class="ctitle">God of War Recomp</text>
+    <rect x="16" y="63" width="132" height="22" rx="5" class="pill"/>
+    <text x="82" y="78" text-anchor="middle" class="pilltxt">SCUS-97399 · GPL-3</text>
+
+    <text x="16" y="110" class="label">构建方式</text>
+    <text x="16" y="128" class="body">Win x64 本地构建脚本</text>
+    <text x="16" y="146" class="body">暂无 GitHub Releases</text>
+    <text x="16" y="164" class="body">需 VS 2022 + 约 20 GB</text>
+
+    <text x="16" y="193" class="label">上游现状</text>
+    <text x="16" y="211" class="body">SDK 79.3% · 硬件 65.1%</text>
+    <text x="16" y="229" class="body">11-06 验过祭坛存/读档</text>
+    <text x="16" y="247" class="body">67 段动画通过 61 段</text>
+    <text x="16" y="265" class="body">偶发卡死与通关待验证</text>
+    <text x="16" y="289" class="label" fill="#b35309">实验阶段（d1d11ec）</text>
+  </g>
+
+  <!-- Col 2: PS2 GoW 2 -->
+  <g transform="translate(250,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="16" y="28" class="tag" fill="#5b5bd6">02 · PS2 二代（2007）</text>
+    <text x="16" y="51" class="ctitle">PS2 Web Recomp</text>
+    <rect x="16" y="63" width="132" height="22" rx="5" class="pill"/>
+    <text x="82" y="78" text-anchor="middle" class="pilltxt">战神 2 · Wasm · MIT</text>
+
+    <text x="16" y="110" class="label">构建方式</text>
+    <text x="16" y="128" class="body">port.sh 本地转换</text>
+    <text x="16" y="146" class="body">镜像转网页 WebGPU 端</text>
+    <text x="16" y="164" class="body">8 核本约 3 分半完成</text>
+
+    <text x="16" y="193" class="label">上游现状</text>
+    <text x="16" y="211" class="body">可进菜单、过场与战斗</text>
+    <text x="16" y="229" class="body">Chrome 1x 约 60 fps</text>
+    <text x="16" y="247" class="body">核显 2x 约 48–60 fps</text>
+    <text x="16" y="265" class="body">需浏览器开启 WebGPU</text>
+    <text x="16" y="289" class="label" fill="#5b5bd6">通用工具（12-08 推送）</text>
+  </g>
+
+  <!-- Col 3: PSP -->
+  <g transform="translate(468,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#15803d"/>
+    <text x="16" y="28" class="tag" fill="#15803d">03 · PSP 双作（同启动器）</text>
+    <text x="16" y="51" class="ctitle">gow-psp-recomp</text>
+    <rect x="16" y="63" width="134" height="22" rx="5" class="pill"/>
+    <text x="83" y="78" text-anchor="middle" class="pilltxt">v1.7.0 · GPL-3.0+</text>
+
+    <text x="16" y="110" class="label">构建方式</text>
+    <text x="16" y="128" class="body">Win 便携启动器直装</text>
+    <text x="16" y="146" class="body">约 246 MB 工具免装 VS</text>
+    <text x="16" y="164" class="body">美版 98653 / 98737</text>
+
+    <text x="16" y="193" class="label">上游现状</text>
+    <text x="16" y="211" class="body">全关卡可加载（巡游）</text>
+    <text x="16" y="229" class="body">v1.6.0 已修漩涡死循环</text>
+    <text x="16" y="247" class="body">欧版仅预览未真盘测</text>
+    <text x="16" y="265" class="body">尚未跑完全程通关</text>
+    <text x="16" y="289" class="label" fill="#15803d">预览版（2026-12-13）</text>
+  </g>
+
+  <!-- Col 4: PS3 Collection -->
+  <g transform="translate(686,110)">
+    <rect width="202" height="304" rx="10" fill="#f5f0ea" stroke="#d5cbc0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <rect width="202" height="6" rx="3" fill="#8b7f74"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">04 · PS3 高清合集</text>
+    <text x="16" y="51" class="ctitle">战神合集（未收录）</text>
+    <rect x="16" y="63" width="96" height="22" rx="5" fill="#eae2d8" stroke="#d5cbc0" stroke-width="1"/>
+    <text x="64" y="78" text-anchor="middle" class="pilltxt">暂无条目</text>
+
+    <text x="16" y="110" class="label">目录现状</text>
+    <text x="16" y="128" class="body">本站目前未收录任何</text>
+    <text x="16" y="146" class="body">PS3《战神合集》开源</text>
+    <text x="16" y="164" class="body">静态重编译项目。</text>
+
+    <text x="16" y="193" class="label">避坑提醒</text>
+    <text x="16" y="211" class="body">遇到视频简介声称提供</text>
+    <text x="16" y="229" class="body">“即玩合集 PC .exe”</text>
+    <text x="16" y="247" class="body">的压缩包，直接关掉。</text>
+    <text x="16" y="289" class="label" fill="#6b6158">无对应开源收录</text>
+  </g>
+
+  <text x="32" y="443" class="foot">核对于 2026-12-25：KIexster/god-of-war-recomp、snuri00/ps2-web-recomp、DrummingBird1/gow-psp-recomp。</text>
+</svg>

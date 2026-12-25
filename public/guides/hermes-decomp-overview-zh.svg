@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">hermes-decomp v0.2.4 速查图：离线流水线、命令分组、HBC 版本差异与安装提醒</title>
+  <desc id="desc">展示 SymbioticSec/hermes-decomp v0.2.4 的本地分析流水线、读取与分析与字节码改写命令分组、HBC 40–96 与 97–98 与 99 兼容性现状，以及缺少 macos-x86_64 预编译包和 MCP 隐私提醒。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .flow { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 21px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; letter-spacing: 0.04em; }
+      .ctitle { font: 700 14.5px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .body { font: 400 11.8px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .step { font: 700 12px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .stepSub { font: 400 10.8px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; fill: #574e47; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · HERMES-DECOMP V0.2.4 速查（2026-12-25）</text>
+  <text x="32" y="66" class="heading">hermes-decomp：离线分析流水线与 HBC 99 避坑</text>
+  <text x="32" y="88" class="sub">本地 Rust CLI / TUI / MCP（MIT，ad4c924）。仅限获授权的 .hbc 文件，无网页版上传。</text>
+
+  <!-- Pipeline strip -->
+  <g transform="translate(32,106)">
+    <rect width="856" height="100" rx="10" class="flow"/>
+    <text x="20" y="23" class="tag" fill="#574e47">01 · 本地离线流水线（JS 结果只读，不能编回 .hbc）</text>
+
+    <g transform="translate(20,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">.hbc / .bundle</text>
+      <text x="12" y="38" class="stepSub">解析文件头、字符串与字节码</text>
+    </g>
+    <path d="M 212 61 L 224 61" stroke="#5b5bd6" stroke-width="2" fill="none"/>
+    <polygon points="224,56 231,61 224,66" fill="#5b5bd6"/>
+
+    <g transform="translate(234,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">解析与 .hdcache</text>
+      <text x="12" y="38" class="stepSub">按 SHA-256 存输入文件同目录</text>
+    </g>
+    <path d="M 426 61 L 438 61" stroke="#5b5bd6" stroke-width="2" fill="none"/>
+    <polygon points="438,56 445,61 438,66" fill="#5b5bd6"/>
+
+    <g transform="translate(448,36)">
+      <rect width="186" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">IR / CFG / Metro</text>
+      <text x="12" y="38" class="stepSub">闭包、导入识别与作用域分析</text>
+    </g>
+    <path d="M 640 61 L 652 61" stroke="#5b5bd6" stroke-width="2" fill="none"/>
+    <polygon points="652,56 659,61 652,66" fill="#5b5bd6"/>
+
+    <g transform="translate(662,36)">
+      <rect width="174" height="50" rx="8" class="card"/>
+      <text x="12" y="21" class="step">JS / JSON IR / MCP</text>
+      <text x="12" y="38" class="stepSub">不调 hermesc 回编 JS</text>
+    </g>
+  </g>
+
+  <!-- Bottom 3 cards -->
+  <g transform="translate(32,226)">
+    <rect width="276" height="190" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">02 · 命令分组</text>
+    <text x="18" y="51" class="ctitle">先分流查引用，再看整包</text>
+    <text x="18" y="76" class="body">读取：info、disasm、decompile、</text>
+    <text x="18" y="95" class="body">tui、extract、modules、deps。</text>
+    <text x="18" y="117" class="body">分析：xref、bin-diff、callgraph、</text>
+    <text x="18" y="136" class="body">graphviz、dump、secrets、frida-hooks。</text>
+    <text x="18" y="158" class="body">改字节码：emit-hasm、asm、</text>
+    <text x="18" y="176" class="body">patch-string、inject-stub。</text>
+  </g>
+
+  <g transform="translate(322,226)">
+    <rect width="276" height="190" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">03 · HBC 版本分水岭</text>
+    <text x="18" y="51" class="ctitle">v98 全模块可解析，v99 有坑</text>
+    <text x="18" y="76" class="body">HBC 40–96：改包完整；可跑</text>
+    <text x="18" y="95" class="body">官方独立 hermes VM 核验。</text>
+    <text x="18" y="117" class="body">HBC 98：v0.2.4 全量可解析；</text>
+    <text x="18" y="136" class="body">仅支持等长修改字符串。</text>
+    <text x="18" y="158" class="body">HBC 99：#27/#35 报告误解码及</text>
+    <text x="18" y="176" class="body">36/37 字节大函数头偏移。</text>
+  </g>
+
+  <g transform="translate(612,226)">
+    <rect width="276" height="190" rx="10" class="card"/>
+    <rect width="276" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">04 · 安装与 MCP 提醒</text>
+    <text x="18" y="51" class="ctitle">包体核对与隐私边界</text>
+    <text x="18" y="76" class="body">v0.2.4 仅发 linux x64/arm64、</text>
+    <text x="18" y="95" class="body">macos-arm64 与 windows-x64。</text>
+    <text x="18" y="117" class="body">README 写了 Intel Mac 但无包，</text>
+    <text x="18" y="136" class="body">需自行 cargo build --release。</text>
+    <text x="18" y="158" class="body">hermes-mcp 共 28 工具（21+7）；</text>
+    <text x="18" y="176" class="body">接云端助手，所读片段会外发。</text>
+  </g>
+
+  <text x="32" y="443" class="foot">核对于 2026-12-25：SymbioticSec/hermes-decomp v0.2.4（ad4c924）、Issue #27/#34/#35 与 PR #36。</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">God of War recomp editions: PS2 GoW 1, GoW II Web, PSP v1.7.0, and PS3 Collection</title>
+  <desc id="desc">Four-column comparison separating KIexster/god-of-war-recomp (PS2 NTSC-U SCUS-97399), snuri00/ps2-web-recomp (God of War II via WebGPU), DrummingBird1/gow-psp-recomp v1.7.0 (PSP Chains of Olympus and Ghost of Sparta), and the unlisted PS3 God of War Collection.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 11.7px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · GOD OF WAR EDITIONS (2026-12-25)</text>
+  <text x="32" y="66" class="heading">Four different “God of War recomp” searches, mapped</text>
+  <text x="32" y="88" class="sub">Every listed repo requires your own legally obtained disc image. Zero game data is distributed.</text>
+
+  <!-- Col 1: PS2 GoW 1 -->
+  <g transform="translate(32,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#b35309"/>
+    <text x="16" y="28" class="tag" fill="#b35309">01 · PS2 (2005)</text>
+    <text x="16" y="51" class="ctitle">God of War Recomp</text>
+    <rect x="16" y="63" width="128" height="22" rx="5" class="pill"/>
+    <text x="80" y="78" text-anchor="middle" class="pilltxt">SCUS-97399 · GPL-3</text>
+
+    <text x="16" y="110" class="label">SETUP</text>
+    <text x="16" y="127" class="body">Win x64 build scripts</text>
+    <text x="16" y="144" class="body">No GitHub Releases yet</text>
+    <text x="16" y="161" class="body">VS 2022 + ~20 GB disk</text>
+
+    <text x="16" y="191" class="label">UPSTREAM STATUS</text>
+    <text x="16" y="208" class="body">SDK 79.3% · HW 65.1%</text>
+    <text x="16" y="225" class="body">Altar save verified 11/06</text>
+    <text x="16" y="242" class="body">61/67 movies pass</text>
+    <text x="16" y="259" class="body">Hang &amp; full run pending</text>
+    <text x="16" y="286" class="label" fill="#b35309">Experimental (d1d11ec)</text>
+  </g>
+
+  <!-- Col 2: PS2 GoW 2 -->
+  <g transform="translate(250,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="16" y="28" class="tag" fill="#5b5bd6">02 · PS2 (2007)</text>
+    <text x="16" y="51" class="ctitle">PS2 Web Recomp</text>
+    <rect x="16" y="63" width="126" height="22" rx="5" class="pill"/>
+    <text x="79" y="78" text-anchor="middle" class="pilltxt">GoW II · Wasm · MIT</text>
+
+    <text x="16" y="110" class="label">SETUP</text>
+    <text x="16" y="127" class="body">port.sh local builder</text>
+    <text x="16" y="144" class="body">ISO/BIN-CUE to WebGPU</text>
+    <text x="16" y="161" class="body">~3.5 min on 8-core laptop</text>
+
+    <text x="16" y="191" class="label">UPSTREAM STATUS</text>
+    <text x="16" y="208" class="body">Menus, cutscenes, combat</text>
+    <text x="16" y="225" class="body">60 fps at 1x in Chrome</text>
+    <text x="16" y="242" class="body">48-60 fps at 2x (iGPU)</text>
+    <text x="16" y="259" class="body">WebGPU required</text>
+    <text x="16" y="286" class="label" fill="#5b5bd6">Toolkit (push 12-08)</text>
+  </g>
+
+  <!-- Col 3: PSP -->
+  <g transform="translate(468,110)">
+    <rect width="202" height="304" rx="10" class="card"/>
+    <rect width="202" height="6" rx="3" fill="#15803d"/>
+    <text x="16" y="28" class="tag" fill="#15803d">03 · PSP (BOTH)</text>
+    <text x="16" y="51" class="ctitle">gow-psp-recomp</text>
+    <rect x="16" y="63" width="134" height="22" rx="5" class="pill"/>
+    <text x="83" y="78" text-anchor="middle" class="pilltxt">v1.7.0 · GPL-3.0+</text>
+
+    <text x="16" y="110" class="label">SETUP</text>
+    <text x="16" y="127" class="body">Portable Win launcher</text>
+    <text x="16" y="144" class="body">~246 MB tools, no VS</text>
+    <text x="16" y="161" class="body">US: 98653 / 98737</text>
+
+    <text x="16" y="191" class="label">UPSTREAM STATUS</text>
+    <text x="16" y="208" class="body">All levels load (tours)</text>
+    <text x="16" y="225" class="body">Vortex fix in v1.6.0</text>
+    <text x="16" y="242" class="body">EU preview (untested)</text>
+    <text x="16" y="259" class="body">Full playthrough pending</text>
+    <text x="16" y="286" class="label" fill="#15803d">Preview (2026-12-13)</text>
+  </g>
+
+  <!-- Col 4: PS3 Collection -->
+  <g transform="translate(686,110)">
+    <rect width="202" height="304" rx="10" fill="#f5f0ea" stroke="#d5cbc0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <rect width="202" height="6" rx="3" fill="#8b7f74"/>
+    <text x="16" y="28" class="tag" fill="#6b6158">04 · PS3 REMASTER</text>
+    <text x="16" y="51" class="ctitle">GoW Collection</text>
+    <rect x="16" y="63" width="106" height="22" rx="5" fill="#eae2d8" stroke="#d5cbc0" stroke-width="1"/>
+    <text x="69" y="78" text-anchor="middle" class="pilltxt">Not listed</text>
+
+    <text x="16" y="110" class="label">WHAT TO KNOW</text>
+    <text x="16" y="127" class="body">No open-source PS3</text>
+    <text x="16" y="144" class="body">static recomp is listed</text>
+    <text x="16" y="161" class="body">in Awesome REA today.</text>
+
+    <text x="16" y="191" class="label">SAFETY CHECK</text>
+    <text x="16" y="208" class="body">Skip video links offering</text>
+    <text x="16" y="225" class="body">prebuilt “Collection PC”</text>
+    <text x="16" y="242" class="body">.exe archives.</text>
+    <text x="16" y="286" class="label" fill="#6b6158">No catalog entry</text>
+  </g>
+
+  <text x="32" y="443" class="foot">Checked 2026-12-25: KIexster/god-of-war-recomp, snuri00/ps2-web-recomp, DrummingBird1/gow-psp-recomp.</text>
+</svg>
