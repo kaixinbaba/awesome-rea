@@ -106,5 +106,25 @@
   "bfbb-decomp": {
     "en": "The progress badges answer different questions. One shows how closely the generated code resembles the reference. Another counts matching functions. Contributors can open one object in objdiff, edit the source and watch just that comparison refresh after the rebuild.",
     "zh-CN": "首页的几个进度标记要分开看。代码相似度说明生成结果离原版还有多远，函数计数则看有多少个函数已经匹配。贡献者可以在 objdiff 里选中一个目标文件，再改源码，重新构建后就能看到这一处的差异。"
+  },
+  "recompiled-halo-reach": {
+    "en": "The most useful test in the project notes comes just after the opening cinematic. The author reports taking control in Winter Contingency on Linux. For the Windows build, the notes stop at the menus under Proton. Those two results answer different questions about how far you can get.",
+    "zh-CN": "开场动画结束后能不能接手操作？作者记录了两次测试。Linux 原生版在首个任务中进入了可操作阶段，Windows 构建则只记录了在 Linux 的 Proton 下播放开场和进入菜单的结果。"
+  },
+  "mh3u-port": {
+    "en": "Why keep both sets of files? The program comes from the update. For the rest of the data, the port checks the update first and falls back to the base game. On the PC side, a Rust runtime stands in for Wii U system libraries and passes input to a virtual GamePad.",
+    "zh-CN": "更新包里有项目所需的程序。读取其他数据时，移植版优先查更新包，找不到才回到本体。在电脑上，Rust 编写的运行库代替 Wii U 的系统库，手柄和键鼠输入都交给同一个虚拟 GamePad。"
+  },
+  "sfa-decomp": {
+    "en": "A successful comparison of the complete program can still leave work for contributors. The matching build links newly compiled files with parts of the original disc for code the team has yet to recover. To see what changed, compare an individual function before and after a C++ edit.",
+    "zh-CN": "整个程序校验通过，为什么还有函数要还原？构建系统把已经写好的 C++ 编译出来，剩余部分仍取自原盘。想判断一次修改有没有用，可以挑一个函数，比较改动前后的编译结果。"
+  },
+  "crashwoc-decomp-ps2": {
+    "en": "The team asks three different questions about a rebuild. Does the program occupy the same addresses in memory? Does the file on disc match? Can the linker reproduce even the original debugging information? A match in memory answers only the first question.",
+    "zh-CN": "重建后的程序装入内存，地址和内容都对上了，光盘里的文件还有可能不同。项目把这两项分开验收，最后再检查链接器能不能连原来的调试信息也重新生成。"
+  },
+  "fsa-decomp": {
+    "en": "Why does a project for three releases show a fourth target? The Japanese disc also contains Navi Trackers. It runs from a separate program called framework.dol. That program has its own symbols and code boundaries, so a match there does not move the main game’s progress bar.",
+    "zh-CN": "三个地区版本，进度表里为什么有四项？日版光盘还收录了 Navi Trackers，它从另一个叫 framework.dol 的程序启动。两边的符号和分段各自记录，还原了这部分函数，主游戏的进度也不会跟着上涨。"
   }
 }

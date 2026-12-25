@@ -3686,5 +3686,55 @@
     "model": "Codex Images (built-in image_gen)",
     "generatedAt": "2026-12-23T16:14:50.939Z",
     "checked": "2026-12-23"
+  },
+  "recompiled-halo-reach": {
+    "sourceType": "generated",
+    "src": "/covers/recompiled-halo-reach-1cb42df5cb10.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A remote broken communications array on a high windswept plateau, an enormous broken white radio dish leaning above tufts of ochre grass, geometric dark basalt mountains with a storm rolling beneath a pale turquoise sky, small signal lamps. The theme is a silent first contact, scientific analog mood. No planets, rings, soldiers, or vehicles. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:24:20.840Z",
+    "checked": "2026-12-23"
+  },
+  "mh3u-port": {
+    "sourceType": "generated",
+    "src": "/covers/mh3u-port-6560ea42f314.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A half-submerged cross-section of a lush volcanic archipelago, above the water an empty wooden jetty and watchtower, below it shafts of warm light trace an immense coiling wake through tall kelp, tiny schools of coral fish, orange and cyan palette. A sense of scale and of a large unseen creature just beyond the frame. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:24:20.840Z",
+    "checked": "2026-12-23"
+  },
+  "sfa-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/sfa-decomp-963ea575265a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A rainforest archaeological field study of an ancient, long-necked sauropod fossil half embedded in a broad flat sandstone slab under huge fronds, fireflies, hand-drawn teal shadows and warm golden light, an empty canvas tent in the misty distance. Compose a clear diagonal fossil shape and distant cascading waterfalls. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:24:20.840Z",
+    "checked": "2026-12-23"
+  },
+  "crashwoc-decomp-ps2": {
+    "sourceType": "generated",
+    "src": "/covers/crashwoc-decomp-ps2-7ef4aee6fa64.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A spectacular empty tropical railway trestle and diamond-shaped rail junction spanning a roaring waterfall in a volcanic canyon. Rust-orange struts and ochre rock glow against emerald foliage; distant electrical machinery and storm clouds. Low, wide-angle perspective at track height, sweeping curve, a single bright sunbeam breaking through. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:24:20.840Z",
+    "checked": "2026-12-23"
+  },
+  "fsa-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/fsa-decomp-a4296b0e7301.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. An overhead view of a whimsical watercolor topographic map that becomes real terrain, four slender winding rivers — verdigris, blue, warm red and violet — converge around a small round stone ruin on a verdant island. A dense forest, tiny footbridges and layered elevations surround the center, several distinct paths to one destination. No swords or fantasy insignia. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:24:20.840Z",
+    "checked": "2026-12-23"
   }
 }

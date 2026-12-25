@@ -2294,5 +2294,65 @@
       "description": "核对《海绵宝宝：比奇堡之战》GameCube 美版 GQPE78，了解代码相似度和匹配函数数量各自代表什么。",
       "subtitle": "读懂 GQPE78 主程序的匹配结果"
     }
+  },
+  "recompiled-halo-reach": {
+    "en": {
+      "title": "Halo: Reach on Linux and the Windows build’s test limits",
+      "description": "See which Xbox 360 edition RecompiledHaloReach needs, what the author reached on Linux and where the Windows build was actually tested.",
+      "subtitle": "The first mission on Linux, menus under Proton"
+    },
+    "zh-CN": {
+      "title": "光环致远星重编译进展，Linux 能玩到哪一步？",
+      "description": "核对 RecompiledHaloReach 需要的 Xbox 360 版本、Linux 战役实测范围，以及 Windows 构建目前在哪个环境里测试过。",
+      "subtitle": "Linux 进入首个任务，Proton 下验证到菜单"
+    }
+  },
+  "mh3u-port": {
+    "en": {
+      "title": "Monster Hunter 3 Ultimate on PC needs the US v32 update",
+      "description": "Check the two US Wii U releases mh3u-port expects, how the port combines them and which offline features the developer has tested on PC.",
+      "subtitle": "Where the base game ends and the update takes over"
+    },
+    "zh-CN": {
+      "title": "怪物猎人 3 Ultimate PC 移植为何需要美版 v32 更新？",
+      "description": "看懂 mh3u-port 为什么同时需要美版 Wii U 本体和 v32 更新，以及现阶段能做哪些本地任务、哪些联机功能仍不可用。",
+      "subtitle": "本体和更新包各自提供了什么"
+    }
+  },
+  "sfa-decomp": {
+    "en": {
+      "title": "Star Fox Adventures decompilation across five disc builds",
+      "description": "Read how SFA-Decomp separates Star Fox Adventures disc revisions and why a whole-program match can still contain original GameCube code.",
+      "subtitle": "A matching build can still use parts of the disc"
+    },
+    "zh-CN": {
+      "title": "星际火狐大冒险反编译，五个光盘版本怎么区分？",
+      "description": "分清《星际火狐大冒险》的五个 GameCube 版本，了解为什么整份程序通过校验后，仍有一部分代码需要还原。",
+      "subtitle": "整体验证通过后还有哪些代码待还原"
+    }
+  },
+  "crashwoc-decomp-ps2": {
+    "en": {
+      "title": "Crash Bandicoot: The Wrath of Cortex PS2 decompilation",
+      "description": "Identify the SLES-50386 disc used for The Wrath of Cortex and see why matching a program in memory differs from rebuilding the entire PS2 file.",
+      "subtitle": "One PAL disc and three ways to check a rebuild"
+    },
+    "zh-CN": {
+      "title": "古惑狼 The Wrath of Cortex 反编译只对照哪张 PS2 光盘？",
+      "description": "核对 SLES-50386 对应的 PAL 版本，了解《古惑狼》这项 PS2 反编译工程如何分别验证内存内容和原始文件。",
+      "subtitle": "一张 PAL 光盘，三种检验办法"
+    }
+  },
+  "fsa-decomp": {
+    "en": {
+      "title": "Four Swords Adventures decompilation and Navi Trackers",
+      "description": "Understand why the Japanese edition of Four Swords Adventures adds a separate target for Navi Trackers and how each GameCube build earns progress.",
+      "subtitle": "Three regions, four programs to compare"
+    },
+    "zh-CN": {
+      "title": "塞尔达四支剑＋反编译，为何三地版本有四份进度？",
+      "description": "了解日版《塞尔达传说 四支剑＋》为什么单列 Navi Trackers，以及每个 GameCube 版本如何计算代码和函数匹配进度。",
+      "subtitle": "三个地区版本要分别比对四个程序"
+    }
   }
 }

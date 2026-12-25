@@ -1078,3 +1078,6 @@ jadx, ilspy, zydis, die-engine, gimli. Fictional package layers, prism metadata 
 
 Generated catalog illustrations (2026-12-23, Codex Images, built-in image_gen):
 daytona-arcade-recomp, mush8, persona4-decomp, ra-port, bfbb-decomp. Original editorial illustrations, not game screenshots. Prompts and image metadata are recorded in src/project-covers.json.
+
+Generated catalog illustrations (2026-12-25, Codex Images, built-in image_gen):
+recompiled-halo-reach, mh3u-port, sfa-decomp, crashwoc-decomp-ps2, fsa-decomp. Original editorial illustrations, not game screenshots. Prompts and image metadata are recorded in src/project-covers.json.
