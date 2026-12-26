@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-396 projects & resources · 6 categories
+401 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -341,6 +341,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Star Fox Adventures Decompilation](<https://github.com/zcanann/SFA-Decomp>) — Compare rebuilt C++ with five GameCube builds. Each comparison needs a legal copy of the corresponding disc, down to the revision.
 - [The Wrath of Cortex PS2 Decompilation](<https://github.com/denzi-gh/crashwoc-decomp-ps2>) — This project compares hand-written C with one PS2 release of The Wrath of Cortex. It requires your own legal PAL v1.03 disc.
 - [Four Swords Adventures Decompilation](<https://github.com/999sian/fsa-decomp>) — One source tree covers three GameCube regions. Navi Trackers on the Japanese disc has its own progress report. Bring your own legal copy.
+- [BullyRecomp](<https://github.com/coole42-pixel/BullyRecomp>) — The Windows port reached the tutorial yard in the author’s test. Missions and the town remain untested. A legal US Xbox 360 copy is required.
+- [Mario Kart: Double Dash!! Recompilation](<https://github.com/ethannicholas/mariokartdd-recomp>) — A scripted test starts on a blank memory card and reaches a 50cc race on Luigi Circuit. The project requires your own legal US GameCube disc.
+- [Digital Devil Saga Decompilation](<https://github.com/Megami-Decomps/dds-decomp>) — Compare how the two Digital Devil Saga games share code. This research project needs a legal US PS2 copy of either title and cannot run the games.
+- [Harvest Moon: Back to Nature Recompilation](<https://github.com/GabrielBigardi/HarvestMoonBTN-Recomp>) — Build this port on Windows or Linux from your own legal US PlayStation disc. Saves use a standard memory card file. Festival testing is limited.
+- [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC’s rac2-decomp compares shared C code with the PS2 boot program and 27 levels. A legally owned disc is required. The GitHub copy is a read-only mirror.
 
 ### Desktop & productivity apps
 

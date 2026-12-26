@@ -126,5 +126,25 @@
   "fsa-decomp": {
     "en": "Why does a project for three releases show a fourth target? The Japanese disc also contains Navi Trackers. It runs from a separate program called framework.dol. That program has its own symbols and code boundaries, so a match there does not move the main game’s progress bar.",
     "zh-CN": "三个地区版本，进度表里为什么有四项？日版光盘还收录了 Navi Trackers，它从另一个叫 framework.dol 的程序启动。两边的符号和分段各自记录，还原了这部分函数，主游戏的进度也不会跟着上涨。"
+  },
+  "bully-recomp": {
+    "en": "The author’s ten-minute test left the game moving around on its own. It helped check for stalls and memory growth on a laptop with an RTX 5060. Following a mission into town would test a different set of systems, and that part of the game still lacks a report.",
+    "zh-CN": "作者让游戏自动走动了十分钟，观察搭载 RTX 5060 的笔记本会不会出现长时间卡顿、内存占用会不会一直涨。跟着任务走进城镇又是另一种考验，这部分还没有测试记录。"
+  },
+  "mariokartdd-recomp": {
+    "en": "An empty memory card makes the race test more useful. The script has to create a save, select a driver and enter the Mushroom Cup before it can reach the starting grid. The log then records the countdown and seven computer-controlled rivals on Luigi Circuit.",
+    "zh-CN": "用一张空白记忆卡开局，测试就得先经过存档提示、选人和选杯赛，才能到达发车线。开发记录还写到了路易吉赛道的起跑倒计时，以及一起出发的七名电脑对手。"
+  },
+  "dds-decomp": {
+    "en": "A function recovered from the first game can give the team a lead in the sequel. Contributors look for a counterpart, compare the results and give the code meaningful names. Even identical machine instructions leave room for several possible variable names and types.",
+    "zh-CN": "在第一部里读懂一个函数，可以带着这条线索去续作里找对应实现。两边都对过后，团队还要给变量取名、判断类型。即使两段机器指令完全一致，也推不出程序员当年用了哪个名字。"
+  },
+  "harvest-moon-btn-recomp": {
+    "en": "Where does a day on the farm go when you save? The game still offers three diaries at bedtime. On the PC the port writes them to a standard 128 KB PlayStation memory card file. The author explains how that format can carry a save between the port and a compatible emulator.",
+    "zh-CN": "忙完一天农活，睡前仍然能从三本日记里选一本存档。到了电脑上，移植版会把这些记录写进一份标准的 128 KB PlayStation 记忆卡文件。按作者的说明，使用同一格式的模拟器也能读这份存档。"
+  },
+  "rac2-decomp": {
+    "en": "A routine used in several levels could make the project look further along if every copy counted. OpenRAC counts that function once per version, even when it appears in many of the 27 levels. The same C files feed several regional comparisons.",
+    "zh-CN": "如果一段函数在多个关卡出现，每遇到一次就算一次，进度就会虚高。团队按版本统计函数，哪怕这段代码出现在全部 27 关，同一版本也只记一次。多个地区版本还会用到同一套 C 文件。"
   }
 }
