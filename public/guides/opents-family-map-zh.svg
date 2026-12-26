@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">OpenTS v0.2.0 与 OpenTS2、OpenRA release-20250330 对照图</title>
+  <desc id="desc">三栏对比 OpenTS（泰伯利亚之日 2.03 烈火风暴）、OpenTS2（模拟人生 2 Unity 原型）与 OpenRA（正式版仅含红警、泰伯利亚黎明、沙丘 2000），并列出 OpenTS v0.2.0 升级关键项。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; letter-spacing: 0.03em; }
+      .ctitle { font: 700 16px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #6b6158; }
+      .body { font: 400 12px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11.5px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #b35309; }
+      .striptxt { font: 400 12px "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENTS 混淆对照（2026-12-26）</text>
+  <text x="32" y="66" class="heading">都带 “TS” 缩写，其实是三摊完全不同的项目</text>
+  <text x="32" y="88" class="sub">下文所有项目都要求自备合法获得的原版文件，不分发任何游戏资产。</text>
+
+  <!-- Col 1: OpenTS -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">01 · 泰伯利亚之日 2.03</text>
+    <text x="18" y="52" class="ctitle">OpenTS（烈火风暴）</text>
+    <rect x="18" y="64" width="186" height="22" rx="5" class="pill"/>
+    <text x="111" y="79" text-anchor="middle" class="pilltxt">v0.2.0 · GPL-3.0+ &amp; EA §7</text>
+
+    <text x="18" y="109" class="label">包体与平台</text>
+    <text x="18" y="126" class="body">Win32（22.1 MiB）/ x64（23.2 MiB）</text>
+    <text x="18" y="143" class="body">仅限 Win 10 1903+ 与 SSE4.1 CPU</text>
+
+    <text x="18" y="170" class="label">现状与注意</text>
+    <text x="18" y="187" class="body">基准约 11,150 函数（加权 98%）</text>
+    <text x="18" y="204" class="body">三战役已通测；bgfx 最高支持 4K</text>
+    <text x="18" y="221" class="body">32 位与 64 位存档和联机不互通</text>
+    <text x="18" y="238" class="label" fill="#b35309">2026-12-12 发布 · 682 星</text>
+  </g>
+
+  <!-- Col 2: OpenTS2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">02 · 模拟人生 2（无关）</text>
+    <text x="18" y="52" class="ctitle">OpenTS2</text>
+    <rect x="18" y="64" width="154" height="22" rx="5" class="pill"/>
+    <text x="95" y="79" text-anchor="middle" class="pilltxt">无 Release · MPL-2.0</text>
+
+    <text x="18" y="109" class="label">技术栈与依赖</text>
+    <text x="18" y="126" class="body">Unity 2020.3.32f1 与 C# 格式库</text>
+    <text x="18" y="143" class="body">需自备《模拟人生 2 终极合集》</text>
+
+    <text x="18" y="170" class="label">现状与注意</text>
+    <text x="18" y="187" class="body">仅做到基础主菜单与社区选择</text>
+    <text x="18" y="204" class="body">可预览社区信息并进基础视图</text>
+    <text x="18" y="221" class="body">无成品下载，须用 Unity 自建</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">最后推送 2026-07-25 · 458 星</text>
+  </g>
+
+  <!-- Col 3: OpenRA -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 西木经典重塑引擎</text>
+    <text x="18" y="52" class="ctitle">OpenRA</text>
+    <rect x="18" y="64" width="194" height="22" rx="5" class="pill"/>
+    <text x="115" y="79" text-anchor="middle" class="pilltxt">20250330 · GPL-3.0-or-later</text>
+
+    <text x="18" y="109" class="label">正式版随包游戏</text>
+    <text x="18" y="126" class="body">红警 · 泰伯利亚黎明 · 沙丘 2000</text>
+    <text x="18" y="143" class="body">走规则重塑路线，非原版复刻</text>
+
+    <text x="18" y="170" class="label">泰伯利亚之日核实</text>
+    <text x="18" y="187" class="body">mods/ts/ 仅在源码与源码包中</text>
+    <text x="18" y="204" class="body">成品安装包内不含 TS 模组</text>
+    <text x="18" y="221" class="body">想试 TS 模组需自行拉源码编译</text>
+    <text x="18" y="238" class="label" fill="#15803d">2025-03-30 发布 · 主干活跃</text>
+  </g>
+
+  <!-- Bottom migration strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">OPENTS v0.2.0 升级必看</text>
+    <text x="18" y="40" class="striptxt">-CD&lt;路径&gt; 已废（改 -DATADIR= / -USERDIR=） · SAVEGAME.NET → SVGM_nnn.NET · SOUND.INI Volume=100 · 移除 Westwood Online</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：OpenTS-Developers/OpenTS (v0.2.0)、LazyDuchess/OpenTS2 (bdabb07f4689)、OpenRA/OpenRA (release-20250330)。</text>
+</svg>
