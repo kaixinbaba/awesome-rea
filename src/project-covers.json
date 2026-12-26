@@ -3736,5 +3736,55 @@
     "model": "Codex Images (built-in image_gen)",
     "generatedAt": "2026-12-23T16:24:20.840Z",
     "checked": "2026-12-23"
+  },
+  "bully-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/bully-recomp-2e454f53a8bd.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A deserted old red-brick boarding-school quadrangle at the end of class, with a solitary vintage bicycle leaning at a diagonal against black iron railings in the foreground, golden fallen ginkgo leaves blowing across cobblestones, green copper dormers and sunset reflected in tall sash windows. Lamp-lit amber and deep midnight blue, evocative quiet atmosphere. No clock face, posters or signage. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:27:00.400Z",
+    "checked": "2026-12-23"
+  },
+  "mariokartdd-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/mariokartdd-recomp-26d5c010df7f.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. Two small vintage soapbox racing karts in parallel, with bright ultramarine and yellow unmarked bodywork, empty driver seats, chunky dark tires, parked quietly on the grid of a coastal street circuit. Shadows of palm leaves, a flutter of tiny unmarked pennants, coastal sky, 1960s travel poster style, low foreground perspective. No mascots, no decals or numbers. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:27:00.400Z",
+    "checked": "2026-12-23"
+  },
+  "dds-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/dds-decomp-712138285208.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. An empty rain-soaked futuristic desert city made of tall red concrete towers. In front, a narrow mirror-like canal divides two converging walkways that resemble geometric circuit traces, rain ripples, an incandescent orange sun emerging from cold indigo clouds. Eerie mythic science fiction, dramatic symmetry, clean strong composition. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:27:00.400Z",
+    "checked": "2026-12-23"
+  },
+  "harvest-moon-btn-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/harvest-moon-btn-recomp-b851e30acee5.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A quiet memory of a small family farm at dawn. Warm red timber barn to the right, a simple wooden bucket and well beside orderly rows of cabbages in rich earth. The valley beyond holds misty blue mountains and orchard trees. Cheerful harvest gold and spring green. Isometric hillside perspective of a real landscape. No objects from any named franchise. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:47:58.583Z",
+    "checked": "2026-12-23"
+  },
+  "rac2-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/rac2-decomp-dd3cccc3deec.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. An empty small orbital repair hangar above a misty gas giant. A worn entirely generic orange open-ended spanner and a few striped metal fittings lie on a chunky teal workbench in the foreground. A gold-rimmed porthole frames two small distant moons. Mid-century pulp science-fiction perspective, playful shapes, tactile scratches, no identifying design. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:27:00.400Z",
+    "checked": "2026-12-23"
   }
 }

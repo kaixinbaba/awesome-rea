@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-396 个项目与资源 · 6 个分类
+401 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -341,6 +341,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Star Fox Adventures Decompilation](<https://github.com/zcanann/SFA-Decomp>) — 项目针对 5 个 GameCube 版本比对 C++ 编译结果。需自备合法原盘，除了地区还要核对修订号。
 - [The Wrath of Cortex PS2 Decompilation](<https://github.com/denzi-gh/crashwoc-decomp-ps2>) — 用手写 C 代码还原《古惑狼》系列的这款 PS2 游戏，目标限定在 PAL v1.03，需自备合法原盘。
 - [Four Swords Adventures Decompilation](<https://github.com/999sian/fsa-decomp>) — 三个地区版本共用一套源码，日版附带的 Navi Trackers 单独计算进度。需自备合法原盘。
+- [BullyRecomp](<https://github.com/coole42-pixel/BullyRecomp>) — 作者用 Xbox 360 美版在 Windows 上跑到了教学区，城镇和任务尚未验证。需自备合法原版。
+- [Mario Kart: Double Dash!! Recompilation](<https://github.com/ethannicholas/mariokartdd-recomp>) — 从空白记忆卡开始，测试脚本一路跑到路易吉赛道的 50cc 比赛。需自备合法的 GameCube 美版光盘。
+- [Digital Devil Saga Decompilation](<https://github.com/Megami-Decomps/dds-decomp>) — 研究两部《数码恶魔传说》共用了哪些代码。比对哪一部就需自备哪一部的合法美版 PS2 原盘，仓库不能直接玩游戏。
+- [Harvest Moon: Back to Nature Recompilation](<https://github.com/GabrielBigardi/HarvestMoonBTN-Recomp>) — 用自备的合法美版光盘在 Windows 或 Linux 构建。存档用标准记忆卡文件，节庆和小游戏还需要更多测试。
+- [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC 团队的 rac2-decomp 用同一套 C 源码对照启动程序与 27 个关卡。需自备合法原盘，GitHub 只提供只读镜像。
 
 ### 桌面与效率应用
 

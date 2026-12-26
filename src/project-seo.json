@@ -2354,5 +2354,65 @@
       "description": "了解日版《塞尔达传说 四支剑＋》为什么单列 Navi Trackers，以及每个 GameCube 版本如何计算代码和函数匹配进度。",
       "subtitle": "三个地区版本要分别比对四个程序"
     }
+  },
+  "bully-recomp": {
+    "en": {
+      "title": "BullyRecomp on Windows and its Xbox 360 tutorial test",
+      "description": "Check which Bully: Scholarship Edition disc BullyRecomp uses and what a ten-minute Windows test can tell you about the tutorial area and missions.",
+      "subtitle": "Ten minutes in the yard leave the town untested"
+    },
+    "zh-CN": {
+      "title": "恶霸鲁尼重编译的十分钟测试验证了什么？",
+      "description": "核对 BullyRecomp 使用的 Xbox 360 盘版，了解 Windows 教学区的运行记录，以及哪些任务和场景仍待测试。",
+      "subtitle": "教学区跑了十分钟，城镇任务还要另测"
+    }
+  },
+  "mariokartdd-recomp": {
+    "en": {
+      "title": "Mario Kart: Double Dash!! recompilation and first race",
+      "description": "Follow the first 50cc test in mariokartdd-recomp, from creating a save to the grid on Luigi Circuit, and check the US GameCube disc ID.",
+      "subtitle": "From an empty memory card to the starting grid"
+    },
+    "zh-CN": {
+      "title": "马力欧卡丁车双重冲击重编译，首次比赛跑到了哪一步？",
+      "description": "从空记忆卡创建存档到路易吉赛道发车，看懂首场 50cc 比赛的测试范围，并核对所需美版 GameCube 光盘编号。",
+      "subtitle": "从空白记忆卡到发车线"
+    }
+  },
+  "dds-decomp": {
+    "en": {
+      "title": "Digital Devil Saga 1 and 2 matching decompilation on PS2",
+      "description": "See how dds-decomp compares two US PlayStation 2 games, checks matching functions and documents shared code without supplying playable game files.",
+      "subtitle": "What one game can explain about its sequel"
+    },
+    "zh-CN": {
+      "title": "数码恶魔传说 1 和 2 反编译，共用的函数怎么核对？",
+      "description": "了解 dds-decomp 怎样比对两部美版 PS2 游戏、辨认共用函数，以及源码还原与可玩移植版的区别。",
+      "subtitle": "从第一部找出理解续作的线索"
+    }
+  },
+  "harvest-moon-btn-recomp": {
+    "en": {
+      "title": "Harvest Moon: Back to Nature PC port and memory card saves",
+      "description": "Check the US PlayStation edition used by HarvestMoonBTN-Recomp and see how its Windows and Linux port handles saves, festivals and minigames.",
+      "subtitle": "Three diaries on one PlayStation memory card"
+    },
+    "zh-CN": {
+      "title": "牧场物语回归自然 PC 移植怎么保存三本日记？",
+      "description": "核对《牧场物语 回归自然》所需的 PlayStation 美版盘号、标准记忆卡格式，以及 Windows 和 Linux 版的测试范围。",
+      "subtitle": "三本农场日记，一份记忆卡文件"
+    }
+  },
+  "rac2-decomp": {
+    "en": {
+      "title": "Ratchet & Clank: Going Commando PS2 decompilation",
+      "description": "See how OpenRAC counts shared functions across 27 levels in Going Commando, which PS2 disc it targets and why the GitHub copy is read-only.",
+      "subtitle": "Counting shared code once across 27 levels"
+    },
+    "zh-CN": {
+      "title": "瑞奇与叮当 2 反编译，27 关共用的函数怎么算？",
+      "description": "了解 OpenRAC 怎样给《瑞奇与叮当 2》的 27 个关卡统计共用函数、哪个美版盘是主要目标，以及为何 GitHub 只读。",
+      "subtitle": "27 个关卡里的同一函数只计一次"
+    }
   }
 }
