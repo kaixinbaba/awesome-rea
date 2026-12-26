@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">OpenTS v0.2.0 vs OpenTS2 vs OpenRA release-20250330</title>
+  <desc id="desc">Three-column comparison separating OpenTS (Tiberian Sun 2.03 Firestorm), OpenTS2 (The Sims 2 Unity prototype), and OpenRA (Red Alert, Tiberian Dawn, Dune 2000 shipped builds), plus key OpenTS v0.2.0 migration notes.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .striptxt { font: 400 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENTS DISAMBIGUATION (2026-12-26)</text>
+  <text x="32" y="66" class="heading">Same “TS” shorthand, three different projects</text>
+  <text x="32" y="88" class="sub">Every project below requires legally owned original files. No game assets are distributed.</text>
+
+  <!-- Col 1: OpenTS -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">01 · TIBERIAN SUN 2.03</text>
+    <text x="18" y="52" class="ctitle">OpenTS (Firestorm)</text>
+    <rect x="18" y="64" width="186" height="22" rx="5" class="pill"/>
+    <text x="111" y="79" text-anchor="middle" class="pilltxt">v0.2.0 · GPL-3.0+ &amp; EA §7</text>
+
+    <text x="18" y="109" class="label">BUILDS &amp; HOST</text>
+    <text x="18" y="126" class="body">Win32 (22.1 MiB) &amp; x64 (23.2 MiB)</text>
+    <text x="18" y="143" class="body">Win 10 1903+ &amp; SSE4.1 CPU only</text>
+
+    <text x="18" y="170" class="label">STATUS &amp; CAVEATS</text>
+    <text x="18" y="187" class="body">~11,150 funcs (~98% weighted)</text>
+    <text x="18" y="204" class="body">Full campaigns tested; bgfx to 4K</text>
+    <text x="18" y="221" class="body">Win32 / x64 saves do not mix</text>
+    <text x="18" y="238" class="label" fill="#b35309">Shipped 2026-12-12 · 682 stars</text>
+  </g>
+
+  <!-- Col 2: OpenTS2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">02 · THE SIMS 2 (UNRELATED)</text>
+    <text x="18" y="52" class="ctitle">OpenTS2</text>
+    <rect x="18" y="64" width="154" height="22" rx="5" class="pill"/>
+    <text x="95" y="79" text-anchor="middle" class="pilltxt">No release · MPL-2.0</text>
+
+    <text x="18" y="109" class="label">TECH &amp; HOST</text>
+    <text x="18" y="126" class="body">Unity 2020.3.32f1 &amp; C# libraries</text>
+    <text x="18" y="143" class="body">Needs Sims 2 Ultimate Collection</text>
+
+    <text x="18" y="170" class="label">STATUS &amp; CAVEATS</text>
+    <text x="18" y="187" class="body">Basic main menu &amp; chooser only</text>
+    <text x="18" y="204" class="body">Neighborhood preview &amp; view</text>
+    <text x="18" y="221" class="body">No prebuilt packages published</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">Last push 2026-07-25 · 458 stars</text>
+  </g>
+
+  <!-- Col 3: OpenRA -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · WESTWOOD CLASSICS</text>
+    <text x="18" y="52" class="ctitle">OpenRA</text>
+    <rect x="18" y="64" width="194" height="22" rx="5" class="pill"/>
+    <text x="115" y="79" text-anchor="middle" class="pilltxt">20250330 · GPL-3.0-or-later</text>
+
+    <text x="18" y="109" class="label">SHIPPED GAMES</text>
+    <text x="18" y="126" class="body">Red Alert · Tiberian Dawn · D2K</text>
+    <text x="18" y="143" class="body">Reimagining, not original rules</text>
+
+    <text x="18" y="170" class="label">TIBERIAN SUN CHECK</text>
+    <text x="18" y="187" class="body">mods/ts/ is in source tarball</text>
+    <text x="18" y="204" class="body">Not in ready-to-run installers</text>
+    <text x="18" y="221" class="body">Build from source to try TS</text>
+    <text x="18" y="238" class="label" fill="#15803d">Released 2025-03-30 · bleed active</text>
+  </g>
+
+  <!-- Bottom migration strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">OPENTS v0.2.0 MIGRATION CHECKLIST</text>
+    <text x="18" y="40" class="striptxt">-CD&lt;path&gt; retired (-DATADIR= / -USERDIR=)  ·  SAVEGAME.NET → SVGM_nnn.NET  ·  SOUND.INI Volume=100  ·  Westwood Online retired</text>
+  </g>
+
+  <text x="32" y="446" class="foot">Sources: OpenTS-Developers/OpenTS (v0.2.0), LazyDuchess/OpenTS2 (bdabb07f4689), OpenRA/OpenRA (release-20250330).</text>
+</svg>
