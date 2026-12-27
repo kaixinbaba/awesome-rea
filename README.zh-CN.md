@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-401 个项目与资源 · 6 个分类
+403 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -346,6 +346,8 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Digital Devil Saga Decompilation](<https://github.com/Megami-Decomps/dds-decomp>) — 研究两部《数码恶魔传说》共用了哪些代码。比对哪一部就需自备哪一部的合法美版 PS2 原盘，仓库不能直接玩游戏。
 - [Harvest Moon: Back to Nature Recompilation](<https://github.com/GabrielBigardi/HarvestMoonBTN-Recomp>) — 用自备的合法美版光盘在 Windows 或 Linux 构建。存档用标准记忆卡文件，节庆和小游戏还需要更多测试。
 - [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC 团队的 rac2-decomp 用同一套 C 源码对照启动程序与 27 个关卡。需自备合法原盘，GitHub 只提供只读镜像。
+- [Ascension-R](<https://github.com/rigaz29/Ascension-R>) — 基于 ps3recomp 的静态重编译工具包，需自备合法的 v1.12 版在 Windows 本机构建，目前处于 Alpha 阶段。
+- [Twisted Metal (2012) PC 移植](<https://github.com/Simon3Sarkis/twisted-metal-2012-pc-recomp>) — 自研 PPU/SPU 转换器与 Vulkan 渲染器的独立移植，需自备合法的美版原盘 BCUS98106 本机构建，无联机。
 
 ### 桌面与效率应用
 

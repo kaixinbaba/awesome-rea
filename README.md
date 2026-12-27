@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-401 projects & resources · 6 categories
+403 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -346,6 +346,8 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Digital Devil Saga Decompilation](<https://github.com/Megami-Decomps/dds-decomp>) — Compare how the two Digital Devil Saga games share code. This research project needs a legal US PS2 copy of either title and cannot run the games.
 - [Harvest Moon: Back to Nature Recompilation](<https://github.com/GabrielBigardi/HarvestMoonBTN-Recomp>) — Build this port on Windows or Linux from your own legal US PlayStation disc. Saves use a standard memory card file. Festival testing is limited.
 - [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC’s rac2-decomp compares shared C code with the PS2 boot program and 27 levels. A legally owned disc is required. The GitHub copy is a read-only mirror.
+- [Ascension-R](<https://github.com/rigaz29/Ascension-R>) — Static recompilation Kit built on ps3recomp; compiles the game locally on Windows from your own legally obtained v1.12 copy. Alpha.
+- [Twisted Metal (2012) PC port](<https://github.com/Simon3Sarkis/twisted-metal-2012-pc-recomp>) — Independent C++ static recompilation with Vulkan; compiles locally from your own legally obtained US disc BCUS98106. No online play.
 
 ### Desktop & productivity apps
 

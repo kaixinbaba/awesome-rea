@@ -5391,5 +5391,33 @@
     "licenseNote": "项目自编代码采用 GPL-3.0，第三方代码、专有工具和原游戏文件各自保留原有条款。",
     "secondaryLabel": "源码与分发范围",
     "license": "GPL-3.0"
+  },
+  "ascension-r": {
+    "sourceHash": "28ff387ae486799f0ed578dda1952691d6ebf518312fc78bdbb839c321c185ab",
+    "name": "Ascension-R",
+    "tag": "PS3 静态重编译 Windows 移植",
+    "target": "《战神：升天》PS3 v1.12 版 · Windows x64",
+    "listSummary": "基于 ps3recomp 的静态重编译工具包，需自备合法的 v1.12 版在 Windows 本机构建，目前处于 Alpha 阶段。",
+    "summary": "Ascension-R 是《战神：升天》（PS3）的非官方 Windows 原生移植，基于 ps3recomp 进行静态重编译并使用 Direct3D 12 渲染，提前将 PPU 与 SPU 代码转为 x86-64，游玩时无需模拟器。发行包（Kit）不含游戏代码，需在本地从你合法获得的 v1.12 版拷贝构建。",
+    "evidenceScope": "固定提交的 README 说明了支持的 v1.12 版本、功能范围、单机与多人 beta 状态及本机构建流程；v0.6.2 发行页与随附 audit.txt 记录了包内不含游戏代码、反编译产物或 PS3 密钥。",
+    "status": "处于 Alpha（v0.6.2）。作者报告可启动并进入过场动画、菜单和关卡，无 PSN 的多人模式 beta 在异地网络测过 2 至 3 人对局。单机流程尚未完整通关，4 人联机稳定性偏弱。本站未运行或实机测试。",
+    "limitation": "须自备合法获得的 v1.12 版及 1.04 至 1.12 全部更新（美版数字版 NPUA80918 需自有许可文件，或光盘版 BCES01741、BCUS98232、BCAS25016）。BCUS98232 与 BCAS25016 文件清单尚未逐项校验，暂不支持欧版数字版。单机作弊选项默认关闭，进入联机后自动停用。",
+    "license": "MIT",
+    "licenseNote": "MIT 仅适用于仓库自有代码（因 LICENSE 末尾附加三行排除游戏本体与衍生文件的声明，GitHub 接口返回 NOASSERTION）。第三方组件详见 THIRD_PARTY_NOTICES.md，原游戏素材与本机构建产物另计。",
+    "secondaryLabel": "Ascension-R v0.6.2 发行页与 Kit 核验报告"
+  },
+  "twisted-metal-2012-pc-recomp": {
+    "sourceHash": "bdf51a54afb69928ff793fff8ae57c8d2994033886f59190375a7073b57e90a9",
+    "name": "Twisted Metal (2012) PC 移植",
+    "tag": "独立 PS3 静态重编译",
+    "target": "《烈火战车》（2012）PS3 美版 BCUS98106 · Windows / Linux",
+    "listSummary": "自研 PPU/SPU 转换器与 Vulkan 渲染器的独立移植，需自备合法的美版原盘 BCUS98106 本机构建，无联机。",
+    "summary": "《烈火战车》（2012，PS3）的独立原生移植，自研 PPU/SPU 转换器与 Vulkan 渲染层，运行时不依赖 ps3recomp 或 RPCS3。安装器会在本地从你合法获得的美版原盘 BCUS98106 编译生成游戏代码；作者明确说明这是独立于 Calypso 的另一份移植，并建议想联机的玩家优先看 Calypso。",
+    "evidenceScope": "固定提交的 README 说明了盘版范围、本机构建方式、Windows 与 Steam Deck/Linux 状态及非净室实现说明；LICENSE-ADDITIONAL-PERMISSION.txt 与 check_release.py 核实了许可范围及发行包不含游戏代码。",
+    "status": "v1.0.2。作者报告在 Ryzen 9 9950X3D 与 RTX 4090 上测通剧情、Boss、挑战、同屏 2 至 4 人、存档、影片与 40 个奖杯中的 27 个（大部分由自动运行器与脚本完成）。提供原生 Steam Deck/Linux 安装包，Ubuntu 24.04 未做独显对局实测。本站未运行或实机测试。",
+    "limitation": "仅支持美版原盘 BCUS98106，无在线联机，依赖原服务器的 13 个奖杯无法获取。PC 仅测试过 NVIDIA 显卡，AMD 与 Intel 未测，FSR 4 未实跑。Linux 版暂缺 HDR、拍照模式、跳过与奖杯页面，且仅限 1.00 或 1.06 更新。作者披露使用 Claude Code 编写，源码略去按键提示文本表。",
+    "license": "GPL-3.0",
+    "licenseNote": "自有代码采用 GPL-3.0，并附第 7 节附加许可允许配合 NVIDIA DLSS、Intel XeSS 与 AMD FSR（GitHub 识别为 GPL-3.0）。files.cpp 含 16 字节用于修复已知原盘坏块，补丁表含单条指令校验字。第三方许可详见 NOTICE.md；程序图标（SteamGridDB）及安装指南菜单截图含 Sony 美术且不在 GPL 范围内（见 launcher/packaging/LICENCES.txt）。",
+    "secondaryLabel": "Twisted Metal (2012) PC 移植 v1.0.2 发行页"
   }
 }
