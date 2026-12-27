@@ -58,6 +58,8 @@ const guideAssets=[
   '/guides/gow-recomp-editions-en.svg','/guides/gow-recomp-editions-zh.svg',
   '/guides/opents-family-map-en.svg','/guides/opents-family-map-zh.svg',
   '/guides/pvz-portable-overview-en.svg','/guides/pvz-portable-overview-zh.svg',
+  '/guides/opensmash-overview-en.svg','/guides/opensmash-overview-zh.svg',
+  '/guides/horizon-overview-en.svg','/guides/horizon-overview-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];
