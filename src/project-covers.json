@@ -3786,5 +3786,25 @@
     "model": "Codex Images (built-in image_gen)",
     "generatedAt": "2026-12-23T16:27:00.400Z",
     "checked": "2026-12-23"
+  },
+  "ascension-r": {
+    "sourceType": "generated",
+    "src": "/covers/ascension-r-5300974a453a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original minimalist editorial vector illustration, landscape 16:9: a fictional ancient Mediterranean limestone cliffside colonnade temple overlooking a calm dusk sea with cascading waterfalls, sunset horizon reflection, drifting dark slate blocks passing through an amber glass prism into aligned bronze interlocking plates representing static recompilation. No text, letters, numbers, logos, weapons, characters, or trademarks.",
+    "model": "local-svg-editorial-v1",
+    "generatedAt": "2026-12-27T03:08:30.640Z",
+    "checked": "2026-12-27"
+  },
+  "twisted-metal-2012-pc-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/twisted-metal-2012-pc-recomp-3826cb36c58d.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Original minimalist editorial vector illustration, landscape 16:9: a fictional empty brutalist concrete industrial amphitheater bowl at twilight with sweeping elevated ramps, curved overhead steel trusses, warm amber sodium floodlight cones, concentric translucent acoustic rings, and floating slate fragments aligning through vertical laser lines into glowing copper-and-cyan parallel glass planes. No text, letters, numbers, logos, cars, weapons, fire, characters, or trademarks.",
+    "model": "local-svg-editorial-v1",
+    "generatedAt": "2026-12-27T03:08:30.640Z",
+    "checked": "2026-12-27"
   }
 }

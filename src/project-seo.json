@@ -2414,5 +2414,29 @@
       "description": "了解 OpenRAC 怎样给《瑞奇与叮当 2》的 27 个关卡统计共用函数、哪个美版盘是主要目标，以及为何 GitHub 只读。",
       "subtitle": "27 个关卡里的同一函数只计一次"
     }
+  },
+  "ascension-r": {
+    "en": {
+      "title": "Ascension-R: God of War Ascension PC Recomp Kit",
+      "description": "Check supported v1.12 editions, alpha status, local Kit build rules, and MIT license scope for the Ascension-R PS3 static recompilation port.",
+      "subtitle": "Builds God of War: Ascension locally from your own v1.12 copy"
+    },
+    "zh-CN": {
+      "title": "Ascension-R：《战神：升天》PS3 静态重编译",
+      "description": "核对 Ascension-R 支持的 v1.12 版本、Alpha 进度、v0.6.2 本机构建工具包与 MIT 许可适用范围。",
+      "subtitle": "使用自备合法 v1.12 版在 Windows 本机构建"
+    }
+  },
+  "twisted-metal-2012-pc-recomp": {
+    "en": {
+      "title": "Twisted Metal (2012) PC Port: BCUS98106 Recomp",
+      "description": "Review BCUS98106 disc requirements, Vulkan and Linux limits, v1.0.2 status, and GPL-3.0 terms for this independent PS3 static recompilation.",
+      "subtitle": "Independent C++ and Vulkan recompilation built from your own disc"
+    },
+    "zh-CN": {
+      "title": "《烈火战车》2012 PC 移植：美版静态重编译",
+      "description": "核对美版原盘 BCUS98106 要求、Vulkan 与 Steam Deck 限制、v1.0.2 进度及 GPL-3.0 附加许可范围。",
+      "subtitle": "使用自备合法美版原盘在本机构建原生版本"
+    }
   }
 }
