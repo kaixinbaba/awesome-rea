@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Horizon（Rust 版 Minecraft）总览：官方来源、LGPL 改证与模组跑分</title>
+  <desc id="desc">三栏对比 horizon-rust/horizon 的官方下载源与假站警告、26.4.1 与 LGPL-3.0-or-later 改证变更、以及三种 .hmod 模组和实测跑分摘要。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "PingFang SC", "Hiragino Sans GB", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.04em; }
+      .ctitle { font: 700 16px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .body { font: 400 12px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · HORIZON（RUST 版 MINECRAFT，2026-12-27）</text>
+  <text x="32" y="66" class="heading">Horizon：先核对域名、改证时间与跑分短板</text>
+  <text x="32" y="88" class="sub">需拥有 Minecraft: Java 版的微软正版账号；不含任何 Mojang 代码或素材。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#dc2626"/>
+    <text x="18" y="28" class="tag" fill="#dc2626">01 · 下载防假冒</text>
+    <text x="18" y="52" class="ctitle">认准官方入口</text>
+    <rect x="18" y="64" width="184" height="22" rx="5" class="pill"/>
+    <text x="110" y="79" text-anchor="middle" class="pilltxt">Ed25519 签名校验和</text>
+
+    <text x="18" y="109" class="label">仅限以下官方源</text>
+    <text x="18" y="126" class="body">playhorizon.dev/download</text>
+    <text x="18" y="143" class="body">horizon-rust/horizon/releases</text>
+    <text x="18" y="160" class="body">dl.playhorizon.dev/install/</text>
+
+    <text x="18" y="187" class="label" fill="#dc2626">2026-11 假站警告</text>
+    <text x="18" y="204" class="body">假域名：horizonlauncher.net</text>
+    <text x="18" y="221" class="body">投放 oxcollector 窃密木马</text>
+    <text x="18" y="238" class="label" fill="#dc2626">与《极限竞速：地平线》无关</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">02 · 版本与改证</text>
+    <text x="18" y="52" class="ctitle">26.4.1 与 LGPL 切换</text>
+    <rect x="18" y="64" width="184" height="22" rx="5" class="pill"/>
+    <text x="110" y="79" text-anchor="middle" class="pilltxt">LGPL-3.0+ · 16,169★</text>
+
+    <text x="18" y="109" class="label">许可证变更（PR #17111）</text>
+    <text x="18" y="126" class="body">MIT → LGPL-3.0-or-later</text>
+    <text x="18" y="143" class="body">2026-11-15 合入（旧代码留 MIT）</text>
+
+    <text x="18" y="170" class="label">当前发版线</text>
+    <text x="18" y="187" class="body">本体：仅 Nightly（12-25）</text>
+    <text x="18" y="204" class="body">启动器：@0.2.139（12-26）</text>
+    <text x="18" y="221" class="body">主分支 26.4.1（旧文档仍 26.3）</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">多数 PR 由 AI 代理编写</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 模组与跑分</text>
+    <text x="18" y="52" class="ctitle">.hmod 与百人压测</text>
+    <rect x="18" y="64" width="180" height="22" rx="5" class="pill"/>
+    <text x="108" y="79" text-anchor="middle" class="pilltxt">不能直跑 Java jar 模组</text>
+
+    <text x="18" y="109" class="label">三种 .HMOD 包</text>
+    <text x="18" y="126" class="body">内容包 · 原生 Rust · Wasm 沙箱</text>
+    <text x="18" y="143" class="body">Java 桥接为默认关闭的可选包</text>
+
+    <text x="18" y="170" class="label">100 机器人服务端（12-07）</text>
+    <text x="18" y="187" class="body">Horizon：20 TPS · 1,252 MB</text>
+    <text x="18" y="204" class="body">Pumpkin：20 TPS · 1,397 MB</text>
+    <text x="18" y="221" class="body">Paper：14.6 TPS · 4,757 MB</text>
+    <text x="18" y="238" class="label" fill="#15803d">329 新区块/秒（25 机器人）</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">客户端实测要点与短板（v0.2.97 对比 26.3，9800X3D + RTX 5080）</text>
+    <text x="18" y="40" class="striptxt">RD 8/16 平均帧 +18%～42%、内存少 38%～46%、启动快 2.4～2.6 倍  ·  但 RD 32 海洋 1% 低帧落后原版（155 对 236）</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：horizon-rust/horizon（dc8643a492c0）、docs/security.md、docs/modding、PR #17111、server-benchmarks.md。</text>
+</svg>

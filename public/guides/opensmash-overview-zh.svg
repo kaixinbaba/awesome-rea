@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSmash-Ultimate 总览：仓库合并、v0.6.3 与 rc.6 区别及安全核对</title>
+  <desc id="desc">三栏对比 OpenSmash-Ultimate 的仓库合并关系、v0.6.3 稳定版与 v0.6.4-rc.6 预发布版差别，以及校验 SHA-256、杀软提示与 rc.6 遥测关闭方法。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "PingFang SC", "Hiragino Sans GB", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.04em; }
+      .ctitle { font: 700 16px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .body { font: 400 12px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENSMASH-ULTIMATE 核查（2026-12-27）</text>
+  <text x="32" y="66" class="heading">运行 OpenSmash.exe 之前，先看清这三栏</text>
+  <text x="32" y="88" class="sub">需自备正版 Switch 13.0.5 文件与密钥；仓库不含任何游戏数据或密钥。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · 仓库与版本线</text>
+    <text x="18" y="52" class="ctitle">合并后的主仓库</text>
+    <rect x="18" y="64" width="174" height="22" rx="5" class="pill"/>
+    <text x="105" y="79" text-anchor="middle" class="pilltxt">GPL-3.0-or-later · 639★</text>
+
+    <text x="18" y="109" class="label">当前维护位置</text>
+    <text x="18" y="126" class="body">WindowSmash 与 ssbu-recomp</text>
+    <text x="18" y="143" class="body">已合并进 OpenSmash-Ultimate</text>
+
+    <text x="18" y="170" class="label">游戏输入与区分</text>
+    <text x="18" y="187" class="body">仅支持 13.0.5 版（拒旧版）</text>
+    <text x="18" y="204" class="body">固件可选（中日韩系统字体）</text>
+    <text x="18" y="221" class="body">与 doldecomp/brawl 无关</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">124 开放 Issue · 43 开放 PR</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · 怎么选版本</text>
+    <text x="18" y="52" class="ctitle">v0.6.3 与 rc.6 区别</text>
+    <rect x="18" y="64" width="188" height="22" rx="5" class="pill"/>
+    <text x="112" y="79" text-anchor="middle" class="pilltxt">稳定 12-18 · 测试 12-27</text>
+
+    <text x="18" y="109" class="label">V0.6.3（常规游玩推荐）</text>
+    <text x="18" y="126" class="body">72.8 MB · 可进正常联机大厅</text>
+    <text x="18" y="143" class="body">安装文档标称预留约 60 GB</text>
+
+    <text x="18" y="170" class="label">V0.6.4-RC.6（仅测试者）</text>
+    <text x="18" y="187" class="body">87.2 MB · 三端统一新启动器</text>
+    <text x="18" y="204" class="body">约 8 GB（.nsz 约 24 GB）</text>
+    <text x="18" y="221" class="body">仅私房联机，不能退回 0.6.3</text>
+    <text x="18" y="238" class="label" fill="#b35309">耗时：Win 9.5 分 / M4 8.8 分</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 安全与隐私</text>
+    <text x="18" y="52" class="ctitle">启动前核对清单</text>
+    <rect x="18" y="64" width="184" height="22" rx="5" class="pill"/>
+    <text x="110" y="79" text-anchor="middle" class="pilltxt">CI 禁游戏数据 / &gt;10MB 文件</text>
+
+    <text x="18" y="109" class="label">安装器与杀软</text>
+    <text x="18" y="126" class="body">先核对 OpenSmash.exe.sha256</text>
+    <text x="18" y="143" class="body">未签名构建会弹 SmartScreen</text>
+    <text x="18" y="160" class="body">不要永久关闭 Defender 防护</text>
+
+    <text x="18" y="187" class="label">RC.6 自动测试上报</text>
+    <text x="18" y="204" class="body">默认开启（保留 30 天后删）</text>
+    <text x="18" y="221" class="body">可在 Settings &gt; Privacy 关闭</text>
+    <text x="18" y="238" class="label" fill="#15803d">未做独立运行安全审计</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">平台限制与日志隐私提醒</text>
+    <text x="18" y="40" class="striptxt">Win 10/11 x64 主力（推荐 AVX2） · Linux 与 Mac M1+ 属实验性（文档排除 Intel Mac） · 发日志前先删路径与昵称</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：OpenSmash-Ultimate v0.6.3（8bf99afdf689）与 v0.6.4-rc.6（b8054f629d16）、SECURITY.md、docs/INSTALL.md。</text>
+</svg>
