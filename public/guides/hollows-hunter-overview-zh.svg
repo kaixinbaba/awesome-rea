@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Hollows Hunter 与 PE-sieve 对比：版本差、默认漏检开关与被动边界</title>
+  <desc id="desc">三栏对比 Hollows Hunter 与 PE-sieve 的封装关系、v0.4.1.1 正式包与 master 0.4.1.3 领先 38 个提交的差异，以及默认关闭 hooks/shellcode、/loop 与 /etw 监听边界。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "PingFang SC", "Hiragino Sans GB", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", "PingFang SC", monospace; letter-spacing: 0.04em; }
+      .ctitle { font: 700 16px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .body { font: 400 12px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px Inter, "PingFang SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · HOLLOWS HUNTER 核查（2026-12-28）</text>
+  <text x="32" y="66" class="heading">Hollows Hunter 与 PE-sieve：别把默认漏检当工具失灵</text>
+  <text x="32" y="88" class="sub">仅限 Windows，BSD-2-Clause 许可。只用于自有实验机或获授权的应急取证环境。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · 同家族分工</text>
+    <text x="18" y="52" class="ctitle">调度外壳 vs 扫描引擎</text>
+    <rect x="18" y="64" width="204" height="22" rx="5" class="pill"/>
+    <text x="120" y="79" text-anchor="middle" class="pilltxt">HH 2,461★ · PE-sieve 3,994★</text>
+
+    <text x="18" y="109" class="label">PE-SIEVE（底层引擎 / API）</text>
+    <text x="18" y="126" class="body">一次按 PID 被动扫一个进程</text>
+    <text x="18" y="143" class="body">也提供 DLL 接口给其他程序集成</text>
+
+    <text x="18" y="170" class="label">HOLLOWS HUNTER（多进程外壳）</text>
+    <text x="18" y="187" class="body">子模块嵌入 PE-sieve 静态/动态库</text>
+    <text x="18" y="204" class="body">按 /pid /pname /ptimes /arch 过滤</text>
+    <text x="18" y="221" class="body">提供 /loop、/etw、/suspend、/kill</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">同家族：MalUnpack（样本脱壳）</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · RELEASE 与 MASTER 差</text>
+    <text x="18" y="52" class="ctitle">领先 38 个未发版提交</text>
+    <rect x="18" y="64" width="212" height="22" rx="5" class="pill"/>
+    <text x="124" y="79" text-anchor="middle" class="pilltxt">发布包 v0.4.1.1 · 源码 0.4.1.3</text>
+
+    <text x="18" y="109" class="label">正式版 V0.4.1.1（2025-09-13）</text>
+    <text x="18" y="126" class="body">捆绑 PE-sieve v0.4.1.1</text>
+    <text x="18" y="143" class="body">已修 DLL 劫持，附 32/64 位包</text>
+
+    <text x="18" y="170" class="label">MASTER 分支（2026-11-08）</text>
+    <text x="18" y="187" class="body">新增 /sym（自动下载调试符号）</text>
+    <text x="18" y="204" class="body">新增 /arch（按 32/64 位筛进程）</text>
+    <text x="18" y="221" class="body">PE-sieve 子模块越过 0.4.1.5</text>
+    <text x="18" y="238" class="label" fill="#b35309">要用新参数得自行源码编译</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 常见漏检原因</text>
+    <text x="18" y="52" class="ctitle">默认参数偏保守</text>
+    <rect x="18" y="64" width="204" height="22" rx="5" class="pill"/>
+    <text x="120" y="79" text-anchor="middle" class="pilltxt">源码默认 no_hooks = true</text>
+
+    <text x="18" y="109" class="label">按需显式打开的扫描项</text>
+    <text x="18" y="126" class="body">/hooks：检测内联钩子与内存补丁</text>
+    <text x="18" y="143" class="body">/shellc A：规则或统计抓无头代码</text>
+    <text x="18" y="160" class="body">/threads：扫休眠线程调用栈</text>
+
+    <text x="18" y="187" class="label">持续监控两种方式</text>
+    <text x="18" y="204" class="body">/loop 轮询（自动开模块缓存）</text>
+    <text x="18" y="221" class="body">/etw 限 64 位 MSVC + 管理员权限</text>
+    <text x="18" y="238" class="label" fill="#15803d">扫不可读页自动开 /refl 反射</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">被动扫描硬边界与 ETW 配置文件</text>
+    <text x="18" y="40" class="striptxt">不挂钩目标 API，抓不到注入发生的精确瞬间 · HH_ETWProfile.ini 控制 5 类监听事件（PROCESS_START、IMG_LOAD 等）</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：hasherezade/hollows_hunter v0.4.1.1 与 master（cd694375bbc8）、params_info/params.h、Issue #3 与 #24、PE-sieve。</text>
+</svg>
