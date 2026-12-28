@@ -1087,3 +1087,6 @@ bully-recomp, mariokartdd-recomp, dds-decomp, harvest-moon-btn-recomp, rac2-deco
 
 Generated catalog illustrations (2026-12-27; local-svg-editorial-v1, not upstream screenshots):
 ascension-r, twisted-metal-2012-pc-recomp. Original vector editorial illustrations (fictional cliffside colonnade with prism/plates and fictional concrete amphitheater with glass planes and acoustic rings); no text, logos, trademarks, game characters, or game assets. Both gemini-nano-banana-3 (HTTP 503 capacity) and gpt-image-2 (pi auth unavailable) were unavailable at generation time.
+
+Generated catalog illustrations (2026-12-23, Codex Images, built-in image_gen):
+richman4-remastered, bluestorm-recomp, drakengard-recompile, mmx4-decomp, mk-deception. Original editorial illustrations, not game screenshots. Prompts and image metadata are recorded in src/project-covers.json.

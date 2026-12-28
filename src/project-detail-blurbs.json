@@ -146,5 +146,25 @@
   "rac2-decomp": {
     "en": "A routine used in several levels could make the project look further along if every copy counted. OpenRAC counts that function once per version, even when it appears in many of the 27 levels. The same C files feed several regional comparisons.",
     "zh-CN": "如果一段函数在多个关卡出现，每遇到一次就算一次，进度就会虚高。团队按版本统计函数，哪怕这段代码出现在全部 27 关，同一版本也只记一次。多个地区版本还会用到同一套 C 文件。"
+  },
+  "richman4-remastered": {
+    "en": "How do you hover a mouse pointer on a phone? The project gives some actions two taps, one to select and one to confirm. That small change lets the team keep the old toolbar and panels while making room for fingers where the game expected a cursor or a right click.",
+    "zh-CN": "在手机上怎么把鼠标悬停在一个选项上？作者把部分操作拆成两次点击，第一次选中，第二次确认。这样一来，老玩家熟悉的工具栏和面板还能保留，原先依赖鼠标悬停或右键的操作也能用手指完成。"
+  },
+  "bluestorm-recomp": {
+    "en": "A headset can show the race on a virtual screen or draw a separate view for each eye. The second option makes the position of the camera matter. The developers document how they place the first-person view on the watercraft and where they put the speed and race information.",
+    "zh-CN": "在头显里，既可以像看一块虚拟屏幕那样看比赛，也能让左右眼分别看到不同角度的画面。切到立体视图，镜头该放在摩托艇的哪个位置？速度和赛况又放在哪儿？开发笔记逐项解释了这些取舍。"
+  },
+  "drakengard-recompile": {
+    "en": "The test covers more than a character swinging a sword. The developer defeated an infantry soldier and damaged a marked commander. The next check is whether the game counts a commander’s defeat and can keep combat running at a playable speed.",
+    "zh-CN": "挥剑之后，游戏到底有没有算伤害？开发者已经击败了一名步兵，也让标记的指挥官掉了血。接下来还得确认击败指挥官能否被游戏正确计数，以及连续战斗时能不能维持可玩的速度。"
+  },
+  "mmx4-decomp": {
+    "en": "Take a European PlayStation disc. Its program has a defined comparison target, SLES_011.76. The Linux instructions cover US and Japanese data instead. Someone planning to play on Linux should check that shorter list before using the regional matching table.",
+    "zh-CN": "手里是欧版光盘，可以在 PlayStation 比对表里找到对应的 SLES_011.76。再看 Linux 运行说明，列出的却只有美版和日版。要在 Linux 上使用，先看移植版支持的数据地区，能省去一次拿错版本的尝试。"
+  },
+  "mk-deception": {
+    "en": "Once a program links, making the source easy to read can still take time. The contributor notes give a practical example. A helper on GameCube may have a temporary name, and the team can look at the disc’s own symbol map for a better one. That map can also give clues about a PS2 function.",
+    "zh-CN": "程序已经能完整链接，接下来还能改什么？有些辅助函数在还原时用了临时名字。贡献者可以翻看 GameCube 原盘里的符号表，找回更准确的名称。研究 PS2 版时，这份表也能提供线索。"
   }
 }

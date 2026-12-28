@@ -3806,5 +3806,55 @@
     "model": "local-svg-editorial-v1",
     "generatedAt": "2026-12-27T03:08:30.640Z",
     "checked": "2026-12-27"
+  },
+  "richman4-remastered": {
+    "sourceType": "generated",
+    "src": "/covers/richman4-remastered-18c604f40b85.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A charming miniature board-game city built as an isometric architectural model on a warm ivory tabletop, several bright terracotta and mint-green apartment buildings, a small park, elevated train and a winding street of alternating colored squares. One plain solid amber pawn in the foreground catches the light. Distinctive 1990s Taiwanese city rooftops, cozy and playful. No currency signs, brand references or writing. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:47:58.583Z",
+    "checked": "2026-12-23"
+  },
+  "bluestorm-recomp": {
+    "sourceType": "generated",
+    "src": "/covers/bluestorm-recomp-44c52f84ebb2.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A dramatic tropical ocean sports cover at water level. A curling arc of bright white foam loops around a vivid vermilion inflatable race buoy with one unbroken white stripe. Golden sunlight across turquoise waves, distant forested coastal headlands and dramatic clouds, high speed and spray. The subject is the curve of the wake itself, no rider or craft visible. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:47:58.583Z",
+    "checked": "2026-12-23"
+  },
+  "drakengard-recompile": {
+    "sourceType": "generated",
+    "src": "/covers/drakengard-recompile-7aa866142318.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A sweeping high view of an empty medieval stone fortress on a rust-colored plain beside a winding river at sunset. A single broad abstract wing shadow crosses the towers and fields from a creature high above, out of frame, wind catches a torn unmarked pennant in the foreground. Fiery orange, muted crimson and charcoal, strong sense of scale. No dragons or creatures visible, no emblems. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:29:52.586Z",
+    "checked": "2026-12-23"
+  },
+  "mmx4-decomp": {
+    "sourceType": "generated",
+    "src": "/covers/mmx4-decomp-898e2b9359e0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. An industrial side-scrolling cityscape of sunset-lit rooftops with a lone giant cobalt blue robotic arm lifting a glowing translucent amber power cell in a futuristic assembly plant. A distinct logo-free articulated machine, unoccupied platforms, suspended cables and layered industrial skyline, subtle 1990s print halftone, no humanoid shapes. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:29:52.586Z",
+    "checked": "2026-12-23"
+  },
+  "mk-deception": {
+    "sourceType": "generated",
+    "src": "/covers/mk-deception-1465f19165eb.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Wide 16:9 editorial concept cover for a bilingual open source engineering directory. Original art in one continuous full-bleed scene, a clear graphic silhouette that reads at card size. A forgotten outdoor martial arts tournament courtyard of dark square slate tiles high in snowy mountains. A battered round brass gong suspended on a timber frame is the large focal point at left, unmarked crimson streamers cross the scene in a gust, a stone stairway to distant peaks under cold blue moonlight. Original architecture, hand-painted oxidized bronze details, strong crimson and blue color contrast. No emblems, insignia, figures, faces, animals or shadows of people. Use deliberate color blocking, cinematic directional light, crisp screen-printed detail and subtle paper grain, polished independent editorial illustration. Keep the main elements within the central 75% for a shallow landscape crop. Absolutely no lettering, words, numbers, captions, logos, watermarks, people, brand marks, game characters, recognizable game assets, UI or fake screenshots.",
+    "model": "Codex Images (built-in image_gen)",
+    "generatedAt": "2026-12-23T16:29:52.586Z",
+    "checked": "2026-12-23"
   }
 }

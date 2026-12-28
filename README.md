@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-403 projects & resources · 6 categories
+408 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -348,6 +348,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC’s rac2-decomp compares shared C code with the PS2 boot program and 27 levels. A legally owned disc is required. The GitHub copy is a read-only mirror.
 - [Ascension-R](<https://github.com/rigaz29/Ascension-R>) — Static recompilation Kit built on ps3recomp; compiles the game locally on Windows from your own legally obtained v1.12 copy. Alpha.
 - [Twisted Metal (2012) PC port](<https://github.com/Simon3Sarkis/twisted-metal-2012-pc-recomp>) — Independent C++ static recompilation with Vulkan; compiles locally from your own legally obtained US disc BCUS98106. No online play.
+- [Richman 4 Remastered](<https://github.com/lhr0909/richman4-remastered>) — This fan project builds on mytbk/rich4 to add touch controls to Richman 4. You supply the legal game files. iOS tests used a simulator.
+- [Wave Race: Blue Storm Recompilation](<https://github.com/ethannicholas/bluestorm-recomp>) — This Wave Race project adds a first-person view and a VR display path. It builds from your legal North American GameCube disc, GWRE01.
+- [Drakengard for Windows](<https://github.com/k1gs/Drakengard1Recompile>) — The author reports defeating a soldier in Chapter I, still below playable speed. Testing requires a legal copy of the European PS2 release.
+- [Mega Man X4 Decompilation](<https://github.com/sozud/mmx4>) — The same C source targets three PlayStation releases and a Linux build for two regions. You need your own legal copy of the matching disc.
+- [Mortal Kombat: Deception Decompilation](<https://github.com/ShulkMaster/mk-deception>) — The GameCube build links, while the PS2 and Xbox versions are at earlier stages. Each comparison needs a legally owned copy of the right game.
 
 ### Desktop & productivity apps
 
