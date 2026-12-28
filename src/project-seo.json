@@ -2438,5 +2438,65 @@
       "description": "核对美版原盘 BCUS98106 要求、Vulkan 与 Steam Deck 限制、v1.0.2 进度及 GPL-3.0 附加许可范围。",
       "subtitle": "使用自备合法美版原盘在本机构建原生版本"
     }
+  },
+  "richman4-remastered": {
+    "en": {
+      "title": "Richman 4 on Mac and mobile with the C++ engine rewrite",
+      "description": "See how Richman 4 adapts mouse actions for touch and compare tests on an Apple Silicon Mac, an Android phone and an iOS simulator.",
+      "subtitle": "Two taps for an action that once needed a mouse"
+    },
+    "zh-CN": {
+      "title": "大富翁 4 移植到 Mac 和手机，哪些设备测过真机？",
+      "description": "从点选和确认看《大富翁 4》如何适配触控，核对 Mac、安卓真机和 iOS 模拟器的测试情况，以及光盘版与 Steam 版的验证差异。",
+      "subtitle": "把鼠标操作拆成选中和确认两次点击"
+    }
+  },
+  "bluestorm-recomp": {
+    "en": {
+      "title": "Wave Race: Blue Storm on PC and VR with a US GameCube disc",
+      "description": "Check the GWRE01 disc requirement for bluestorm-recomp and compare its virtual screen, stereo rendering and first-person camera on a headset.",
+      "subtitle": "How a headset changes the view from the water"
+    },
+    "zh-CN": {
+      "title": "水上摩托蓝色风暴 VR 移植支持哪一版 GameCube 光盘？",
+      "description": "核对 bluestorm-recomp 支持的北美版 GWRE01，了解头显里的虚拟屏幕、双眼画面和第一人称镜头之间有什么区别。",
+      "subtitle": "从水面看过去，头显如何改变视角"
+    }
+  },
+  "drakengard-recompile": {
+    "en": {
+      "title": "Drakengard on Windows and the Chapter I performance limit",
+      "description": "Check which European PS2 disc the Windows port uses, what the author confirmed in Chapter I combat and what still limits play.",
+      "subtitle": "A soldier defeated, with more combat testing ahead"
+    },
+    "zh-CN": {
+      "title": "龙背上的骑兵 Windows 版进展，第一章能正常玩吗？",
+      "description": "核对《龙背上的骑兵》Windows 版所需的欧版 PS2 盘号，了解第一章已经验证的战斗结果，以及持续战斗和存档还有哪些限制。",
+      "subtitle": "已经击败步兵，持续战斗还有待测试"
+    }
+  },
+  "mmx4-decomp": {
+    "en": {
+      "title": "Mega Man X4 disc regions for PlayStation and Linux",
+      "description": "Compare the three PlayStation targets in sozud/mmx4 with the two disc regions listed for the Linux port of Mega Man X4.",
+      "subtitle": "Three PlayStation releases and two Linux data sets"
+    },
+    "zh-CN": {
+      "title": "洛克人 X4 反编译与 Linux 移植分别支持哪些盘版？",
+      "description": "对照《洛克人 X4》三种 PlayStation 盘版与 Linux 支持的两种游戏数据，避免把源码匹配范围当作移植兼容范围。",
+      "subtitle": "PlayStation 比对三版，Linux 读取两版"
+    }
+  },
+  "mk-deception": {
+    "en": {
+      "title": "Mortal Kombat: Deception decompilation on three consoles",
+      "description": "Read the GameCube, PS2 and Xbox status for Mortal Kombat: Deception and see why the linked GameCube version still needs source cleanup.",
+      "subtitle": "Why the linked GameCube build still needs work"
+    },
+    "zh-CN": {
+      "title": "真人快打欺骗反编译，三台主机的进度差在哪？",
+      "description": "核对《真人快打 欺骗》在 GameCube、PS2 和 Xbox 上的还原进度，了解完整链接后仍然要整理哪些函数名和数据结构。",
+      "subtitle": "GameCube 版完整链接后还要做什么"
+    }
   }
 }

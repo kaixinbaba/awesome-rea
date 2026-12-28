@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-403 个项目与资源 · 6 个分类
+408 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -348,6 +348,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Going Commando Decompilation](<https://github.com/OpenRAC/rac2-decomp>) — OpenRAC 团队的 rac2-decomp 用同一套 C 源码对照启动程序与 27 个关卡。需自备合法原盘，GitHub 只提供只读镜像。
 - [Ascension-R](<https://github.com/rigaz29/Ascension-R>) — 基于 ps3recomp 的静态重编译工具包，需自备合法的 v1.12 版在 Windows 本机构建，目前处于 Alpha 阶段。
 - [Twisted Metal (2012) PC 移植](<https://github.com/Simon3Sarkis/twisted-metal-2012-pc-recomp>) — 自研 PPU/SPU 转换器与 Vulkan 渲染器的独立移植，需自备合法的美版原盘 BCUS98106 本机构建，无联机。
+- [Richman 4 Remastered](<https://github.com/lhr0909/richman4-remastered>) — 这项移植基于 mytbk/rich4 的逆向成果重写，为《大富翁 4》加入触控。需自备合法原版素材，安卓测过真机，iOS 目前只测了模拟器。
+- [Wave Race: Blue Storm Recompilation](<https://github.com/ethannicholas/bluestorm-recomp>) — 项目加入第一人称视角和 VR 显示。需自备合法获得的 GameCube 北美原盘 GWRE01，在本机完成构建。
+- [Drakengard for Windows](<https://github.com/k1gs/Drakengard1Recompile>) — 作者在第一章测试时击败了一名步兵，帧率仍低于正常游玩要求。需自备合法的 PS2 欧版光盘。
+- [Mega Man X4 Decompilation](<https://github.com/sozud/mmx4>) — 同一套 C 源码对照三个地区的 PlayStation 版，Linux 移植目前对应美版和日版。需自备合法原盘。
+- [Mortal Kombat: Deception Decompilation](<https://github.com/ShulkMaster/mk-deception>) — GameCube 版已能完整链接，PS2 和 Xbox 版进度各不相同。对比哪台主机就需自备哪台主机的合法原版。
 
 ### 桌面与效率应用
 
