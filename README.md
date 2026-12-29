@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-408 projects & resources · 6 categories
+413 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -145,6 +145,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Zydis](<https://github.com/zyantific/zydis>) — No-malloc C11 x86/x86-64 disassembler, formatter and encoder library with no libc dependency (MIT).
 - [DIE-engine](<https://github.com/horsicq/DIE-engine>) — GUI and console engine sources for Detect It Easy with staged signature database updates (MIT).
 - [gimli](<https://github.com/gimli-rs/gimli>) — Zero-copy, lazy Rust library for reading and writing DWARF 2–5 debugging data with no\_std support (MIT/Apache-2.0).
+- [capa](<https://github.com/mandiant/capa>) — Rule-based capability detector for PE, ELF, .NET, shellcode and sandbox reports with IDA/Ghidra plugins (Apache-2.0).
+- [FLOSS](<https://github.com/mandiant/flare-floss>) — Extracts static, stack, tight, decoded and Go/Rust strings from binaries using static analysis and emulation (Apache-2.0).
+- [iced](<https://github.com/icedland/iced>) — Fast x86/x64 decoder, disassembler, encoder and assembler with Rust, .NET, Java, Python, JS/Wasm and Lua bindings (MIT).
+- [WABT](<https://github.com/WebAssembly/wabt>) — Spec-faithful C/C++ WebAssembly toolkit (wat2wasm, wasm2wat, wasm-objdump, wasm2c, validator and interpreter; Apache-2.0).
+- [Reko](<https://github.com/uxmal/reko>) — General-purpose machine-code decompiler in C#/.NET with CLI, WinForms GUI, in-progress Avalonia UI and 61 src/Arch targets (GPL-2.0+).
 
 ### Games & game engines
 

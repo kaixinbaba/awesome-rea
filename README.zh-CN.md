@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-408 个项目与资源 · 6 个分类
+413 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -145,6 +145,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Zydis](<https://github.com/zyantific/zydis>) — 零动态分配、无 libc 依赖的 C11 x86/x86-64 反汇编、格式化与指令编码库（MIT）。
 - [DIE-engine](<https://github.com/horsicq/DIE-engine>) — Detect It Easy 的 GUI 与控制台引擎源码，支持校验式特征库更新（MIT）。
 - [gimli](<https://github.com/gimli-rs/gimli>) — 支持 no\_std 的零拷贝惰性 Rust DWARF 2–5 调试信息读写库（MIT 或 Apache-2.0）。
+- [capa](<https://github.com/mandiant/capa>) — 基于规则识别 PE、ELF、.NET、shellcode 与沙箱报告能力的分析工具，含 IDA/Ghidra 插件（Apache-2.0）。
+- [FLOSS](<https://github.com/mandiant/flare-floss>) — 结合静态分析与模拟提取静态、栈、紧密、解码及 Go/Rust 字符串的工具（Apache-2.0）。
+- [iced](<https://github.com/icedland/iced>) — 高性能 x86/x64 解码、反汇编、编码与汇编库，覆盖 Rust、.NET、Java、Python、JS/Wasm 与 Lua（MIT）。
+- [WABT](<https://github.com/WebAssembly/wabt>) — 强调 1:1 规范一致性的 C/C++ WebAssembly 二进制工具集（转换、校验、剥离、转 C 与解释执行；Apache-2.0）。
+- [Reko](<https://github.com/uxmal/reko>) — C#/.NET 编写的通用机器码反编译器，提供 CLI、WinForms 界面、在建 Avalonia 端与 61 个架构目录（GPL-2.0+）。
 
 ### 游戏与游戏引擎
 

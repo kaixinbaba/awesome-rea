@@ -2498,5 +2498,65 @@
       "description": "核对《真人快打 欺骗》在 GameCube、PS2 和 Xbox 上的还原进度，了解完整链接后仍然要整理哪些函数名和数据结构。",
       "subtitle": "GameCube 版完整链接后还要做什么"
     }
+  },
+  "capa": {
+    "en": {
+      "title": "capa: Rule-Based Executable Capability Detector",
+      "description": "Detect PE, ELF, .NET and sandbox capabilities with FLARE capa. Review v10.0.0 .viv security fix, IDA/Ghidra plugins and limits.",
+      "subtitle": "Map binaries and sandbox reports to ATT&CK rules"
+    },
+    "zh-CN": {
+      "title": "capa：基于规则的可执行文件能力识别工具",
+      "description": "用 FLARE capa 识别 PE、ELF、.NET 与沙箱报告行为，查看 v10.0.0 .viv 安全修复、IDA/Ghidra 插件与静态局限。",
+      "subtitle": "将二进制与沙箱行为映射到 ATT&CK 规则"
+    }
+  },
+  "flare-floss": {
+    "en": {
+      "title": "FLOSS: Obfuscated String Solver for Binaries",
+      "description": "Extract static, stack, tight, decoded and Go/Rust strings with FLOSS. Compare stable v3.2.0 and master 4.0 changes (Apache-2.0).",
+      "subtitle": "Compare stable v3.2.0 and the evolving 4.0 branch"
+    },
+    "zh-CN": {
+      "title": "FLOSS：二进制混淆字符串提取工具",
+      "description": "使用 FLOSS 提取静态、栈、紧密、解码及 Go/Rust 字符串，对照稳定版 v3.2.0 与主干 4.0 参数变化与许可。",
+      "subtitle": "对照稳定版 v3.2.0 与演进中的 4.0 主干"
+    }
+  },
+  "iced": {
+    "en": {
+      "title": "iced: x86/x64 Disassembler & Assembler Library",
+      "description": "Decode, format and assemble 16/32/64-bit x86 code across Rust, .NET, Java, Python, JS/Wasm and Lua. Check iced v1.22.0 & MSRV.",
+      "subtitle": "Cross-language x86/x64 decoder, encoder and assembler"
+    },
+    "zh-CN": {
+      "title": "iced：跨语言 x86/x64 反汇编与汇编库",
+      "description": "在 Rust、.NET、Java、Python、JS/Wasm 与 Lua 中解码和汇编 x86/x64 指令，查看 v1.22.0 更新与 MSRV 差异。",
+      "subtitle": "多语言绑定与多风格格式化的 x86/x64 工具库"
+    }
+  },
+  "wabt": {
+    "en": {
+      "title": "WABT: The WebAssembly Binary Toolkit (1.0.42)",
+      "description": "Inspect, validate, strip and convert .wasm files with WABT’s 11 C/C++ tools. Check 1.0.42 wasm-decompile removal and C++20 build.",
+      "subtitle": "11 spec-faithful WebAssembly tools after 1.0.42"
+    },
+    "zh-CN": {
+      "title": "WABT：WebAssembly 二进制工具链（1.0.42）",
+      "description": "用 WABT 的 11 个 C/C++ 工具转换、校验、剥离与解释 .wasm 模块，核对 1.0.42 移除 wasm-decompile 与 C++20 构建。",
+      "subtitle": "1.0.42 后保留的 11 个规范保真工具"
+    }
+  },
+  "reko": {
+    "en": {
+      "title": "Reko: Multi-Architecture Machine-Code Decompiler",
+      "description": "Decompile binaries across 61 src/Arch directories with Reko CLI and GUIs. Review 0.12.5 PS2 EE notes, net8.0 csproj and GPL-2.0+.",
+      "subtitle": "Core engine, Windows GUI and in-progress Avalonia UI"
+    },
+    "zh-CN": {
+      "title": "Reko：多架构机器码反编译器（C#/.NET）",
+      "description": "覆盖 61 个 src/Arch 处理器目录的机器码反编译器，查看 0.12.5 PS2 EE 更新、net8.0 目标框架与 GPL-2.0+ 许可。",
+      "subtitle": "核心引擎、WinForms 界面与在建 Avalonia 端"
+    }
   }
 }
