@@ -62,6 +62,8 @@ const guideAssets=[
   '/guides/horizon-overview-en.svg','/guides/horizon-overview-zh.svg',
   '/guides/kuna-vs-ghidra-en.svg','/guides/kuna-vs-ghidra-zh.svg',
   '/guides/hollows-hunter-overview-en.svg','/guides/hollows-hunter-overview-zh.svg',
+  '/guides/openghub-overview-en.svg','/guides/openghub-overview-zh.svg',
+  '/guides/sm64ds-decomp-map-en.svg','/guides/sm64ds-decomp-map-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];
