@@ -25,6 +25,8 @@ import { openSmashUltimateGuide } from '../src/guides/opensmash-ultimate-guide.m
 import { horizonMinecraftRustGuide } from '../src/guides/horizon-minecraft-rust-guide.mjs';
 import { kunaVsGhidraGuide } from '../src/guides/kuna-vs-ghidra.mjs';
 import { hollowsHunterGuide } from '../src/guides/hollows-hunter-guide.mjs';
+import { openGHubGuide } from '../src/guides/openghub-guide.mjs';
+import { sm64dsDecompGuide } from '../src/guides/sm64ds-decomp-guide.mjs';
 import { existingGuideExtras } from '../src/guides/existing-guide-extras.mjs';
 
 // Curated reading lists and long-form illustrated editorial articles.
@@ -53,6 +55,8 @@ export const articleGuides = {
   horizon: horizonMinecraftRustGuide,
   kunaghidra: kunaVsGhidraGuide,
   hollowshunter: hollowsHunterGuide,
+  openghub: openGHubGuide,
+  sm64ds: sm64dsDecompGuide,
 };
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
@@ -81,6 +85,8 @@ export const guidePages = {
   horizon: horizonMinecraftRustGuide.slug,
   kunaghidra: kunaVsGhidraGuide.slug,
   hollowshunter: hollowsHunterGuide.slug,
+  openghub: openGHubGuide.slug,
+  sm64ds: sm64dsDecompGuide.slug,
 };
 export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
 export const guideDate = '2026-12-21';
@@ -127,6 +133,8 @@ const searchTerms = {
   horizon: horizonMinecraftRustGuide.searchTerms,
   kunaghidra: kunaVsGhidraGuide.searchTerms,
   hollowshunter: hollowsHunterGuide.searchTerms,
+  openghub: openGHubGuide.searchTerms,
+  sm64ds: sm64dsDecompGuide.searchTerms,
 };
 
 export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, organizationLd, t, s, esc, ext }) {
@@ -142,7 +150,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'hermes', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'kunaghidra', 'hollowshunter'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'hermes', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'kunaghidra', 'hollowshunter', 'openghub', 'sm64ds'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {

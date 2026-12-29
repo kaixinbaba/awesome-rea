@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">Super Mario 64 DS: decompilation progress vs PC port and Issue #821 audit</title>
+  <desc id="desc">Three-column map comparing tangosdev/sm64ds-decomp (100% matched functions, 82.7% claimed data), the separate sm64ds-pc-port repo (pinned to Nov 14, Europe cartridge only), and Issue #821 source-quality trend from Oct 31 to Dec 25, 2026.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 11.6px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.3px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .striptxt { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · SM64DS DECOMP VS PC PORT (2026-12-29)</text>
+  <text x="32" y="66" class="heading">SM64DS: 100% matched code is not a finished port</text>
+  <text x="32" y="88" class="sub">It is a matching decompilation (not a static recomp), split across two MIT source-only GitHub repositories.</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · SM64DS-DECOMP</text>
+    <text x="18" y="52" class="ctitle">Byte-Match Progress</text>
+    <rect x="18" y="64" width="222" height="22" rx="5" class="pill"/>
+    <text x="129" y="79" text-anchor="middle" class="pilltxt">main 85970929f6 (Dec 25, 2026)</text>
+
+    <text x="18" y="109" class="label">README PROGRESS BARS</text>
+    <text x="18" y="126" class="body">MATCHED: 100.0% (11,389 / 11,389)</text>
+    <text x="18" y="143" class="body">107 hand-written byte-exact ASM</text>
+    <text x="18" y="160" class="body">LINKED: 100.0% (11,388 / 11,388)</text>
+
+    <text x="18" y="187" class="label">DATA &amp; ASSET STATUS</text>
+    <text x="18" y="204" class="body">DATA: 82.7% (16,461 / 19,902)</text>
+    <text x="18" y="221" class="body">Counts claims, not verified bytes</text>
+    <text x="18" y="238" class="label" fill="#5b5bd6">0 GitHub releases · 297★ · MIT</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · SM64DS-PC-PORT</text>
+    <text x="18" y="52" class="ctitle">Separate Windows Build</text>
+    <rect x="18" y="64" width="224" height="22" rx="5" class="pill"/>
+    <text x="130" y="79" text-anchor="middle" class="pilltxt">DECOMP_PIN: Nov 14, 2026 commit</text>
+
+    <text x="18" y="109" class="label">PLATFORM &amp; SOURCE BUILD</text>
+    <text x="18" y="126" class="body">Windows 10/11 · 32-bit host first</text>
+    <text x="18" y="143" class="body">SDL3 bundled · VS 2022 + dsd 0.11</text>
+    <text x="18" y="160" class="body">Output: build/port/walk_window.exe</text>
+
+    <text x="18" y="187" class="label">OWN COPY &amp; REGION LIMIT</text>
+    <text x="18" y="204" class="body">Europe .nds only (other regions fail)</text>
+    <text x="18" y="221" class="body">0 GitHub releases · 16★ · MIT</text>
+    <text x="18" y="238" class="label" fill="#b35309">No official Android/x64 build</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · ISSUE #821 AUDIT</text>
+    <text x="18" y="52" class="ctitle">Oct 31 → Dec 25 Cleanup</text>
+    <rect x="18" y="64" width="220" height="22" rx="5" class="pill"/>
+    <text x="128" y="79" text-anchor="middle" class="pilltxt">228 PRs merged in five weeks</text>
+
+    <text x="18" y="109" class="label">IMPROVED COUNTS (DEC 25)</text>
+    <text x="18" y="126" class="body">func_* names: 3,604 → 344</text>
+    <text x="18" y="143" class="body">(void *) casts: 2,253 → 665</text>
+    <text x="18" y="160" class="body">volatile uses: 2,543 → 257</text>
+
+    <text x="18" y="187" class="label">STALLED OR HIGHER</text>
+    <text x="18" y="204" class="body">extern "C": 1,870 → 1,867 (stalled)</text>
+    <text x="18" y="221" class="body">data_* names: 12,120 / 19,984 (61%)</text>
+    <text x="18" y="238" class="label" fill="#15803d">#pragma cplusplus off: 0 → 8 files</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">BUILD-TIME ASSETS &amp; COMPLIANCE BOUNDARY</text>
+    <text x="18" y="40" class="striptxt">Both repos hold source only (0 releases). cartridge_resources.py fills data_02075f14.c at build time from your own Europe copy.</text>
+  </g>
+
+  <text x="32" y="446" class="foot">Sources: tangosdev/sm64ds-decomp (85970929f679, Issue #821/#5730) &amp; sm64ds-pc-port (422fd9fa764c), checked 2026-12-29.</text>
+</svg>

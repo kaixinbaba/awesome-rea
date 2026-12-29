@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">马里奥 64 DS 反编译与 PC 移植进度及 #821 源码审计图</title>
+  <desc id="desc">三栏对比 tangosdev/sm64ds-decomp（函数 100% 匹配、DATA 82.7% 声明率）、独立仓 sm64ds-pc-port（仅欧版卡带与 32 位 Windows）及 Issue #821 从 10 月 31 日至 12 月 25 日的代码质量变化。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.06em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "Noto Sans SC", sans-serif; }
+      .ctitle { font: 700 16px "PingFang SC", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+      .body { font: 400 12px "PingFang SC", "Noto Sans SC", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.5px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px "PingFang SC", "IBM Plex Mono", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · 马里奥 64 DS 反编译与移植核查（2026-12-29）</text>
+  <text x="32" y="67" class="heading">SM64DS：函数 100% 匹配，不等于完美 C++ 或成品移植</text>
+  <text x="32" y="90" class="sub">这是匹配式反编译（不是静态重编译），拆成反编译与 PC 移植两个独立的 MIT 纯源码仓库。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · SM64DS-DECOMP</text>
+    <text x="18" y="53" class="ctitle">字节匹配进度</text>
+    <rect x="18" y="65" width="224" height="22" rx="5" class="pill"/>
+    <text x="130" y="80" text-anchor="middle" class="pilltxt">main 85970929f6（12-25）</text>
+
+    <text x="18" y="109" class="label">README 进度条</text>
+    <text x="18" y="128" class="body">MATCHED：100.0%（11,389 个）</text>
+    <text x="18" y="146" class="body">其中 107 个为原版手写汇编匹配</text>
+    <text x="18" y="164" class="body">LINKED：100.0%（11,388 个）</text>
+
+    <text x="18" y="189" class="label">数据与仓库状态</text>
+    <text x="18" y="207" class="body">DATA：82.7%（16,461 / 19,902）</text>
+    <text x="18" y="225" class="body">该数值统计声明率，非字节核验</text>
+    <text x="18" y="241" class="label" fill="#5b5bd6">零预编译发布包 · 297★ · MIT</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · SM64DS-PC-PORT</text>
+    <text x="18" y="53" class="ctitle">独立 Windows 移植仓</text>
+    <rect x="18" y="65" width="224" height="22" rx="5" class="pill"/>
+    <text x="130" y="80" text-anchor="middle" class="pilltxt">DECOMP_PIN：11-14 提交快照</text>
+
+    <text x="18" y="109" class="label">平台与源码构建</text>
+    <text x="18" y="128" class="body">Windows 10/11 · 先做 32 位宿主</text>
+    <text x="18" y="146" class="body">自带 SDL3 · VS 2022 + dsd 0.11</text>
+    <text x="18" y="164" class="body">产物：build\port\walk_window.exe</text>
+
+    <text x="18" y="189" class="label">拷贝与区域限制</text>
+    <text x="18" y="207" class="body">仅认欧版 .nds，其他区无法构建</text>
+    <text x="18" y="225" class="body">零预编译发布包 · 16★ · MIT</text>
+    <text x="18" y="241" class="label" fill="#b35309">无官方安卓版或 64 位原生版</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · ISSUE #821 复查</text>
+    <text x="18" y="53" class="ctitle">10-31 至 12-25 清理</text>
+    <rect x="18" y="65" width="218" height="22" rx="5" class="pill"/>
+    <text x="127" y="80" text-anchor="middle" class="pilltxt">五周内合入 228 个 PR</text>
+
+    <text x="18" y="109" class="label">显著下降的指标</text>
+    <text x="18" y="128" class="body">func_* 地址函数：3,604 → 344</text>
+    <text x="18" y="146" class="body">(void *) 强转：2,253 → 665</text>
+    <text x="18" y="164" class="body">volatile 用法：2,543 → 257</text>
+
+    <text x="18" y="189" class="label">停滞或反弹项</text>
+    <text x="18" y="207" class="body">extern "C"：1,870 → 1,867 停滞</text>
+    <text x="18" y="225" class="body">data_* 地址名：12,120 个（61%）</text>
+    <text x="18" y="241" class="label" fill="#15803d">cplusplus off：0 → 8 文件</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">构建期填充与合规边界</text>
+    <text x="18" y="40" class="striptxt">两仓均无发布包。data_02075f14.c 已改为占位符，由 cartridge_resources.py 构建时从自备合法欧版拷贝读取并还原。</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：tangosdev/sm64ds-decomp（85970929f679，#821/#5730）与 sm64ds-pc-port（422fd9fa764c），2026-12-29 核对。</text>
+</svg>
