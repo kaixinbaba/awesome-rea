@@ -3856,5 +3856,55 @@
     "model": "Codex Images (built-in image_gen)",
     "generatedAt": "2026-12-23T16:29:52.586Z",
     "checked": "2026-12-23"
+  },
+  "capa": {
+    "sourceType": "generated",
+    "src": "/covers/capa-015cfd847d8c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): a stylized matte translucent slate-and-teal executable block resting on a light tray, passing through a delicate row of glass rule-filter arches that fan out into clean, organized geometric capability badges and layered verification plates in sage green, seafoam, and warm slate. Subtle vector routing lines connect abstract nodes beneath the arches. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-29T03:04:16.000Z",
+    "checked": "2026-12-29"
+  },
+  "flare-floss": {
+    "sourceType": "generated",
+    "src": "/covers/flare-floss-cfc945a0679f.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft warm-peach ivory studio background (#fbf1ec): a stylized matte translucent terracotta-and-slate binary slab containing layered folded ribbons and tiny tangled thread coils passing through a minimalist frosted-glass prism comb that untangles them into crisp, neatly aligned coral, cream, and warm-slate bead strands laid flat on a tray. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-29T03:05:25.000Z",
+    "checked": "2026-12-29"
+  },
+  "iced": {
+    "sourceType": "generated",
+    "src": "/covers/iced-5f4c56b7b4e9.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft lavender-tinted ivory studio background (#f2f0fa): a precision frosted-glass-and-slate architectural wheel and stepped tile track showing a continuous row of tiny hexagonal raw byte tiles feeding smoothly through a compact crystalline prism decoder into tidy modular fanned-out instruction blocks in dusty violet, periwinkle, cool silver, and dark indigo. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-29T03:05:50.000Z",
+    "checked": "2026-12-29"
+  },
+  "wabt": {
+    "sourceType": "generated",
+    "src": "/covers/wabt-3bb9ed9e9d0e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft warm-sand ivory studio background (#f7f3ea): a pair of mirrored modular brass-and-slate mechanical drafting frames connected by smooth curved glass conduit bridges, transforming stacked dense amber-and-charcoal cube modules on the left into airy nested geometric blueprint slabs and thin translucent wireframe planes on the right, with a small precision balance tray of verification tokens in the foreground. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-29T03:05:50.000Z",
+    "checked": "2026-12-29"
+  },
+  "reko": {
+    "sourceType": "generated",
+    "src": "/covers/reko-300f23cf49b7.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): several distinct stylized translucent stone-and-teal polyhedral machine blocks entering along branching grooves into a central glass cutaway assembly chamber, emerging on the far side as a clean branching tree of smooth sage-green and pale-ivory structured terrace layers representing high-level control flow reconstruction. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-29T03:06:21.000Z",
+    "checked": "2026-12-29"
   }
 }

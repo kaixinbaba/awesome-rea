@@ -1090,3 +1090,6 @@ ascension-r, twisted-metal-2012-pc-recomp. Original vector editorial illustratio
 
 Generated catalog illustrations (2026-12-23, Codex Images, built-in image_gen):
 richman4-remastered, bluestorm-recomp, drakengard-recompile, mmx4-decomp, mk-deception. Original editorial illustrations, not game screenshots. Prompts and image metadata are recorded in src/project-covers.json.
+
+Generated catalog illustrations (2026-12-29; nano-banana, not upstream screenshots):
+capa, flare-floss, iced, wabt, reko. Fictional glass rule arches, tangled ribbon combs, hexagonal byte tracks, drafting conduit bridges and polyhedral cutaway chambers; no text, logos, trademarks, mascots, watermarks or screenshots.
