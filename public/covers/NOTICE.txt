@@ -1093,3 +1093,6 @@ richman4-remastered, bluestorm-recomp, drakengard-recompile, mmx4-decomp, mk-dec
 
 Generated catalog illustrations (2026-12-29; nano-banana, not upstream screenshots):
 capa, flare-floss, iced, wabt, reko. Fictional glass rule arches, tangled ribbon combs, hexagonal byte tracks, drafting conduit bridges and polyhedral cutaway chambers; no text, logos, trademarks, mascots, watermarks or screenshots.
+
+Generated catalog illustrations (2026-12-30; nano-banana, not upstream screenshots):
+objdiff, vineflower, pe-bear, asmresolver, diaphora. Fictional slotted alignment trays, prism conservatory machines, frosted inspection cabinets, dovetail metadata benches and optical node-graph comparison tables; no text, logos, trademarks, mascots, watermarks or screenshots.

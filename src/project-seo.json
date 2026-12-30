@@ -2558,5 +2558,65 @@
       "description": "覆盖 61 个 src/Arch 处理器目录的机器码反编译器，查看 0.12.5 PS2 EE 更新、net8.0 目标框架与 GPL-2.0+ 许可。",
       "subtitle": "核心引擎、WinForms 界面与在建 Avalonia 端"
     }
+  },
+  "objdiff": {
+    "en": {
+      "title": "objdiff: Local Object-File Diffing for Decompilation",
+      "description": "Compare relocatable .o files with objdiff GUI, CLI and WASM across ARM, MIPS, PPC, SH and x86. Review v3.8.3, Rust 1.88 and MIT/Apache-2.0.",
+      "subtitle": "Live rebuilds, symbol demangling and progress reports"
+    },
+    "zh-CN": {
+      "title": "objdiff：面向反编译的本地目标文件差分工具",
+      "description": "用 objdiff GUI、CLI 与 WASM 比对 ARM、MIPS、PPC、SH 与 x86 目标文件，核对 v3.8.3、Rust 1.88 与 MIT/Apache-2.0 双许可。",
+      "subtitle": "实时重编、符号反修饰与进度统计"
+    }
+  },
+  "vineflower": {
+    "en": {
+      "title": "Vineflower: Modern Java and JVM Bytecode Decompiler",
+      "description": "Decompile Java 21+ bytecode with Vineflower, an active Fernflower fork. Check 1.12.0 JAR variants, 3 bundled plugins, Java 17+ and Apache-2.0.",
+      "subtitle": "Fernflower fork with multithreaded output and plugins"
+    },
+    "zh-CN": {
+      "title": "Vineflower：现代 Java 与 JVM 字节码反编译器",
+      "description": "基于 Fernflower 活跃分支反编译 Java 21+ 字节码，查看 1.12.0 两种 JAR、3 个随包插件、Java 17+ 要求与 Apache-2.0 许可。",
+      "subtitle": "多线程反编译与清晰源码还原"
+    }
+  },
+  "pe-bear": {
+    "en": {
+      "title": "PE-bear: Multiplatform PE Reversing GUI (v0.7.2)",
+      "description": "Inspect malformed Windows PE files in PE-bear’s Qt GUI with hex, disassembly, string/signature search and Diff Window. Check v0.7.2 and GPL-2.0.",
+      "subtitle": "First-view PE inspection across Windows, Linux and macOS"
+    },
+    "zh-CN": {
+      "title": "PE-bear：跨平台 PE 结构分析 GUI 工具（v0.7.2）",
+      "description": "用 PE-bear 的 Qt 界面检查畸形 Windows PE 文件，提供十六进制、反汇编、字符串与特征码搜索及对比窗口，核对 v0.7.2 与 GPL-2.0。",
+      "subtitle": "覆盖 Windows、Linux 与 macOS 的初看分析工具"
+    }
+  },
+  "asmresolver": {
+    "en": {
+      "title": "AsmResolver: PE and .NET Metadata Library (v6.1.0)",
+      "description": "Read, edit and rebuild PE files and .NET metadata, and read PortablePDB symbols with AsmResolver. Check v6.1.0, 10 TFMs and MIT license.",
+      "subtitle": "Cross-platform .NET library suite without Windows DIA"
+    },
+    "zh-CN": {
+      "title": "AsmResolver：PE 与 .NET 元数据读写重构库（v6.1.0）",
+      "description": "用 AsmResolver 读写与重构原生 PE 与 .NET 元数据，并读取 PortablePDB 符号，查看 v6.1.0 更新、10 个目标框架与 MIT 许可。",
+      "subtitle": "不依赖 Windows DIA 的 7 包 .NET 套件"
+    }
+  },
+  "diaphora": {
+    "en": {
+      "title": "Diaphora: Program & Patch Diffing Plugin for IDA Pro",
+      "description": "Compare assembly, CFGs, pseudo-code and microcode in IDA Pro 7.4–9.5 with Diaphora. Review 3.5.0 Qt UI, HEAD 3.5.1 and AGPL-3.0+ licensing.",
+      "subtitle": "Heuristic bindiffing and symbol porting for IDA Pro"
+    },
+    "zh-CN": {
+      "title": "Diaphora：IDA Pro 程序与补丁差分插件",
+      "description": "在 IDA Pro 7.4–9.5 中比对汇编、控制流图、伪代码与微代码，核对 3.5.0 纯 Qt 界面、HEAD 3.5.1 与 AGPL-3.0+ 许可说明。",
+      "subtitle": "启发式二进制差分与符号结构迁移"
+    }
   }
 }

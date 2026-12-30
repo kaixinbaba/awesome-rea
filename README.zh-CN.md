@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-413 个项目与资源 · 6 个分类
+418 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -150,6 +150,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [iced](<https://github.com/icedland/iced>) — 高性能 x86/x64 解码、反汇编、编码与汇编库，覆盖 Rust、.NET、Java、Python、JS/Wasm 与 Lua（MIT）。
 - [WABT](<https://github.com/WebAssembly/wabt>) — 强调 1:1 规范一致性的 C/C++ WebAssembly 二进制工具集（转换、校验、剥离、转 C 与解释执行；Apache-2.0）。
 - [Reko](<https://github.com/uxmal/reko>) — C#/.NET 编写的通用机器码反编译器，提供 CLI、WinForms 界面、在建 Avalonia 端与 61 个架构目录（GPL-2.0+）。
+- [objdiff](<https://github.com/encounter/objdiff>) — 面向匹配反编译的本地 .o 目标文件差分工具，含 GUI、CLI、核心库与 WASM 接口及内置符号反修饰（MIT OR Apache-2.0）。
+- [Vineflower](<https://github.com/Vineflower/vineflower>) — 承接 Fernflower 的现代 Java/JVM 字节码反编译器，支持 Java 21+ 语法与多线程输出（Apache-2.0）。
+- [PE-bear](<https://github.com/hasherezade/pe-bear>) — hasherezade 维护的跨平台 Qt PE 分析界面，容忍畸形文件，含十六进制、反汇编、字符串/特征检索与对比视图（GPL-2.0）。
+- [AsmResolver](<https://github.com/Washi1337/AsmResolver>) — 跨平台 .NET 类库套件，用于读写与重构原生 PE 文件与 .NET 元数据，并支持读取 PDB/PortablePDB 符号（MIT）。
+- [Diaphora](<https://github.com/joxeankoret/diaphora>) — IDA Pro 程序与补丁差分插件，支持控制流图、伪代码与微代码比对及符号结构迁移（AGPL-3.0+）。
 
 ### 游戏与游戏引擎
 

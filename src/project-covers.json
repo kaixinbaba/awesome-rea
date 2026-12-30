@@ -3906,5 +3906,55 @@
     "model": "nano-banana",
     "generatedAt": "2026-12-29T03:06:21.000Z",
     "checked": "2026-12-29"
+  },
+  "objdiff": {
+    "sourceType": "generated",
+    "src": "/covers/objdiff-f990b5c3cfcc.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): two matching machined aluminum and sage-green slotted tray racks placed side by side across a slim translucent glass alignment rail, holding neat rows of interlocking teal and ivory instruction tiles where subtle amber indicator blocks highlight tiny structural differences between the left target column and the right rebuilt column, with small brass caliper pins resting in front. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-30T03:07:55.000Z",
+    "checked": "2026-12-30"
+  },
+  "vineflower": {
+    "sourceType": "generated",
+    "src": "/covers/vineflower-56b843b372b6.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft warm-peach ivory studio background (#fbf1eb): a streamlined glass-and-ceramic botanical conservatory machine where dense geometric slate-and-terracotta bytecode cubes glide down a stepped conveyor chute, pass through three slender modular coral-tinted optical prisms arranged in parallel, and unfold into airy layered ivory-and-sage branching lattice panels resembling clean structured syntax trees. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-30T03:08:38.000Z",
+    "checked": "2026-12-30"
+  },
+  "pe-bear": {
+    "sourceType": "generated",
+    "src": "/covers/pe-bear-65c146afe00e.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft lavender-tinted ivory studio background (#f3f0fa): a multi-tiered translucent frosted-glass inspection cabinet displaying neatly separated flat amethyst, slate, and pearl-white executable section plates stacked vertically inside a precision aluminum frame, illuminated by a gentle overhead loupe lens arm scanning cross-section headers while a small minimalist comparison caliper checks two adjacent plates in the foreground. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-30T03:08:10.000Z",
+    "checked": "2026-12-30"
+  },
+  "asmresolver": {
+    "sourceType": "generated",
+    "src": "/covers/asmresolver-3cb098134b72.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft warm-sand ivory studio background (#f7f3ea): an architectural brass-and-slate assembly workbench where interlocking amber, charcoal, and cream rectangular metadata blocks slide neatly along parallel dovetail tracks to separate from an opened layered container shell, pass through a transparent precision jig frame, and snap back together into a clean symmetrical reconstructed cube with fine geometric connector rods. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-30T03:08:51.000Z",
+    "checked": "2026-12-30"
+  },
+  "diaphora": {
+    "sourceType": "generated",
+    "src": "/covers/diaphora-ae7dfe2bf0f0.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): two suspended translucent teal-and-slate architectural node-and-edge network graphs positioned face to face above a calm circular optical comparison table, connected across the gap by delicate golden-amber light filaments pairing corresponding geometric clusters while one subtle highlighted diamond node glows softly at the center to represent a matched structural change. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no icons with recognizable brands, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-30T03:09:19.000Z",
+    "checked": "2026-12-30"
   }
 }
