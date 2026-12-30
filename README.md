@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-413 projects & resources · 6 categories
+418 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -150,6 +150,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [iced](<https://github.com/icedland/iced>) — Fast x86/x64 decoder, disassembler, encoder and assembler with Rust, .NET, Java, Python, JS/Wasm and Lua bindings (MIT).
 - [WABT](<https://github.com/WebAssembly/wabt>) — Spec-faithful C/C++ WebAssembly toolkit (wat2wasm, wasm2wat, wasm-objdump, wasm2c, validator and interpreter; Apache-2.0).
 - [Reko](<https://github.com/uxmal/reko>) — General-purpose machine-code decompiler in C#/.NET with CLI, WinForms GUI, in-progress Avalonia UI and 61 src/Arch targets (GPL-2.0+).
+- [objdiff](<https://github.com/encounter/objdiff>) — Local object-file diffing tool (GUI, CLI, core and WASM) for decompilation projects with built-in demangling (MIT OR Apache-2.0).
+- [Vineflower](<https://github.com/Vineflower/vineflower>) — Modern Java and JVM bytecode decompiler forked from Fernflower with Java 21+ support and multithreaded output (Apache-2.0).
+- [PE-bear](<https://github.com/hasherezade/pe-bear>) — Multiplatform Qt GUI by hasherezade for inspecting malformed PE files with hex, disassembly, string/signature search and diff views (GPL-2.0).
+- [AsmResolver](<https://github.com/Washi1337/AsmResolver>) — Cross-platform .NET library for reading, editing and rebuilding PE files and .NET metadata, plus PDB/PortablePDB symbol reading (MIT).
+- [Diaphora](<https://github.com/joxeankoret/diaphora>) — IDA Pro program and patch diffing plugin with CFG, pseudo-code and microcode comparison plus symbol porting (AGPL-3.0+).
 
 ### Games & game engines
 
