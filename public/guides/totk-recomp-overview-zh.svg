@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">TotK Recomp：v0.5.4 与 v0.6.0-rc4 差异、本地构建门槛与已知限制</title>
+  <desc id="desc">三栏汇总 valentderah/totk-pc-recomp：正式推荐版 v0.5.4 与候选测试版 v0.6.0-rc4 的差异、Windows 与 Linux 本地构建硬件要求，以及未自测范围与开放 Issue。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.06em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "Noto Sans SC", sans-serif; }
+      .ctitle { font: 700 16px "PingFang SC", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", ui-monospace, sans-serif; fill: #6b6158; }
+      .body { font: 400 12px "PingFang SC", "Noto Sans SC", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.3px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · TOTK RECOMP 源码与版本核查（2026-12-30）</text>
+  <text x="32" y="67" class="heading">TotK Recomp：v0.5.4 与 v0.6.0-rc4 一图看清</text>
+  <text x="32" y="90" class="sub">面向 x86-64 PC 的 2023 Switch 版静态重编译，只发本地安装器，用你自己的正版拷贝在本机构建。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · 版本与分支差异</text>
+    <text x="18" y="53" class="ctitle">稳定版 vs 测试候选版</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">v0.5.4（12-23）· rc4（12-29）</text>
+
+    <text x="18" y="109" class="label">V0.5.4 · 当前推荐</text>
+    <text x="18" y="128" class="body">支持补丁：1.1.0 / 1.2.1 / 1.4.3</text>
+    <text x="18" y="146" class="body">动态按键图标、4 个存档位</text>
+    <text x="18" y="164" class="body">Windows 可选 Intel XeSS</text>
+
+    <text x="18" y="189" class="label">V0.6.0-RC4 · 测试候选</text>
+    <text x="18" y="207" class="body">比 main 领先 394 个提交</text>
+    <text x="18" y="225" class="body">新增 1.1.1 与 totk-config.exe</text>
+    <text x="18" y="241" class="label" fill="#5b5bd6">DLSS+FSR 3 帧生成 · 96 项成就页</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · 硬件门槛与构建方式</text>
+    <text x="18" y="53" class="ctitle">安装前要准备什么</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">临时约 36 GiB · 装完约 20 GiB</text>
+
+    <text x="18" y="109" class="label">系统与显卡要求</text>
+    <text x="18" y="128" class="body">Windows 10+（x86-64 / SSE4.2）</text>
+    <text x="18" y="146" class="body">Linux 6.7+、glibc 2.34+ AppImage</text>
+    <text x="18" y="164" class="body">Vulkan 1.3（建议带 ext_mem_host）</text>
+
+    <text x="18" y="189" class="label">分发方式与 MIT 范围</text>
+    <text x="18" y="207" class="body">安装器在你本机生成 totk.exe</text>
+    <text x="18" y="225" class="body">GitHub 发布页不含任何游戏文件</text>
+    <text x="18" y="241" class="label" fill="#b35309">生成产物仅限自用，不得外传</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 实测边界与开放问题</text>
+    <text x="18" y="53" class="ctitle">作者明说还没测完的部分</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">259 个开放 Issue · 95 个 PR</text>
+
+    <text x="18" y="109" class="label">仅靠社区反馈验证</text>
+    <text x="18" y="128" class="body">Linux 版：维护者自己未实测</text>
+    <text x="18" y="146" class="body">DLSS：维护者没有 RTX 显卡</text>
+    <text x="18" y="164" class="body">多数代码由 Claude Code 编写</text>
+
+    <text x="18" y="189" class="label">高频讨论中的问题</text>
+    <text x="18" y="207" class="body">#1032 显卡丢失（-4，46 条讨论）</text>
+    <text x="18" y="225" class="body">#330 超过 60 帧时的机制异常</text>
+    <text x="18" y="241" class="label" fill="#15803d">#813 Linux 下 DualSense 陀螺仪</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">版本误解澄清 · 并非 Switch 2 版移植</text>
+    <text x="18" y="40" class="striptxt">目标为 2023 年 Switch 版（0100F2C0115B6000）及 1.1.0 / 1.1.1（rc4）/ 1.2.1 / 1.4.3 补丁；本文不提供提取或密钥教程。</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：valentderah/totk-pc-recomp v0.5.4（9cca9c9）、v0.6.0-rc4（5fc1247）、docs/architecture.md、MIT LICENSE（2026-12-30）。</text>
+</svg>
