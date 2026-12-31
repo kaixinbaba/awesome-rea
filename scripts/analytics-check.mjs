@@ -64,6 +64,8 @@ const guideAssets=[
   '/guides/hollows-hunter-overview-en.svg','/guides/hollows-hunter-overview-zh.svg',
   '/guides/openghub-overview-en.svg','/guides/openghub-overview-zh.svg',
   '/guides/sm64ds-decomp-map-en.svg','/guides/sm64ds-decomp-map-zh.svg',
+  '/guides/totk-recomp-overview-en.svg','/guides/totk-recomp-overview-zh.svg',
+  '/guides/ruffle-overview-en.svg','/guides/ruffle-overview-zh.svg',
 ];
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const results=[];
