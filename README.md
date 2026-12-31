@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-418 projects & resources · 6 categories
+423 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -431,6 +431,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [libxmp](<https://github.com/libxmp/libxmp>) — A C library that replays tracker music modules and renders them to PCM, including Protracker MOD, S3M, XM and IT files.
 - [Dexed](<https://github.com/asb2m10/dexed>) — An open-source software FM instrument modeled on the Yamaha DX7. It can load DX7 SysEx voice banks for use in the software instrument.
 - [FluidSynth](<https://github.com/FluidSynth/fluidsynth>) — A real-time software synthesizer that uses SoundFont banks to turn MIDI input into audio. It can also play existing MIDI files.
+- [OpenRGB](<https://github.com/CalcProgrammer1/OpenRGB>) — Cross-platform RGB lighting control, CLI and SDK server built on reverse-engineered SMBus/I2C and USB protocols (GPL-2.0-or-later).
+- [Open Tablet Driver](<https://github.com/OpenTabletDriver/OpenTabletDriver>) — Cross-platform .NET 10 user-mode tablet driver with 28 vendor config folders, 16 parser folders and a built-in Tablet Debugger (LGPL-3.0-or-later).
+- [liquidctl](<https://github.com/liquidctl/liquidctl>) — Python CLI and 22 device-family drivers for liquid coolers, fan/LED hubs and PSUs, backed by USB protocol analysis docs (GPL-3.0-or-later).
+- [libratbag](<https://github.com/libratbag/libratbag>) — Linux DBus daemon and library abstracting vendor HID protocols across 124 gaming-mouse .device profiles (MIT).
+- [OpenRazer](<https://github.com/openrazer/openrazer>) — Linux kernel HID drivers, DBus daemon and Python library covering 284 tabulated Razer VID:PID devices (GPL-2.0-or-later code).
 
 ### REA plugins, integrations & packaging
 

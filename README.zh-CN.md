@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-418 个项目与资源 · 6 个分类
+423 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -431,6 +431,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [libxmp](<https://github.com/libxmp/libxmp>) — 回放 Tracker 音乐模块并输出 PCM 的 C 库，支持 Protracker MOD、S3M、XM 和 IT 等文件。
 - [Dexed](<https://github.com/asb2m10/dexed>) — 以 Yamaha DX7 为参考的开源软件 FM 乐器，可加载 DX7 SysEx 音色库供软件乐器使用。
 - [FluidSynth](<https://github.com/FluidSynth/fluidsynth>) — 实时软件合成器，用 SoundFont 乐器库将 MIDI 输入变成音频，也可以播放已有 MIDI 文件。
+- [OpenRGB](<https://github.com/CalcProgrammer1/OpenRGB>) — 基于逆向 SMBus/I2C 与 USB 协议的跨平台 RGB 灯效控制程序、CLI 与 SDK 服务（GPL-2.0-or-later）。
+- [Open Tablet Driver](<https://github.com/OpenTabletDriver/OpenTabletDriver>) — 跨平台 .NET 10 用户态数位板驱动，含 28 个厂商配置目录、16 个解析目录与内置调试器（LGPL-3.0-or-later）。
+- [liquidctl](<https://github.com/liquidctl/liquidctl>) — 跨平台 Python 命令行与 22 个设备家族驱动，覆盖水冷、风扇/灯效集线器与电源，附 USB 协议分析文档（GPL-3.0-or-later）。
+- [libratbag](<https://github.com/libratbag/libratbag>) — Linux DBus 守护进程与 C 库，抽象厂商 HID 协议并内置 124 份游戏鼠标 .device 配置（MIT）。
+- [OpenRazer](<https://github.com/openrazer/openrazer>) — Linux 内核 HID 驱动、DBus 守护进程与 Python 库，覆盖 README 所列 284 项 Razer VID:PID 设备（代码 GPL-2.0-or-later）。
 
 ### REA 插件、集成与安装分发
 
