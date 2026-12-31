@@ -3956,5 +3956,55 @@
     "model": "nano-banana",
     "generatedAt": "2026-12-30T03:09:19.000Z",
     "checked": "2026-12-30"
+  },
+  "openrgb": {
+    "sourceType": "generated",
+    "src": "/covers/openrgb-e0e529e31661.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft lavender-tinted ivory studio background (#f2f0f8): a minimalist machined aluminum central lighting controller hub wired via slim translucent glass data rails to four unbranded geometric hardware modules arranged cleanly around it — a grid of blank pastel keycap tiles, a slender vertical prism light bar, a flat translucent ring fan sculpture, and a tiered ceramic memory-style strip — casting gentle synchronized warm amber, teal, and soft violet glow accents onto a matte pale platform. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-31T03:11:01.000Z",
+    "checked": "2026-12-31"
+  },
+  "opentabletdriver": {
+    "sourceType": "generated",
+    "src": "/covers/opentabletdriver-5227fa0c0bc2.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#eef7f3): a sleek unbranded matte slate and brushed-aluminum drawing tablet plate with an elevated translucent coordinate plane floating slightly above it, a delicate minimalist stylus hovering in gentle angle casting a tiny teal point halo, accompanied alongside by three neatly aligned stacked translucent glass filter panes and a small chamfered brass alignment block representing precision mapping. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-31T03:11:17.000Z",
+    "checked": "2026-12-31"
+  },
+  "liquidctl": {
+    "sourceType": "generated",
+    "src": "/covers/liquidctl-42c548e330c3.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft sand-tinted ivory studio background (#f7f3eb): a clean architectural cutaway of a brushed-aluminum and copper liquid cooling pump block connected by two graceful curved frosted glass tubes (carrying subtle teal and warm amber accents) to a compact precision finned radiator frame and a minimalist blank circular analog dial without any markings or ticks, resting on a quiet pale tray with a slim brass sensor bar in front. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-31T03:10:40.000Z",
+    "checked": "2026-12-31"
+  },
+  "libratbag": {
+    "sourceType": "generated",
+    "src": "/covers/libratbag-7ad6b9d67f04.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft peach-tinted ivory studio background (#f9f1ec): a minimalist matte-ivory and warm-terracotta sculpted unbranded input-device shell placed on a precision anodized inspection mat, connected by slim translucent signal rails to a neat exploded row of tactile square switch blocks, a tiny machined brass cylinder wheel, and three stacked frosted profile cards representing hardware configuration layers. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-31T03:10:28.000Z",
+    "checked": "2026-12-31"
+  },
+  "openrazer": {
+    "sourceType": "generated",
+    "src": "/covers/openrazer-60d9a68db22b.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#edf6f2): a tidy tiered slate-and-sage vertical modular bridge tower (symbolizing kernel-to-daemon service layers) connected by slender frosted fiber arcs to four minimalist unbranded geometric desk-peripheral forms arranged cleanly on a pale platform — a blank rectangular key tile slab, a smooth matte pebble pointer, a thin beveled desk plate, and a simple arched acoustic band — accented with tiny calm muted teal and soft coral indicator pips. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, 16:9 widescreen composition. Strictly no text, no letters, no numbers, no snakes, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2026-12-31T03:10:26.000Z",
+    "checked": "2026-12-31"
   }
 }

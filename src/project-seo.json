@@ -2618,5 +2618,65 @@
       "description": "在 IDA Pro 7.4–9.5 中比对汇编、控制流图、伪代码与微代码，核对 3.5.0 纯 Qt 界面、HEAD 3.5.1 与 AGPL-3.0+ 许可说明。",
       "subtitle": "启发式二进制差分与符号结构迁移"
     }
+  },
+  "openrgb": {
+    "en": {
+      "title": "OpenRGB: Cross-Platform RGB Hardware Control",
+      "description": "Control RGB lighting without vendor software using OpenRGB’s reverse-engineered SMBus/I2C and USB protocols. Check release_1.1 and GPL-2.0-or-later.",
+      "subtitle": "205 controller directories, CLI and SDK server"
+    },
+    "zh-CN": {
+      "title": "OpenRGB：跨平台 RGB 硬件灯效协议控制",
+      "description": "无需厂商软件，通过 OpenRGB 逆向 SMBus/I2C 与 USB 协议控制主板、内存与外设灯效，查看 release_1.1 与 GPL-2.0-or-later。",
+      "subtitle": "205 个控制器目录、CLI 与 SDK 服务"
+    }
+  },
+  "opentabletdriver": {
+    "en": {
+      "title": "OpenTabletDriver: Cross-Platform Tablet Driver",
+      "description": "User-mode .NET 10 graphics tablet driver with 28 vendor config folders, 16 parsers and a Tablet Debugger. Check v0.6.8.1 and LGPL-3.0-or-later.",
+      "subtitle": "Native Windows, Linux and macOS frontends"
+    },
+    "zh-CN": {
+      "title": "OpenTabletDriver：跨平台用户态数位板驱动",
+      "description": "基于 .NET 10 的用户态数位板驱动，内置 28 个厂商配置目录、16 个报告解析目录与 Tablet Debugger，查看 v0.6.8.1 与 LGPL-3.0-or-later。",
+      "subtitle": "原生 WPF、GTK+3 与 macOS 前端"
+    }
+  },
+  "liquidctl": {
+    "en": {
+      "title": "liquidctl: Open Drivers for Coolers and Hubs",
+      "description": "Cross-platform Python CLI and 22 device-family drivers for AIO liquid coolers, fan hubs and PSUs with USB protocol docs. Check v1.16.0, GPL-3.0-or-later.",
+      "subtitle": "CLI, Python library and USB protocol notes"
+    },
+    "zh-CN": {
+      "title": "liquidctl：水冷与控制器开源驱动工具",
+      "description": "跨平台 Python 命令行与 22 个设备家族驱动，覆盖一体水冷、风扇集线器与电源并附 USB 协议分析文档，查看 v1.16.0 与 GPL-3.0-or-later。",
+      "subtitle": "CLI、Python 库与 USB 协议分析笔记"
+    }
+  },
+  "libratbag": {
+    "en": {
+      "title": "libratbag: Linux Daemon for Gaming Mice (MIT)",
+      "description": "Linux C library and ratbagd DBus daemon abstracting vendor HID protocols across 124 gaming-mouse .device profiles. Review v0.18 and MIT license.",
+      "subtitle": "Unified DBus API for Piper and ratbagctl"
+    },
+    "zh-CN": {
+      "title": "libratbag：游戏鼠标 HID 协议 Linux 守护进程",
+      "description": "通过 libratbag 与 ratbagd DBus 服务统一封装厂商私有 HID 协议，含 124 份 .device 鼠标配置，查看 v0.18 标签与 MIT 许可。",
+      "subtitle": "面向 Piper 与 ratbagctl 的统一 DBus 接口"
+    }
+  },
+  "openrazer": {
+    "en": {
+      "title": "OpenRazer: Linux Drivers for Razer Peripherals",
+      "description": "Linux kernel HID drivers, DBus daemon and Python library covering 284 Razer VID:PID devices without vendor apps. Check v3.12.5 and GPL-2.0-or-later.",
+      "subtitle": "Kernel modules, DBus daemon and pylib"
+    },
+    "zh-CN": {
+      "title": "OpenRazer：面向 Linux 的 Razer 外设驱动套件",
+      "description": "Linux 内核 HID 驱动、DBus 守护进程与 Python 库，覆盖 284 项 Razer VID:PID 设备记录，查看 v3.12.5 与代码 GPL-2.0-or-later 许可。",
+      "subtitle": "内核驱动、DBus 守护进程与 pylib"
+    }
   }
 }
