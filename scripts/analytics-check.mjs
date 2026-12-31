@@ -67,8 +67,14 @@ const guideAssets=[
   '/guides/totk-recomp-overview-en.svg','/guides/totk-recomp-overview-zh.svg',
   '/guides/ruffle-overview-en.svg','/guides/ruffle-overview-zh.svg',
 ];
+const fileCache=new Map();
+async function readDist(file){
+ if(!fileCache.has(file))fileCache.set(file,await readFile('dist'+file));
+ return fileCache.get(file);
+}
+const allowedPaths=new Set(['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...guideAssets,...fonts]);
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
-const results=[];
+const startTime=Date.now();
 async function fixture(browser,{origin='https://awesomerea.com',seed,signal,storageBlocked=false,blocked=false,gate,javascript=true,width=390}={}){
  const context=await browser.newContext({viewport:{width,height:950},reducedMotion:'reduce',javaScriptEnabled:javascript});
  const traffic={tags:0,clarity:0,collect:[],unexpected:[]};
@@ -81,10 +87,11 @@ async function fixture(browser,{origin='https://awesomerea.com',seed,signal,stor
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.origin===origin){
-   const path=decodeURIComponent(url.pathname);const allowed=['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...guideAssets,...fonts];
-   const file=allowed.includes(path)?(path.endsWith('/')?path+'index.html':path):(path.startsWith('/zh/')?'/zh/404.html':'/404.html');
+   const path=decodeURIComponent(url.pathname);
+   const hit=allowedPaths.has(path);
+   const file=hit?(path.endsWith('/')?path+'index.html':path):(path.startsWith('/zh/')?'/zh/404.html':'/404.html');
    const type=file.endsWith('.woff2')?'font/woff2':file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':file.endsWith('.svg')?'image/svg+xml':file.endsWith('.webp')?'image/webp':'text/html';
-   await route.fulfill({status:allowed.includes(path)?200:404,headers:{...headers,'Content-Type':type},body:await readFile('dist'+file)});
+   await route.fulfill({status:hit?200:404,headers:{...headers,'Content-Type':type},body:await readDist(file)});
   }else if(url.hostname==='www.googletagmanager.com'&&url.pathname==='/gtag/js'){
    traffic.tags++;assert.equal(url.searchParams.get('id'),ID);
    if(gate)await gate;
@@ -110,146 +117,179 @@ async function assertFits(f,label){
  const layout=await f.page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('*')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.right>innerWidth+.1;}).slice(0,12).map(x=>{const r=x.getBoundingClientRect(),s=getComputedStyle(x);return {tag:x.tagName,id:x.id,className:x.className,right:r.right,width:r.width,minWidth:s.minWidth,whiteSpace:s.whiteSpace};})}));
  assert(layout.scrollWidth<=layout.width,`${label}: ${JSON.stringify(layout)}`);
 }
-for(const [engine,launcher]of [['chromium',chromium],['webkit',webkit]]){
+async function gotoAndWaitCollect(f,url,referer){
+ const before=f.traffic.collect.length;
+ await Promise.all([
+  f.page.waitForResponse(r=>r.url().includes('/g/collect')),
+  f.page.goto(url,{waitUntil:'load',...(referer?{referer}:{})}),
+ ]);
+ await f.page.waitForFunction(()=>Array.isArray(window.clarityCalls));
+ return before;
+}
+async function runEngine([engine,launcher]){
  const browser=await launcher.launch({headless:true});
+ const stateful=[];
+ const referrers=[];
+ const locations=[];
  try{
-  for(const [locale,path]of [['en','/'],['zh-CN','/zh/']]){
-   const f=await fixture(browser,{width:locale==='en'?1440:390});
-   await f.context.addCookies([{name:'unrelated',value:'fixture',domain:'awesomerea.com',path:'/',secure:true}]);
-   await f.page.goto(f.origin+path+'?q=private-search#private-fragment',{waitUntil:'networkidle',referer:'https://search.example/private?email=private'});
-   assert.equal(f.traffic.tags,0);assert.equal(f.traffic.collect.length,0);assert.equal(f.traffic.clarity,0,'Clarity must wait for consent');
-   assert(await f.page.locator('#analytics-consent').isVisible());
-   await assertFits(f,`${engine}/${locale}/initial-consent`);
-   const viewport=f.page.viewportSize();
-   for(const [width,height] of [[320,568],[375,667],[390,844]]){
-    await f.page.setViewportSize({width,height});
-    const positions=await f.page.evaluate(async()=>{
-     await document.fonts.ready;
-     const rect=selector=>document.querySelector(selector).getBoundingClientRect();
-     return {search:rect('#search').bottom, panel:rect('#analytics-consent').top, buttons:rect('#analytics-accept').bottom};
+  const runStateful=async()=>{
+   for(const [locale,path]of [['en','/'],['zh-CN','/zh/']]){
+    const f=await fixture(browser,{width:locale==='en'?1440:390});
+    await f.context.addCookies([{name:'unrelated',value:'fixture',domain:'awesomerea.com',path:'/',secure:true}]);
+    await f.page.goto(f.origin+path+'?q=private-search#private-fragment',{waitUntil:'networkidle',referer:'https://search.example/private?email=private'});
+    assert.equal(f.traffic.tags,0);assert.equal(f.traffic.collect.length,0);assert.equal(f.traffic.clarity,0,'Clarity must wait for consent');
+    assert(await f.page.locator('#analytics-consent').isVisible());
+    await assertFits(f,`${engine}/${locale}/initial-consent`);
+    const viewport=f.page.viewportSize();
+    for(const [width,height] of [[320,568],[375,667],[390,844]]){
+     await f.page.setViewportSize({width,height});
+     const positions=await f.page.evaluate(async()=>{
+      await document.fonts.ready;
+      const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+      return {search:rect('#search').bottom, panel:rect('#analytics-consent').top, buttons:rect('#analytics-accept').bottom};
+     });
+     assert(positions.search>0 && positions.search<=positions.panel && positions.buttons<=height,
+      `${engine}/${locale}/${width} search or consent obscured: ${JSON.stringify(positions)}`);
+    }
+    await f.page.setViewportSize(viewport);
+    const a11y=await new AxeBuilder({page:f.page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();assert.deepEqual(a11y.violations.map(v=>v.id),[]);
+    await f.page.screenshot({path:`${out}/${engine}-${locale}-consent.png`});
+    await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);
+    await f.page.waitForFunction(()=>!!window.dataLayer&&Array.from(window.dataLayer).some(a=>a[0]==='event'));
+    assert.equal(f.traffic.tags,1);assert.equal(f.traffic.collect.length,1);
+    await f.page.waitForFunction(()=>Array.isArray(window.clarityCalls));assert.equal(f.traffic.clarity,1);
+    assert.deepEqual(await f.page.evaluate(()=>window.clarityCalls),[['consentv2',{ad_Storage:'denied',analytics_Storage:'granted'}]]);
+    assert.equal(f.traffic.collect[0].page_location,f.origin+path);assert.equal(f.traffic.collect[0].page_referrer,'https://search.example');
+    const config=await f.page.evaluate(()=>Array.from(window.dataLayer).map(a=>Array.from(a)).find(a=>a[0]==='config')[2]);
+    assert.equal(config.send_page_view,false);assert.equal(config.allow_google_signals,false);assert.equal(config.allow_ad_personalization_signals,false);
+    assert.equal(config.page_location,f.origin+path);assert.equal(config.cookie_expires,180*86400);
+    await f.page.locator('#search').fill('NOTION');
+    await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();
+    assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
+    assert.deepEqual((await f.context.cookies()).map(c=>c.name),['unrelated']);
+    assert.deepEqual((await f.page.evaluate(()=>window.clarityCalls)).slice(1),[['consentv2',{ad_Storage:'denied',analytics_Storage:'denied'}],['stop']]);
+    assert.equal(await f.page.locator('#search').inputValue(),'NOTION');assert.equal(await f.page.locator('.project-card:visible').count(),1);
+    await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-accept').click();
+    assert.equal(f.traffic.tags,1);assert.equal(f.traffic.collect.length,1,'Reallowing must not duplicate the same document pageview');
+    assert.equal(f.traffic.clarity,1);assert.deepEqual((await f.page.evaluate(()=>window.clarityCalls)).slice(3),[['start'],['consentv2',{ad_Storage:'denied',analytics_Storage:'granted'}]]);
+    const second=await f.context.newPage();await second.goto(f.origin+(locale==='en'?'/zh/':'/')+'?q=private',{waitUntil:'networkidle'});
+    assert.equal(f.traffic.collect.length,2,'Saved consent works in the other language');
+    await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();
+    await second.waitForFunction(id=>window['ga-disable-'+id]===true,ID);
+    assert.deepEqual((await f.context.cookies()).map(c=>c.name),['unrelated']);
+    assert.equal(f.traffic.collect.length,2);assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,locale,case:'allow-withdraw-reallow-cross-tab',mockPageviews:2,axeViolations:0});await f.context.close();
+   }
+   for(const [name,options]of [
+    ['declined',{seed:choice('rejected')}],['expired',{seed:choice('accepted',Date.now()-181*DAY)}],
+    ['future',{seed:choice('accepted',Date.now()+DAY)}],['corrupt',{seed:'{bad'}],['missing-version',{seed:{choice:'accepted',at:Date.now()}}],
+    ['DNT',{signal:'DNT',seed:choice('accepted')}],['GPC',{signal:'GPC',seed:choice('accepted')}],
+    ['preview',{origin:'https://preview.awesomerea.pages.dev',seed:choice('accepted')}],['local',{origin:'http://127.0.0.1:4387',seed:choice('accepted')}],
+   ]){
+    const f=await fixture(browser,{...options,width:320});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
+    assert.equal(f.traffic.tags,0,name);assert.equal(f.traffic.collect.length,0,name);assert.equal(f.traffic.clarity,0,name);assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
+    await f.page.locator('#analytics-settings').click();assert(await f.page.locator('#analytics-consent').isVisible());
+    await assertFits(f,`${engine}/${name}/settings-consent`);
+    if(options.signal)assert(await f.page.locator('#analytics-accept').isDisabled());
+    assert.deepEqual(f.traffic.unexpected,[]);stateful.push({engine,case:name,mockPageviews:0});await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{storageBlocked:true});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});assert.equal(f.traffic.tags,0);
+    await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);assert.equal(f.traffic.collect.length,1);
+    await f.page.reload({waitUntil:'networkidle'});assert.equal(f.traffic.tags,1);assert(await f.page.locator('#analytics-consent').isVisible());
+    stateful.push({engine,case:'unavailable-storage-page-only',mockPageviews:1});await f.context.close();
+   }
+   {
+    let release;const gate=new Promise(r=>{release=r;});const f=await fixture(browser,{gate});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
+    await f.page.locator('#analytics-accept').click();await f.page.waitForFunction(()=>!!document.querySelector('#awesomerea-ga'));
+    await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();release();
+    await f.page.waitForFunction(()=>document.querySelector('#awesomerea-ga')&&Array.from(window.dataLayer).some(a=>a[0]==='consent'&&a[2]?.analytics_storage==='denied'));
+    await f.page.waitForLoadState('networkidle');assert.equal(f.traffic.collect.length,0);assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
+    stateful.push({engine,case:'withdraw-during-script-load',mockPageviews:0});await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{blocked:true});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});await f.page.locator('#analytics-accept').click();
+    await f.page.waitForLoadState('networkidle');await f.page.locator('#search').fill('NOTION');assert.equal(await f.page.locator('.project-card:visible').count(),1);
+    assert.equal(f.traffic.collect.length,0);stateful.push({engine,case:'blocked-script-business-works',mockPageviews:0});await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{seed:choice('accepted')});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
+    assert.equal(f.traffic.collect.length,1);await f.page.evaluate(day=>{const now=Date.now()+181*day;Date.now=()=>now;window.dispatchEvent(new Event('focus'));},DAY);
+    assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);assert.deepEqual((await f.context.cookies()).map(c=>c.name),[]);
+    stateful.push({engine,case:'live-consent-expiry',mockPageviews:1});await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{javascript:false});await f.page.goto(f.origin+'/');assert.equal(await f.page.locator('.project-card:visible').count(),projectCount);
+    assert.equal(await f.page.locator('#analytics-consent').isVisible(),false);assert.equal(f.traffic.tags,0);stateful.push({engine,case:'no-JS',mockPageviews:0});await f.context.close();
+   }
+   for(const [name,options,expectedCount] of [
+    ['umami-outbound-allowed',{},1],
+    ['umami-outbound-DNT',{signal:'DNT'},0],
+    ['umami-outbound-GPC',{signal:'GPC'},0],
+    ['umami-outbound-preview',{origin:'https://preview.awesomerea.pages.dev'},0],
+    ['umami-outbound-local',{origin:'http://127.0.0.1:4387'},0],
+   ]){
+    const f=await fixture(browser,options);
+    await f.page.goto(f.origin+projectPath+'?q=private#frag',{waitUntil:'networkidle'});
+    await f.page.evaluate(()=>{
+     window.umamiCalls=[];
+     window.umami={track:(...args)=>window.umamiCalls.push(args)};
+     document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
     });
-    assert(positions.search>0 && positions.search<=positions.panel && positions.buttons<=height,
-     `${engine}/${locale}/${width} search or consent obscured: ${JSON.stringify(positions)}`);
+    await f.page.locator('footer a[href^="mailto:"]').click();
+    await f.page.locator('.detail-nav a').first().click();
+    await f.page.locator('.detail-actions a[target="_blank"]').click();
+    const calls=await f.page.evaluate(()=>window.umamiCalls);
+    assert.equal(calls.length,expectedCount,name);
+    if(expectedCount){
+     assert.equal(calls[0][0],'outbound_click');
+     assert.equal(calls[0][1].page,projectPath);
+     assert.equal(calls[0][1].area,'detail_visit');
+     assert.ok(calls[0][1].host && !calls[0][1].host.includes('/'),name);
+    }
+    assert.equal(f.traffic.collect.length,0,`${name}: GA4 must stay silent without consent`);
+    assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,case:name,umamiEvents:calls.length,mockPageviews:0});
+    await f.context.close();
    }
-   await f.page.setViewportSize(viewport);
-   const a11y=await new AxeBuilder({page:f.page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();assert.deepEqual(a11y.violations.map(v=>v.id),[]);
-   await f.page.screenshot({path:`${out}/${engine}-${locale}-consent.png`});
-   await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);
-   await f.page.waitForFunction(()=>!!window.dataLayer&&Array.from(window.dataLayer).some(a=>a[0]==='event'));
-   assert.equal(f.traffic.tags,1);assert.equal(f.traffic.collect.length,1);
-   await f.page.waitForFunction(()=>Array.isArray(window.clarityCalls));assert.equal(f.traffic.clarity,1);
-   assert.deepEqual(await f.page.evaluate(()=>window.clarityCalls),[['consentv2',{ad_Storage:'denied',analytics_Storage:'granted'}]]);
-   assert.equal(f.traffic.collect[0].page_location,f.origin+path);assert.equal(f.traffic.collect[0].page_referrer,'https://search.example');
-   const config=await f.page.evaluate(()=>Array.from(window.dataLayer).map(a=>Array.from(a)).find(a=>a[0]==='config')[2]);
-   assert.equal(config.send_page_view,false);assert.equal(config.allow_google_signals,false);assert.equal(config.allow_ad_personalization_signals,false);
-   assert.equal(config.page_location,f.origin+path);assert.equal(config.cookie_expires,180*86400);
-   await f.page.locator('#search').fill('NOTION');
-   await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();
-   assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
-   assert.deepEqual((await f.context.cookies()).map(c=>c.name),['unrelated']);
-   assert.deepEqual((await f.page.evaluate(()=>window.clarityCalls)).slice(1),[['consentv2',{ad_Storage:'denied',analytics_Storage:'denied'}],['stop']]);
-   assert.equal(await f.page.locator('#search').inputValue(),'NOTION');assert.equal(await f.page.locator('.project-card:visible').count(),1);
-   await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-accept').click();
-   assert.equal(f.traffic.tags,1);assert.equal(f.traffic.collect.length,1,'Reallowing must not duplicate the same document pageview');
-   assert.equal(f.traffic.clarity,1);assert.deepEqual((await f.page.evaluate(()=>window.clarityCalls)).slice(3),[['start'],['consentv2',{ad_Storage:'denied',analytics_Storage:'granted'}]]);
-   const second=await f.context.newPage();await second.goto(f.origin+(locale==='en'?'/zh/':'/')+'?q=private',{waitUntil:'networkidle'});
-   assert.equal(f.traffic.collect.length,2,'Saved consent works in the other language');
-   await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();
-   await second.waitForFunction(id=>window['ga-disable-'+id]===true,ID);
-   assert.deepEqual((await f.context.cookies()).map(c=>c.name),['unrelated']);
-   assert.equal(f.traffic.collect.length,2);assert.deepEqual(f.traffic.unexpected,[]);
-   results.push({engine,locale,case:'allow-withdraw-reallow-cross-tab',mockPageviews:2,axeViolations:0});await f.context.close();
-  }
-  for(const [name,options]of [
-   ['declined',{seed:choice('rejected')}],['expired',{seed:choice('accepted',Date.now()-181*DAY)}],
-   ['future',{seed:choice('accepted',Date.now()+DAY)}],['corrupt',{seed:'{bad'}],['missing-version',{seed:{choice:'accepted',at:Date.now()}}],
-   ['DNT',{signal:'DNT',seed:choice('accepted')}],['GPC',{signal:'GPC',seed:choice('accepted')}],
-   ['preview',{origin:'https://preview.awesomerea.pages.dev',seed:choice('accepted')}],['local',{origin:'http://127.0.0.1:4387',seed:choice('accepted')}],
-  ]){
-   const f=await fixture(browser,{...options,width:320});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
-   assert.equal(f.traffic.tags,0,name);assert.equal(f.traffic.collect.length,0,name);assert.equal(f.traffic.clarity,0,name);assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
-   await f.page.locator('#analytics-settings').click();assert(await f.page.locator('#analytics-consent').isVisible());
-   await assertFits(f,`${engine}/${name}/settings-consent`);
-   if(options.signal)assert(await f.page.locator('#analytics-accept').isDisabled());
-   assert.deepEqual(f.traffic.unexpected,[]);results.push({engine,case:name,mockPageviews:0});await f.context.close();
-  }
-  {
-   const f=await fixture(browser,{storageBlocked:true});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});assert.equal(f.traffic.tags,0);
-   await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);assert.equal(f.traffic.collect.length,1);
-   await f.page.reload({waitUntil:'networkidle'});assert.equal(f.traffic.tags,1);assert(await f.page.locator('#analytics-consent').isVisible());
-   results.push({engine,case:'unavailable-storage-page-only',mockPageviews:1});await f.context.close();
-  }
-  {
-   let release;const gate=new Promise(r=>{release=r;});const f=await fixture(browser,{gate});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
-   await f.page.locator('#analytics-accept').click();await f.page.waitForFunction(()=>!!document.querySelector('#awesomerea-ga'));
-   await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();release();
-   await f.page.waitForFunction(()=>document.querySelector('#awesomerea-ga')&&Array.from(window.dataLayer).some(a=>a[0]==='consent'&&a[2]?.analytics_storage==='denied'));
-   await f.page.waitForLoadState('networkidle');assert.equal(f.traffic.collect.length,0);assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
-   results.push({engine,case:'withdraw-during-script-load',mockPageviews:0});await f.context.close();
-  }
-  {
-   const f=await fixture(browser,{blocked:true});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});await f.page.locator('#analytics-accept').click();
-   await f.page.waitForLoadState('networkidle');await f.page.locator('#search').fill('NOTION');assert.equal(await f.page.locator('.project-card:visible').count(),1);
-   assert.equal(f.traffic.collect.length,0);results.push({engine,case:'blocked-script-business-works',mockPageviews:0});await f.context.close();
-  }
-  {
-   const f=await fixture(browser,{seed:choice('accepted')});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
-   assert.equal(f.traffic.collect.length,1);await f.page.evaluate(day=>{const now=Date.now()+181*day;Date.now=()=>now;window.dispatchEvent(new Event('focus'));},DAY);
-   assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);assert.deepEqual((await f.context.cookies()).map(c=>c.name),[]);
-   results.push({engine,case:'live-consent-expiry',mockPageviews:1});await f.context.close();
-  }
-  for(const guide of [...guidePaths,'/guides/private/','/zh/guides/recomp-status/unknown/']){
+  };
+  // Reuse one accepted browser context per batch: analytics state resets on every full document navigation.
+  const runReferrers=async()=>{
    const f=await fixture(browser,{seed:choice('accepted')});
-   const detail=(guide.startsWith('/zh/')?'/zh':'')+projectPath;
-   await f.page.goto(f.origin+detail+'?q=private#frag',{waitUntil:'networkidle',referer:f.origin+guide+'?q=private#frag'});
-   assert.equal(f.traffic.collect.length,1,guide);
-   assert.equal(f.traffic.collect[0].page_referrer,f.origin+(guidePaths.includes(guide)?guide:''),guide);
-   assert.equal(f.traffic.collect[0].page_location,f.origin+detail);
-   assert.deepEqual(f.traffic.unexpected,[]);
-   results.push({engine,case:'guide referrer '+guide,mockPageviews:1});
-   await f.context.close();
-  }
-  for(const [path,expected]of [[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],...trustPaths.map(p=>[p,p]),...guidePaths.map(p=>[p,p]),['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']]){
+   try{
+    const guides=[...guidePaths,'/guides/private/','/zh/guides/recomp-status/unknown/'];
+    for(const guide of guides){
+     const detail=(guide.startsWith('/zh/')?'/zh':'')+projectPath;
+     const before=await gotoAndWaitCollect(f,f.origin+detail+'?q=private#frag',f.origin+guide+'?q=private#frag');
+     assert.equal(f.traffic.collect.length,before+1,guide);
+     assert.equal(f.traffic.collect[before].page_referrer,f.origin+(guidePaths.includes(guide)?guide:''),guide);
+     assert.equal(f.traffic.collect[before].page_location,f.origin+detail);
+     assert.deepEqual(f.traffic.unexpected,[]);
+     referrers.push({engine,case:'guide referrer '+guide,mockPageviews:1});
+    }
+    assert.equal(f.traffic.collect.length,guides.length,'referrer batch total pageviews');
+    assert.deepEqual(f.traffic.unexpected,[]);
+   }finally{await f.context.close();}
+  };
+  const runLocations=async()=>{
    const f=await fixture(browser,{seed:choice('accepted')});
-   await f.page.goto(f.origin+path+'?q=private#frag',{waitUntil:'networkidle'});
-   assert.equal(f.traffic.collect.length,1,path);assert.equal(f.traffic.collect[0].page_location,f.origin+expected,path);
-   assert.deepEqual(f.traffic.unexpected,[]);results.push({engine,case:`page-location ${path}`,mockPageviews:1});await f.context.close();
-  }
-  {
-   const f=await fixture(browser,{javascript:false});await f.page.goto(f.origin+'/');assert.equal(await f.page.locator('.project-card:visible').count(),projectCount);
-   assert.equal(await f.page.locator('#analytics-consent').isVisible(),false);assert.equal(f.traffic.tags,0);results.push({engine,case:'no-JS',mockPageviews:0});await f.context.close();
-  }
-  for(const [name,options,expectedCount] of [
-   ['umami-outbound-allowed',{},1],
-   ['umami-outbound-DNT',{signal:'DNT'},0],
-   ['umami-outbound-GPC',{signal:'GPC'},0],
-   ['umami-outbound-preview',{origin:'https://preview.awesomerea.pages.dev'},0],
-   ['umami-outbound-local',{origin:'http://127.0.0.1:4387'},0],
-  ]){
-   const f=await fixture(browser,options);
-   await f.page.goto(f.origin+projectPath+'?q=private#frag',{waitUntil:'networkidle'});
-   await f.page.evaluate(()=>{
-    window.umamiCalls=[];
-    window.umami={track:(...args)=>window.umamiCalls.push(args)};
-    document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
-   });
-   await f.page.locator('footer a[href^="mailto:"]').click();
-   await f.page.locator('.detail-nav a').first().click();
-   await f.page.locator('.detail-actions a[target="_blank"]').click();
-   const calls=await f.page.evaluate(()=>window.umamiCalls);
-   assert.equal(calls.length,expectedCount,name);
-   if(expectedCount){
-    assert.equal(calls[0][0],'outbound_click');
-    assert.equal(calls[0][1].page,projectPath);
-    assert.equal(calls[0][1].area,'detail_visit');
-    assert.ok(calls[0][1].host && !calls[0][1].host.includes('/'),name);
-   }
-   assert.equal(f.traffic.collect.length,0,`${name}: GA4 must stay silent without consent`);
-   assert.deepEqual(f.traffic.unexpected,[]);
-   results.push({engine,case:name,umamiEvents:calls.length,mockPageviews:0});
-   await f.context.close();
-  }
+   try{
+    const targets=[[projectPath,projectPath],[categoryPath,categoryPath],['/zh'+projectPath,'/zh'+projectPath],...trustPaths.map(p=>[p,p]),...guidePaths.map(p=>[p,p]),['/projects/not-listed/','/404.html'],['/zh/projects/not-listed/','/zh/404.html']];
+    for(const [path,expected]of targets){
+     const before=await gotoAndWaitCollect(f,f.origin+path+'?q=private#frag');
+     assert.equal(f.traffic.collect.length,before+1,path);assert.equal(f.traffic.collect[before].page_location,f.origin+expected,path);
+     assert.deepEqual(f.traffic.unexpected,[]);
+     locations.push({engine,case:`page-location ${path}`,mockPageviews:1});
+    }
+    assert.equal(f.traffic.collect.length,targets.length,'location batch total pageviews');
+    assert.deepEqual(f.traffic.unexpected,[]);
+   }finally{await f.context.close();}
+  };
+  await Promise.all([runStateful(),runReferrers(),runLocations()]);
+  return [...stateful,...referrers,...locations];
  }finally{await browser.close();}
 }
-await writeFile(`${out}/verification.json`,JSON.stringify({mockOnly:true,realGoogleRequests:0,contexts:results},null,2));
-console.log(`PASS: ${results.length} mock-only analytics contexts; no real Google requests`);
+const results=(await Promise.all([['chromium',chromium],['webkit',webkit]].map(runEngine))).flat();
+const durationSeconds=Number(((Date.now()-startTime)/1000).toFixed(1));
+await writeFile(`${out}/verification.json`,JSON.stringify({mockOnly:true,realGoogleRequests:0,durationSeconds,contexts:results},null,2));
+console.log(`PASS: ${results.length} mock-only analytics contexts; no real Google requests (${durationSeconds}s)`);
