@@ -96,7 +96,7 @@ export const ruffleGuide = {
             headers: ['Issue', 'Comments', 'What breaks'],
             rows: [
               ['#12078', '31', 'Errors in Vyond’s legacy animation creator'],
-              ['#671', '27', 'Chrome issues reported on older macOS 10.15+ setups'],
+              ['#671', '27', 'Chrome issues reported on macOS 10.15+ setups'],
               ['#7196', '23', 'Floating-point exception crash on Arch32'],
               ['#19483', '19', '2025+ desktop executables failing to run on Windows 7 x64'],
               ['#10386', '17', 'loadMovie() / unloadMovie() divergence vs original Flash Player'],
@@ -104,14 +104,14 @@ export const ruffleGuide = {
             ],
           },
           afterParagraphs: [
-            'If a game or animation fails on v0.8.0, test the latest nightly before filing a bug: commits ship every day (for example, nightly-2026-12-30 landed fixes for Pixel Bender readback, BitmapData.threshold, TextField.antiAliasType, and mouse/touch stage coordinates). On the flip side, Windows 7 users hit a hard wall on newer builds (#19483).',
+            'If a game or animation fails on v0.8.0, test the latest nightly before filing a bug: commits ship every day (for example, nightly-2026-12-30 landed fixes for Pixel Bender readback, TextField.antiAliasType, and mouse/touch stage coordinates, plus a BitmapData.threshold speedup). On the flip side, Windows 7 users hit a hard wall on newer builds (#19483).',
           ],
         },
         {
           id: 'safety-license',
           heading: '4. Is Ruffle safe? License, sandbox, and what to check',
           paragraphs: [
-            '“Is Ruffle safe” shows up regularly in search. Three primary facts separate it from legacy Adobe Flash Player: first, the runtime is written in memory-safe Rust rather than legacy C++, eliminating whole classes of memory-corruption bugs that plagued the old plugin. Second, the web demo, browser extension, and self-hosted player run inside the browser’s WebAssembly sandbox. Third, the code is fully public under a dual Apache-2.0 OR MIT license (see LICENSE.md; note GitHub’s API displays NOASSERTION only because LICENSE.md combines both licenses in one file).',
+            '“Is Ruffle safe” shows up regularly in search. Three primary facts separate it from legacy Adobe Flash Player: First, the runtime is written in memory-safe Rust rather than legacy C++, which greatly reduces whole classes of memory-corruption bugs that plagued the old plugin. Second, the web demo, browser extension, and self-hosted player run inside the browser’s WebAssembly sandbox. Third, the code is fully public under a dual Apache-2.0 OR MIT license (see LICENSE.md; note GitHub’s API displays NOASSERTION likely because LICENSE.md combines both licenses in one file).',
             'Safety still depends on two common-sense boundaries. Download extensions and desktop binaries only from official links listed in the README (ruffle.rs, GitHub Releases, Flathub, Chrome Web Store, or Mozilla Add-ons), and stay on either the latest versioned release (v0.8.0) or the latest nightly because older builds stop getting security fixes per SECURITY.md. Also remember that a SWF loaded from an untrusted site can still mimic phishing forms or trick clicks even when it cannot escape the sandbox.',
           ],
         },
@@ -219,7 +219,7 @@ export const ruffleGuide = {
             headers: ['Issue', '评论数', '主要问题'],
             rows: [
               ['#12078', '31', 'Vyond 老版动画编辑器报错'],
-              ['#671', '27', '旧版 macOS 10.15+ 上 Chrome 兼容性问题'],
+              ['#671', '27', 'macOS 10.15+ 上 Chrome 兼容性问题'],
               ['#7196', '23', 'Arch32 环境触发浮点异常崩溃'],
               ['#19483', '19', '2025 年起的桌面版 exe 无法在 Windows 7 x64 运行'],
               ['#10386', '17', 'loadMovie() / unloadMovie() 行为与原版 Flash Player 有差异'],
@@ -227,14 +227,14 @@ export const ruffleGuide = {
             ],
           },
           afterParagraphs: [
-            '如果某个动画在 v0.8.0 上报错，先拿当天最新的 nightly 测一遍再提单。项目每天都在合修复（单看 nightly-2026-12-30 就合了 Pixel Bender 回读、BitmapData.threshold、TextField.antiAliasType 和鼠标/触控舞台坐标修复）。但如果你还在用 Windows 7，新版桌面端已经跑不起来了（#19483）。',
+            '如果某个动画在 v0.8.0 上报错，先拿当天最新的 nightly 测一遍再提单。项目每天都在合修复（单看 nightly-2026-12-30 就合了 Pixel Bender 回读、TextField.antiAliasType 和鼠标/触控舞台坐标修复，以及 BitmapData.threshold 提速）。但如果你还在用 Windows 7，新版桌面端已经跑不起来了（#19483）。',
           ],
         },
         {
           id: 'safety-license',
           heading: '4. Ruffle 安不安全？看懂许可、沙箱与下载源',
           paragraphs: [
-            '搜索里经常有人问“is ruffle safe”。它和当年漏洞百出的 Adobe Flash Player 至少有三点硬区别：第一，用内存安全的 Rust 重写，先天挡掉了一大批旧 C++ 插件的内存越界漏洞；第二，网页 demo、浏览器扩展和自托管版都跑在浏览器 WebAssembly 沙箱里；第三，全部源码以 Apache-2.0 OR MIT 双许可公开（详见 LICENSE.md；GitHub API 之所以显示 NOASSERTION，只是因为两个许可全文写在同一个文件里）。',
+            '搜索里经常有人问“is ruffle safe”。它和当年漏洞百出的 Adobe Flash Player 至少有三点硬区别：第一，用内存安全的 Rust 重写，先天减少了一大批旧 C++ 插件的内存越界漏洞；第二，网页 demo、浏览器扩展和自托管版都跑在浏览器 WebAssembly 沙箱里；第三，全部源码以 Apache-2.0 OR MIT 双许可公开（详见 LICENSE.md；GitHub API 之所以显示 NOASSERTION，大概率是因为两个许可全文写在同一个文件里）。',
             '安全还是得守住两条底线：安装包和浏览器扩展只从 README 列出的官方渠道下（ruffle.rs、GitHub Releases、Flathub、Chrome 或 Firefox 官方商店），而且只用最新正式版 v0.8.0 或最新 nightly，因为旧版本按 SECURITY.md 不会再收安全修复。另外沙箱挡不住社工：来路不明的 SWF 哪怕突破不了浏览器，照样能画个假登录框骗你输入。',
           ],
         },

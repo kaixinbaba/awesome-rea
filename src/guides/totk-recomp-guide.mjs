@@ -51,7 +51,7 @@ export const totkRecompGuide = {
               ['Release date / commit', '2026-12-23 · 9cca9c9ab923', '2026-12-29 · 5fc12477597b (+394 ahead of main)'],
               ['Supported game updates', '1.1.0, 1.2.1, 1.4.3', '1.1.0, 1.1.1, 1.2.1, 1.4.3 (adds 1.1.1 patch table)'],
               ['Settings UI', 'In-game F1 menu + totk.ini', 'Adds pre-launch totk-config.exe / totk --config + search'],
-              ['Upscaling & frame gen', 'FSR 1/3.1/4, DLSS/DLAA, XeSS (Win)', 'Adds DLSS + FSR 3 FG combo, DLSS 4.5 M/L, sharper pre-FXAA'],
+              ['Upscaling & frame gen', 'FSR 1/3.1/4, DLSS/DLAA, XeSS (Win)', 'Adds DLSS + FSR 3 FG combo, DLSS 4.5 M/L, skips FXAA before upscaling (below native)'],
               ['Achievements & extras', '4 save profiles, live button prompts', '96-goal Achievements tab (pauses with cheats), local read-only port'],
               ['Major visual/crash fixes', 'RDNA 3/4 Ultrahand fix, Adreno 4K boot', 'Shrine/castle floor flicker, destructible-rock crash, RDNA 2 minimap'],
             ],
@@ -81,7 +81,7 @@ export const totkRecompGuide = {
             rows: [
               ['OS minimum', 'Windows 10 or later (x86-64)', 'Linux 6.7+, glibc 2.34+ (Ubuntu 22.04 / Debian 12 / SteamOS 3)'],
               ['CPU', 'x86-64 with SSE4.2 (AVX2/FMA builds faster)', 'Same; Steam Deck runs Setup from Desktop Mode'],
-              ['GPU', 'Vulkan 1.3 (VK_EXT_external_memory_host advised)', 'Vulkan 1.3 (RADV / NVIDIA / Mesa ANV 26.2.8+ for floor fix)'],
+              ['GPU', 'Vulkan 1.3 (VK_EXT_external_memory_host advised)', 'Vulkan 1.3 (older ANV auto-disables feedback_depth_first)'],
               ['Disk space', '~36 GiB free during setup, ~20 GiB after', '~36 GiB free during setup, ~20 GiB after'],
               ['Game files', 'Own legal Switch copy + 1.1.0, 1.2.1, or 1.4.3 (1.1.1 on rc4)', 'Same; 1.2.1 and 1.4.3 saves carry over between them'],
             ],
@@ -96,7 +96,7 @@ export const totkRecompGuide = {
           paragraphs: [
             'What makes this repo easier to evaluate than hyped teaser projects is how openly it admits gaps. Both v0.5.4 and v0.6.0-rc4 start with the exact same warning box: the maintainer does not test the Linux build personally and does not own an RTX GPU to test DLSS. Both rely on community bug reports and attached logs.',
             'The README also discloses its development process plainly: most code and documentation are written by AI coding agents (Claude Code) under the maintainer’s direction, and the maintainer plays each build before deciding what merges. That helps explain why release notes are unusually detailed and why some driver-specific regressions need rapid RC cycles.',
-            'As of December 30, 2026, the repo carries 259 open issues and 95 open pull requests (GitHub’s combined badge shows 354). Several active threads are worth scanning before committing time to a setup:',
+            'As of December 30, 2026, the repo carries 259 open issues and 95 open pull requests (GitHub’s combined badge shows 354; live counts move daily). Several active threads are worth scanning before committing time to a setup:',
           ],
           table: {
             headers: ['Issue', 'Topic', 'Status (Dec 30, 2026)'],
@@ -172,7 +172,7 @@ export const totkRecompGuide = {
               ['日期与提交', '2026-12-23 · 9cca9c9ab923', '2026-12-29 · 5fc12477597b（领先 main 394 提交）'],
               ['支持游戏更新', '1.1.0、1.2.1、1.4.3', '1.1.0、1.1.1、1.2.1、1.4.3（补齐 1.1.1 表）'],
               ['配置界面', '游戏内 F1 菜单 + totk.ini', '新增启动前 totk-config.exe / totk --config 与搜索'],
-              ['超分与帧生成', 'FSR 1/3.1/4、DLSS/DLAA、XeSS（Win）', 'DLSS 可搭配 FSR 3 帧生成、DLSS 4.5 M/L、超分前去 FXAA'],
+              ['超分与帧生成', 'FSR 1/3.1/4、DLSS/DLAA、XeSS（Win）', 'DLSS 可搭配 FSR 3 帧生成、DLSS 4.5 M/L、低于原生时跳过前置 FXAA'],
               ['进度与附加项', '4 个存档位、动态按键图标', '96 项成就统计页（开金手指自动暂停）、可选只读本地端口'],
               ['重点修复', 'AMD RDNA 3/4 究极手修复、Adreno 启动', '神庙/城堡地板闪烁、碎石崩溃、RDNA 2 小地图噪点'],
             ],
@@ -195,7 +195,7 @@ export const totkRecompGuide = {
           heading: '3. 动手前看清硬盘、显卡和可选组件门槛',
           paragraphs: [
             '别被 174 MB 的安装包体积骗了。安装器在解包、合并、代码翻译和着色器预编期间要吃掉约 36 GiB 空余空间（Windows 上仅临时合并工作区就占约 17 GB），全部装完后会回落到 20 GiB 左右。',
-            '显卡硬性要求 Vulkan 1.3，而且 README 特别点名建议支持 VK_EXT_external_memory_host：缺了这个扩展，渲染器只能把内存池拷来拷去，帧率会掉一截。另外超分库不是硬捆绑的：RTX 显卡勾了才会从 NVIDIA 官方 GitHub 拉 nvngx_dlss.dll，AMD 显卡在 Windows 上可选拉 FSR 4 SDK，Intel XeSS 则需要自己把 libxess.dll 放到 totk.exe 旁边。',
+            '显卡硬性要求 Vulkan 1.3，而且 README 特别点名建议支持 VK_EXT_external_memory_host：缺了这个扩展，渲染器只能把内存池拷来拷去，帧率会掉一截。另外超分库不是硬捆绑的：检测到 RTX 显卡时安装器会默认勾选并从 NVIDIA 官方 GitHub 拉取 nvngx_dlss.dll（取消勾选可跳过），AMD 显卡在 Windows 上默认勾选拉取 FSR 4 SDK，Intel XeSS 则需要自己把 libxess.dll 放到 totk.exe 旁边。',
           ],
           table: {
             headers: ['条件', 'Windows', 'Linux（仅社区测试）'],
@@ -217,7 +217,7 @@ export const totkRecompGuide = {
           paragraphs: [
             '这个项目让人省心的地方在于不藏短板。v0.5.4 和 v0.6.0-rc4 的发布说明开头都有同一段警告：作者本人没测过 Linux 版本，也没有 RTX 显卡测 DLSS，这两块完全依赖社区玩家回传日志排查。',
             'README 还坦白交代了开发方式：项目大多数代码和文档由 AI 编码助手（Claude Code）在维护者指导下写出，维护者自己逐个玩过构建版本后决定是否合入。这也解释了为什么更新说明写得特别细，同时驱动兼容修补要靠一串 RC 候选版反复打磨。',
-            '截至 2026 年 12 月 30 日，仓库共有 259 个开放 Issue 和 95 个开放 PR（GitHub 合并显示 354）。几个讨论最多的坑提前心里有数：',
+            '截至 2026 年 12 月 30 日，仓库共有 259 个开放 Issue 和 95 个开放 PR（GitHub 合并显示 354，实时数字会随新提交波动）。几个讨论最多的坑提前心里有数：',
           ],
           table: {
             headers: ['Issue', '主要现象', '状态（2026-12-30）'],
@@ -238,7 +238,7 @@ export const totkRecompGuide = {
           heading: '5. Mod 兼容、金手指边界与本文未验证项',
           paragraphs: [
             '把模拟器格式的 RomFS Mod、TKMM 合并包或者 ExeFS 代码补丁（.ips / .pchtxt）解压放进 mods 目录就能在菜单里开关排序；如果包含代码补丁，游戏会在启动前自动触发本地重编。高清材质包会自动扩大纹理堆，但作者目前只标明测过 1.4.3 和 1.2.1 上的 HDPacks.com 4K Texture Pack v1.0。文档里也支持加载 Atmosphère 格式金手指文件（在 v0.6.0-rc4 里，只要开启任一金手指，内置成就统计就会自动暂停）。',
-            '总之，别把它当成零毛病的正式版 PC 游戏：目前仍是早期开发阶段，显卡偶发重置、异常驱动掉帧和高帧率机制 bug 都还存在。本文全部事实来自 2026-12-30 的公开源码、发行说明与 Issue 记录，我们没有实际编译、运行或跑分。',
+            '别把它当成零毛病的正式版 PC 游戏：目前仍是早期开发阶段，显卡偶发重置、异常驱动掉帧和高帧率机制 bug 都还存在。本文全部事实来自 2026-12-30 的公开源码、发行说明与 Issue 记录，我们没有实际编译、运行或跑分。',
           ],
         },
       ],
