@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">mkw-recomp v0.1.29: versions, packages, and real GPU log medians</title>
+  <desc id="desc">Three-column summary of adriadam10/mkw-recomp v0.1.29 covering supported Mario Kart World revisions and runtime-only packaging, Windows and Linux package variants including noavx2 and ARM64, and RecompLauncher player-log performance medians.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 11.6px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.2px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .striptxt { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · MKW-RECOMP SOURCE CHECK (2027-01-01)</text>
+  <text x="32" y="66" class="heading">mkw-recomp v0.1.29: builds, packages, and GPU logs</text>
+  <text x="32" y="88" class="sub">Static recompilation of Mario Kart World (Switch 2) to native Linux and Windows. Built locally from your copy.</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · VERSIONS &amp; PACKAGING</text>
+    <text x="18" y="52" class="ctitle">Runtime Only, Zero Game Data</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">v0.1.29 (Dec 29) · MIT license</text>
+
+    <text x="18" y="106" class="label">GAME REVISIONS SUPPORTED</text>
+    <text x="18" y="123" class="body">1.0.0, 1.8.0, and 1.9.0 only</text>
+    <text x="18" y="140" class="body">Above 60 fps: experimental on 1.9.0</text>
+    <text x="18" y="157" class="body">Movies, time trials, LAN stay at 60</text>
+
+    <text x="18" y="182" class="label">WHY RELEASES ARE 153-240 MB</text>
+    <text x="18" y="199" class="body">CI passes --runtime-only flag</text>
+    <text x="18" y="216" class="body">Bundles compiler + sysroot tools</text>
+    <text x="18" y="233" class="label" fill="#5b5bd6">Build attestation via gh CLI</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · PACKAGES &amp; SPECS</text>
+    <text x="18" y="52" class="ctitle">Pick the Right Archive</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">~30 GB free · Vulkan 1.3</text>
+
+    <text x="18" y="106" class="label">THREE RELEASE TARGETS</text>
+    <text x="18" y="123" class="body">Win 10/11 x64: zip or noavx2 zip</text>
+    <text x="18" y="140" class="body">Linux x64: AppImage (glibc 2.31+)</text>
+    <text x="18" y="157" class="body">Linux ARM64: ARMv8.2+ AppImage</text>
+
+    <text x="18" y="182" class="label">HARDWARE BASELINE</text>
+    <text x="18" y="199" class="body">AVX2 CPU (noavx2 needs SSE4.2)</text>
+    <text x="18" y="216" class="body">16 GB RAM, mesh shader advised</text>
+    <text x="18" y="233" class="label" fill="#b35309">No macOS release package yet</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · PLAYER LOG MEDIANS</text>
+    <text x="18" y="52" class="ctitle">RecompLauncher Reports</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">Problems: 66% (0.1.7) -> 9%</text>
+
+    <text x="18" y="106" class="label">LOG-VERIFIED MEDIANS</text>
+    <text x="18" y="123" class="body">RTX 5080: 1.00x · 60 fps (14 logs)</text>
+    <text x="18" y="140" class="body">RTX 3060: 0.99x · 56 fps (34 logs)</text>
+    <text x="18" y="157" class="body">RX 9060 XT: 1.00x · 59 fps (18)</text>
+
+    <text x="18" y="182" class="label">LOW-END &amp; HANDHELD REALITY</text>
+    <text x="18" y="199" class="body">Radeon iGPU: 0.92x · 28 fps (14)</text>
+    <text x="18" y="216" class="body">Steam Deck: 0.87x · 9 logs, 9 issues</text>
+    <text x="18" y="233" class="label" fill="#15803d">77 open issues · 67 open PRs</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">COMPLIANCE &amp; PLAY BOUNDARIES</text>
+    <text x="18" y="40" class="striptxt">Bring your own legal Switch 2 copy. No ROM, dump, or key instructions here. LAN works; no Nintendo online multiplayer.</text>
+  </g>
+
+  <text x="32" y="446" class="foot">Sources: adriadam10/mkw-recomp v0.1.29 (915b22069734), release.yml, docs/project/performance.md, MIT LICENSE (2027-01-01).</text>
+</svg>

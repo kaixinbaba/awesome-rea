@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">SMM2 Recomp v0.8.5：打包机制、六平台支持现状与联机缺口</title>
+  <desc id="desc">三栏汇总 smm2recomp/smm2recomp v0.8.5：启动器加本地重编译及防专有文件 CI 守卫、六端支持进度与哪些平台没有现成压缩包、课程服务器与 Nextendo 关停后的联机限制。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.06em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "Noto Sans SC", sans-serif; }
+      .ctitle { font: 700 16px "PingFang SC", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", ui-monospace, sans-serif; fill: #6b6158; }
+      .body { font: 400 12px "PingFang SC", "Noto Sans SC", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.3px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · SMM2 RECOMP 源码与版本核查（2027-01-01）</text>
+  <text x="32" y="67" class="heading">SMM2 Recomp v0.8.5：六端现状、课程服与限制</text>
+  <text x="32" y="90" class="sub">基于 LAS Recomp 分叉的《超级马力欧创作家 2》v3.0.3 静态重编译，发布包不含任何游戏文件。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · 架构与合规守卫</text>
+    <text x="18" y="53" class="ctitle">启动器加本地重编译</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">v0.8.5（12-27）· 107–122 MB</text>
+
+    <text x="18" y="106" class="label">安装包里到底有什么</text>
+    <text x="18" y="124" class="body">启动器、运行时、Python 与 Zig</text>
+    <text x="18" y="141" class="body">首次在本机编译 v3.0.3（数分到半小时）</text>
+    <text x="18" y="158" class="body">从 v0.8.4 升级本次无需重新编译</text>
+
+    <text x="18" y="182" class="label">许可与自动化检查</text>
+    <text x="18" y="199" class="body">README 写 GPL-3.0+（API 标 3.0）</text>
+    <text x="18" y="216" class="body">no-proprietary.yml 扫提交文件</text>
+    <text x="18" y="233" class="label" fill="#5b5bd6">check_package.py 校验发布包</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · 六大平台支持现状</text>
+    <text x="18" y="53" class="ctitle">并非每端都有现成包</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">Apple Silicon 为主参考端</text>
+
+    <text x="18" y="106" class="label">提供现成发布包的平台</text>
+    <text x="18" y="124" class="body">macOS 15+ M 芯片：Metal（71/90）</text>
+    <text x="18" y="141" class="body">Win 10/11 x64：需 Vulkan 1.3 驱动</text>
+    <text x="18" y="158" class="body">Linux x64/arm64：需 SDL3 3.2+</text>
+
+    <text x="18" y="182" class="label">需本机构建的平台</text>
+    <text x="18" y="199" class="body">iOS/iPadOS：Mac 端构建（支持投屏）</text>
+    <text x="18" y="216" class="body">Intel macOS：仅限从源码编译</text>
+    <text x="18" y="233" class="label" fill="#b35309">Android 13+：仅模拟器测试过</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 扩展功能与已知缺口</text>
+    <text x="18" y="53" class="ctitle">能玩的和已关停的</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">41 个开放 Issue · 3 个 PR</text>
+
+    <text x="18" y="106" class="label">内置开源扩展</text>
+    <text x="18" y="124" class="body">OpenCourse World + 自建 Rust 服</text>
+    <text x="18" y="141" class="body">百人与 SMM1 模组（均需 Wii U 版）</text>
+    <text x="18" y="158" class="body">LayeredFS + GameBanana 浏览</text>
+
+    <text x="18" y="182" class="label">当前已知限制（2026-12-27）</text>
+    <text x="18" y="199" class="body">无在线联机（Nextendo 12 月关停）</text>
+    <text x="18" y="216" class="body">震动尚未在实体手柄上实测</text>
+    <text x="18" y="233" class="label" fill="#15803d">重叠水管在编辑界面遮挡顺序错</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">合法拷贝前提与可选下载</text>
+    <text x="18" y="40" class="striptxt">须自备 SMM2 v3.0.3 合法拷贝及主机字体所需文件；本文不讲提取或密钥教程。离线关卡包按 CC BY-NC-SA 4.0。</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：smm2recomp/smm2recomp v0.8.5（a50904b1e20d）、no-proprietary.yml、release.yml、Issue #152（2027-01-01）。</text>
+</svg>

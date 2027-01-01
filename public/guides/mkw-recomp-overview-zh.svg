@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">mkw-recomp v0.1.29：版本差异、安装包选择与玩家日志显卡中位数</title>
+  <desc id="desc">三栏汇总 adriadam10/mkw-recomp v0.1.29：支持的游戏版本与无游戏文件打包机制、Windows 与 Linux 各架构安装包及硬件要求，以及 RecompLauncher 日志汇总的显卡表现。</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.06em; fill: #6b6158; }
+      .heading { font: 700 22px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #2d2d2d; }
+      .sub { font: 400 13px "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif; fill: #6b6158; }
+      .tag { font: 600 10.5px "PingFang SC", "Noto Sans SC", sans-serif; }
+      .ctitle { font: 700 16px "PingFang SC", "Noto Sans SC", sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", "PingFang SC", ui-monospace, sans-serif; fill: #6b6158; }
+      .body { font: 400 12px "PingFang SC", "Noto Sans SC", sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.3px "IBM Plex Mono", "PingFang SC", monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #b35309; }
+      .striptxt { font: 400 11.8px "IBM Plex Mono", "PingFang SC", sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", "PingFang SC", monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · MKW-RECOMP 源码与日志核查（2027-01-01）</text>
+  <text x="32" y="67" class="heading">mkw-recomp v0.1.29：版本、选包与实测帧率</text>
+  <text x="32" y="90" class="sub">把 Switch 2《马力欧卡丁车世界》静态重编译为原生 Linux / Windows 程序，由本机用自有拷贝编译。</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · 版本与打包机制</text>
+    <text x="18" y="53" class="ctitle">仅含启动器与编译链</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">v0.1.29（12-29）· MIT 许可</text>
+
+    <text x="18" y="106" class="label">支持的游戏补丁版本</text>
+    <text x="18" y="124" class="body">仅限 1.0.0、1.8.0 与 1.9.0</text>
+    <text x="18" y="141" class="body">超 60 帧仅限 1.9.0（实验功能）</text>
+    <text x="18" y="158" class="body">过场动画、计时赛、局域网锁 60</text>
+
+    <text x="18" y="182" class="label">为什么包有 153–240 MB</text>
+    <text x="18" y="199" class="body">CI 显式带 --runtime-only 参数</text>
+    <text x="18" y="216" class="body">内置编译器与运行时，零游戏文件</text>
+    <text x="18" y="233" class="label" fill="#5b5bd6">可用 gh attestation 验证构建来源</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · 安装包与硬件门槛</text>
+    <text x="18" y="53" class="ctitle">先认准处理器架构</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">约 30 GB 空间 · Vulkan 1.3</text>
+
+    <text x="18" y="106" class="label">三套现成发布包</text>
+    <text x="18" y="124" class="body">Win 10/11 x64：标准或 noavx2</text>
+    <text x="18" y="141" class="body">Linux x64：AppImage（glibc 2.31+）</text>
+    <text x="18" y="158" class="body">Linux ARM64：ARMv8.2+ 通用包</text>
+
+    <text x="18" y="182" class="label">最低与推荐配置</text>
+    <text x="18" y="199" class="body">常规要 AVX2（老 U 用 SSE4.2 包）</text>
+    <text x="18" y="216" class="body">建议 16 GB 内存 + mesh shader</text>
+    <text x="18" y="233" class="label" fill="#b35309">暂未提供 macOS 安装包</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · 玩家日志实测中位数</text>
+    <text x="18" y="53" class="ctitle">RecompLauncher 汇总</text>
+    <rect x="18" y="65" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="80" text-anchor="middle" class="pilltxt">报障率：66%（0.1.7）→ 9%</text>
+
+    <text x="18" y="106" class="label">主流独显实测</text>
+    <text x="18" y="124" class="body">RTX 5080：1.00x · 60 fps（14 份）</text>
+    <text x="18" y="141" class="body">RTX 3060：0.99x · 56 fps（34 份）</text>
+    <text x="18" y="158" class="body">RX 9060 XT：1.00x · 59 fps（18）</text>
+
+    <text x="18" y="182" class="label">核显与掌机现状</text>
+    <text x="18" y="199" class="body">Radeon 核显：0.92x · 28 fps（14）</text>
+    <text x="18" y="216" class="body">Steam Deck：0.87x · 30 fps（全报障）</text>
+    <text x="18" y="233" class="label" fill="#15803d">77 个开放 Issue · 67 个 PR</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">合规边界与联机说明</text>
+    <text x="18" y="40" class="striptxt">须自备合法获得的 Switch 2 正版拷贝；本文不讲提取或密钥教程。支持局域网联机，无任天堂官方在线模式。</text>
+  </g>
+
+  <text x="32" y="446" class="foot">来源：adriadam10/mkw-recomp v0.1.29（915b22069734）、release.yml、docs/project/performance.md、MIT LICENSE（2027-01-01）。</text>
+</svg>

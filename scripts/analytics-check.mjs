@@ -66,6 +66,8 @@ const guideAssets=[
   '/guides/sm64ds-decomp-map-en.svg','/guides/sm64ds-decomp-map-zh.svg',
   '/guides/totk-recomp-overview-en.svg','/guides/totk-recomp-overview-zh.svg',
   '/guides/ruffle-overview-en.svg','/guides/ruffle-overview-zh.svg',
+  '/guides/mkw-recomp-overview-en.svg','/guides/mkw-recomp-overview-zh.svg',
+  '/guides/smm2recomp-overview-en.svg','/guides/smm2recomp-overview-zh.svg',
 ];
 const fileCache=new Map();
 async function readDist(file){
