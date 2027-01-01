@@ -2678,5 +2678,65 @@
       "description": "Linux 内核 HID 驱动、DBus 守护进程与 Python 库，覆盖 284 项 Razer VID:PID 设备记录，查看 v3.12.5 与代码 GPL-2.0-or-later 许可。",
       "subtitle": "内核驱动、DBus 守护进程与 pylib"
     }
+  },
+  "libredwg": {
+    "en": {
+      "title": "LibreDWG: Open C Library for DWG & DXF Files",
+      "description": "GNU C99 library and CLI tools to read, write and convert AutoCAD DWG and DXF files across versions with vertical plugins. Review 0.15 and GPL-3.0-or-later.",
+      "subtitle": "DWG/DXF reading, writing and vertical plugins"
+    },
+    "zh-CN": {
+      "title": "LibreDWG：DWG 与 DXF CAD 格式开源 C 库",
+      "description": "GNU C99 函数库与命令行工具集，支持多版本 AutoCAD DWG 与 DXF 读写、转换及 4 类垂直插件，查看 0.15 正式版与 GPL-3.0-or-later 许可。",
+      "subtitle": "跨版本 DWG/DXF 读写与垂直插件"
+    }
+  },
+  "darling": {
+    "en": {
+      "title": "Darling: macOS Compatibility Runtime on Linux",
+      "description": "Linux userspace runtime executing macOS Mach-O binaries with darlingserver, DPREFIX containers and framework reimplementations. Check GPL-3.0 and notices.",
+      "subtitle": "Mach-O loader, darlingserver and frameworks"
+    },
+    "zh-CN": {
+      "title": "Darling：Linux 上的 macOS 用户态兼容运行层",
+      "description": "无需虚拟机在 Linux 运行 macOS Mach-O 程序，集成 darlingserver、DPREFIX 容器与框架重实现，查看核心 GPL-3.0 与第三方许可边界。",
+      "subtitle": "Mach-O 加载器、系统调用与框架重实现"
+    }
+  },
+  "reactos": {
+    "en": {
+      "title": "ReactOS: Open-Source Windows NT-Compatible OS",
+      "description": "Independent clean-room OS matching Windows NT architecture for apps and drivers, cooperating with Wine in user mode. Check 0.4.16 and alpha notes.",
+      "subtitle": "Clean-room kernel, driver stack and Wine cooperation"
+    },
+    "zh-CN": {
+      "title": "ReactOS：干净室 Windows NT 兼容开源系统",
+      "description": "遵循干净室规范独立重实现 Windows NT 架构的开源操作系统，与 Wine 协作支持原生应用与驱动，查看 0.4.16 正式版与 Alpha 风险提示。",
+      "subtitle": "干净室内核、驱动栈与 Wine 协作"
+    }
+  },
+  "box64": {
+    "en": {
+      "title": "Box64: x86_64 Dynamic Recompiler for ARM64 Linux",
+      "description": "Userspace x86_64 Linux compatibility layer using DynaRec, native library wrapping and DynaCache across ARM64, RISC-V and LoongArch. Check MIT and v0.4.6.",
+      "subtitle": "DynaRec translation, wrapping and Box64EC"
+    },
+    "zh-CN": {
+      "title": "Box64：ARM64/RV64/LA64 的 x86_64 转译层",
+      "description": "面向 64 位小端 Linux 的用户态 x86_64 动态重编译与原生库封装工具，默认启用 DynaCache 缓存并联动 Wine/Proton，查看 v0.4.6 与 MIT 许可。",
+      "subtitle": "DynaRec 动态重编译、库封装与 Box64EC"
+    }
+  },
+  "fex": {
+    "en": {
+      "title": "FEX: x86 & x86-64 Runtime for ARM64 Linux",
+      "description": "Userspace 32-bit and 64-bit x86 compatibility runtime for ARM64 Linux with OpenGL, Vulkan and SDL2 API thunking plus FEXConfig. Check FEX-2612.1 and MIT.",
+      "subtitle": "FEXCore JIT, ThunkLibs and Wine/Proton support"
+    },
+    "zh-CN": {
+      "title": "FEX：ARM64 Linux 32/64 位 x86 兼容运行层",
+      "description": "面向 ARM64 Linux 的用户态 x86 与 x86-64 运行层，提供 OpenGL/Vulkan/SDL2 等 API 转发库与 FEXConfig，查看 FEX-2612.1 与 MIT 许可。",
+      "subtitle": "FEXCore JIT、ThunkLibs 转发与 Wine 联动"
+    }
   }
 }

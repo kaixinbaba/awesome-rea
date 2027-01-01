@@ -4006,5 +4006,55 @@
     "model": "nano-banana",
     "generatedAt": "2026-12-31T03:10:26.000Z",
     "checked": "2026-12-31"
+  },
+  "libredwg": {
+    "src": "/covers/libredwg-4568431ef077.webp",
+    "width": 960,
+    "height": 540,
+    "sourceType": "generated",
+    "prompt": "Isometric soft-vector-meets-soft-3D editorial illustration on a matte warm-ivory background showing a frosted-glass architectural drafting table with abstract geometric linework, curves and nested polygons beside a brushed-aluminum and ceramic sorter funnel with brass pins separating slate-blue blocks into mint-teal, soft-peach and muted-lavender sheets and discs on a chamfered studio plinth. Soft diffused studio daylight, generous negative space, 16:9. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-01T03:05:23.000Z",
+    "checked": "2027-01-01"
+  },
+  "darling": {
+    "src": "/covers/darling-1ff2fe28c5d8.webp",
+    "width": 960,
+    "height": 540,
+    "sourceType": "generated",
+    "prompt": "Isometric soft-vector-meets-soft-3D editorial illustration on a matte warm-ivory background with a floating stack of matte-sand and frosted-white layered application cards on the left, a brushed-aluminum modular bridge with arched mint-teal glass conduits and muted-lavender alignment pins across the center, and an orderly grid of slate-gray and soft-peach substrate tiles with a matte-ceramic square block docked beside the base on the right. Soft diffused studio daylight, generous negative space, 16:9. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-01T03:05:06.000Z",
+    "checked": "2027-01-01"
+  },
+  "reactos": {
+    "src": "/covers/reactos-a684499ce4c5.webp",
+    "width": 960,
+    "height": 540,
+    "sourceType": "generated",
+    "prompt": "Isometric soft-vector-meets-soft-3D editorial illustration on a matte warm-ivory background showing a frosted-glass enclosed modular tower of interlocked mint-teal, warm-peach and pale-lavender ceramic blocks with brushed-aluminum dowels resting on four chamfered slate-gray and warm-sand base tiles, flanked on the right by two blank translucent glass panels with abstract horizontal bar strips. Soft diffused studio daylight, generous negative space, 16:9. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-01T03:05:40.000Z",
+    "checked": "2027-01-01"
+  },
+  "box64": {
+    "src": "/covers/box64-ed70e16db5bb.webp",
+    "width": 960,
+    "height": 540,
+    "sourceType": "generated",
+    "prompt": "Isometric soft-vector-meets-soft-3D editorial illustration on a matte warm-ivory background where two elevated tracks of dark slate-blue and muted-lavender geometric cubes feed into a brushed-aluminum and frosted-amber refracting archway with three matte-ceramic cylindrical canisters linked by pale-teal conduits beside its base, emerging as wider interlocking mint-teal and warm-sand blocks. Soft diffused studio daylight, generous negative space, 16:9. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-01T03:05:17.000Z",
+    "checked": "2027-01-01"
+  },
+  "fex": {
+    "src": "/covers/fex-9921a8fb346c.webp",
+    "width": 960,
+    "height": 540,
+    "sourceType": "generated",
+    "prompt": "Isometric soft-vector-meets-soft-3D editorial illustration on a matte warm-ivory background featuring a rounded brushed-aluminum and pale mint-teal/slate-gray platform with a central frosted-glass prism receiving angled soft-peach blocks along a ceramic rail, splitting into one straight lane across dark slate-gray tiles and two arched translucent muted-lavender conduit tubes leading into three floating frosted-glass planes with abstract pastel geometric contours. Soft diffused studio daylight, generous negative space, 16:9. Strictly no text, no letters, no numbers, no logos, no trademarks, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-01T03:06:31.000Z",
+    "checked": "2027-01-01"
   }
 }
