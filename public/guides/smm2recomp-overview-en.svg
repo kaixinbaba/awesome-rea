@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">SMM2 Recomp v0.8.5: packaging, six-platform status, and course server limits</title>
+  <desc id="desc">Three-column summary of smm2recomp/smm2recomp v0.8.5 covering local recompilation and no-proprietary CI guard, platform maturity across macOS, iOS, Windows, Linux, and Android, and extra features versus known limits including Nextendo shutdown.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 11.6px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.2px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .striptxt { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · SMM2 RECOMP SOURCE CHECK (2027-01-01)</text>
+  <text x="32" y="66" class="heading">SMM2 Recomp v0.8.5: platforms, servers, and limits</text>
+  <text x="32" y="88" class="sub">Static recompilation of Super Mario Maker 2 (v3.0.3) built on a fork of LAS Recomp. Zero game files shipped.</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · ARCHITECTURE &amp; GUARD</text>
+    <text x="18" y="52" class="ctitle">Local Recompiler Launcher</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">v0.8.5 (Dec 27) · 107-122 MB</text>
+
+    <text x="18" y="106" class="label">WHAT IS IN EACH DOWNLOAD</text>
+    <text x="18" y="123" class="body">Launcher, runtime, Python, Zig</text>
+    <text x="18" y="140" class="body">Recompiles v3.0.3 (minutes to ~30m)</text>
+    <text x="18" y="157" class="body">No recompile needed from v0.8.4</text>
+
+    <text x="18" y="182" class="label">LICENSE &amp; CI CHECKS</text>
+    <text x="18" y="199" class="body">GPL-3.0-or-later (API: GPL-3.0)</text>
+    <text x="18" y="216" class="body">no-proprietary.yml scans repo</text>
+    <text x="18" y="233" class="label" fill="#5b5bd6">check_package.py gates releases</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · SIX-PLATFORM STATUS</text>
+    <text x="18" y="52" class="ctitle">Not Every Target Has a Zip</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">Apple Silicon = reference</text>
+
+    <text x="18" y="106" class="label">PREBUILT LAUNCHER PACKAGES</text>
+    <text x="18" y="123" class="body">macOS 15+ ARM64: Metal, 71/90 match</text>
+    <text x="18" y="140" class="body">Win 10/11 x64: Vulkan 1.3 driver</text>
+    <text x="18" y="157" class="body">Linux x64/arm64: SDL3 3.2+ needed</text>
+
+    <text x="18" y="182" class="label">SOURCE OR MAC-APP BUILDS</text>
+    <text x="18" y="199" class="body">iOS/iPadOS: via Mac app (+ TV out)</text>
+    <text x="18" y="216" class="body">macOS Intel: source build only</text>
+    <text x="18" y="233" class="label" fill="#b35309">Android 13+: emulator only so far</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · MODES, SERVERS &amp; GAPS</text>
+    <text x="18" y="52" class="ctitle">Playable vs Shut Down</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">41 open issues · 3 open PRs</text>
+
+    <text x="18" y="106" class="label">INCLUDED OPEN-SOURCE EXTRAS</text>
+    <text x="18" y="123" class="body">OpenCourse World + local Rust server</text>
+    <text x="18" y="140" class="body">100 Mario &amp; SMM1 mods (Wii U copy)</text>
+    <text x="18" y="157" class="body">LayeredFS + GameBanana browser</text>
+
+    <text x="18" y="182" class="label">KNOWN GAPS (DEC 27, 2026)</text>
+    <text x="18" y="199" class="body">Online play gone (Nextendo shut down)</text>
+    <text x="18" y="216" class="body">Rumble untested on real hardware</text>
+    <text x="18" y="233" class="label" fill="#15803d">Overlap-pipe bug in editor view</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">LEGAL COPY &amp; OPTIONAL DOWNLOADS</text>
+    <text x="18" y="40" class="striptxt">Requires your own SMM2 v3.0.3 copy plus console keys/firmware for fonts. No dump guides here. Offline pack is CC BY-NC-SA 4.0.</text>
+  </g>
+
+  <text x="32" y="446" class="foot">Sources: smm2recomp/smm2recomp v0.8.5 (a50904b1e20d), no-proprietary.yml, release.yml, Issue #152 (2027-01-01).</text>
+</svg>
