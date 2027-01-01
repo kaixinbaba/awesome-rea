@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-423 个项目与资源 · 6 个分类
+428 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -413,6 +413,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [AdPlug](<https://github.com/adplug/adplug>) — 跨平台且不依赖硬件的 C++ 音频库，可在模拟器或真实硬件上播放 AdLib（OPL2/OPL3）声音数据。已在 MS-DOS、Linux 与 macOS 上实测，并为 Windows 提供 Visual Studio 2015 工程。
 - [olefile](<https://github.com/decalage2/olefile>) — 无外部依赖的纯 Python 包，用于解析、读取与写入 Microsoft OLE2（复合文件二进制格式）文件，包括早期 Office 文档与 Outlook 邮件。
 - [tnef](<https://github.com/verdammelt/tnef>) — 用于解包 Microsoft TNEF（winmail.dat）MIME 邮件附件的命令行工具，无需打开 Outlook 即可提取其中封装的文件。
+- [LibreDWG](<https://github.com/LibreDWG/libredwg>) — 读取、写入并转换各版本 DWG 与 DXF CAD 文件的 GNU C99 开源库与命令行工具（GPL-3.0-or-later）。
+- [Darling](<https://github.com/darlinghq/darling>) — Linux 用户态 macOS 兼容运行层，内置 Mach IPC 服务、DPREFIX 容器与框架重实现。
+- [ReactOS](<https://github.com/reactos/reactos>) — 独立重实现的 Windows NT 兼容开源操作系统，可原生运行部分应用与驱动（Alpha；核心 GPL-2.0）。
+- [Box64](<https://github.com/ptitSeb/box64>) — 面向 ARM64、RISC-V 64 与 LoongArch 64 Linux 的 x86\_64 动态重编译与原生库封装工具（MIT，v0.4.6）。
+- [FEX](<https://github.com/FEX-Emu/FEX>) — 面向 ARM64 Linux 的 32/64 位 x86 兼容运行层，支持宿主图形与系统 API 转发（MIT，FEX-2612.1）。
 
 ### 音频、硬件与驱动
 

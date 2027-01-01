@@ -1099,3 +1099,6 @@ objdiff, vineflower, pe-bear, asmresolver, diaphora. Fictional slotted alignment
 
 Generated catalog illustrations (2026-12-31; nano-banana, not upstream screenshots):
 openrgb, opentabletdriver, liquidctl, libratbag, openrazer. Fictional lighting hub and blank key/prism/fan/strip modules, stylus tablet with floating coordinate plane, cutaway cooling pump and radiator tray, sculpted unbranded mouse shell with switch blocks, and modular peripheral bridge tower; no text, logos, trademarks, mascots, watermarks or screenshots.
+
+Generated catalog illustrations (2027-01-01; nano-banana, not upstream screenshots):
+libredwg, darling, reactos, box64, fex. Fictional drafting table and sorter funnel, layered compatibility bridge and substrate tiles, frosted-glass modular system tower, dual-track refracting archway with cache canisters, and optical prism with rendering planes; no text, logos, trademarks, mascots, watermarks or screenshots.

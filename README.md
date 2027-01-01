@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-423 projects & resources · 6 categories
+428 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -413,6 +413,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [AdPlug](<https://github.com/adplug/adplug>) — A hardware-independent C++ library for playing AdLib (OPL2/OPL3) sound data on top of an emulator or real hardware. Tested on MS-DOS, Linux and macOS, with a Visual Studio 2015 solution for Windows.
 - [olefile](<https://github.com/decalage2/olefile>) — A pure-Python package with no external dependencies for parsing, reading and writing Microsoft OLE2 (Compound File Binary Format) files, including legacy Office documents and Outlook messages.
 - [tnef](<https://github.com/verdammelt/tnef>) — A command-line utility for unpacking attachments encapsulated in Microsoft's TNEF (winmail.dat) MIME format so mail recipients do not need Outlook to extract them.
+- [LibreDWG](<https://github.com/LibreDWG/libredwg>) — GNU C99 library and CLI tools to read, write and convert DWG and DXF CAD files across versions (GPL-3.0-or-later).
+- [Darling](<https://github.com/darlinghq/darling>) — Linux userspace runtime for macOS Mach-O binaries with Mach IPC server, DPREFIX containers and framework reimplementations.
+- [ReactOS](<https://github.com/reactos/reactos>) — Independent open-source OS compatible with Windows NT that runs some apps and drivers natively (Alpha; GPL-2.0 core).
+- [Box64](<https://github.com/ptitSeb/box64>) — Userspace x86\_64 dynamic recompiler and native library wrapper for ARM64, RISC-V 64 and LoongArch 64 Linux (MIT, v0.4.6).
+- [FEX](<https://github.com/FEX-Emu/FEX>) — Userspace 32-bit and 64-bit x86 compatibility runtime for ARM64 Linux with host API thunking (MIT, FEX-2612.1).
 
 ### Audio, hardware & drivers
 
