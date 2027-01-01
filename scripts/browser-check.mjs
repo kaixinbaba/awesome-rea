@@ -26,6 +26,7 @@ const browsers={
  chromium:await chromium.launch({headless:true}),
  webkit:await webkit.launch({headless:true}),
 };
+let screenshotLock=Promise.resolve();
 async function runWidth({browser,locale,t,lang,translated,expectedCards,home,other,localeOut,name,width}){
  const context=await browser.newContext({viewport:{width,height:950},reducedMotion:'reduce'});
  try {
@@ -108,7 +109,13 @@ async function runWidth({browser,locale,t,lang,translated,expectedCards,home,oth
    await page.waitForFunction(()=>[...document.querySelectorAll('.cover-image')].every(image=>image.complete&&image.naturalWidth>0));
    assert.equal(await page.locator('.project-cover.image-missing').count(),0);
    await page.locator('.cover-image').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
-   await page.screenshot({path:`${localeOut}/home-${width}.png`,fullPage:true});
+   const prevScreenshot=screenshotLock;
+   let unlockScreenshot;
+   screenshotLock=new Promise(resolve=>{unlockScreenshot=resolve;});
+   try{
+    await prevScreenshot;
+    await page.screenshot({path:`${localeOut}/home-${width}.png`,fullPage:true,timeout:90000});
+   }finally{unlockScreenshot();}
    await page.screenshot({path:`${localeOut}/first-screen-${width}.png`});
    await page.locator('.cover-image').evaluateAll(images=>images.forEach(image=>{image.loading='lazy';}));
   }
