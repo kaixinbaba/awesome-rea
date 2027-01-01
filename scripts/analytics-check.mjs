@@ -117,13 +117,13 @@ async function assertFits(f,label){
  const layout=await f.page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('*')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.right>innerWidth+.1;}).slice(0,12).map(x=>{const r=x.getBoundingClientRect(),s=getComputedStyle(x);return {tag:x.tagName,id:x.id,className:x.className,right:r.right,width:r.width,minWidth:s.minWidth,whiteSpace:s.whiteSpace};})}));
  assert(layout.scrollWidth<=layout.width,`${label}: ${JSON.stringify(layout)}`);
 }
-async function gotoAndWaitCollect(f,url,referer){
+async function gotoAndWaitCollect(f,url,referer,page=f.page){
  const before=f.traffic.collect.length;
  await Promise.all([
-  f.page.waitForResponse(r=>r.url().includes('/g/collect')),
-  f.page.goto(url,{waitUntil:'load',...(referer?{referer}:{})}),
+  page.waitForResponse(r=>r.url().includes('/g/collect')),
+  page.goto(url,{waitUntil:'load',...(referer?{referer}:{})}),
  ]);
- await f.page.waitForFunction(()=>Array.isArray(window.clarityCalls));
+ await page.waitForFunction(()=>Array.isArray(window.clarityCalls));
  return before;
 }
 async function runEngine([engine,launcher]){
@@ -172,7 +172,7 @@ async function runEngine([engine,launcher]){
     await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-accept').click();
     assert.equal(f.traffic.tags,1);assert.equal(f.traffic.collect.length,1,'Reallowing must not duplicate the same document pageview');
     assert.equal(f.traffic.clarity,1);assert.deepEqual((await f.page.evaluate(()=>window.clarityCalls)).slice(3),[['start'],['consentv2',{ad_Storage:'denied',analytics_Storage:'granted'}]]);
-    const second=await f.context.newPage();await second.goto(f.origin+(locale==='en'?'/zh/':'/')+'?q=private',{waitUntil:'networkidle'});
+    const second=await f.context.newPage();await gotoAndWaitCollect(f,f.origin+(locale==='en'?'/zh/':'/')+'?q=private',undefined,second);
     assert.equal(f.traffic.collect.length,2,'Saved consent works in the other language');
     await f.page.locator('#analytics-settings').click();await f.page.locator('#analytics-reject').click();
     await second.waitForFunction(id=>window['ga-disable-'+id]===true,ID);
@@ -213,7 +213,7 @@ async function runEngine([engine,launcher]){
     assert.equal(f.traffic.collect.length,0);stateful.push({engine,case:'blocked-script-business-works',mockPageviews:0});await f.context.close();
    }
    {
-    const f=await fixture(browser,{seed:choice('accepted')});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
+    const f=await fixture(browser,{seed:choice('accepted')});await gotoAndWaitCollect(f,f.origin+'/');
     assert.equal(f.traffic.collect.length,1);await f.page.evaluate(day=>{const now=Date.now()+181*day;Date.now=()=>now;window.dispatchEvent(new Event('focus'));},DAY);
     assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);assert.deepEqual((await f.context.cookies()).map(c=>c.name),[]);
     stateful.push({engine,case:'live-consent-expiry',mockPageviews:1});await f.context.close();
