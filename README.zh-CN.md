@@ -13,7 +13,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-428 个项目与资源 · 6 个分类
+433 个项目与资源 · 6 个分类
 
 ### 开发与安全工具
 
@@ -441,6 +441,11 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [liquidctl](<https://github.com/liquidctl/liquidctl>) — 跨平台 Python 命令行与 22 个设备家族驱动，覆盖水冷、风扇/灯效集线器与电源，附 USB 协议分析文档（GPL-3.0-or-later）。
 - [libratbag](<https://github.com/libratbag/libratbag>) — Linux DBus 守护进程与 C 库，抽象厂商 HID 协议并内置 124 份游戏鼠标 .device 配置（MIT）。
 - [OpenRazer](<https://github.com/openrazer/openrazer>) — Linux 内核 HID 驱动、DBus 守护进程与 Python 库，覆盖 README 所列 284 项 Razer VID:PID 设备（代码 GPL-2.0-or-later）。
+- [Solaar](<https://github.com/pwr-Solaar/Solaar>) — 通过 HID++ 与实验性 Centurion 协议管理罗技接收器及外设的 Linux 图形/命令行工具（GPL-2.0）。
+- [HeadsetControl](<https://github.com/Sapd/HeadsetControl>) — 跨平台 USB 游戏耳机控制工具与 C/C++ 库，覆盖 62 项在册型号的电量、侧音、灯效与均衡器（GPL-3.0-or-later）。
+- [ckb-next](<https://github.com/ckb-next/ckb-next>) — 非官方海盗船键鼠 Linux 守护进程与 Qt 图形驱动，实现 NXP 与 Bragi 协议及单键 RGB 控制（GPL-2.0）。
+- [rivalcfg](<https://github.com/flozz/rivalcfg>) — 通过逆向实现的赛睿游戏鼠标 Python 库与命令行工具，跨平台配置 DPI、灯效与按键（WTFPL）。
+- [libgphoto2](<https://github.com/gphoto/libgphoto2>) — 类 Unix 平台 C 语言数码相机访问与联机控制库，覆盖 PTP、MTP 与经逆向厂商协议（LGPL-2.1-or-later）。
 
 ### REA 插件、集成与安装分发
 

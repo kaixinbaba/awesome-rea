@@ -1102,3 +1102,6 @@ openrgb, opentabletdriver, liquidctl, libratbag, openrazer. Fictional lighting h
 
 Generated catalog illustrations (2027-01-01; nano-banana, not upstream screenshots):
 libredwg, darling, reactos, box64, fex. Fictional drafting table and sorter funnel, layered compatibility bridge and substrate tiles, frosted-glass modular system tower, dual-track refracting archway with cache canisters, and optical prism with rendering planes; no text, logos, trademarks, mascots, watermarks or screenshots.
+
+Generated catalog illustrations (2027-01-02; nano-banana, not upstream screenshots):
+solaar, headsetcontrol, ckb-next, rivalcfg, libgphoto2. Fictional wireless transceiver with blank peripherals, acoustic headset with charge cylinder and equalizer bars, blank pastel mechanical key-matrix deck with conduit bridge, unbranded optical mouse with calibration blocks, and cutaway camera body with adapter block and blank frames; no text, logos, trademarks, mascots, watermarks or screenshots.
