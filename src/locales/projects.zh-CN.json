@@ -1179,15 +1179,15 @@
     "secondaryLabel": "当前 vanilla 开发分支"
   },
   "reacut": {
-    "sourceHash": "6130b1a6ba2056399492cb3b5b3c6d2be6c35034acb1baf35777a105034b3815",
+    "sourceHash": "91edab5e70d045693dc35dbdfa202900bf217647903f065dadb4f911563c1125",
     "name": "ReaCut（映刻）",
     "tag": "视频编辑器重实现",
     "target": "剪映 / CapCut 工作流程 · Electron / React / TypeScript / FFmpeg",
     "summary": "借助 REA 研究剪映／CapCut 界面行为与本地项目格式后独立实现的开源桌面视频编辑器，含多轨剪辑、字幕、本地导出与实验性草稿导入。",
     "listSummary": "面向剪映／CapCut 的独立视频编辑器；作者记录了用 REA 研究界面与项目格式。",
-    "evidenceScope": "作者记录了 REA 在剪映和 CapCut 研究中的用途。用户指南说明这款独立编辑器有自己的工程格式，功能表将国际版 CapCut 9.8.0 草稿导入列为尚未验证。",
+    "evidenceScope": "作者记录了 REA 在剪映和 CapCut 研究中的用途。README 链接的用户指南说明这款独立编辑器有自己的工程格式，功能表将国际版 CapCut 9.8.0 草稿导入列为尚未验证。",
     "status": "Apple 芯片 Mac 预览版 v0.9.0，Windows x64 预览版 v0.9.1",
-    "limitation": "Windows 安装包未签名。导入剪映草稿可能丢失排版和特效，修改另存为独立工程，不能写回原草稿。本站只核对了文档和发布清单，未安装或审计软件。",
+    "limitation": "Windows 安装包未签名。Mac 预览版采用临时签名，未经 Apple 公证。导入剪映草稿可能丢失排版和特效，修改另存为独立工程，不能写回原草稿。本站只核对了文档和发布清单，未安装或审计软件。",
     "license": "MIT（自有代码）",
     "licenseNote": "捆绑的 FFmpeg／x264 使用 GPL；Noto Sans SC 使用 SIL OFL 1.1。详见上游第三方声明。独立项目，与剪映／CapCut 无关联。",
     "secondaryLabel": "草稿兼容性对照表"

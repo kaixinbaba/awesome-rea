@@ -19,8 +19,8 @@ export const pluginsGuide = {
       eyebrow: 'Package ownership', readTime: '4 min read', tocLabel: 'Find a name',
       authorLabel: 'Written by', updatedLabel: 'Updated',
       lead: 'As of January 2, 2027, rea-jev is a third-party Claude Code plugin from juan-viox. The upstream Reverse Engineer Anything project lives at morluto/rea and names its package rea-agents. For audio effects, follow the separate REAPER ReaPlugs link below.',
-      scopeStrong: 'Four files checked.',
-      scopeText: 'We compared the names in two package manifests, a plugin manifest and a Homebrew formula. We did not install these packages or audit their behavior.',
+      scopeStrong: 'Four components compared.',
+      scopeText: 'We compared the names in two package manifests, a plugin manifest and a Homebrew formula. We cross-checked the READMEs and registry. We did not install these packages or audit their behavior.',
       figures: { owners: {
         src: '/guides/rea-plugins-mcp-en.svg', width: 900, height: 440,
         alt: 'morluto owns the upstream repository. juan-viox publishes a plugin, Ersith maintains a bridge and moonfruit maintains a formula.',
@@ -80,8 +80,8 @@ export const pluginsGuide = {
       description: 'REA 插件 rea-jev 由第三方维护。对照四份文件，区分上游包、Claude Code 插件、DSH 桥和 Homebrew 配方的作者与版本。',
       eyebrow: '项目归属', readTime: '约 4 分钟', tocLabel: '按名称查', authorLabel: '作者', updatedLabel: '更新于',
       lead: '截至 2027 年 1 月 2 日，Claude Code 里的 rea-jev 是 juan-viox 维护的第三方插件。Reverse Engineer Anything 的上游仓库是 morluto/rea，包名叫 rea-agents。找音频效果器的读者可以直接看下表后的 REAPER ReaPlugs 链接。',
-      scopeStrong: '核对了四份文件。',
-      scopeText: '包括两份软件包清单、一份插件清单和一份 Homebrew 配方。本站未安装或审计这些软件。',
+      scopeStrong: '对照了四个组件。',
+      scopeText: '包括两份软件包清单、一份插件清单和一份 Homebrew 配方。另查了项目说明和发布记录，未安装或审计这些软件。',
       figures: { owners: {
         src: '/guides/rea-plugins-mcp-zh.svg', width: 900, height: 440,
         alt: 'morluto 维护上游，juan-viox 维护插件，Ersith 维护桥接项目，moonfruit 维护打包配方。',
