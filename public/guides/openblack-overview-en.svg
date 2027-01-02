@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">openblack: v0.1.0 vs active master, builds, and asset rules</title>
+  <desc id="desc">Three-column summary of openblack/openblack comparing the September 2024 v0.1.0 release against SDL3/SDL_GPU master commits, expired nightly badges versus live CI artifacts expiring January 30, 2027, and required Black &amp; White (2001) patch and CLI steps.</desc>
+  <defs>
+    <style>
+      .bg { fill: #faf6f1; }
+      .card { fill: #ffffff; stroke: #e5ddd4; stroke-width: 1.5; }
+      .strip { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1.25; }
+      .kicker { font: 600 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.08em; fill: #6b6158; }
+      .heading { font: 700 22px Georgia, "Times New Roman", serif; fill: #2d2d2d; }
+      .sub { font: 400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #6b6158; }
+      .tag { font: 600 10px "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.05em; }
+      .ctitle { font: 700 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .label { font: 600 10.5px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+      .body { font: 400 11.6px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #4a423b; }
+      .pill { fill: #f4eee6; stroke: #dfd5c9; stroke-width: 1; }
+      .pilltxt { font: 600 10.2px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #2d2d2d; }
+      .striptitle { font: 700 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #b35309; }
+      .striptxt { font: 400 11.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif; fill: #2d2d2d; }
+      .foot { font: 400 11px "IBM Plex Mono", ui-monospace, Menlo, monospace; fill: #6b6158; }
+    </style>
+  </defs>
+  <rect width="920" height="460" rx="14" class="bg"/>
+  <rect x="0.75" y="0.75" width="918.5" height="458.5" rx="13.25" fill="none" stroke="#e5ddd4" stroke-width="1.5"/>
+
+  <text x="32" y="38" class="kicker">AWESOME REA · OPENBLACK SOURCE CHECK (2027-01-02)</text>
+  <text x="32" y="66" class="heading">openblack: v0.1.0 vs master, builds, and setup</text>
+  <text x="32" y="88" class="sub">Open-source C++23 reimplementation of Black &amp; White (2001). Not a static recomp; supply your own original files.</text>
+
+  <!-- Col 1 -->
+  <g transform="translate(32,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#5b5bd6"/>
+    <text x="18" y="28" class="tag" fill="#5b5bd6">01 · v0.1.0 VS MASTER</text>
+    <text x="18" y="52" class="ctitle">bgfx Replaced by SDL_GPU</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">136 commits ahead · GPL-3.0</text>
+
+    <text x="18" y="106" class="label">TAGGED RELEASE v0.1.0</text>
+    <text x="18" y="123" class="body">Shipped Sep 4, 2024 (older renderer)</text>
+    <text x="18" y="140" class="body">Sky/water color mismatches noted</text>
+    <text x="18" y="157" class="body">No macOS ARM64 or Android asset</text>
+
+    <text x="18" y="182" class="label">MASTER (744c0fe · Nov 2026)</text>
+    <text x="18" y="199" class="body">Oct 16: removed bgfx for SDL3</text>
+    <text x="18" y="216" class="body">SDL_GPU + shader-slang + C++23</text>
+    <text x="18" y="233" class="label" fill="#5b5bd6">1,636 stars · 99 issues · 18 PRs</text>
+  </g>
+
+  <!-- Col 2 -->
+  <g transform="translate(324,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#b35309"/>
+    <text x="18" y="28" class="tag" fill="#b35309">02 · WHERE TO GET BUILDS</text>
+    <text x="18" y="52" class="ctitle">Stale Links vs Live CI</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">Run 41346194161 → Jan 30, 2027</text>
+
+    <text x="18" y="106" class="label">README BADGES OUT OF DATE</text>
+    <text x="18" y="123" class="body">Links point to ubuntu-24 / macos-13</text>
+    <text x="18" y="140" class="body">CI moved to ubuntu-26 / macos-26</text>
+    <text x="18" y="157" class="body">Artifacts expire after 90 days (#840)</text>
+
+    <text x="18" y="182" class="label">LIVE ARTIFACT SIZES</text>
+    <text x="18" y="199" class="body">Win 249.0 MiB · Linux 357.8 MiB</text>
+    <text x="18" y="216" class="body">macOS 79.5 MiB (GitHub login)</text>
+    <text x="18" y="233" class="label" fill="#b35309">No installer, launcher, or signing</text>
+  </g>
+
+  <!-- Col 3 -->
+  <g transform="translate(616,108)">
+    <rect width="272" height="248" rx="10" class="card"/>
+    <rect width="272" height="6" rx="3" fill="#15803d"/>
+    <text x="18" y="28" class="tag" fill="#15803d">03 · PATCHES &amp; CLI TRAPS</text>
+    <text x="18" y="52" class="ctitle">Avoid Two Common Errors</text>
+    <rect x="18" y="64" width="236" height="22" rx="5" class="pill"/>
+    <text x="136" y="79" text-anchor="middle" class="pilltxt">Run openblack -g &lt;path&gt;</text>
+
+    <text x="18" y="106" class="label">REQUIRED ORIGINAL PATCHES</text>
+    <text x="18" y="123" class="body">Install 1.10 then 1.20 (1.42 opt.)</text>
+    <text x="18" y="140" class="body">Skip patch 1.3 (unstable, P5 Glove)</text>
+    <text x="18" y="157" class="body">Needs Audio, Data, Scripts folders</text>
+
+    <text x="18" y="182" class="label">QUICK TROUBLESHOOTING</text>
+    <text x="18" y="199" class="body">Do not run anmtool.exe (#896)</text>
+    <text x="18" y="216" class="body">Mac: pass -b Metal explicitly</text>
+    <text x="18" y="233" class="label" fill="#15803d">main.cpp checks _APPLE_ typo</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <g transform="translate(32,372)">
+    <rect width="856" height="52" rx="8" class="strip"/>
+    <text x="18" y="22" class="striptitle">CLEAN-ROOM ENGINE BOUNDARY</text>
+    <text x="18" y="40" class="striptxt">Zero copyrighted Lionhead assets included. Supply your own Black &amp; White (2001) copy; mobile and Wasm stay experimental.</text>
+  </g>
+
+  <text x="32" y="446" class="foot">Sources: openblack/openblack master (744c0fe), v0.1.0, ci-vcpkg.yml, src/main.cpp, #840, #896 (2027-01-02).</text>
+</svg>

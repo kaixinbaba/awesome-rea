@@ -68,6 +68,8 @@ const guideAssets=[
   '/guides/ruffle-overview-en.svg','/guides/ruffle-overview-zh.svg',
   '/guides/mkw-recomp-overview-en.svg','/guides/mkw-recomp-overview-zh.svg',
   '/guides/smm2recomp-overview-en.svg','/guides/smm2recomp-overview-zh.svg',
+  '/guides/gta-vcs-recomp-overview-en.svg','/guides/gta-vcs-recomp-overview-zh.svg',
+  '/guides/openblack-overview-en.svg','/guides/openblack-overview-zh.svg',
 ];
 const fileCache=new Map();
 async function readDist(file){
