@@ -4,7 +4,7 @@ import { chromium, webkit } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { guidePages } from './guides.mjs';
-import { loadProjects } from './catalog.mjs';
+import { isAdEligibleProject, isListed, loadProjects, policySensitiveIds } from './catalog.mjs';
 import { loadCovers } from './covers.mjs';
 const projects=await loadProjects();
 const projectCount=projects.length;
@@ -12,7 +12,11 @@ const coverPaths=Object.values(await loadCovers(projects)).map(cover=>cover.src)
 const guidePaths=Object.values(guidePages).flatMap(page=>['/'+page, '/zh/'+page]);
 const trustPaths=['about/','contact/','privacy/','terms/'].flatMap(page=>['/'+page, '/zh/'+page]);
 const fonts=(await readdir('dist/fonts')).filter(name=>name.endsWith('.woff2')).map(name=>'/fonts/'+name);
-const projectPath=`/projects/${projects[0].id}/`, categoryPath=`/categories/${projects[0].category}/`;
+const eligibleProject=projects.find(isAdEligibleProject);
+const projectPath=`/projects/${eligibleProject.id}/`, categoryPath=`/categories/${eligibleProject.category}/`;
+const sensitiveProjectPath=`/projects/${projects.find(p=>isListed(p)&&policySensitiveIds.has(p.id)).id}/`;
+const historicalProjectPath=`/projects/${projects.find(p=>!isListed(p)).id}/`;
+const ADSENSE_CLIENT='ca-pub-4802329815278145', PVUV_SITE='6jZf7Lxc';
 const ID='G-KFLGGK81K8', KEY='awesomerea.analytics-consent.v1', DAY=86400000;
 const out=process.env.ANALYTICS_OUTPUT||'test-results/analytics-local';
 await mkdir(out,{recursive:true});
@@ -33,6 +37,20 @@ const mockClarity=`(() => {
  window.clarityCalls=calls;
  window.clarity=function(...args){calls.push(args);};window.clarity.v='mock';
  document.cookie='_clck=fixture; Path=/; Domain=awesomerea.com; Secure; SameSite=Lax';
+})();`;
+const mockAdsense=`(() => {
+ window.__adsenseLoaded=true;
+ window.__adsenseRevocations=0;
+ window.__dataLayerAtAdsenseLoad=Array.from(window.dataLayer||[]).map(a=>Array.from(a));
+ if(!window.__mockCmp)return;
+ window.__tcfapi=(cmd,version,cb)=>{
+  if(cmd==='addEventListener'){window.__tcfCallback=cb;cb(window.__mockCmp,true);}
+ };
+ window.googlefc=window.googlefc||{};
+ window.googlefc.showRevocationMessage=()=>{window.__adsenseRevocations++;};
+ const queued=Array.isArray(window.googlefc.callbackQueue)?[...window.googlefc.callbackQueue]:[];
+ window.googlefc.callbackQueue={push(entry){entry?.CONSENT_API_READY?.();}};
+ for(const entry of queued)window.googlefc.callbackQueue.push(entry);
 })();`;
 const guideAssets=[
   '/guides/vet-recomp-flow-en.svg','/guides/vet-recomp-flow-zh.svg',
@@ -76,18 +94,19 @@ async function readDist(file){
  if(!fileCache.has(file))fileCache.set(file,await readFile('dist'+file));
  return fileCache.get(file);
 }
-const allowedPaths=new Set(['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...guideAssets,...fonts]);
+const allowedPaths=new Set(['/','/zh/','/method/','/zh/method/',...trustPaths,projectPath,categoryPath,'/zh'+projectPath,sensitiveProjectPath,'/zh'+sensitiveProjectPath,historicalProjectPath,'/zh'+historicalProjectPath,'/styles.css','/analytics.js','/locale.js','/app.js','/favicon.svg',...coverPaths,...guidePaths,...guideAssets,...fonts]);
 const headers=Object.fromEntries((await readFile('dist/_headers','utf8')).split('\n').filter(l=>l.startsWith('  ')).map(l=>{const i=l.indexOf(':');return [l.slice(2,i),l.slice(i+1).trim()];}));
 const startTime=Date.now();
-async function fixture(browser,{origin='https://awesomerea.com',seed,signal,storageBlocked=false,blocked=false,gate,javascript=true,width=390}={}){
+async function fixture(browser,{origin='https://awesomerea.com',seed,signal,storageBlocked=false,blocked=false,gate,javascript=true,width=390,cmp}={}){
  const context=await browser.newContext({viewport:{width,height:950},reducedMotion:'reduce',javaScriptEnabled:javascript});
- const traffic={tags:0,clarity:0,collect:[],unexpected:[]};
- await context.addInitScript(({key,seed,signal,storageBlocked})=>{
+ const traffic={tags:0,clarity:0,adsense:0,pvuv:0,collect:[],unexpected:[]};
+ await context.addInitScript(({key,seed,signal,storageBlocked,cmp})=>{
+  if(cmp!==undefined)window.__mockCmp=cmp;
   if(seed!==undefined)localStorage.setItem(key,typeof seed==='string'?seed:JSON.stringify(seed));
   if(signal==='DNT')Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'});
   if(signal==='GPC')Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});
   if(storageBlocked){Storage.prototype.getItem=()=>{throw Error('blocked storage');};Storage.prototype.setItem=()=>{throw Error('blocked storage');};}
- },{key:KEY,seed,signal,storageBlocked});
+ },{key:KEY,seed,signal,storageBlocked,cmp});
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.origin===origin){
@@ -106,6 +125,16 @@ async function fixture(browser,{origin='https://awesomerea.com',seed,signal,stor
    // Consent-gated Clarity tag; mocked so tests never hit the real network.
    traffic.clarity++;
    if(blocked)await route.abort('blockedbyclient');else await route.fulfill({contentType:'text/javascript',body:mockClarity});
+  }else if(url.hostname==='pagead2.googlesyndication.com'&&url.pathname==='/pagead/js/adsbygoogle.js'){
+   // Production-gated AdSense Auto ads loader on eligible pages; always mocked in automated checks.
+   traffic.adsense++;assert.equal(url.searchParams.get('client'),ADSENSE_CLIENT);
+   if(blocked)await route.abort('blockedbyclient');else await route.fulfill({contentType:'text/javascript',body:mockAdsense});
+  }else if(url.hostname==='www.pvuv.ai'&&url.pathname==='/f.js'){
+   // Production-gated, cookieless PVUV loader; mocked so automated checks never hit the real network.
+   traffic.pvuv++;
+   if(blocked)await route.abort('blockedbyclient');else await route.fulfill({contentType:'text/javascript',body:'window.__pvuvLoaded=true;'});
+  }else if(url.hostname==='in.pvuv.ai'){
+   await route.fulfill({status:204});
   }else if(url.hostname==='analytics.murdoku.fans'){
    // Production-gated Umami loader is expected on the mocked production origin; never hit the real network.
    await route.abort();
@@ -141,7 +170,11 @@ async function runEngine([engine,launcher]){
     const f=await fixture(browser,{width:locale==='en'?1440:390});
     await f.context.addCookies([{name:'unrelated',value:'fixture',domain:'awesomerea.com',path:'/',secure:true}]);
     await f.page.goto(f.origin+path+'?q=private-search#private-fragment',{waitUntil:'networkidle',referer:'https://search.example/private?email=private'});
+    await f.page.waitForFunction(()=>window.__pvuvLoaded===true);
     assert.equal(f.traffic.tags,0);assert.equal(f.traffic.collect.length,0);assert.equal(f.traffic.clarity,0,'Clarity must wait for consent');
+    assert.equal(f.traffic.pvuv,1,'Cookieless PVUV loads on production');
+    assert.deepEqual(await f.page.evaluate(()=>{const el=document.querySelector('#awesomerea-pvuv');return el?{site:el.getAttribute('data-site'),api:el.getAttribute('data-api'),cookieless:el.getAttribute('data-cookieless'),sensors:el.getAttribute('data-sensors'),downloads:el.getAttribute('data-downloads'),exitIntent:el.getAttribute('data-exit-intent'),adguard:el.getAttribute('data-adguard')}:null;}),{site:PVUV_SITE,api:'https://in.pvuv.ai',cookieless:'always',sensors:'off',downloads:'off',exitIntent:'off',adguard:'off'});
+    assert.deepEqual((await f.context.cookies()).map(c=>c.name),['unrelated']);
     assert(await f.page.locator('#analytics-consent').isVisible());
     await assertFits(f,`${engine}/${locale}/initial-consent`);
     const viewport=f.page.viewportSize();
@@ -191,7 +224,10 @@ async function runEngine([engine,launcher]){
     ['preview',{origin:'https://preview.awesomerea.pages.dev',seed:choice('accepted')}],['local',{origin:'http://127.0.0.1:4387',seed:choice('accepted')}],
    ]){
     const f=await fixture(browser,{...options,width:320});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
-    assert.equal(f.traffic.tags,0,name);assert.equal(f.traffic.collect.length,0,name);assert.equal(f.traffic.clarity,0,name);assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
+    if(!options.signal&&!options.origin)await f.page.waitForFunction(()=>window.__pvuvLoaded===true);
+    assert.equal(f.traffic.tags,0,name);assert.equal(f.traffic.collect.length,0,name);assert.equal(f.traffic.clarity,0,name);
+    assert.equal(f.traffic.pvuv,(options.signal||options.origin)?0:1,`${name}: PVUV respects DNT/GPC and production origin`);
+    assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
     await f.page.locator('#analytics-settings').click();assert(await f.page.locator('#analytics-consent').isVisible());
     await assertFits(f,`${engine}/${name}/settings-consent`);
     if(options.signal)assert(await f.page.locator('#analytics-accept').isDisabled());
@@ -251,9 +287,75 @@ async function runEngine([engine,launcher]){
      assert.equal(calls[0][1].area,'detail_visit');
      assert.ok(calls[0][1].host && !calls[0][1].host.includes('/'),name);
     }
+    if(!options.origin)await f.page.waitForFunction(()=>window.__adsenseLoaded===true);
     assert.equal(f.traffic.collect.length,0,`${name}: GA4 must stay silent without consent`);
+    assert.equal(f.traffic.adsense,options.origin?0:1,`${name}: AdSense must load only on production origin`);
     assert.deepEqual(f.traffic.unexpected,[]);
     stateful.push({engine,case:name,umamiEvents:calls.length,mockPageviews:0});
+    await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{width:320});
+    for(const adFreePath of ['/','/zh/',categoryPath,'/method/','/privacy/','/zh/privacy/',sensitiveProjectPath,'/zh'+sensitiveProjectPath,historicalProjectPath,'/projects/not-listed/']){
+     await f.page.goto(f.origin+adFreePath,{waitUntil:'networkidle'});
+     assert.equal(f.traffic.adsense,0,`Ad-free page loaded AdSense: ${adFreePath}`);
+     assert.equal(await f.page.locator('#ads-privacy-settings').count(),0,adFreePath);
+    }
+    assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,case:'adsense-excluded-pages',adsenseLoads:0,mockPageviews:0});
+    await f.context.close();
+   }
+   for(const [label,targetOrigin] of [['adsense-preview-isolated','https://preview.awesomerea.pages.dev'],['adsense-local-isolated','http://127.0.0.1:4387']]){
+    const f=await fixture(browser,{origin:targetOrigin});
+    for(const eligible of [guidePaths[0],projectPath]){
+     await f.page.goto(f.origin+eligible,{waitUntil:'networkidle'});
+     assert.equal(f.traffic.adsense,0,`${label}: ${eligible}`);
+    }
+    assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,case:label,adsenseLoads:0,mockPageviews:0});
+    await f.context.close();
+   }
+   for(const [locale,targetPath] of [['en',guidePaths[0]],['zh-CN','/zh'+projectPath]]){
+    const f=await fixture(browser,{width:320,cmp:{gdprApplies:true,eventStatus:'tcloaded'}});
+    await f.page.goto(f.origin+targetPath,{waitUntil:'networkidle'});
+    await f.page.waitForFunction(()=>window.__adsenseLoaded===true&&window.__pvuvLoaded===true);
+    assert.equal(f.traffic.adsense,1,`${locale} eligible page AdSense load`);
+    assert.equal(f.traffic.tags,0);assert.equal(f.traffic.clarity,0);assert.equal(f.traffic.collect.length,0);
+    assert.equal(await f.page.evaluate(()=>window.gtag_enable_tcf_support),true);
+    const preLoadDefaults=await f.page.evaluate(()=>(window.__dataLayerAtAdsenseLoad||[]).filter(a=>a[0]==='consent'&&a[1]==='default').map(a=>a[2]));
+    assert.equal(preLoadDefaults.length,2,'Consent Mode defaults must queue before adsbygoogle.js executes');
+    assert.equal(preLoadDefaults[0].ad_storage,'denied');assert.equal(preLoadDefaults[0].ad_user_data,'denied');assert.equal(preLoadDefaults[0].ad_personalization,'denied');assert.equal(preLoadDefaults[0].wait_for_update,500);assert(Array.isArray(preLoadDefaults[0].region)&&preLoadDefaults[0].region.includes('DE')&&preLoadDefaults[0].region.includes('GB')&&preLoadDefaults[0].region.includes('CH'));
+    assert.deepEqual(preLoadDefaults[1],{analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+    assert.equal(await f.page.locator('#analytics-consent').isVisible(),false,'Regulated CMP hides duplicate statistics banner');
+    assert.equal(await f.page.locator('#ads-privacy-settings').isVisible(),true,'Regulated CMP shows footer ad privacy control');
+    await assertFits(f,`${engine}/${locale}/adsense-cmp-footer`);
+    const a11y=await new AxeBuilder({page:f.page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    assert.deepEqual(a11y.violations.map(v=>v.id),[]);
+    await f.page.locator('#ads-privacy-settings').click();
+    assert.equal(await f.page.evaluate(()=>window.__adsenseRevocations),1);
+    await f.page.evaluate(()=>window.__tcfCallback({gdprApplies:true,eventStatus:'useractioncomplete',purpose:{consents:{1:true}}},true));
+    assert.equal(f.traffic.tags,0,'Google ad consent must never activate GA4');
+    assert.equal(f.traffic.clarity,0,'Google ad consent must never activate Clarity');
+    await f.page.locator('#analytics-settings').click();
+    assert(await f.page.locator('#analytics-consent').isVisible());
+    await f.page.evaluate(()=>{window.dispatchEvent(new Event('focus'));window.__tcfCallback({gdprApplies:true,eventStatus:'tcloaded'},true);});
+    assert(await f.page.locator('#analytics-consent').isVisible(),'Explicitly opened statistics panel stays open across focus/TCF events');
+    await Promise.all([f.page.waitForResponse(r=>r.url().includes('/g/collect')),f.page.locator('#analytics-accept').click()]);
+    const updates=await f.page.evaluate(()=>Array.from(window.dataLayer).map(a=>Array.from(a)).filter(a=>a[0]==='consent'&&a[1]==='update').map(a=>a[2]));
+    assert.deepEqual(updates,[{analytics_storage:'granted'}]);
+    assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,locale,case:'adsense-cmp-regulated-isolation',adsenseLoads:1,mockPageviews:1});
+    await f.context.close();
+   }
+   {
+    const f=await fixture(browser,{cmp:{gdprApplies:false,eventStatus:'tcloaded'}});
+    await f.page.goto(f.origin+guidePaths[0],{waitUntil:'networkidle'});
+    await f.page.waitForFunction(()=>window.__adsenseLoaded===true&&window.__pvuvLoaded===true);
+    assert.equal(f.traffic.adsense,1);
+    assert.equal(await f.page.locator('#ads-privacy-settings').isVisible(),false);
+    assert.equal(await f.page.locator('#analytics-consent').isVisible(),true);
+    assert.deepEqual(f.traffic.unexpected,[]);
+    stateful.push({engine,case:'adsense-cmp-unregulated',adsenseLoads:1,mockPageviews:0});
     await f.context.close();
    }
   };

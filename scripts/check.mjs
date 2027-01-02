@@ -2,7 +2,7 @@ import { articleGuides, articleGuideSlugs, guidePages, groups as guideGroups } f
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { isListed, loadProjects, issueLinks, populatedCategories, kinds, assertPolicySafe } from './catalog.mjs';
+import { isListed, isAdEligibleProject, policySensitiveIds, loadProjects, issueLinks, populatedCategories, kinds, assertPolicySafe } from './catalog.mjs';
 import { locales, loadLocale, localePath, displayFields } from './i18n.mjs';
 import { loadCovers, isGeneratedCover } from './covers.mjs';
 import { titleLimit, descriptionLimit } from './seo.mjs';
@@ -32,11 +32,19 @@ assert(/^  Content-Security-Policy: /m.test(headers), 'Missing enforced CSP');
 const cspLine = headers.match(/^  Content-Security-Policy: (.+)$/m)[1];
 const scriptSrc = cspLine.match(/script-src ([^;]+)/)?.[1] || '';
 assert(!scriptSrc.includes('unsafe-'), 'script-src must not allow unsafe-*');
-for (const host of ['https://pagead2.googlesyndication.com', 'https://googleads.g.doubleclick.net', 'https://fundingchoicesmessages.google.com', 'https://*.adtrafficquality.google']) {
- assert(cspLine.includes(host), `Missing AdSense/CMP CSP host: ${host}`);
+for (const host of ['https://www.pvuv.ai', 'https://in.pvuv.ai', 'https://pagead2.googlesyndication.com', 'https://googleads.g.doubleclick.net', 'https://fundingchoicesmessages.google.com', 'https://*.adtrafficquality.google']) {
+ assert(cspLine.includes(host), `Missing PVUV/AdSense/CMP CSP host: ${host}`);
 }
 const adsTxt = await readFile('dist/ads.txt', 'utf8');
 assert(adsTxt.includes('google.com, pub-4802329815278145, DIRECT, f08c47fec0942fa0'), 'Invalid dist/ads.txt');
+for (const [docFile, prefix] of [['docs/development.md', '- Current list:'], ['docs/development.zh-CN.md', '- 当前名单：']]) {
+ const docText = await readFile(docFile, 'utf8');
+ const line = docText.split('\n').find(l => l.startsWith(prefix));
+ assert(line, `${docFile}: missing policy-sensitive list line`);
+ const docIds = [...line.matchAll(/`([a-z0-9-]+)`/g)].map(m => m[1]);
+ assert.equal(docIds.length, policySensitiveIds.size, `${docFile}: policy-sensitive list count mismatch`);
+ assert.deepEqual(new Set(docIds), policySensitiveIds, `${docFile}: policy-sensitive list out of sync with catalog.mjs`);
+}
 const trustPages = ['about/', 'contact/', 'privacy/', 'terms/'];
 const allowedMailto = 'mailto:support@awesomerea.com';
 const esc = value => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,6 +67,10 @@ for (const locale of Object.keys(locales)) {
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes('name="description"'));
   assert(html.includes('<meta name="google-adsense-account" content="ca-pub-4802329815278145">'), `${file}: missing AdSense account meta`);
+  assert(!html.includes('adsbygoogle.js'), `${file}: AdSense loader must stay production-gated in analytics.js`);
+  const expectsAds = Object.values(guidePages).includes(page);
+  assert.equal(html.includes('data-adsense="true"'), expectsAds, `${file}: unexpected data-adsense`);
+  assert.equal(html.includes('id="ads-privacy-settings"'), expectsAds, `${file}: unexpected ads-privacy-settings`);
   assert(html.includes(`rel="canonical" href="${origin}${pagePath}"`));
   assert(html.includes(`property="og:url" content="${origin}${pagePath}"`));
   assert(html.includes(`property="og:image" content="${origin}/${og}"`));
@@ -237,6 +249,9 @@ for (const locale of Object.keys(locales)) {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
   assert.equal(html.includes('content="noindex"'), !isListed(p), `${file}: historical pages must be noindex`);
+  assert(!html.includes('adsbygoogle.js'), `${file}: AdSense loader must stay production-gated in analytics.js`);
+  assert.equal(html.includes('data-adsense="true"'), isAdEligibleProject(p), `${file}: unexpected data-adsense`);
+  assert.equal(html.includes('id="ads-privacy-settings"'), isAdEligibleProject(p), `${file}: unexpected ads-privacy-settings`);
   if (!isListed(p)) {
    checkHistory(html, p, t);
    assert(html.includes(esc(t('history.correct'))));
@@ -279,6 +294,7 @@ for (const locale of Object.keys(locales)) {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${file}: one h1`);
   assert(html.includes(`rel="canonical" href="${origin}${localePath(locale, page)}"`));
   assert.equal(html.includes('content="noindex"'), false, `${file}: category pages must stay indexable`);
+  assert(!html.includes('adsbygoogle.js') && !html.includes('data-adsense="true"') && !html.includes('id="ads-privacy-settings"'), `${file}: category pages must stay ad-free`);
   if (key === 'games') for (const k of ['xenoblade', 'status', 'vet', 'routes', 'ports', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'sm64ds', 'totk', 'ruffle', 'mkw', 'smm2', 'gtavcs', 'openblack']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
   if (key === 'apps') assert(html.includes(`href="${localePath(locale, guidePages.desktop)}"`));
   if (key === 'dev-tools') for (const k of ['toolchain', 'hermes', 'kunaghidra', 'hollowshunter']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));

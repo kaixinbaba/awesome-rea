@@ -89,7 +89,7 @@ To add a language, register its paths and metadata in `scripts/i18n.mjs`, provid
 
 ## Policy-sensitive entries
 
-**Wording rules apply to every entry; the listed pages should carry no ads if ads are ever added.** Console-game ports and decompilations that need a user-supplied copy, plus security or platform-adjacent studies, attract the closest ad-network and rights-holder review.
+**Wording rules apply to every entry; the listed pages carry no ads (`policySensitiveIds` in `scripts/catalog.mjs`).** Console-game ports and decompilations that need a user-supplied copy, plus security or platform-adjacent studies, attract the closest ad-network and rights-holder review. Production AdSense Auto ads (`ca-pub-4802329815278145`) load only on guide pages and active project detail pages outside this list (never on the homepage, category pages, method/policy pages, 404s, archived entries, or local/preview origins).
 
 - State "requires your own legally obtained copy" where the project needs game data. Negative statements such as "no keys or firmware redistributed" are fine; never present keys, dumps or firmware as something to obtain.
 - `evidence`, `secondary` and other links point only to the project, its releases or documentation, never to ROM/ISO, key, firmware or dump-tool sites.
