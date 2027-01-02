@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img">
+<title>Can you change the month?</title>
+<g font-family="system-ui, PingFang SC, sans-serif">
+<rect x="0" y="0" width="900" height="440" fill="#f7f5ee" rx="20"/>
+<rect x="32" y="30" width="8" height="36" fill="#197360" rx="4"/>
+<text x="56" y="59" text-anchor="start" font-size="33" font-weight="630" fill="#193632">Can you change the month?</text>
+<rect x="32" y="100" width="241" height="300" fill="#173c35" rx="14"/><text x="57" y="150" text-anchor="start" font-size="24" font-weight="630" fill="#bee9d7">Original PSD</text><text x="55" y="260" text-anchor="start" font-size="57" font-weight="630" fill="white">MAY</text><text x="57" y="363" text-anchor="start" font-size="23" font-weight="630" fill="#d8eee6">Save a copy</text><path d="M273 250 H306 V169 H347 m-11 -11 l11 11 -11 11" fill="none" stroke="#367361" stroke-width="4"/><rect x="364" y="100" width="504" height="139" fill="#d7ede0" rx="14"/><rect x="383" y="145" width="51" height="51" fill="white" rx="8"/><text x="409" y="181" text-anchor="middle" font-size="30" font-weight="630" fill="#193632">T</text><text x="452" y="179" text-anchor="start" font-size="24" font-weight="630" fill="#193632">Type layer</text><text x="834" y="186" text-anchor="end" font-size="43" font-weight="630" fill="#193632">JUNE</text><path d="M273 250 H306 V330 H347 m-11 -11 l11 11 -11 11" fill="none" stroke="#367361" stroke-width="4"/><rect x="364" y="261" width="504" height="139" fill="#f6e1cd" rx="14"/><rect x="383" y="306" width="51" height="51" fill="white" rx="8"/><text x="409" y="342" text-anchor="middle" font-size="30" font-weight="630" fill="#193632">▧</text><text x="452" y="340" text-anchor="start" font-size="24" font-weight="630" fill="#193632">Flat image</text><text x="834" y="347" text-anchor="end" font-size="43" font-weight="630" fill="#193632">MAY</text>
+</g>
+</svg>
