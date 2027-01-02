@@ -18,6 +18,19 @@ export const repository = 'https://github.com/kaixinbaba/awesome-rea';
 // A failed availability check must not advance the last successful source review.
 export const isListed = p => !p.sourceUnavailableOn && !p.withdrawalReason;
 export const modifiedOn = p => p.sourceUnavailableOn ?? p.checked;
+// Entries documented under "Policy-sensitive entries" in docs/development*.md never load AdSense.
+export const policySensitiveIds = new Set([
+  'opensmash-ultimate', 'kartpad', 'dusklight', 'totk-recomp', 'savage-wind-recomp', 'las-recomp',
+  'sm64ds-decomp', 'khdays-decomp', 'khdays-port', 'battleship', 'oracles-decomp', 'goldeneye-pc-port',
+  'sotn-decomp', 'sotc-decomp', 'downhill-revived', 'lain-psx-decompiled', 'zelda-wwhd-recomp', 'b2recomp',
+  'metroid-prime-port', 'conker-recompiled', 'mariokart64-recomp', 'nsmb', 'sly1', 'gow-psp-recomp',
+  'cogbox', 'redalert2-recomp', 'ff7-decomp', 'bfm-decomp', 'god-hand-decomp', 'vandal-hearts-pc-port',
+  'ac-decomp', 'marathon-recomp', 'af', 'rood-reverse', 'brawl', 'fable-2-recomp', 'xcx-recomp',
+  'xc2-recomp', 'alienrerecomp', 'srw64-recomp', 'recompia', 'fefw-recomp', 'mkw-recomp', 'gt3-revisited',
+  'smm2recomp', 'banjorecomp', 'dk64-recompiled', 'redriver2', 'sdlpal', 'minish-cap-3ds', 'ac6recomp',
+  'downpourrecomp', 'gb-recompiled', 'dino-recomp', 'goemon64recomp', 'simpsons-game-recomp', 'aegis', 'rook',
+]);
+export const isAdEligibleProject = p => isListed(p) && !policySensitiveIds.has(p.id);
 
 // A new evidence date or revised platform list shouldn't promote a project
 // across unrelated pages. Retain the prior ranking inputs on editorial refreshes.
@@ -101,6 +114,7 @@ export function validateProjects(projects) {
     assert(p.licenseUrl === null || typeof p.licenseUrl === 'string', `${p.id}: explicit license URL or null required`);
     if (!p.licenseUrl) assert(p.kind === 'analysis' || p.kind === 'resource', `${p.id}: software entries require a license source`);
   }
+  for (const id of policySensitiveIds) assert(ids.has(id), `Unknown policy-sensitive ID: ${id}`);
   return projects;
 }
 export async function loadProjects() { return validateProjects(JSON.parse(await readFile(new URL('../src/projects.json', import.meta.url), 'utf8'))); }

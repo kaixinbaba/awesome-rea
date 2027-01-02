@@ -15,16 +15,19 @@
 | Measurement ID | `G-KFLGGK81K8` |
 | Microsoft Clarity | project `yy4tlvmg63`，与 GA4 共用同一许可：同意后由 `public/analytics.js` 加载；本地／预览不加载 |
 | Umami | website id `47d78379-0c7b-4149-b17e-9535a292bdb8`，`https://analytics.murdoku.fans/script.js`，生产 origin 全局 head 注入，无 Cookie，`data-do-not-track`；本地／预览不加载 |
+| PVUV.ai | site id `6jZf7Lxc`（`Awesome REA`，`Asia/Shanghai`），`https://www.pvuv.ai/f.js` → `https://in.pvuv.ai`，生产 origin 且无 DNT/GPC 时由 `public/analytics.js` 以 `data-cookieless="always"` 加载（零 Cookie／零本地存储）；本地／预览不加载 |
 | GSC | `sc-domain:awesomerea.com`，当前账号 `siteOwner` |
-| Sitemap | `https://awesomerea.com/sitemap.xml`，四个双语首页／方法页 URL |
+| Google AdSense | `ca-pub-4802329815278145`（`public/ads.txt`），仅正式 origin 的指南页（`/guides/*`、`/zh/guides/*`）与非政策敏感现行项目详情页加载 Auto ads；本地／预览及首页、分类、方法／信任页、404、历史归档页、政策敏感条目均不加载 |
+| Sitemap | `https://awesomerea.com/sitemap.xml` |
 
 后台资源在操作过程中出现后按 ID 查重并复用；没有再次创建同名对象。数据流 URL 从 `www` 修正为正式裸域，增强型衡量已关闭，Google signals 未启用；无额外关联广告账号、GSC 产品关联或 Measurement Protocol Secret。
 
 ## 采集与隐私
 
-- 默认不加载 Google 标签、不发送无 Cookie ping；仅正式 origin、有效明确同意且无 DNT/GPC 隐私信号时启用。
+- 默认不加载 Google 统计标签、不发送无 Cookie 统计 ping；GA4 与 Clarity 仅在正式 origin、有效明确同意且无 DNT/GPC 隐私信号时启用。
+- Google AdSense（`ca-pub-4802329815278145`）仅在正式 origin 且页面标记 `data-adsense="true"`（双语指南页与非政策敏感现行项目详情页）时由 `public/analytics.js` 注入 `adsbygoogle.js`；注入前通过 Consent Mode v2 将 `ad_storage`、`ad_user_data`、`ad_personalization`、`analytics_storage` 默认设为 `denied` 并启用 `gtag_enable_tcf_support = true`，由 Google 认证 CMP（IAB TCF）管理欧洲经济区、英国和瑞士的广告同意（页脚提供重开入口 `#ads-privacy-settings`），本地统计开关绝不覆盖广告同意，广告同意也绝不激活 GA4 或 Clarity。首页、分类页、方法／信任页、404、历史归档页、政策敏感条目及所有本地／预览 origin 均不加载 `adsbygoogle.js`。
 - Microsoft Clarity（`yy4tlvmg63`）与 GA4 同一许可开关：同意后才加载 `https://www.clarity.ms/tag/yy4tlvmg63` 并调用 `consentv2`（ad denied、analytics granted）；撤回时 `consentv2` 全部 denied 后 `stop`，并清理 `_clck`／`_clsk`；同一文档内重新同意时 `start`。搜索框带 `data-clarity-mask`。CSP 放行 `clarity.ms`／`c.bing.com`，不再需要内联 loader hash。
-- Umami（`47d78379-0c7b-4149-b17e-9535a292bdb8`）在正式 origin 的全局 head 注入 `https://analytics.murdoku.fans/script.js`（无 Cookie、遵守 DNT）；本地与预览 origin 跳过。CSP 放行 `analytics.murdoku.fans`（script-src／connect-src），仍禁止 `unsafe-inline`／`unsafe-eval`（loader 使用 sha256）。`public/analytics.js` 另通过事件委托向 `window.umami.track` 上报轻量离站点击事件 `outbound_click`（仅包含目标域名 `host`、脱敏站内路径 `page` 与区块 `area`；正式 origin 且无 DNT/GPC 信号时才触发）。
+- Umami（`47d78379-0c7b-4149-b17e-9535a292bdb8`）在正式 origin 的全局 head 注入 `https://analytics.murdoku.fans/script.js`（无 Cookie、遵守 DNT）；PVUV.ai（`6jZf7Lxc`）在正式 origin 且无 DNT/GPC 信号时由 `public/analytics.js` 注入 `https://www.pvuv.ai/f.js`（`data-api="https://in.pvuv.ai"`、`data-cookieless="always"`，不写任何 Cookie 或浏览器存储）；本地与预览 origin 均跳过。CSP 放行 `analytics.murdoku.fans`、`www.pvuv.ai` 与 `in.pvuv.ai`（仍禁止 `script-src` 的 `unsafe-inline`／`unsafe-eval`，Umami loader 使用 sha256）。`public/analytics.js` 另通过事件委托向 `window.umami.track` 上报轻量离站点击事件 `outbound_click`（仅包含目标域名 `host`、脱敏站内路径 `page` 与区块 `area`；正式 origin 且无 DNT/GPC 信号时才触发）。
 - GA4 仅主动上报每个文档一次 `page_view`。GA4 可能生成 `first_visit`、`session_start` 等基础会话事件；不启用增强型点击、滚动、下载、表单或站内搜索采集。排查备忘（2026-12-23）：此前 GA4 与 Umami 自定义事件均为 `0`，系 GA4 按设计仅上报 `page_view`、且仓库内此前无任何 `data-umami-event` 或 `window.umami.track` 调用。
 - 页面 URL 去除 query/hash。构建在 `#analytics-consent` 上输出 `data-path`（首页、方法页、分类页、项目页），只有与当前路径一致才上报；404 页不输出，未知路径映射到本语言 404，避免路径带入个人标识。外部 referrer 仅保留 origin；同站仅保留公开页面路径格式。
 - 不传搜索词、业务用户 ID、项目筛选值或广告归因参数。设备与基础会话信息仍由 GA4 处理，不称为匿名、无 Cookie 统计。
