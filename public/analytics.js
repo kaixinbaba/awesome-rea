@@ -22,6 +22,7 @@
   const path = panel.dataset.path && panel.dataset.path === location.pathname ? location.pathname : (location.pathname.startsWith('/zh/') ? '/zh/404.html' : '/404.html');
   const pageLocation = location.origin + path;
   const adsDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  const REGULATED_AD_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'];
   let saved = read();
   let pageOnly = false;
   let initialized = false;
@@ -29,11 +30,20 @@
   let sent = false;
   let clarityStopped = false;
   let gdprApplies = null;
+  let cmpSettled = !adsenseEnabled;
+  let manualOpen = false;
+  let cmpTimer;
   let expiry;
   window['ga-disable-' + ID] = true;
   function ensureGtag() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  }
+  function settleCmp() {
+    if (cmpSettled) return;
+    cmpSettled = true;
+    clearTimeout(cmpTimer);
+    render();
   }
   if (production && !signal()) {
     const pvuvScript = document.createElement('script');
@@ -43,31 +53,39 @@
     pvuvScript.setAttribute('data-site', PVUV);
     pvuvScript.setAttribute('data-api', 'https://in.pvuv.ai');
     pvuvScript.setAttribute('data-cookieless', 'always');
+    pvuvScript.setAttribute('data-sensors', 'off');
+    pvuvScript.setAttribute('data-downloads', 'off');
+    pvuvScript.setAttribute('data-exit-intent', 'off');
+    pvuvScript.setAttribute('data-adguard', 'off');
     document.head.append(pvuvScript);
   }
   if (adsenseEnabled) {
     ensureGtag();
     // Google's certified CMP manages regional ad consent via TCF; never infer or overwrite it from local statistics choices.
     window.gtag_enable_tcf_support = true;
+    window.gtag('consent', 'default', signal()
+      ? { ...adsDenied, wait_for_update: 500 }
+      : { ...adsDenied, region: REGULATED_AD_REGIONS, wait_for_update: 500 });
     window.gtag('consent', 'default', {
-      ...adsDenied,
       analytics_storage: 'denied',
       functionality_storage: 'granted',
       security_storage: 'granted',
-      wait_for_update: 500,
     });
+    cmpTimer = setTimeout(settleCmp, 1500);
     window.googlefc = window.googlefc || {};
     window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
     window.googlefc.callbackQueue.push({
       CONSENT_API_READY: () => {
-        if (typeof window.__tcfapi !== 'function') return;
+        if (typeof window.__tcfapi !== 'function') { settleCmp(); return; }
         try {
           window.__tcfapi('addEventListener', 2, (data, success) => {
-            if (!success || typeof data?.gdprApplies !== 'boolean') return;
+            if (!success || typeof data?.gdprApplies !== 'boolean') { settleCmp(); return; }
             gdprApplies = data.gdprApplies;
+            cmpSettled = true;
+            clearTimeout(cmpTimer);
             render();
           });
-        } catch { /* TCF callback errors must not break page navigation or optional statistics. */ }
+        } catch { settleCmp(); }
       },
     });
     const adScript = document.createElement('script');
@@ -75,6 +93,7 @@
     adScript.async = true;
     adScript.crossOrigin = 'anonymous';
     adScript.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}`;
+    adScript.addEventListener('error', settleCmp, { once: true });
     document.head.append(adScript);
   }
   function read() {
@@ -161,7 +180,8 @@
     if (saved) expiry = setTimeout(refresh, Math.min(Math.max(1, saved.at + AGE - Date.now()), 2147483647));
   }
   function render(open = false) {
-    panel.hidden = !open && (saved !== null || signal() || gdprApplies === true);
+    if (open) manualOpen = true;
+    panel.hidden = !manualOpen && (!cmpSettled || saved !== null || signal() || gdprApplies === true);
     document.body.classList.toggle('analytics-open', !panel.hidden);
     accept.disabled = signal();
     status.textContent = signal() ? status.dataset.signal : (!production ? status.dataset.preview : '');
@@ -171,6 +191,7 @@
   }
   function choose(choice) {
     if (choice === 'accepted' && signal()) return;
+    manualOpen = false;
     saved = { version: 1, choice, at: Date.now() };
     pageOnly = false;
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { pageOnly = true; }
