@@ -381,7 +381,7 @@ Jeff Xun 在 [kaixinbaba/awesome-rea](https://github.com/kaixinbaba/awesome-rea)
 - [Wine](<https://github.com/wine-mirror/wine>) — 面向类 Unix 系统的 Windows API 兼容层，应用兼容性各异。
 - [paper-rs](<https://github.com/michaelshimeles/sketch>) — 原生 Rust 的 Paper 式画布应用，记录了 REA 研究过程；渲染和平台支持仍有缺口。
 - [open-claude-ui](<https://github.com/Caho1/open-claude-ui>) — 高保真 Claude 桌面 UI 的 React 重实现；作者记录了 REA 辅助分析。
-- [ReaCut（映刻）](<https://github.com/Xiangyu-CAS/ReaCut>) — 面向剪映／CapCut 的独立视频编辑器；作者记录了用 REA 研究界面与项目格式。
+- [ReaCut（映刻）](<https://github.com/Xiangyu-CAS/rea-capcut>) — 面向剪映／CapCut 的独立视频编辑器；作者记录了用 REA 研究界面与项目格式。
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Rust 净室实现的 Revit 式 BIM 应用，含平面、剖面、图纸、IFC 和可供智能体调用的命令接口；早期开发中。
 - [psd-tools](<https://github.com/psd-tools/psd-tools>) — 用于读写 PSD、PSB 底层文件结构的 Python 库，也能将图层图像导出到 Pillow 或 NumPy。
 - [pyreadstat](<https://github.com/Roche/pyreadstat>) — ReadStat 的 Python 封装，可将 SAS、SPSS 和 Stata 数据读取到数据框，并写出其中部分格式。

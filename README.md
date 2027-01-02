@@ -381,7 +381,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [Wine](<https://github.com/wine-mirror/wine>) — Windows API compatibility layer for Unix-like systems; application compatibility varies.
 - [paper-rs](<https://github.com/michaelshimeles/sketch>) — Native Rust canvas modeled on Paper, with documented REA research; rendering and platform gaps remain.
 - [open-claude-ui](<https://github.com/Caho1/open-claude-ui>) — High-fidelity Claude desktop UI reconstruction in React; author documents REA-assisted analysis.
-- [ReaCut](<https://github.com/Xiangyu-CAS/ReaCut>) — Independent Jianying/CapCut-informed video editor; author documents REA research into UI and project formats.
+- [ReaCut](<https://github.com/Xiangyu-CAS/rea-capcut>) — Independent Jianying/CapCut-informed video editor; author documents REA research into UI and project formats.
 - [BIMCraft](<https://github.com/IPedrax/BIMCraft>) — Clean-room Revit-style BIM app in Rust with plans, sections, sheets, IFC and an agent-drivable command API; early development.
 - [psd-tools](<https://github.com/psd-tools/psd-tools>) — A Python package for reading and writing low-level PSD and PSB structures and exporting layer images to Pillow or NumPy.
 - [pyreadstat](<https://github.com/Roche/pyreadstat>) — Python bindings to ReadStat that bring SAS, SPSS and Stata datasets into dataframes and write a subset of those formats.

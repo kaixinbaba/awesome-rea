@@ -46,7 +46,7 @@ export const draftsGuide = {
         {
           id: 'versions', heading: 'Two preview builds and one source tree',
           paragraphs: ['The v0.9.0 release lists an Apple silicon Mac disk image. The v0.9.1 release lists the Windows x64 installer, which the README describes as unsigned. The newer number does not identify a Mac download.'],
-          cards: [{ id: 'reacut', note: 'The author credits REA for research into Jianying and CapCut. ReaCut is a separate editor with its own project format.' }],
+          cards: [{ id: 'reacut', note: 'Our directory entry covers v0.6.0 on October 22, before the November Windows preview. The author credits REA for research into Jianying and CapCut. ReaCut has its own project format.' }],
           sources: [[mac, 'Mac preview · Nov 25'], [win, 'Windows preview · Nov 25'], [rev + 'README.md', 'Source README · Dec 1']],
         },
         {
@@ -106,7 +106,7 @@ export const draftsGuide = {
         {
           id: 'versions', heading: 'Mac 和 Windows 的预览版差一位版本号',
           paragraphs: ['苹果芯片 Mac 的磁盘映像在 v0.9.0。v0.9.1 的发布清单列出 Windows x64 安装包，README 提醒该安装包未签名。找 Mac 版时只看最新版本号，很容易走错。'],
-          cards: [{id:'reacut', note:'作者记录了用 REA 研究剪映和 CapCut 的过程。ReaCut 是独立编辑器，有自己的工程格式。'}],
+          cards: [{id:'reacut', note:'目录条目记的是 10 月 22 日的 v0.6.0，当时还没出 11 月的 Windows 预览版。作者记录了用 REA 研究剪映和 CapCut 的过程。ReaCut 有自己的工程格式。'}],
           sources: [[mac, '11 月 25 日 Mac 预览版'], [win, '11 月 25 日 Windows 预览版'], [rev + 'README.md', '12 月 1 日项目说明']],
         },
         {
