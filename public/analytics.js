@@ -48,7 +48,7 @@
   if (production && !signal()) {
     const pvuvScript = document.createElement('script');
     pvuvScript.id = 'awesomerea-pvuv';
-    pvuvScript.defer = true;
+    pvuvScript.async = true;
     pvuvScript.src = 'https://www.pvuv.ai/f.js';
     pvuvScript.setAttribute('data-site', PVUV);
     pvuvScript.setAttribute('data-api', 'https://in.pvuv.ai');

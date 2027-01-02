@@ -39,6 +39,7 @@ const mockClarity=`(() => {
  document.cookie='_clck=fixture; Path=/; Domain=awesomerea.com; Secure; SameSite=Lax';
 })();`;
 const mockAdsense=`(() => {
+ window.__adsenseLoaded=true;
  window.__adsenseRevocations=0;
  window.__dataLayerAtAdsenseLoad=Array.from(window.dataLayer||[]).map(a=>Array.from(a));
  if(!window.__mockCmp)return;
@@ -169,6 +170,7 @@ async function runEngine([engine,launcher]){
     const f=await fixture(browser,{width:locale==='en'?1440:390});
     await f.context.addCookies([{name:'unrelated',value:'fixture',domain:'awesomerea.com',path:'/',secure:true}]);
     await f.page.goto(f.origin+path+'?q=private-search#private-fragment',{waitUntil:'networkidle',referer:'https://search.example/private?email=private'});
+    await f.page.waitForFunction(()=>window.__pvuvLoaded===true);
     assert.equal(f.traffic.tags,0);assert.equal(f.traffic.collect.length,0);assert.equal(f.traffic.clarity,0,'Clarity must wait for consent');
     assert.equal(f.traffic.pvuv,1,'Cookieless PVUV loads on production');
     assert.deepEqual(await f.page.evaluate(()=>{const el=document.querySelector('#awesomerea-pvuv');return el?{site:el.getAttribute('data-site'),api:el.getAttribute('data-api'),cookieless:el.getAttribute('data-cookieless'),sensors:el.getAttribute('data-sensors'),downloads:el.getAttribute('data-downloads'),exitIntent:el.getAttribute('data-exit-intent'),adguard:el.getAttribute('data-adguard')}:null;}),{site:PVUV_SITE,api:'https://in.pvuv.ai',cookieless:'always',sensors:'off',downloads:'off',exitIntent:'off',adguard:'off'});
@@ -222,6 +224,7 @@ async function runEngine([engine,launcher]){
     ['preview',{origin:'https://preview.awesomerea.pages.dev',seed:choice('accepted')}],['local',{origin:'http://127.0.0.1:4387',seed:choice('accepted')}],
    ]){
     const f=await fixture(browser,{...options,width:320});await f.page.goto(f.origin+'/',{waitUntil:'networkidle'});
+    if(!options.signal&&!options.origin)await f.page.waitForFunction(()=>window.__pvuvLoaded===true);
     assert.equal(f.traffic.tags,0,name);assert.equal(f.traffic.collect.length,0,name);assert.equal(f.traffic.clarity,0,name);
     assert.equal(f.traffic.pvuv,(options.signal||options.origin)?0:1,`${name}: PVUV respects DNT/GPC and production origin`);
     assert.equal(await f.page.evaluate(id=>window['ga-disable-'+id],ID),true);
@@ -284,6 +287,7 @@ async function runEngine([engine,launcher]){
      assert.equal(calls[0][1].area,'detail_visit');
      assert.ok(calls[0][1].host && !calls[0][1].host.includes('/'),name);
     }
+    if(!options.origin)await f.page.waitForFunction(()=>window.__adsenseLoaded===true);
     assert.equal(f.traffic.collect.length,0,`${name}: GA4 must stay silent without consent`);
     assert.equal(f.traffic.adsense,options.origin?0:1,`${name}: AdSense must load only on production origin`);
     assert.deepEqual(f.traffic.unexpected,[]);
@@ -314,6 +318,7 @@ async function runEngine([engine,launcher]){
    for(const [locale,targetPath] of [['en',guidePaths[0]],['zh-CN','/zh'+projectPath]]){
     const f=await fixture(browser,{width:320,cmp:{gdprApplies:true,eventStatus:'tcloaded'}});
     await f.page.goto(f.origin+targetPath,{waitUntil:'networkidle'});
+    await f.page.waitForFunction(()=>window.__adsenseLoaded===true&&window.__pvuvLoaded===true);
     assert.equal(f.traffic.adsense,1,`${locale} eligible page AdSense load`);
     assert.equal(f.traffic.tags,0);assert.equal(f.traffic.clarity,0);assert.equal(f.traffic.collect.length,0);
     assert.equal(await f.page.evaluate(()=>window.gtag_enable_tcf_support),true);
@@ -345,6 +350,7 @@ async function runEngine([engine,launcher]){
    {
     const f=await fixture(browser,{cmp:{gdprApplies:false,eventStatus:'tcloaded'}});
     await f.page.goto(f.origin+guidePaths[0],{waitUntil:'networkidle'});
+    await f.page.waitForFunction(()=>window.__adsenseLoaded===true&&window.__pvuvLoaded===true);
     assert.equal(f.traffic.adsense,1);
     assert.equal(await f.page.locator('#ads-privacy-settings').isVisible(),false);
     assert.equal(await f.page.locator('#analytics-consent').isVisible(),true);
