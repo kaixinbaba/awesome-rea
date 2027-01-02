@@ -151,6 +151,17 @@ for (const locale of Object.keys(locales)) {
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
     const tech = graph.find(n => n['@type'] === 'TechArticle');
     assert.equal(tech?.url, origin + pagePath, `${file}: TechArticle url`);
+    const questions = data.sections.flatMap(section => section.questions || []);
+    const faq = graph.find(n => n['@type'] === 'FAQPage');
+    if (questions.length) {
+     assert(questions.length >= 12 && questions.length <= 15, `${file}: FAQ size`);
+     assert.equal(new Set(questions.map(([q]) => q)).size, questions.length);
+     assert.deepEqual(faq?.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), questions);
+     for (const [q, a] of questions) assert(html.includes(`<summary>${esc(q)}<span aria-hidden="true">+</span></summary><p>${esc(a)}</p>`));
+     for (const section of data.sections) for (const [href] of section.sources || []) {
+      assert(/^https:\/\//.test(href) && html.includes(`href="${esc(href)}"`));
+     }
+    } else assert(!faq);
     assert.equal(tech?.inLanguage, lang, `${file}: TechArticle lang`);
     assert.equal(tech?.publisher?.['@id'], `${origin}/#organization`, `${file}: TechArticle publisher @id`);
     assert.deepEqual(tech?.publisher?.sameAs, ['https://github.com/kaixinbaba/awesome-rea', `${origin}/`], `${file}: TechArticle publisher sameAs`);
@@ -296,7 +307,8 @@ for (const locale of Object.keys(locales)) {
   assert.equal(html.includes('content="noindex"'), false, `${file}: category pages must stay indexable`);
   assert(!html.includes('adsbygoogle.js') && !html.includes('data-adsense="true"') && !html.includes('id="ads-privacy-settings"'), `${file}: category pages must stay ad-free`);
   if (key === 'games') for (const k of ['xenoblade', 'status', 'vet', 'routes', 'ports', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'sm64ds', 'totk', 'ruffle', 'mkw', 'smm2', 'gtavcs', 'openblack']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
-  if (key === 'apps') assert(html.includes(`href="${localePath(locale, guidePages.desktop)}"`));
+  if (key === 'apps') for (const k of ['desktop', 'psd', 'drafts']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
+  if (key === 'integrations') assert(html.includes(`href="${localePath(locale, guidePages.plugins)}"`));
   if (key === 'dev-tools') for (const k of ['toolchain', 'hermes', 'kunaghidra', 'hollowshunter']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
   if (key === 'hardware') for (const k of ['openghub']) assert(html.includes(`href="${localePath(locale, guidePages[k])}"`));
   assert.equal((html.match(/class="project-card"/g) || []).length, projects.filter(p => p.category === key).length);

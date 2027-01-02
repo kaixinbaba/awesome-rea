@@ -88,6 +88,9 @@ const guideAssets=[
   '/guides/smm2recomp-overview-en.svg','/guides/smm2recomp-overview-zh.svg',
   '/guides/gta-vcs-recomp-overview-en.svg','/guides/gta-vcs-recomp-overview-zh.svg',
   '/guides/openblack-overview-en.svg','/guides/openblack-overview-zh.svg',
+  '/guides/photocraft-psd-round-trip-en.svg','/guides/photocraft-psd-round-trip-zh.svg',
+  '/guides/reacut-capcut-drafts-en.svg','/guides/reacut-capcut-drafts-zh.svg',
+  '/guides/rea-plugins-mcp-en.svg','/guides/rea-plugins-mcp-zh.svg',
 ];
 const fileCache=new Map();
 async function readDist(file){

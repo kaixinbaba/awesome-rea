@@ -33,6 +33,9 @@ import { mkwRecompGuide } from '../src/guides/mkw-recomp-guide.mjs';
 import { smm2RecompGuide } from '../src/guides/smm2recomp-guide.mjs';
 import { gtaVcsRecompGuide } from '../src/guides/gta-vcs-recomp-guide.mjs';
 import { openblackGuide } from '../src/guides/openblack-guide.mjs';
+import { psdGuide } from '../src/guides/photocraft-psd-round-trip.mjs';
+import { draftsGuide } from '../src/guides/reacut-capcut-drafts.mjs';
+import { pluginsGuide } from '../src/guides/rea-plugins-mcp.mjs';
 import { existingGuideExtras } from '../src/guides/existing-guide-extras.mjs';
 
 // Curated reading lists and long-form illustrated editorial articles.
@@ -69,6 +72,9 @@ export const articleGuides = {
   smm2: smm2RecompGuide,
   gtavcs: gtaVcsRecompGuide,
   openblack: openblackGuide,
+  psd: psdGuide,
+  drafts: draftsGuide,
+  plugins: pluginsGuide,
 };
 export const guidePages = {
   xenoblade: 'guides/xenoblade-chronicles-recomp/',
@@ -105,6 +111,9 @@ export const guidePages = {
   smm2: smm2RecompGuide.slug,
   gtavcs: gtaVcsRecompGuide.slug,
   openblack: openblackGuide.slug,
+  psd: psdGuide.slug,
+  drafts: draftsGuide.slug,
+  plugins: pluginsGuide.slug,
 };
 export const articleGuideSlugs = Object.values(articleGuides).map(g => g.slug);
 export const guideDate = '2026-12-21';
@@ -159,6 +168,9 @@ const searchTerms = {
   smm2: smm2RecompGuide.searchTerms,
   gtavcs: gtaVcsRecompGuide.searchTerms,
   openblack: openblackGuide.searchTerms,
+  psd: psdGuide.searchTerms,
+  drafts: draftsGuide.searchTerms,
+  plugins: pluginsGuide.searchTerms,
 };
 
 export function guideRenderer({ locale, lang, projects, covers = {}, origin, home, methodPath, detailHref, categoryHref, organizationLd, t, s, esc, ext }) {
@@ -174,7 +186,7 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
   const links = keys => `<nav class="reading-links" aria-label="${s('guide.label')}">${keys.map(link).join('')}</nav>`;
   const directory = `<nav id="guide-links" aria-label="${s('guide.label')}">
     <strong>${s('guide.label')}</strong>
-    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'hermes', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'kunaghidra', 'hollowshunter', 'openghub', 'sm64ds', 'totk', 'ruffle', 'mkw', 'smm2', 'gtavcs', 'openblack'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
+    ${['status', 'xenoblade', 'vet', 'routes', 'desktop', 'ports', 'toolchain', 'recompia', 'gt', 'gta', 'fh1', 'handheld', 'meitouclient', 'nvrs', 'openyamm', 'redalert2', 'minishcap', 'wwhd', 'hermes', 'gow', 'opents', 'pvz', 'opensmash', 'horizon', 'kunaghidra', 'hollowshunter', 'openghub', 'sm64ds', 'totk', 'ruffle', 'mkw', 'smm2', 'gtavcs', 'openblack', 'psd', 'drafts', 'plugins'].map(key => `<a href="${path(key)}" data-search="${esc(searchTerms[key])}">${guideLabel(key)}</a>`).join('')}
   </nav>`;
   function related(id) {
     if (['reaguide', 'rea-french-guide'].includes(id)) {
@@ -244,12 +256,21 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
         image: firstFigure ? [origin + firstFigure.src] : undefined,
       },
     ];
+    const questions = data.sections.flatMap(section => section.questions || []);
+    if (questions.length) graph.push({
+      '@type': 'FAQPage', '@id': url + '#questions', inLanguage: lang,
+      mainEntity: questions.map(([name, text]) => ({
+        '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    });
     const extraJsonLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>`;
     const renderFigure = figKey => {
       const fig = data.figures[figKey];
       return `<figure class="guide-figure"><img src="${fig.src}" width="${fig.width}" height="${fig.height}" alt="${esc(fig.alt)}" loading="lazy" decoding="async"><figcaption>${esc(fig.caption)}</figcaption></figure>`;
     };
     const renderTable = (table, label) => `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(label)}"><table class="guide-table"><thead><tr>${table.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td data-label="${esc(table.headers[i])}">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const renderQuestions = items => `<div class="faq-list">${items.map(([q, a]) =>
+      `<details><summary>${esc(q)}<span aria-hidden="true">+</span></summary><p>${esc(a)}</p></details>`).join('')}</div>`;
     const body = `<main id="main" class="guide-page guide-article wrap">
     <nav class="detail-nav" aria-label="${s('guide.breadcrumb')}"><a class="text-link" href="${home}">Awesome REA</a><span aria-hidden="true">/</span><a class="text-link" href="${categoryHref(cat)}">${s(`category.${cat}`)}</a></nav>
     <article>
@@ -266,8 +287,8 @@ export function guideRenderer({ locale, lang, projects, covers = {}, origin, hom
         ${sec.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
         ${sec.cards ? `<div class="guide-card-grid">${sec.cards.map(articleCard).join('')}</div>` : ''}
         ${sec.afterParagraphs ? sec.afterParagraphs.map(p => `<p>${esc(p)}</p>`).join('') : ''}
-        ${sec.table ? renderTable(sec.table, sec.heading) : ''}
-        ${sec.figure ? renderFigure(sec.figure) : ''}
+        ${sec.table ? renderTable(sec.table, sec.table.label || sec.heading) : ''}
+        ${sec.figure ? renderFigure(sec.figure) : ''}${sec.questions ? renderQuestions(sec.questions) : ''}${sec.sources ? `<div class="record-sources">${sec.sources.map(([href, label]) => ext(href, label)).join('')}</div>` : ''}
       </section>`).join('')}
       <section class="guide-question" aria-labelledby="related-reading-heading">
         <h2 id="related-reading-heading">${esc(data.relatedHeading)}</h2>
