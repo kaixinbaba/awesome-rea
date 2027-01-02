@@ -13,7 +13,7 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 <!-- catalog:start -->
 <!-- Generated from src/projects.json and src/locales by npm run readme. -->
 
-428 projects & resources · 6 categories
+433 projects & resources · 6 categories
 
 ### Developer & security tools
 
@@ -441,6 +441,11 @@ Jeff Xun maintains **Awesome REA (awesomerea.com)** in [kaixinbaba/awesome-rea](
 - [liquidctl](<https://github.com/liquidctl/liquidctl>) — Python CLI and 22 device-family drivers for liquid coolers, fan/LED hubs and PSUs, backed by USB protocol analysis docs (GPL-3.0-or-later).
 - [libratbag](<https://github.com/libratbag/libratbag>) — Linux DBus daemon and library abstracting vendor HID protocols across 124 gaming-mouse .device profiles (MIT).
 - [OpenRazer](<https://github.com/openrazer/openrazer>) — Linux kernel HID drivers, DBus daemon and Python library covering 284 tabulated Razer VID:PID devices (GPL-2.0-or-later code).
+- [Solaar](<https://github.com/pwr-Solaar/Solaar>) — Linux GUI/CLI manager for Logitech receivers and peripherals speaking HID++ and experimental Centurion protocols (GPL-2.0).
+- [HeadsetControl](<https://github.com/Sapd/HeadsetControl>) — Cross-platform CLI and C/C++ library for USB gaming headset battery, sidetone, LED and EQ control across 62 listed models (GPL-3.0-or-later).
+- [ckb-next](<https://github.com/ckb-next/ckb-next>) — Unofficial Linux daemon and Qt GUI driver for Corsair keyboards and mice covering NXP and Bragi protocols (GPL-2.0).
+- [rivalcfg](<https://github.com/flozz/rivalcfg>) — Reverse-engineered Python library and CLI to configure SteelSeries gaming mice across Linux, macOS and Windows (WTFPL).
+- [libgphoto2](<https://github.com/gphoto/libgphoto2>) — Unix-like C library for digital camera access and tethering over PTP, MTP and reverse-engineered vendor protocols (LGPL-2.1-or-later).
 
 ### REA plugins, integrations & packaging
 

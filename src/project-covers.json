@@ -4056,5 +4056,55 @@
     "model": "nano-banana",
     "generatedAt": "2027-01-01T03:06:31.000Z",
     "checked": "2027-01-01"
+  },
+  "solaar": {
+    "sourceType": "generated",
+    "src": "/covers/solaar-b8935332951a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft mint-tinted ivory studio background (#edf6f2). In the center rests a clean matte slate-and-cream modular wireless USB transceiver block emitting three ultra-delicate translucent concentric wave arcs outward to three minimalist unbranded desk peripherals arranged neatly on a thin pale platform: a low-profile blank rectangular keyboard slab with smooth unlabelled frosted key tiles, a sculpted smooth matte pebble pointer, and a flat beveled glass trackpad slate. Tiny muted teal, sage, and soft coral status indicator pips provide quiet accents. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, clean 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-02T03:06:18.000Z",
+    "checked": "2027-01-02"
+  },
+  "headsetcontrol": {
+    "sourceType": "generated",
+    "src": "/covers/headsetcontrol-4863d5ea7e19.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm soft lavender-tinted ivory studio background (#f3f1f8). In the center sits a minimalist unbranded over-ear studio acoustic headset resting on a clean matte pale-slate arch stand, flanked symmetrically on a shallow beveled platform by a delicate frosted-glass battery charge cylinder with soft teal level segments, thin vertical pastel equalizer fader bars arranged in a gentle wave, and subtle curved acoustic sidetone ripple rings near one earcup. Soft muted lavender, dusty teal, warm amber, and slate palette. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, clean 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-02T03:06:35.000Z",
+    "checked": "2027-01-02"
+  },
+  "ckb-next": {
+    "sourceType": "generated",
+    "src": "/covers/ckb-next-0e80aa7d5f41.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm warm ivory-peach studio background (#f9f3ee). A tidy matte-charcoal-and-cream unbranded mechanical key-matrix deck with completely blank translucent frosted keycaps illuminated softly from beneath in a calm pastel gradient of peach, muted coral, soft amber, and cool sage, connected by a clean slender frosted data conduit to a minimalist compact cube bridge block and a small sculpted unbranded matte pointer slab on a shared thin platform. A tiny floating prism ribbon above the keys hints at gentle layered lighting waves. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, clean 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-02T03:06:51.000Z",
+    "checked": "2027-01-02"
+  },
+  "rivalcfg": {
+    "sourceType": "generated",
+    "src": "/covers/rivalcfg-1f2ce033ae0a.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm warm sand-ivory studio background (#f6f4ef). At center rests a sculpted unbranded matte slate-and-alabaster ergonomic pointer mouse slightly elevated on a clean drafting plinth, with its translucent side seam revealing subtle stacked optical prism discs and a tiny recessed scroll cylinder. Beside it sit three stepped matte calibration blocks of increasing height (symbolizing stepped sensitivity tuning), a small circular pastel indicator dial ring, and a thin braided glass cord leading neatly to a tiny neutral USB plug. Soft sand, slate blue, muted terracotta, and sage accents. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, clean 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-02T03:06:10.000Z",
+    "checked": "2027-01-02"
+  },
+  "libgphoto2": {
+    "sourceType": "generated",
+    "src": "/covers/libgphoto2-a5e71780fe3c.webp",
+    "width": 960,
+    "height": 540,
+    "prompt": "Isometric editorial technical illustration on a calm cool alabaster-mint studio background (#eef5f4). On a clean pale architectural plinth sits a minimalist unbranded cutaway optical camera body showing aligned translucent cyan-tinted multi-element glass lens rings and a tidy geometric shutter iris, linked via a neat curved slate data cable through a small modular protocol adapter prism block to three neatly fanned blank matte-cream framed picture plates representing transferred frames. Calm muted teal, cool slate, warm brass, and frosted ivory palette. Soft diffused studio daylight, crisp subtle shadows, flat-vector-meets-soft-3D editorial style, generous balanced negative space, clean 16:9 widescreen composition. Strictly no text, no letters, no numbers, no logos, no trademarks, no brand icons, no mascots, no watermarks, no screenshots.",
+    "model": "nano-banana",
+    "generatedAt": "2027-01-02T03:06:48.000Z",
+    "checked": "2027-01-02"
   }
 }

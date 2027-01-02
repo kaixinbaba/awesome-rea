@@ -2738,5 +2738,65 @@
       "description": "面向 ARM64 Linux 的用户态 x86 与 x86-64 运行层，提供 OpenGL/Vulkan/SDL2 等 API 转发库与 FEXConfig，查看 FEX-2612.1 与 MIT 许可。",
       "subtitle": "FEXCore JIT、ThunkLibs 转发与 Wine 联动"
     }
+  },
+  "solaar": {
+    "en": {
+      "title": "Solaar: Linux Manager for Logitech HID++ Devices",
+      "description": "Manage Logitech Unifying, Bolt, Lightspeed and Nano receivers on Linux via HID++ and experimental Centurion protocols. Check 1.1.20 (GPL-2.0).",
+      "subtitle": "131 device docs, GUI and CLI manager"
+    },
+    "zh-CN": {
+      "title": "Solaar：面向 Linux 的罗技 HID++ 外设管理器",
+      "description": "通过 HID++ 与实验性 Centurion 协议在 Linux 管理罗技 Unifying、Bolt 与 Lightspeed 接收器及外设，查看 1.1.20 与 GPL-2.0。",
+      "subtitle": "131 条设备文档、图形界面与命令行"
+    }
+  },
+  "headsetcontrol": {
+    "en": {
+      "title": "HeadsetControl: USB Gaming Headset Control Tool",
+      "description": "Control battery, sidetone, LEDs and EQ on 62 listed USB gaming headsets across Linux, macOS and Windows with HeadsetControl 4.4.0 (GPL-3.0-or-later).",
+      "subtitle": "CLI, C/C++ library and raw HID dev mode"
+    },
+    "zh-CN": {
+      "title": "HeadsetControl：跨平台 USB 游戏耳机控制工具",
+      "description": "在 Linux、macOS 与 Windows 管理 62 项在册 USB 游戏耳机的电量、侧音、灯效与均衡器，查看 4.4.0 与 GPL-3.0-or-later 许可。",
+      "subtitle": "命令行、C/C++ 库与原始 HID 调试模式"
+    }
+  },
+  "ckb-next": {
+    "en": {
+      "title": "ckb-next: Unofficial Linux Driver for Corsair Gear",
+      "description": "Control per-key RGB, remapping, DPI and hardware profiles on Corsair keyboards and mice on Linux with ckb-next v0.6.3 (GPL-2.0). NXP and Bragi protocols.",
+      "subtitle": "71 daemon files, 89 USB PID constants"
+    },
+    "zh-CN": {
+      "title": "ckb-next：面向 Linux 的海盗船键鼠 RGB 驱动",
+      "description": "非官方海盗船键鼠 Linux 守护进程与 Qt 驱动，实现 NXP/Bragi 协议、单键 RGB 与硬件配置，查看 v0.6.3（2026-12-31）与 GPL-2.0。",
+      "subtitle": "71 个守护进程文件、89 项 USB PID"
+    }
+  },
+  "rivalcfg": {
+    "en": {
+      "title": "rivalcfg: SteelSeries Mouse CLI & Python Library",
+      "description": "Reverse-engineered Python library and CLI to configure SteelSeries gaming mice on Linux, macOS and Windows. Check v4.17.0 and 33 modules (WTFPL).",
+      "subtitle": "33 device family modules and CSV databases"
+    },
+    "zh-CN": {
+      "title": "rivalcfg：赛睿游戏鼠标 CLI 与 Python 库",
+      "description": "通过逆向工程实现的赛睿鼠标跨平台配置工具与 Python 库，含 33 个设备家族模块与 CSV 数据库，查看 v4.17.0 与 WTFPL 许可。",
+      "subtitle": "33 个设备家族模块与 CSV 数据库"
+    }
+  },
+  "libgphoto2": {
+    "en": {
+      "title": "libgphoto2: Digital Camera USB Protocol Library",
+      "description": "Unix-like C library for camera access over PTP, MTP and reverse-engineered vendor protocols. Check v2.5.34, 55 camlibs and LGPL-2.1-or-later.",
+      "subtitle": "55 camera driver directories on Unix-like systems"
+    },
+    "zh-CN": {
+      "title": "libgphoto2：数码相机 PTP/MTP 协议访问库",
+      "description": "为 digiKam、Darktable 与 gphoto2 提供底层的类 Unix C 相机库，支持 PTP、MTP 与经逆向厂商协议，查看 v2.5.34 与 LGPL-2.1-or-later。",
+      "subtitle": "55 个相机驱动目录 · 类 Unix 平台"
+    }
   }
 }
