@@ -35,7 +35,7 @@ export const gtaVcsRecompGuide = {
           id: 'release-diff',
           heading: '1. v0.3.0 to v0.3.1: why the archives dropped by half',
           paragraphs: [
-            'If you downloaded v0.3.0 in mid-November, the v0.3.1 release page looks noticeably lighter. That is not missing runtime code. Between those two tags the project wrote its own MPEG-2 decoder for intro movies and committed compiled SPIR-V and Metal shaders directly in the tree, removing FFmpeg from all three platforms and dropping glslang from Linux.',
+            'If you downloaded v0.3.0 in mid-November, the v0.3.1 release page looks noticeably lighter. That is not missing runtime code. Between those two tags the project wrote its own MPEG-2 decoder for intro movies and committed pre-generated SPIR-V and MSL shader text directly in the tree, removing FFmpeg from all three platforms and dropping glslang from Linux.',
             'Checking .github/workflows/launcher.yml confirms there is no game code or game data inside any published file. The workflow packages source, launcher, scripts, and platform support files only; your own PC reads SLUS_215.90 from your disc image during local compilation.',
             'One warning before upgrading: v0.3.1 changes how the game is compiled, so updating triggers one full rebuild (the same wait as a first build). Memory cards stay untouched.',
           ],
@@ -54,7 +54,7 @@ export const gtaVcsRecompGuide = {
           cards: [
             {
               id: 'gta-vcs-recomp',
-              note: 'Catalog entry still shows checked 2026-11-02 (Windows launcher only). As of January 2, 2027, GitHub stands at v0.3.1 with macOS Apple Silicon and Linux AppImages, plus 76 open issues and 24 open PRs.',
+              note: 'Catalog entry still shows checked 2026-11-02 (Windows launcher only). As of January 2, 2027, GitHub stands at v0.3.1 with a macOS arm64 DMG and a Linux AppImage, plus 76 open issues and 24 open PRs.',
             },
           ],
         },
@@ -63,13 +63,13 @@ export const gtaVcsRecompGuide = {
           heading: '2. Platform requirements and the first-build gotchas',
           paragraphs: [
             'The launcher keeps setup identical on all three desktop systems: pick a build folder, point it at your USA PS2 disc image (SLUS-21590), grab missing build tools, compile locally, and press Play. Where players get stuck is almost always folder paths, old CPUs, or read-only Linux images.',
-            'On Windows, extract VCSLauncher.exe to a short local folder such as C:\\Games\\VCS. Skip Program Files and skip OneDrive-synced Desktop or Documents folders because the build creates thousands of files. Recent docs no longer ask for the 6 GB Visual Studio C++ installer: the launcher downloads llvm-mingw (~190 MB) plus CMake and Ninja (~55 MB) into build\\build-tools without administrator rights (about 245 MB total if none are already installed).',
-            'On macOS, only Apple Silicon (M1 or later) on macOS 13+ is supported; Intel Macs are out. Drag VCSLauncher into Applications, approve it once in System Settings > Privacy & Security > Open Anyway (unsigned app), and let the launcher trigger Apple’s free Command Line Tools installer. Homebrew LLVM is deliberately ignored because Apple’s linker handles ThinLTO.',
+            'On Windows, extract VCSLauncher.exe to a short local folder such as C:\\Games\\VCS. Skip Program Files and skip OneDrive-synced Desktop or Documents folders because the build creates thousands of files. Note the difference between the tagged release and main: the v0.3.1 launcher still invokes Microsoft’s free C++ build tools installer (about 6 GB, needs Windows admin permission), although manual python tools/build.py builds already fetch llvm-mingw. Main commit 49402c5 (December 31, 2026) retires Visual Studio from the launcher too, downloading llvm-mingw (~190 MB) plus CMake and Ninja (~55 MB) into build\\build-tools without administrator rights.',
+            'On macOS, only Apple Silicon (M1 or later) on macOS 13+ is supported; Intel Macs are out. Drag VCSLauncher into Applications, approve it once in System Settings > Privacy & Security > Open Anyway (unsigned app), and let the launcher trigger Apple’s free Command Line Tools installer. Homebrew LLVM is skipped because its bitcode cannot link with Apple’s ld64 under ThinLTO.',
           ],
           table: {
             headers: ['Platform', 'Renderer', 'Build tools fetched / needed', 'Key limitation from docs'],
             rows: [
-              ['Windows x64', 'Direct3D 11', 'llvm-mingw (~190 MB) + CMake/Ninja (~55 MB)', 'SSE4.2+ CPU; 20-60 min first build; unsigned exe'],
+              ['Windows x64', 'Direct3D 11', 'v0.3.1 launcher: ~6 GB MSVC (admin); main: ~245 MB llvm-mingw', 'SSE4.2+ CPU; 20-60 min first build; unsigned exe'],
               ['Linux x64', 'Vulkan 1.3', 'clang 19+, lld, SDL3 dev libs (glibc 2.35+)', 'Ubuntu 22.04 / Debian 12 add apt.llvm.org'],
               ['SteamOS / Bazzite', 'Vulkan 1.3', 'Distrobox Fedora 43 container (~1 GB, no sudo)', 'Tested on Mac stub only; no real Deck test yet'],
               ['macOS arm64', 'Metal 3', 'Apple Command Line Tools (macOS 13+)', 'Apple Silicon only; no Intel Mac support'],
@@ -97,14 +97,14 @@ export const gtaVcsRecompGuide = {
             ],
           },
           afterParagraphs: [
-            'For the RecompLauncher integration on main, the maintainer verified Linux (RecompLauncher 0.95.0-beta.3 on Intel HD 530) and macOS M1 using local folders and isolated cards. Catalog installation from a published release, cloud sync, and the Windows RecompLauncher client are all explicitly listed as untested. Also note that the subtitle selector changes dialogue text only; menus and mission objectives remain in English.',
+            'For the RecompLauncher integration on main, the maintainer tested Linux with the RecompLauncher 0.95.0-beta.3 client (Intel HD 530), while macOS M1 was checked only by running the profile’s setup and play commands directly with RECOMPLAUNCHER=1 and no client UI. Catalog installation from a published release, cloud sync, the Windows client, and the Mac client are all explicitly listed as untested. Also note that the subtitle selector changes dialogue text only; menus and mission objectives remain in English.',
           ],
         },
         {
           id: 'fixes-and-issues',
           heading: '4. Bugs fixed in v0.3.1 and issues still open',
           paragraphs: [
-            'Alongside half-size downloads, v0.3.1 lets F2 > Graphics scale Internal resolution up to your monitor size without restarting the game. It also fixes random crashes after a few minutes (#241), windows with & in the build path (#196, #247), spaces in macOS paths (#179, #191), stale Linux builds after system updates (#225), Debian 13 clang misdetection, and memory growth plus quit hangs on macOS. Two fixes are explicitly marked "hopefully fixed" because the author could not reproduce them: first-frame crashes on some AMD Linux cards (#210, #237) and Windows certificate download errors (#116).',
+            'Alongside half-size downloads, v0.3.1 lets F2 > Graphics scale Internal resolution up to your monitor size without restarting the game. It also fixes random crashes after a few minutes (#241), Windows builds failing with & in the folder name (#196, #247), spaces in macOS paths (#179, #191), stale Linux builds after system updates (#225), Debian 13 clang misdetection, and memory growth plus quit hangs on macOS. Two fixes are explicitly marked "hopefully fixed" because the author could not reproduce them: first-frame crashes on some AMD Linux cards (#210, #237) and Windows certificate download errors (#116).',
             'Speed claims vary wildly by hardware, so anchor expectations to the author’s dated benchmark in docs/PERFORMANCE.md (October 25, 2026, PGO + ThinLTO, 640x448 internal resolution on an i7-7700K + GTX 1080 Ti): 223 fps at Fort Baxter, 150 fps during the AI drive, and a 208 fps median across 40 world tour points (120 fps slowest). Those figures were not re-measured for v0.3.1. Before blaming your GPU on a crash, check the 76 open issues:',
           ],
           table: {
@@ -157,7 +157,7 @@ export const gtaVcsRecompGuide = {
           id: 'release-diff',
           heading: '1. v0.3.0 到 v0.3.1：下载包为什么一下轻了一半',
           paragraphs: [
-            '如果你还留着 11 月中旬的 v0.3.0，点开 v0.3.1 发布页会觉得体积少了一大截。这并不是砍功能：作者给过场影片写了自研 MPEG-2 解码器，又把编译好的 SPIR-V 和 Metal 着色器直接提交进仓库，三端都不再捆绑 FFmpeg，Linux 端也甩掉了 glslang。',
+            '如果你还留着 11 月中旬的 v0.3.0，点开 v0.3.1 发布页会觉得体积少了一大截。这并不是砍功能：作者给过场影片写了自研 MPEG-2 解码器，又把预生成的 SPIR-V 和 MSL 着色器文本直接提交进仓库，三端都不再捆绑 FFmpeg，Linux 端也甩掉了 glslang。',
             '翻开 .github/workflows/launcher.yml 可以确认，CI 产出的压缩包和 AppImage 只装源码、启动器、脚本和运行依赖，不含任何游戏代码或素材。真正把 SLUS_215.90 编成可执行文件，是在玩家自己电脑上完成的。',
             '升级前有心理准备：v0.3.1 改了整体构建方式，更新后需要完整重编一次（耗时与首次安装接近），但记忆卡存档不会被碰。',
           ],
@@ -185,13 +185,13 @@ export const gtaVcsRecompGuide = {
           heading: '2. 三个平台的构建门槛与首次编译避坑',
           paragraphs: [
             '三端流程基本一样：选构建目录、指认美版 PS2 镜像（SLUS-21590）、补齐编译工具、本地编译、点击启动。大家最容易卡住的地方就三件：路径太长或带同步盘、老处理器缺指令集、以及只读系统装不上依赖包。',
-            'Windows 端请把压缩包解压到像 C:\\Games\\VCS 这样的短路径，别放 Program Files，也别放进 OneDrive 同步的桌面或文档，因为构建过程会生成数千个小文件。新文档已经不再让你装约 6 GB 的 Visual Studio C++ 组件：启动器会免管理员权限下载 llvm-mingw（约 190 MB）以及缺失的 CMake/Ninja（约 55 MB）到 build\\build-tools。',
-            'macOS 仅支持 M1 及更新的 Apple Silicon 芯片配 macOS 13+，不支持 Intel Mac。拖进“应用程序”后首次打开会被未签名拦截，去“系统设置 → 隐私与安全性”点“仍要打开”，然后装上 Apple 免费的 Command Line Tools 即可。构建脚本会刻意跳过 Homebrew 的 LLVM，统一走苹果自带 clang 和链接器。',
+            'Windows 端请把压缩包解压到像 C:\\Games\\VCS 这样的短路径，别放 Program Files，也别放进 OneDrive 同步的桌面或文档，因为构建过程会生成数千个小文件。注意标签版与主分支的差异：v0.3.1 的图形启动器仍会调用微软免费的 C++ 编译工具安装器（约 6 GB，需要管理员授权），只有手动跑 python tools/build.py 才会拉取 llvm-mingw；主分支提交 49402c5（2026-12-31）才在启动器里正式退役了 Visual Studio，改为免管理员按需下载 llvm-mingw（约 190 MB）和缺失的 CMake/Ninja（约 55 MB）。',
+            'macOS 仅支持 M1 及更新的 Apple Silicon 芯片配 macOS 13+，不支持 Intel Mac。拖进“应用程序”后首次打开会被未签名拦截，去“系统设置 → 隐私与安全性”点“仍要打开”，然后装上 Apple 免费的 Command Line Tools 即可。构建脚本会刻意跳过 Homebrew 的 LLVM，因为其 bitcode 无法配合苹果的 ld64 做 ThinLTO。',
           ],
           table: {
             headers: ['平台', '渲染后端', '所需构建工具', '文档标明的关键限制'],
             rows: [
-              ['Windows x64', 'Direct3D 11', 'llvm-mingw（约 190 MB）+ CMake/Ninja（约 55 MB）', '需 SSE4.2+；首编 20–60 分钟；exe 未签名'],
+              ['Windows x64', 'Direct3D 11', 'v0.3.1 启动器：约 6 GB MSVC（需授权）；main：约 245 MB llvm-mingw', '需 SSE4.2+；首编 20–60 分钟；exe 未签名'],
               ['Linux x64', 'Vulkan 1.3', 'clang 19+、lld、SDL3 开发库（glibc 2.35+）', 'Ubuntu 22.04 / Debian 12 自动补 apt.llvm.org'],
               ['SteamOS / Bazzite', 'Vulkan 1.3', 'Distrobox Fedora 43 容器（约 1 GB，免密码）', '仅在 Mac 模拟环境测过，尚未真机测 Deck'],
               ['macOS arm64', 'Metal 3', 'Apple Command Line Tools（macOS 13+）', '仅限 Apple Silicon；不支持 Intel Mac'],
@@ -210,7 +210,7 @@ export const gtaVcsRecompGuide = {
           table: {
             headers: ['提交日期', 'main 分支改动', '是否在 v0.3.1 包内'],
             rows: [
-              ['2026-12-30', '宽屏下自由瞄准圆环恢复正圆（#168）与滚轮防跳台（#163）', '否（仅在 main）'],
+              ['2026-12-30', '宽屏下自由瞄准圆环恢复正圆（#168）与滚轮半格不再误跳电台（#163）', '否（仅在 main）'],
               ['2026-12-30', '修复超过 30 帧时出租车小费倒计时过快（#208）', '否（仅在 main）'],
               ['2026-12-30', 'F2 可切换光盘内 6 种对白字幕语言（EN/ES/FR/DE/IT/EN-US）', '否（仅在 main）'],
               ['2026-12-31', '正式退役 Visual Studio 回退逻辑，优先复用本机工具（49402c5）', '否（仅在 main）'],
@@ -219,7 +219,7 @@ export const gtaVcsRecompGuide = {
             ],
           },
           afterParagraphs: [
-            'RecompLauncher 这块作者已经在 Linux（0.95.0-beta.3，Intel HD 530）和 macOS M1 上拿本地文件夹与隔离存档测通，但“从已发布目录直装”“云同步”和“Windows 版 RecompLauncher 客户端”都还没测。另注意字幕语言切换只改对话文本，菜单与任务目标保持英文。',
+            'RecompLauncher 这块，作者在 Linux 上用正式客户端 0.95.0-beta.3（Intel HD 530）做了实测；macOS M1 上只直接带 RECOMPLAUNCHER=1 跑了配置里的 setup 和 play 命令，没有打开客户端。至于“从已发布目录直装”“云同步”“Windows 客户端”和“Mac 客户端”，文档都明确标为未测。另注意字幕语言切换只改对话文本，菜单与任务目标保持英文。',
           ],
         },
         {
@@ -233,7 +233,7 @@ export const gtaVcsRecompGuide = {
             headers: ['编号 / 文档', '玩家报告的问题', '状态（2027-01-02）'],
             rows: [
               ['#262 / #246', '老 CPU 提示缺少所需指令集崩溃', '开放；需 SSE4.2+ 并在本机重新编译'],
-              ['#251', 'Linux/SteamOS 播 STINGS.PSS 黑屏且主线程卡死', '开放；连 VCS_RHI=null 也会复现'],
+              ['#251', 'Linux/SteamOS 播 STINGS.PSS 黑屏且游戏线程 100% 自旋卡死', '开放；连 VCS_RHI=null 也会复现'],
               ['#264', '任务 Jive Drive 出现严重掉帧', '开放'],
               ['#243 / #239', '过场卡顿；16:10 画面顶部偶有模型消失', '开放'],
               ['docs/LINUX.md', 'render_check.py 对比模式在 Intel HD 530 挂死', '临时绕过：加 PS2X_HW_POSTFX=bt'],
